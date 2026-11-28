@@ -1,0 +1,29 @@
+---
+import Layout from '../../../layouts/Layout.astro';
+import PageHead from '../../../components/PageHead.astro';
+---
+<Layout title="Unsubscribe from email alerts" noindex>
+  <PageHead title="Email alerts" icon="unsubscribe" />
+  <div class="wrap narrow">
+    <div class="card pad-lg" id="box"><p class="loading">Turning off your alerts…</p></div>
+  </div>
+</Layout>
+<script>
+  import { FIREBASE } from '../../../lib/community';
+  const box = document.getElementById('box')!;
+  const t = new URLSearchParams(location.search).get('t') || '';
+  const done = (ok: boolean) =>
+    (box.innerHTML = ok
+      ? '<h2>You’re unsubscribed</h2><p>You won’t get any more Manx One alert emails. (If one was already on its way today, it may still arrive.)</p><p>Changed your mind? Turn alerts back on in <a href="/my/#alerts">My Manx One</a>.</p>'
+      : '<h2>That link didn’t work</h2><p>It may be incomplete. You can turn alerts off in <a href="/my/#alerts">My Manx One</a> instead, or reply to any alert email and we’ll do it for you.</p>');
+  if (!/^[A-Za-z0-9_-]{20,64}$/.test(t)) done(false);
+  else
+    fetch(`https://firestore.googleapis.com/v1/projects/${FIREBASE.projectId}/databases/(default)/documents/alert_unsubscribe?documentId=${encodeURIComponent(t)}&key=${FIREBASE.apiKey}`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ fields: { at: { timestampValue: new Date().toISOString() } } }),
+    })
+      // 409 = already unsubscribed with this link.
+      .then((r) => done(r.ok || r.status === 409))
+      .catch(() => done(false));
+</script>

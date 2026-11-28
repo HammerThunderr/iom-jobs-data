@@ -44,6 +44,7 @@ const jsonld = {
           <Icon name="search" />
           <input id="tile-search" type="search" placeholder="Find a section: bins, ferry, pharmacy…" aria-label="Find a section" autocomplete="off" />
         </div>
+        <p style="margin-top:12px" class="small"><a href="/my/"><span class="ms" aria-hidden="true">tune</span> Customise your home page &amp; get email alerts</a></p>
       </div>
       <a class="card wx-card" href="/weather/">
         <div class="flex between">
@@ -71,12 +72,32 @@ const jsonld = {
       <a class="card live" href="/bins/"><Icon name="delete" /><div><div class="tiny muted">Bin day</div><div class="strong" id="live-bins">Check your street</div></div></a>
     </div>
 
+    <section class="section" id="shortcuts" hidden>
+      <div class="section-title"><h2 class="group-title mb0">Your shortcuts</h2><a href="/my/#fav" class="small">Edit</a></div>
+      <div class="tiles" id="shortcut-tiles" style="margin-top:10px"></div>
+    </section>
+
+    <section class="section" id="for-you" hidden>
+      <div class="section-title"><h2>For you</h2><a href="/my/">Customise</a></div>
+      <div class="grid two" id="for-you-grid"></div>
+    </section>
+
+    <section class="section card pad-lg cta-my" id="my-cta" hidden>
+      <div class="flex between">
+        <div class="grow">
+          <h2 class="mb0">Make Manx One yours</h2>
+          <p class="muted mb0">Pick the jobs, homes and events you care about. They'll show here first — and we can email you when something new turns up.</p>
+        </div>
+        <a class="btn" href="/my/"><span class="ms" aria-hidden="true">tune</span> Choose my interests</a>
+      </div>
+    </section>
+
     {groups.map((g) => (
       <section class="section tiles-group" data-group={g.key}>
         <h2 class="group-title">{g.label}</h2>
         <div class="tiles">
           {g.items.map((s) => (
-            <a class="tile" href={s.href} style={`--c:${s.color}`} data-search={`${s.title} ${s.subtitle} ${s.key}`.toLowerCase()}>
+            <a class="tile" href={s.href} data-key={s.key} style={`--c:${s.color}`} data-search={`${s.title} ${s.subtitle} ${s.key}`.toLowerCase()}>
               <span class="tile-ic"><Icon name={s.icon} /></span>
               <span class="tile-t">{s.title}</span>
               <span class="tile-s">{s.subtitle}</span>
@@ -207,11 +228,18 @@ const jsonld = {
   .news-thumb { width: 64px; height: 48px; object-fit: cover; border-radius: 8px; flex-shrink: 0; background: var(--surface-2); }
   .dot-ic { width: 36px; height: 36px; border-radius: 10px; display: grid; place-items: center; background: color-mix(in srgb, var(--c) 14%, transparent); color: var(--c); flex-shrink: 0; }
   .ev .thumb { aspect-ratio: 2 / 1; }
+  .cta-my { border-color: color-mix(in srgb, var(--red) 30%, var(--border)); background: linear-gradient(120deg, color-mix(in srgb, var(--gold) 14%, var(--surface)), var(--surface) 60%); }
+  .fy h3 { display: flex; align-items: center; gap: 8px; }
+  .fy h3 .ms { color: var(--c); }
+  .fy .rows { border: none; border-radius: 0; background: none; }
+  .fy .rows > * { padding: 9px 0; }
   .app-cta { display: flex; gap: 16px; align-items: center; justify-content: space-between; flex-wrap: wrap; }
 </style>
 
 <script>
-  import { getData, getJson, isoDay, ago, store } from '../lib/client';
+  import { getData, getJson, isoDay, ago, store, esc, ic } from '../lib/client';
+  import { loadMy, hasInterests, matchJob, matchProperty, matchEvent, type LiteJob, type LiteEvent } from '../lib/my';
+  import { priceText, typeLabel, statusLabel } from '../lib/property';
   import { wmo } from '../lib/weather';
 
   const h = new Date().toLocaleString('en-GB', { timeZone: 'Europe/London', hour: 'numeric', hour12: false });
@@ -219,6 +247,61 @@ const jsonld = {
   const greet = hr < 12 ? 'Good morning' : hr < 18 ? 'Good afternoon' : 'Good evening';
   document.getElementById('greet')!.textContent = `${greet} · ${new Date().toLocaleDateString('en-GB', { timeZone: 'Europe/London', weekday: 'long', day: 'numeric', month: 'long' })}`;
   document.querySelectorAll<HTMLTimeElement>('time[data-ago]').forEach((t) => (t.textContent = ago(t.dateTime)));
+
+  // ── Personal home: shortcuts and "For you" ──
+  const my = loadMy();
+  if (my.favourites.length) {
+    const box = document.getElementById('shortcut-tiles')!;
+    for (const k of my.favourites) {
+      const t = document.querySelector<HTMLElement>(`.tiles-group .tile[data-key="${CSS.escape(k)}"]`);
+      if (t) box.appendChild(t.cloneNode(true));
+    }
+    document.getElementById('shortcuts')!.hidden = !box.children.length;
+  }
+  const anyOn = my.jobs.on || my.property.on || my.events.on;
+  document.getElementById('my-cta')!.hidden = hasInterests(my);
+  if (anyOn) {
+    const grid = document.getElementById('for-you-grid')!;
+    document.getElementById('for-you')!.hidden = false;
+    const block = (key: string, icon: string, colour: string, title: string, href: string, rows: string, empty: string) => {
+      const el = document.createElement('div');
+      el.className = 'card fy';
+      el.dataset.key = key;
+      el.style.setProperty('--c', colour);
+      el.innerHTML = `<div class="flex between"><h3 class="mb0">${ic(icon)} ${esc(title)}</h3><a class="small" href="${href}">See all →</a></div><div class="rows">${rows || `<div class="muted small">${esc(empty)}</div>`}</div>`;
+      grid.appendChild(el);
+      const order = ['jobs', 'property', 'events'];
+      [...grid.children].sort((a, b) => order.indexOf((a as HTMLElement).dataset.key!) - order.indexOf((b as HTMLElement).dataset.key!)).forEach((c) => grid.appendChild(c));
+    };
+    if (my.jobs.on)
+      fetch('/data/lite/jobs.json').then((r) => r.json()).then((list: LiteJob[]) => {
+        const hits = list.filter((j) => matchJob(my.jobs, j));
+        block('jobs', 'work', '#1E88E5', `Jobs for you (${hits.length})`, my.jobs.categories.length === 1 ? `/jobs/?cat=${encodeURIComponent(my.jobs.categories[0])}` : '/jobs/',
+          hits.slice(0, 6).map((j) => `<a href="${j.slug}"><span class="grow"><strong>${esc(j.t)}</strong><br><span class="tiny muted">${esc(j.e)}${j.h ? ' · ' + esc(j.h) : ''}</span></span></a>`).join(''),
+          'Nothing matches right now — new jobs are added every morning.');
+      }).catch(() => {});
+    if (my.property.on)
+      getData<any>('property/properties.json').then((d) => {
+        const hits = (d.listings || []).filter((l: any) => matchProperty(my.property, l) && !statusLabel(l.status)).sort((a: any, b: any) => String(b.firstSeen).localeCompare(String(a.firstSeen)));
+        const qs = new URLSearchParams();
+        if (my.property.type === 'rent') qs.set('type', 'rent');
+        if (my.property.areas.length) qs.set('area', my.property.areas.join(','));
+        if (my.property.maxPrice) qs.set('max', String(my.property.maxPrice));
+        if (my.property.minPrice) qs.set('min', String(my.property.minPrice));
+        if (my.property.minBeds) qs.set('beds', String(my.property.minBeds));
+        block('property', 'home_work', '#6D4C41', `Homes for you (${hits.length})`, `/property/${qs.toString() ? '?' + qs : ''}`,
+          hits.slice(0, 6).map((l: any) => { const p = priceText(l); return `<a href="${esc(l.url)}" target="_blank" rel="noopener"><span class="grow"><strong>${esc(p.main)}</strong> <span class="small" style="text-transform:capitalize">${esc(typeLabel(l))}</span><br><span class="tiny muted">${esc(l.address)} · ${esc(l.agent)}</span></span></a>`; }).join(''),
+          'Nothing matches right now — try widening your areas or price.');
+      }).catch(() => {});
+    if (my.events.on)
+      fetch('/data/lite/events.json').then((r) => r.json()).then((list: (LiteEvent & { l: string })[]) => {
+        const today = isoDay();
+        const hits = list.filter((e) => matchEvent(my.events, e) && (e.dates.length ? e.dates.some((d) => d >= today) : e.e >= today));
+        block('events', 'event', '#5E35B1', `Events for you (${hits.length})`, '/events/',
+          hits.slice(0, 6).map((e) => `<a href="${e.slug}"><span class="grow"><strong>${esc(e.t)}</strong><br><span class="tiny muted">${esc(e.l)}${e.v ? ' · ' + esc(e.v) : ''}</span></span></a>`).join(''),
+          'Nothing coming up in your categories yet.');
+      }).catch(() => {});
+  }
 
   // Section search
   const input = document.getElementById('tile-search') as HTMLInputElement;

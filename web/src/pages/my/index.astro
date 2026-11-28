@@ -1,0 +1,259 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import PageHead from '../../components/PageHead.astro';
+import Icon from '../../components/Icon.astro';
+import { sections, GROUPS } from '../../lib/nav';
+import { features, load } from '../../lib/data';
+import { jobs } from '../../lib/jobs';
+import { EVENT_STYLE } from '../../lib/event-style';
+import { place, type Listing } from '../../lib/property';
+
+const all = sections(features());
+const jobCats = Object.entries(jobs().reduce<Record<string, number>>((m, j) => ((m[j.category || 'Other'] = (m[j.category || 'Other'] || 0) + 1), m), {})).sort((a, b) => a[0].localeCompare(b[0]));
+const listings: Listing[] = load<any>('property/properties.json')?.listings ?? [];
+const areas = Object.entries(listings.reduce<Record<string, number>>((m, l) => { const p = place(l); if (p) m[p] = (m[p] || 0) + 1; return m; }, {})).sort((a, b) => a[0].localeCompare(b[0]));
+const eventCats = Object.keys(EVENT_STYLE);
+---
+<Layout title="My Manx One" description="Choose the jobs, homes and events you care about. Your home page shows them first, and you can get a daily email when something new turns up." noindex>
+  <PageHead title="My Manx One" sub="Pick what you care about. Your home page shows it first — and you can get a daily email when something new turns up." icon="tune">
+    <span slot="meta" id="saved-state">Saved in this browser</span>
+  </PageHead>
+  <div class="wrap narrow">
+    <nav class="chips"><a class="chip" href="#fav">Shortcuts</a><a class="chip" href="#jobs">Jobs</a><a class="chip" href="#property">Property</a><a class="chip" href="#events">Events</a><a class="chip" href="#alerts"><Icon name="mail" /> Email alerts</a></nav>
+
+    <section class="card pad-lg section" id="fav">
+      <h2><Icon name="star" /> Your shortcuts</h2>
+      <p class="small muted">Tap the sections you use most. They'll sit at the top of your home page.</p>
+      {Object.entries(GROUPS).map(([g, label]) => (
+        <div style="margin-top:10px">
+          <div class="tiny muted strong" style="text-transform:uppercase;letter-spacing:.06em;margin-bottom:6px">{label}</div>
+          <div class="chips wrap-chips mb0">
+            {all.filter((s) => s.group === g).map((s) => <button class="chip" type="button" data-fav={s.key} aria-pressed="false"><span class="ms" aria-hidden="true" style={`color:${s.color}`}>{s.icon}</span> {s.title}</button>)}
+          </div>
+        </div>
+      ))}
+    </section>
+
+    <section class="card pad-lg section" id="jobs">
+      <div class="flex between"><h2 class="mb0"><Icon name="work" /> Jobs</h2><label class="switch"><input type="checkbox" id="jobs-on" /><span>Show me jobs</span></label></div>
+      <div class="stack" id="jobs-body" style="margin-top:12px">
+        <div class="field"><span>Categories <small style="display:inline">(none picked = all)</small></span><div id="jobs-cats"></div></div>
+        <label class="field"><span>Keywords <small style="display:inline">(optional, separate with commas)</small></span><input class="input" id="jobs-kw" placeholder="e.g. accountant, part time, teacher" /></label>
+        <label class="small flex"><input type="checkbox" id="jobs-gov" /> Include Isle of Man Government jobs</label>
+      </div>
+    </section>
+
+    <section class="card pad-lg section" id="property">
+      <div class="flex between"><h2 class="mb0"><Icon name="home_work" /> Property</h2><label class="switch"><input type="checkbox" id="prop-on" /><span>Show me property</span></label></div>
+      <div class="stack" id="prop-body" style="margin-top:12px">
+        <div class="chips wrap-chips mb0" id="prop-type"><button class="chip" type="button" data-v="sale" aria-pressed="true">For sale</button><button class="chip" type="button" data-v="rent" aria-pressed="false">To rent</button></div>
+        <div class="chips wrap-chips mb0" id="prop-cats"><button class="chip" type="button" data-v="residential" aria-pressed="true">Homes</button><button class="chip" type="button" data-v="commercial" aria-pressed="false">Commercial</button><button class="chip" type="button" data-v="land" aria-pressed="false">Land</button></div>
+        <div class="field"><span>Areas <small style="display:inline">(pick as many as you like; none = anywhere)</small></span><div id="prop-areas"></div></div>
+        <div class="form-grid">
+          <label class="field"><span>Min price</span><select class="input" id="prop-min" style="width:100%"></select></label>
+          <label class="field"><span>Max price</span><select class="input" id="prop-max" style="width:100%"></select></label>
+          <label class="field"><span>Bedrooms</span><select class="input" id="prop-beds" style="width:100%"><option value="">Any</option>{[1, 2, 3, 4, 5].map((b) => <option value={b}>{b}+</option>)}</select></label>
+        </div>
+      </div>
+    </section>
+
+    <section class="card pad-lg section" id="events">
+      <div class="flex between"><h2 class="mb0"><Icon name="event" /> Events</h2><label class="switch"><input type="checkbox" id="ev-on" /><span>Show me events</span></label></div>
+      <div id="ev-body" style="margin-top:12px">
+        <p class="small muted">Pick the kinds you like (none picked = everything).</p>
+        <div class="chips wrap-chips mb0" id="ev-cats">{eventCats.map((c) => <button class="chip" type="button" data-v={c} aria-pressed="false"><span class="ms" aria-hidden="true" style={`color:${EVENT_STYLE[c].color}`}>{EVENT_STYLE[c].icon}</span> {c}</button>)}</div>
+      </div>
+    </section>
+
+    <section class="card pad-lg section alerts-card" id="alerts">
+      <h2><Icon name="mark_email_unread" /> Email alerts</h2>
+      <p>Get <strong>one email each evening</strong> with any new jobs, homes and events that match the interests above. No email on days with nothing new. Turn it off any time.</p>
+      <div id="auth"><p class="loading">Loading…</p></div>
+      <div id="alert-panel" hidden>
+        <p class="small muted" id="who"></p>
+        <label class="switch big"><input type="checkbox" id="alert-on" /><span>Send me a daily email</span></label>
+        <p class="small" id="alert-summary"></p>
+        <div class="btn-row"><button class="btn" type="button" id="alert-save"><Icon name="check" /> Save email alerts</button><button class="btn ghost sm" type="button" id="out">Sign out</button></div>
+        <div id="alert-msg"></div>
+      </div>
+      <p class="tiny muted mb0">Emails come from Manx One (alerts@hammerlabs.app). We only use your email for these alerts. Every email has an unsubscribe link.</p>
+    </section>
+
+    <script type="application/json" id="my-data" set:html={JSON.stringify({ jobCats, areas })} />
+  </div>
+</Layout>
+<style is:global>
+  .switch { display: inline-flex; align-items: center; gap: 8px; cursor: pointer; font-weight: 600; font-size: 0.92rem; }
+  .switch input { appearance: none; width: 42px; height: 24px; border-radius: 999px; background: var(--border); position: relative; cursor: pointer; transition: background 0.15s; flex-shrink: 0; margin: 0; }
+  .switch input::after { content: ''; position: absolute; top: 3px; left: 3px; width: 18px; height: 18px; border-radius: 50%; background: #fff; transition: transform 0.15s; box-shadow: 0 1px 3px rgba(0, 0, 0, 0.3); }
+  .switch input:checked { background: var(--accent); }
+  .switch input:checked::after { transform: translateX(18px); }
+  .switch.big { font-size: 1rem; margin: 6px 0; }
+  .section h2 .ms { color: var(--accent); }
+  .card.section > h2 { justify-content: flex-start; }
+  .off-body { opacity: 0.45; pointer-events: none; }
+  .alerts-card { border-color: color-mix(in srgb, var(--accent) 40%, var(--border)); }
+</style>
+<script>
+  import { $$, esc, ic } from '../../lib/client';
+  import { loadMy, saveMy, SALE_STEPS, RENT_STEPS, type My } from '../../lib/my';
+  import { multiSelect } from '../../lib/multiselect';
+
+  const $ = (id: string) => document.getElementById(id) as any;
+  const data = JSON.parse($('my-data').textContent);
+  let my: My = loadMy();
+  let savedTimer: any;
+  const save = () => {
+    saveMy(my);
+    $('saved-state').textContent = 'Saved ✓';
+    clearTimeout(savedTimer);
+    savedTimer = setTimeout(() => ($('saved-state').textContent = 'Saved in this browser'), 1500);
+    paintSummary();
+  };
+
+  // Shortcuts
+  $$('[data-fav]').forEach((b) => {
+    b.setAttribute('aria-pressed', String(my.favourites.includes(b.dataset.fav!)));
+    b.addEventListener('click', () => {
+      const k = b.dataset.fav!;
+      my.favourites = my.favourites.includes(k) ? my.favourites.filter((x) => x !== k) : [...my.favourites, k];
+      b.setAttribute('aria-pressed', String(my.favourites.includes(k)));
+      save();
+    });
+  });
+
+  // Section on/off switches
+  const toggles: [string, string, () => { on: boolean }][] = [['jobs-on', 'jobs-body', () => my.jobs], ['prop-on', 'prop-body', () => my.property], ['ev-on', 'ev-body', () => my.events]];
+  for (const [sw, body, get] of toggles) {
+    const box = $(sw) as HTMLInputElement;
+    const paint = () => $(body).classList.toggle('off-body', !box.checked);
+    box.checked = get().on;
+    paint();
+    box.addEventListener('change', () => {
+      get().on = box.checked;
+      paint();
+      save();
+    });
+  }
+
+  // Jobs
+  const jobCats = multiSelect($('jobs-cats'), {
+    options: data.jobCats.map(([value, count]: [string, number]) => ({ value, count })),
+    selected: my.jobs.categories,
+    placeholder: 'All categories',
+    noun: 'categorie',
+    onChange: (v) => { my.jobs.categories = v; save(); },
+  });
+  void jobCats;
+  $('jobs-kw').value = my.jobs.keywords.join(', ');
+  $('jobs-kw').addEventListener('change', () => { my.jobs.keywords = $('jobs-kw').value.split(',').map((s: string) => s.trim()).filter(Boolean).slice(0, 20); save(); });
+  $('jobs-gov').checked = my.jobs.gov;
+  $('jobs-gov').addEventListener('change', () => { my.jobs.gov = $('jobs-gov').checked; save(); });
+
+  // Property
+  const single = (id: string, value: string, set: (v: string) => void) => {
+    const chips = $$(`#${id} .chip`);
+    chips.forEach((c) => c.setAttribute('aria-pressed', String(c.dataset.v === value)));
+    chips.forEach((c) => c.addEventListener('click', () => { chips.forEach((o) => o.setAttribute('aria-pressed', String(o === c))); set(c.dataset.v!); }));
+  };
+  const fillPrices = () => {
+    const steps = my.property.type === 'rent' ? RENT_STEPS : SALE_STEPS;
+    const opt = (v: number) => `<option value="${v}">£${v.toLocaleString('en-GB')}${my.property.type === 'rent' ? ' pcm' : ''}</option>`;
+    $('prop-min').innerHTML = '<option value="">No min</option>' + steps.map(opt).join('');
+    $('prop-max').innerHTML = '<option value="">No max</option>' + steps.map(opt).join('');
+    $('prop-min').value = my.property.minPrice && steps.includes(my.property.minPrice) ? String(my.property.minPrice) : '';
+    $('prop-max').value = my.property.maxPrice && steps.includes(my.property.maxPrice) ? String(my.property.maxPrice) : '';
+  };
+  single('prop-type', my.property.type, (v) => { my.property.type = v as 'sale' | 'rent'; my.property.minPrice = my.property.maxPrice = null; fillPrices(); save(); });
+  $$('#prop-cats .chip').forEach((c) => {
+    c.setAttribute('aria-pressed', String(my.property.cats.includes(c.dataset.v!)));
+    c.addEventListener('click', () => {
+      const v = c.dataset.v!;
+      const next = my.property.cats.includes(v) ? my.property.cats.filter((x) => x !== v) : [...my.property.cats, v];
+      if (!next.length) return;
+      my.property.cats = next;
+      c.setAttribute('aria-pressed', String(next.includes(v)));
+      save();
+    });
+  });
+  multiSelect($('prop-areas'), {
+    options: data.areas.map(([value, count]: [string, number]) => ({ value, count })),
+    selected: my.property.areas,
+    placeholder: 'Anywhere',
+    noun: 'area',
+    onChange: (v) => { my.property.areas = v; save(); },
+  });
+  fillPrices();
+  $('prop-beds').value = my.property.minBeds ? String(my.property.minBeds) : '';
+  $('prop-min').addEventListener('change', () => { my.property.minPrice = Number($('prop-min').value) || null; save(); });
+  $('prop-max').addEventListener('change', () => { my.property.maxPrice = Number($('prop-max').value) || null; save(); });
+  $('prop-beds').addEventListener('change', () => { my.property.minBeds = Number($('prop-beds').value) || null; save(); });
+
+  // Events
+  $$('#ev-cats .chip').forEach((c) => {
+    c.setAttribute('aria-pressed', String(my.events.categories.includes(c.dataset.v!)));
+    c.addEventListener('click', () => {
+      const v = c.dataset.v!;
+      my.events.categories = my.events.categories.includes(v) ? my.events.categories.filter((x) => x !== v) : [...my.events.categories, v];
+      c.setAttribute('aria-pressed', String(my.events.categories.includes(v)));
+      save();
+    });
+  });
+
+  // ── Email alerts ──
+  function paintSummary() {
+    const parts: string[] = [];
+    if (my.jobs.on) parts.push(`jobs (${my.jobs.categories.length ? my.jobs.categories.length + ' categories' : 'all categories'}${my.jobs.keywords.length ? `, matching “${my.jobs.keywords.join('”, “')}”` : ''}${my.jobs.gov ? ', plus government jobs' : ''})`);
+    if (my.property.on) parts.push(`property ${my.property.type === 'rent' ? 'to rent' : 'for sale'}${my.property.areas.length ? ' in ' + my.property.areas.join(', ') : ''}`);
+    if (my.events.on) parts.push(`events (${my.events.categories.length ? my.events.categories.join(', ') : 'everything'})`);
+    const el = document.getElementById('alert-summary');
+    if (el) el.innerHTML = parts.length ? `Your email will include: ${esc(parts.join('; '))}.` : '<span class="tag warn">Turn on at least one of Jobs, Property or Events above first.</span>';
+  }
+  paintSummary();
+
+  // Firebase only loads when someone actually opens the alerts section.
+  let started = false;
+  const startAlerts = async () => {
+    if (started) return;
+    started = true;
+    const fa = await import('../../lib/community-auth');
+    fa.requireVerifiedUser($('auth'), async (u) => {
+      $('alert-panel').hidden = false;
+      $('who').textContent = `Signed in as ${u.email}`;
+      try {
+        const remote = await fa.loadAlerts(u);
+        if (remote) {
+          $('alert-on').checked = !!remote.enabled;
+          // Bring settings from another device if this browser has none.
+          if (!my.jobs.on && !my.property.on && !my.events.on) {
+            my = { ...my, jobs: { ...my.jobs, ...remote.jobs }, property: { ...my.property, ...remote.property }, events: { ...my.events, ...remote.events } };
+            saveMy(my);
+            location.reload();
+          }
+        } else $('alert-on').checked = true;
+      } catch {}
+    }, () => ($('alert-panel').hidden = true));
+    $('out').addEventListener('click', () => fa.signOutNow());
+    $('alert-save').addEventListener('click', async () => {
+      const on = $('alert-on').checked;
+      if (on && !my.jobs.on && !my.property.on && !my.events.on) {
+        $('alert-msg').innerHTML = `<p class="notice warn">${ic('info')}<span>Turn on Jobs, Property or Events above so we know what to send.</span></p>`;
+        return;
+      }
+      $('alert-save').disabled = true;
+      try {
+        await fa.saveAlerts(fa.auth.currentUser!, { enabled: on, jobs: my.jobs, property: my.property, events: my.events });
+        $('alert-msg').innerHTML = on
+          ? `<p class="notice ok-notice">${ic('check_circle')}<span>Done! You'll get an email in the evening whenever something new matches. Change your interests above and press Save again any time.</span></p>`
+          : `<p class="notice">${ic('info')}<span>Email alerts are off.</span></p>`;
+      } catch (e) {
+        $('alert-msg').innerHTML = `<p class="notice bad">${ic('error')}<span>${esc(fa.friendlyError(e))}</span></p>`;
+      } finally {
+        $('alert-save').disabled = false;
+      }
+    });
+  };
+  const io = new IntersectionObserver((en) => en[0].isIntersecting && (io.disconnect(), startAlerts()));
+  io.observe($('alerts'));
+  if (location.hash === '#alerts') startAlerts();
+</script>

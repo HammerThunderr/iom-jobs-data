@@ -31,7 +31,7 @@ const agents = (data?.meta?.sources ?? []).map((s: any) => s.agent);
         </div>
         <div class="toolbar filters">
           <div class="search"><Icon name="search" /><input id="q" type="search" placeholder="Street, area or type" aria-label="Search property" /></div>
-          <select class="input" id="area" aria-label="Area"><option value="">All areas</option>{areas.map(([a, n]) => <option value={a}>{a} ({n})</option>)}</select>
+          <div id="area-ms"></div>
           <select class="input" id="min" aria-label="Minimum price"><option value="">No min</option></select>
           <select class="input" id="max" aria-label="Maximum price"><option value="">No max</option></select>
           <select class="input" id="beds" aria-label="Bedrooms"><option value="">Any beds</option>{[1, 2, 3, 4, 5].map((b) => <option value={b}>{b}+ beds</option>)}</select>
@@ -44,12 +44,17 @@ const agents = (data?.meta?.sources ?? []).map((s: any) => s.agent);
           </select>
         </div>
         <label class="small flex" style="margin:-4px 0 12px"><input type="checkbox" id="avail" checked /> Hide Sold STC, under offer and let agreed</label>
-        <p class="count-line" id="count">Loading listings…</p>
+        <div class="flex between" style="margin-bottom:12px">
+          <p class="count-line mb0" id="count">Loading listings…</p>
+          <button class="btn ghost sm" type="button" id="save-search"><Icon name="bookmark_add" /> Save this search</button>
+        </div>
+        <div class="notice ok-notice" id="saved-note" hidden><Icon name="check_circle" /><p>Saved to <a href="/my/">My Manx One</a>. New homes that match will show on your home page — and you can <a href="/my/#alerts">get them by email each day</a>.</p></div>
         <div class="grid" id="list"></div>
         <div class="btn-row" style="justify-content:center"><button class="btn ghost" id="more" type="button" hidden>Show more</button></div>
         <p class="empty" id="empty" hidden><Icon name="search_off" />No property matches. Try widening the price or area.</p>
         <noscript><p class="notice"><Icon name="info" />Turn on JavaScript to search listings.</p></noscript>
         <p class="source">{data?.meta?.disclaimer} Agents: {agents.join(', ')}.</p>
+        <script type="application/json" id="area-data" set:html={JSON.stringify(areas)} />
       </>
     )}
   </div>
@@ -67,13 +72,15 @@ const agents = (data?.meta?.sources ?? []).map((s: any) => s.agent);
 <script>
   import { getData, esc, ic, store } from '../lib/client';
   import { priceText, typeLabel, place, statusLabel, type Listing } from '../lib/property';
+  import { multiSelect } from '../lib/multiselect';
+  import { loadMy, saveMy } from '../lib/my';
 
   const $ = (id: string) => document.getElementById(id) as any;
   const list = $('list');
   if (list) {
     const SALE = [100000, 150000, 200000, 250000, 300000, 350000, 400000, 500000, 600000, 750000, 1000000, 1500000];
     const RENT = [500, 750, 1000, 1250, 1500, 2000, 2500, 3000];
-    const state = { type: 'sale', cat: 'residential', shown: 30 };
+    const state = { type: 'sale', cat: 'residential', shown: 30, areas: [] as string[] };
     const params = new URLSearchParams(location.search);
     let all: Listing[] = [];
 
@@ -104,14 +111,15 @@ const agents = (data?.meta?.sources ?? []).map((s: any) => s.agent);
     const run = (resetShown = true) => {
       if (resetShown) state.shown = 30;
       const words = ($('q').value as string).trim().toLowerCase().split(/\s+/).filter(Boolean);
-      const area = $('area').value, agent = $('agent').value;
+      const agent = $('agent').value;
+      const areaSet = new Set(state.areas);
       const min = Number($('min').value) || 0, max = Number($('max').value) || Infinity;
       const beds = Number($('beds').value) || 0;
       const avail = $('avail').checked;
       let res = all.filter((l) => {
         if (l.listingType !== state.type) return false;
         if (state.cat !== 'all' && l.category !== state.cat) return false;
-        if (area && place(l) !== area) return false;
+        if (areaSet.size && !areaSet.has(place(l))) return false;
         if (agent && l.agent !== agent) return false;
         if (avail && statusLabel(l.status)) return false;
         if ((min || max !== Infinity) && (l.price == null || l.price < min || l.price > max)) return false;
@@ -134,7 +142,8 @@ const agents = (data?.meta?.sources ?? []).map((s: any) => s.agent);
       const qs = new URLSearchParams();
       if (state.type !== 'sale') qs.set('type', state.type);
       if (state.cat !== 'residential') qs.set('cat', state.cat);
-      for (const id of ['q', 'area', 'min', 'max', 'beds', 'agent', 'sort']) if ($(id).value && !(id === 'sort' && $(id).value === 'new')) qs.set(id, $(id).value);
+      if (state.areas.length) qs.set('area', state.areas.join(','));
+      for (const id of ['q', 'min', 'max', 'beds', 'agent', 'sort']) if ($(id).value && !(id === 'sort' && $(id).value === 'new')) qs.set(id, $(id).value);
       history.replaceState(null, '', qs.toString() ? `?${qs}` : location.pathname);
       store.set('property:last', qs.toString());
     };
@@ -143,7 +152,25 @@ const agents = (data?.meta?.sources ?? []).map((s: any) => s.agent);
     if (params.get('type') === 'rent') state.type = 'rent';
     if (params.get('cat')) state.cat = params.get('cat')!;
     fillPrices();
-    for (const id of ['q', 'area', 'min', 'max', 'beds', 'agent', 'sort']) if (params.get(id)) $(id).value = params.get(id);
+    for (const id of ['q', 'min', 'max', 'beds', 'agent', 'sort']) if (params.get(id)) $(id).value = params.get(id);
+    if (params.get('area')) state.areas = params.get('area')!.split(',').filter(Boolean);
+    const areaOpts = JSON.parse($('area-data').textContent).map(([value, count]: [string, number]) => ({ value, count }));
+    multiSelect($('area-ms'), { options: areaOpts, selected: state.areas, placeholder: 'All areas', noun: 'area', onChange: (v) => { state.areas = v; run(); } });
+    $('save-search').addEventListener('click', () => {
+      const my = loadMy();
+      my.property = {
+        on: true,
+        type: state.type as 'sale' | 'rent',
+        cats: state.cat === 'all' ? ['residential', 'commercial', 'land'] : [state.cat],
+        areas: state.areas,
+        minPrice: Number($('min').value) || null,
+        maxPrice: Number($('max').value) || null,
+        minBeds: Number($('beds').value) || null,
+      };
+      saveMy(my);
+      $('saved-note').hidden = false;
+      $('save-search').innerHTML = 'Saved ✓';
+    });
     const paintChips = () => {
       document.querySelectorAll<HTMLElement>('#type [data-value]').forEach((c) => c.setAttribute('aria-pressed', String(c.dataset.value === state.type)));
       document.querySelectorAll<HTMLElement>('#type [data-cat]').forEach((c) => c.setAttribute('aria-pressed', String(c.dataset.cat === state.cat)));
@@ -164,7 +191,7 @@ const agents = (data?.meta?.sources ?? []).map((s: any) => s.agent);
         run();
       }),
     );
-    for (const id of ['area', 'min', 'max', 'beds', 'agent', 'sort', 'avail']) $(id).addEventListener('change', () => run());
+    for (const id of ['min', 'max', 'beds', 'agent', 'sort', 'avail']) $(id).addEventListener('change', () => run());
     $('q').addEventListener('input', () => run());
     $('more').addEventListener('click', () => {
       state.shown += 30;

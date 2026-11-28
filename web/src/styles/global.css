@@ -1135,3 +1135,86 @@ table.table {
     min-width: 0;
   }
 }
+
+/* multi-select */
+.ms-select {
+  position: relative;
+  flex: 0 1 auto;
+}
+.ms-select .ms-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  cursor: pointer;
+  white-space: nowrap;
+  padding-right: 14px;
+  width: 100%;
+  min-width: 150px;
+}
+.ms-select .ms-btn .ms {
+  color: var(--text-2);
+}
+.ms-select .ms-btn.on {
+  border-color: var(--accent);
+  color: var(--accent);
+  font-weight: 700;
+}
+.ms-pop {
+  position: absolute;
+  z-index: 30;
+  top: calc(100% + 6px);
+  left: 0;
+  width: min(320px, calc(100vw - 32px));
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  box-shadow: var(--shadow-lg);
+  padding: 10px;
+}
+.ms-pop .ms-find {
+  height: 38px;
+  margin-bottom: 8px;
+}
+.ms-list {
+  max-height: 280px;
+  overflow-y: auto;
+}
+.ms-opt {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  padding: 7px 6px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 0.93rem;
+}
+.ms-opt:hover {
+  background: var(--surface-2);
+}
+.ms-opt span:first-of-type {
+  flex: 1;
+}
+.ms-opt input {
+  width: 18px;
+  height: 18px;
+  accent-color: var(--accent);
+}
+.ms-foot {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 8px;
+  padding-top: 8px;
+  border-top: 1px solid var(--border);
+}
+@media (max-width: 640px) {
+  .toolbar .ms-select {
+    flex: 1 1 calc(50% - 5px);
+    min-width: 0;
+  }
+}
+.notice.ok-notice {
+  background: var(--ok-bg);
+}
+.notice.ok-notice > .ms {
+  color: var(--ok);
+}

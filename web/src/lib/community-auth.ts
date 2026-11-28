@@ -192,3 +192,19 @@ export async function unpublish(s: Submission) {
 }
 
 /*icons*/ ['error', 'info'];
+
+// ── Email alerts (alert_subscriptions/{uid}) ──
+import { getDoc, setDoc } from 'firebase/firestore';
+
+export async function loadAlerts(u: User): Promise<Record<string, any> | null> {
+  const snap = await getDoc(doc(db, 'alert_subscriptions', u.uid));
+  return snap.exists() ? snap.data() : null;
+}
+
+export async function saveAlerts(u: User, data: { enabled: boolean; jobs: any; property: any; events: any }) {
+  await setDoc(
+    doc(db, 'alert_subscriptions', u.uid),
+    { email: u.email, enabled: data.enabled, jobs: data.jobs, property: data.property, events: data.events, source: 'web', updatedAt: serverTimestamp() },
+    { merge: true },
+  );
+}

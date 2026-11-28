@@ -1,0 +1,70 @@
+# .github/workflows/alerts.yml
+#
+# Daily email alerts: emails each subscriber the new jobs, property and
+# events that match their interests (settings in Firestore,
+# alert_subscriptions/{uid}). See scripts/alerts/send_alerts.py.
+#
+# Needs repository secrets:
+#   FIREBASE_SERVICE_ACCOUNT   Firebase service-account JSON (reads subscriptions)
+#   BREVO_API_KEY              Brevo API key (sends the emails)
+# Optional repository variables:
+#   ALERTS_FROM   sender address (default alerts@hammerlabs.app)
+#   SITE_URL      website address (default https://manxone-web.pages.dev)
+
+name: Email alerts
+
+on:
+  schedule:
+    # 19:07 UTC daily — after the day's scrapers and a website rebuild,
+    # so every link in the email already has a page.
+    - cron: "7 19 * * *"
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: "Dry run (log who would get what, send nothing)"
+        type: boolean
+        default: true
+
+concurrency:
+  group: alerts
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+jobs:
+  alerts:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install
+        run: pip install requests firebase-admin==6.6.0
+
+      - name: Send alerts
+        env:
+          FIREBASE_SERVICE_ACCOUNT: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}
+          BREVO_API_KEY: ${{ secrets.BREVO_API_KEY }}
+          ALERTS_FROM: ${{ vars.ALERTS_FROM || 'alerts@hammerlabs.app' }}
+          SITE_URL: ${{ vars.SITE_URL || 'https://manxone-web.pages.dev' }}
+          ALERTS_DRY_RUN: ${{ github.event_name == 'workflow_dispatch' && inputs.dry_run && '1' || '0' }}
+        run: python scripts/alerts/send_alerts.py
+
+      - name: Save state
+        run: |
+          git config user.name  "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add state/alerts_state.json
+          if git diff --staged --quiet; then exit 0; fi
+          git commit -m "Alerts state [skip ci]"
+          for i in 1 2 3 4 5; do
+            git push origin HEAD:${{ github.ref_name }} && exit 0
+            git pull --rebase --autostash origin ${{ github.ref_name }} || true
+            sleep 5
+          done
+          exit 1
