@@ -1,8 +1,8 @@
 {
  "success": true,
  "schemaVersion": 2,
- "fetchedAt": "2026-11-28T14:10:56+00:00",
- "lastUpdated": "14:10 UTC",
+ "fetchedAt": "2026-11-28T22:47:13+00:00",
+ "lastUpdated": "22:47 UTC",
  "totalCount": 177,
  "categories": {
   "Festive": 34,
@@ -497,12 +497,11 @@
    "area": "Douglas",
    "address": "Douglas",
    "bookingUrl": "https://villagaiety.ticketsolve.com/shows/873692674/events",
-   "soldOut": true,
+   "soldOut": false,
    "occurrences": [
     {
      "date": "2026-11-29",
-     "time": "10:00",
-     "soldOut": true
+     "time": "10:00"
     }
    ]
   },
@@ -794,7 +793,8 @@
     },
     {
      "date": "2026-11-29",
-     "time": "14:30"
+     "time": "14:30",
+     "soldOut": true
     }
    ]
   },
