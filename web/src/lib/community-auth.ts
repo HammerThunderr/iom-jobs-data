@@ -202,6 +202,8 @@ export async function loadAlerts(u: User): Promise<Record<string, any> | null> {
 }
 
 export async function saveAlerts(u: User, data: { enabled: boolean; jobs: any; property: any; events: any }) {
+  // A fresh sign-in token, so a recently confirmed email counts as confirmed.
+  await u.getIdToken(true);
   await setDoc(
     doc(db, 'alert_subscriptions', u.uid),
     { email: u.email, enabled: data.enabled, jobs: data.jobs, property: data.property, events: data.events, source: 'web', updatedAt: serverTimestamp() },
