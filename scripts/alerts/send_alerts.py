@@ -365,7 +365,10 @@ def main():
                 token = secrets.token_urlsafe(24)
                 doc.reference.update({"unsubToken": token})
             elif db.collection("alert_unsubscribe").document(token).get().exists:
-                doc.reference.update({"enabled": False, "unsubscribedAt": datetime.now(timezone.utc)})
+                # A fresh token, so turning alerts back on later isn't undone
+                # by the old unsubscribe link.
+                doc.reference.update({"enabled": False, "unsubscribedAt": datetime.now(timezone.utc),
+                                      "unsubToken": secrets.token_urlsafe(24)})
                 log(f"- {doc.id}: unsubscribed")
                 continue
             jobs, gov = match_jobs(sub.get("jobs"), new["jobs"], new["gov"])
