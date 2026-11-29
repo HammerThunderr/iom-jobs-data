@@ -1,7 +1,7 @@
 {
   "success": true,
-  "fetchedAt": "2026-11-29T01:55:12.823006+00:00",
-  "lastUpdated": "01:54 UTC",
+  "fetchedAt": "2026-11-29T01:59:14.787250+00:00",
+  "lastUpdated": "01:58 UTC",
   "departures": [
     {
       "flightNo": "LM693",
@@ -69,14 +69,6 @@
     }
   ],
   "arrivals": [
-    {
-      "flightNo": "LM698",
-      "airline": "Loganair",
-      "scheduled": "19:50",
-      "status": "Arrived 19:54",
-      "origin": "Manchester",
-      "statusType": "arrived"
-    },
     {
       "flightNo": "LM940",
       "airline": "Loganair",
@@ -150,6 +142,6 @@
       "statusType": "ontime"
     }
   ],
-  "totalCount": 18,
+  "totalCount": 17,
   "source": "airport.im"
 }
