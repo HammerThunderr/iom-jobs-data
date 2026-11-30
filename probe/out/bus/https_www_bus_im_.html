@@ -1,0 +1,393 @@
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+    <title>Bus Vannin</title>
+            <meta name="description" content="This is the home page for the Public Transport Umbraco Site. This will be the first page the user will encounter and contains all of the links/pages">
+
+
+<meta name="google-site-verification" content="Joq4cGBXM8shJAJVuYlWH7-vrjwIUMTraIpSQixjx_M" />
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta http-equiv="X-UA-Compatible" content="ie=edge" />
+
+    <!-- Scripts -->
+    <script type="text/javascript" src="/js/jquery-3.5.1.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/popper.js/1.12.9/umd/popper.min.js" integrity="sha384-ApNbgh9B+Y1QKtv3Rn7W3mgPxhU9K/ScQsAP7hUibX39j7fakFPskvXusvfa0b4Q" crossorigin="anonymous"></script>
+    <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.3.1/js/bootstrap.min.js"
+            integrity="sha384-JjSmVgyd0p3pXB1rRibZUAYoIIy6OrQ6VrjIEaFf/nJGzIxFDsf4x0xIM+B07jRM"
+            crossorigin="anonymous"></script>
+    <script type="text/javascript" src="/js/datepicker.min.js"></script>
+    <script type="text/javascript" src="/js/bootstrap.bundle.min.js"></script>
+
+    <link rel="stylesheet" type="text/css" href="/css/style.bundle.min.css?v=2.2" />
+
+    <!-- Traveline Widget Library -->
+    <!-- <script src="https://tnjplib.mxdata.co.uk/traveline.min.js"></script> -->
+
+    <script type="text/javascript" src="/js/site.js"></script>
+
+
+
+    <!-- Social Media Meta -->
+        <meta name="twitter:card" content="summary" />
+        <meta name="twitter:image:alt" content="" />
+        <meta property="og:title" content="Bus Vannin" />
+        <meta property="og:type" content="website" />
+        <meta property="og:description" content="" />
+        <meta property="og:site_name" content="Bus Vannin" />
+        <meta property="og:url" content="https://www.iombusandrail.im/" />
+        <meta property="og:image" />
+        <meta property="og:image:alt" content="" />
+
+
+    <script type="text/javascript">
+        var consentNotice = 'This website uses cookies to ensure you get the best experience on our website. <a href="https://www.iombusandrail.im/about-us/cookies-privacy/" class="cc_learnmore" target="_self">Find out more</a>',
+            consentButtonLabel = 'Got It';
+    </script>
+
+
+        <script type="text/javascript" src="//cdnjs.cloudflare.com/ajax/libs/cookieconsent2/3.1.0/cookieconsent.min.js"></script>
+        <link rel="stylesheet" type="text/css" href="//cdnjs.cloudflare.com/ajax/libs/cookieconsent2/3.1.0/cookieconsent.min.css" />
+
+    <!-- Scripts - For Umbraco Forms - Bootstrap 4 compatible -->
+    <script type="text/javascript" src="https://ajax.aspnetcdn.com/ajax/jquery.validate/1.19.0/jquery.validate.min.js"></script>
+    <script type="text/javascript" src="https://ajax.aspnetcdn.com/ajax/mvc/5.2.3/jquery.validate.unobtrusive.min.js"></script>
+
+    <!-- Stylesheets (style.bundle.min.css includes Bootstrap, Font Awesome & Custom styling) -->
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,400;0,500;0,700;0,900;1,400&display=swap" rel="stylesheet">
+
+    
+
+    <!-- Adding Canonical Pagination <link> data -->
+        <link rel="canonical" href="https://www.iombusandrail.im/" />
+
+    <link rel="shortcut icon" href="/img/favicon.ico" type="image/x-icon">
+    <link rel="icon" href="/img/favicon.ico" type="image/x-icon">
+    <!-- Structured Data -->
+    <script type="application/ld+json">
+        {
+        "@context" : "http://schema.org",
+        "@type" : "Organization",
+        "name" : "Bus Vannin",
+        "url" : "https://www.iombusandrail.im/",
+        "sameAs" : [
+        "https://twitter.com/iombusandrail",
+        "https://www.facebook.com/IoMTransport",
+        ]
+    }
+    </script>
+
+
+    <script async defer crossorigin="anonymous" src="https://connect.facebook.net/en_GB/sdk.js#xfbml=1&version=v4.0"></script>
+
+</head>
+<body>
+    <a href="#main" class="sr-only sr-only-focusable">Skip to main content</a>
+    
+            <section class="brand-change">
+            <div class="container">
+                <ul>
+                            <li><a href="https://www.iombusandrail.im/" class="bus" >bus vannin</a></li>
+                            <li><a href="https://www.iombusandrail.im/heritage/" class="heritage" >Heritage Railways</a></li>
+                </ul>
+            </div>
+        </section>
+
+
+
+
+    <header class="site-header">
+        <div class="container clearfix">
+            <div class="site-header__branding">
+                <a href="/" class="site-header__logo">
+                    <img src="/img/logo.png" alt="Isle of Man Transport logo">
+                </a>
+                <div class="site-header__toggle-button__container">
+                    <button id="site-search__toggle-js-hook" class="site-header__toggle-button toggle-button--search">
+                        <span class="sr-only">Toggle Search Bar</span>
+                        <span aria-hidden="true" class="fal fa-search"></span>
+                    </button>
+                    <button id="site-navigation__toggle-js-hook" class="site-header__toggle-button toggle-button--nav">
+                        <span class="sr-only">Toggle Navigation</span>
+                        <span aria-hidden="true" class="fal fa-bars"></span>
+                    </button>
+                </div>
+                <div class="site-header__search__container">
+                    <form action="/SearchResults/" method="get" class="site-header__search">
+                        <label class="sr-only" for="site-header__search">Search website</label>
+                        <input type="search" name="s" id="site-header__search" autocomplete="off" placeholder="Search site" />
+                        <button type="submit" class="btn-primary">
+                            <span class="sr-only">Search</span>
+                            <span aria-hidden="true" class="fal fa-search"></span>
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+        
+
+<nav class="site-navigation" aria-label="Primary navigation">
+    <div class="container clearfix">
+        <ul class="list-no-style">
+                    <li>
+                        <button class="site-navigation__sub-nav-toggle" id="menu-item-1336-plan-your-journey" aria-haspopup="true" aria-expanded="false">Plan Your Journey</button>
+                        <ul class="site-navigation__sub-nav list-no-style" aria-labelledby="menu-item-1336-plan-your-journey">
+                                        <li><a class="submenulink" href="https://www.iombusandrail.im/plan-your-journey/timetabled-services/">Timetabled Services</a></li>
+                                        <li><a class="submenulink" href="https://www.iombusandrail.im/plan-your-journey/school-services/">School Services</a></li>
+                                        <li><a class="submenulink" href="https://www.iombusandrail.im/plan-your-journey/bus-private-hire/">Bus Private Hire</a></li>
+                        </ul>
+                    </li>
+                            <li><a class="menulink" href="https://www.iombusandrail.im/island-events/">Island Events</a></li>
+                    <li>
+                        <button class="site-navigation__sub-nav-toggle" id="menu-item-1594-explore-our-island" aria-haspopup="true" aria-expanded="false">Explore our Island</button>
+                        <ul class="site-navigation__sub-nav list-no-style" aria-labelledby="menu-item-1594-explore-our-island">
+                                        <li><a class="submenulink" href="https://www.iombusandrail.im/explore-our-island/days-out-by-bus/">Days out by Bus</a></li>
+                                        <li><a class="submenulink" href="https://www.iombusandrail.im/heritage/timetables-fares-routes/routes-and-maps/">Railway Routes and Maps</a></li>
+                                        <li><a class="submenulink" href="https://www.iombusandrail.im/explore-our-island/visitor-guide/">Visitor Guide</a></li>
+                        </ul>
+                    </li>
+                    <li>
+                        <button class="site-navigation__sub-nav-toggle" id="menu-item-5939-fares-and-go-cards" aria-haspopup="true" aria-expanded="false">Fares and Go Cards</button>
+                        <ul class="site-navigation__sub-nav list-no-style" aria-labelledby="menu-item-5939-fares-and-go-cards">
+                                        <li><a class="submenulink" href="https://www.iombusandrail.im/fares-and-go-cards/bus-fares/">Bus Fares</a></li>
+                                        <li><a class="submenulink" href="https://www.iombusandrail.im/fares-and-go-cards/types-of-bus-tickets/">Types of Bus Tickets</a></li>
+                                        <li><a class="submenulink" href="https://www.iombusandrail.im/fares-and-go-cards/go-cards/">Go Cards</a></li>
+                                        <li><a class="submenulink" href="https://www.iombusandrail.im/fares-and-go-cards/contactless/">Contactless</a></li>
+                        </ul>
+                    </li>
+                    <li>
+                        <button class="site-navigation__sub-nav-toggle" id="menu-item-5044-travel-information" aria-haspopup="true" aria-expanded="false">Travel Information</button>
+                        <ul class="site-navigation__sub-nav list-no-style" aria-labelledby="menu-item-5044-travel-information">
+                                        <li><a class="submenulink" href="https://www.iombusandrail.im/travel-information/travel-updates/">Travel Updates</a></li>
+                                        <li><a class="submenulink" href="https://www.iombusandrail.im/travel-information/why-take-the-bus/">Why take the bus</a></li>
+                                        <li><a class="submenulink" href="https://www.iombusandrail.im/travel-information/conditions-of-carriage/">Conditions of Carriage</a></li>
+                                        <li><a class="submenulink" href="https://www.iombusandrail.im/travel-information/accessibility-information-for-bus/">Accessibility Information for bus</a></li>
+                                        <li><a class="submenulink" href="https://www.iombusandrail.im/travel-information/lost-property/">Lost Property</a></li>
+                        </ul>
+                    </li>
+                    <li>
+                        <button class="site-navigation__sub-nav-toggle" id="menu-item-1949-minibuses" aria-haspopup="true" aria-expanded="false">Minibuses</button>
+                        <ul class="site-navigation__sub-nav list-no-style" aria-labelledby="menu-item-1949-minibuses">
+                                        <li><a class="submenulink" href="https://www.iombusandrail.im/minibuses/connectvillages/">ConnectVILLAGES</a></li>
+                                        <li><a class="submenulink" href="https://www.iombusandrail.im/minibuses/manngo/">MANNgo</a></li>
+                        </ul>
+                    </li>
+                    <li>
+                        <button class="site-navigation__sub-nav-toggle" id="menu-item-2238-about-us" aria-haspopup="true" aria-expanded="false">About Us</button>
+                        <ul class="site-navigation__sub-nav list-no-style" aria-labelledby="menu-item-2238-about-us">
+                                        <li><a class="submenulink" href="https://www.iombusandrail.im/about-us/who-we-are/">Who We Are</a></li>
+                                        <li><a class="submenulink" href="https://www.iombusandrail.im/about-us/join-our-team/">Join Our Team</a></li>
+                                        <li><a class="submenulink" href="https://www.iombusandrail.im/about-us/advertise-with-us/">Advertise With Us</a></li>
+                                        <li><a class="submenulink" href="https://www.iombusandrail.im/about-us/contact-us/">Contact Us</a></li>
+                                        <li><a class="submenulink" href="https://www.iombusandrail.im/about-us/cookies-privacy/">Cookies &amp; Privacy</a></li>
+                                        <li><a class="submenulink" href="https://www.iombusandrail.im/about-us/image-galleries/">Image Galleries</a></li>
+                        </ul>
+                    </li>
+        </ul>
+
+    </div>
+</nav>
+
+    </header>
+
+
+
+    
+
+            <section data-id="ba179353" class="carousel slide carousel-fade">
+                <div class="carousel-inner" aria-live="off">
+            <div class="carousel-item active  carousel-item--red" role="group" aria-hidden="false" aria-label="slide 1 of 4" aria-labelledby="slideHeading_ba179353_0"  style="background-image: url(/media/1443/3-silver-buses-2.jpg?anchor=center&mode=crop&width=1440&height=495&rnd=132206461160000000)" >
+                <div class="container">
+                    <div class="carousel-caption">
+                                        <h1 id="slideHeading_ba179353_0">Latest Travel updates</h1>
+                                        <p>Latest travel updates for planned disruption to services.</p>
+
+                            <a class="btn-pill focus-white" href="https://www.iombusandrail.im/travel-information/travel-updates/" >latest updates <i class="fa fa-arrow-right" aria-hidden="true"></i></a>
+
+                    </div>
+                </div>
+            </div>
+            <div class="carousel-item  carousel-item--navy" role="group" aria-hidden="true" aria-label="slide 2 of 4" aria-labelledby="slideHeading_ba179353_1"  style="background-image: url(/media/3469/findmybus-banner.jpg?anchor=center&mode=crop&width=1440&height=495&rnd=134227127120000000)"  tabIndex="-1">
+                <div class="container">
+                    <div class="carousel-caption">
+                                        <h1 id="slideHeading_ba179353_1">Find My Bus </h1>
+                                        <p>Track your public transport live!</p>
+
+                            <a class="btn-pill focus-white" href="http://www.findmybus.im" >Track now <i class="fa fa-arrow-right" aria-hidden="true"></i></a>
+
+                    </div>
+                </div>
+            </div>
+            <div class="carousel-item  carousel-item--navy" role="group" aria-hidden="true" aria-label="slide 3 of 4" aria-labelledby="slideHeading_ba179353_2"  style="background-image: url(/media/1247/mercedes-buses-line-up-rear-july-2011.jpg?anchor=center&mode=crop&width=1440&height=495&rnd=132205309140000000)"  tabIndex="-1">
+                <div class="container">
+                    <div class="carousel-caption">
+                                        <h1 id="slideHeading_ba179353_2">Bus timetables</h1>
+                                        <p>Our current bus timetables</p>
+
+                            <a class="btn-pill focus-white" href="https://www.iombusandrail.im/plan-your-journey/timetabled-services/"  target="_blank">View <i class="fa fa-arrow-right" aria-hidden="true"></i></a>
+
+                    </div>
+                </div>
+            </div>
+            <div class="carousel-item  carousel-item--red" role="group" aria-hidden="true" aria-label="slide 4 of 4" aria-labelledby="slideHeading_ba179353_3"  style="background-image: url(/media/3785/bus-poster.jpg?anchor=center&mode=crop&width=1440&height=495&rnd=134342170030000000)"  tabIndex="-1">
+                <div class="container">
+                    <div class="carousel-caption">
+                                        <h1 id="slideHeading_ba179353_3">Anniversary Celebrations</h1>
+                                        <p>Marking 50 years</p>
+
+                            <a class="btn-pill focus-white" href="https://www.iombusandrail.im/island-events/50th-anniversary-celebratory-events/" >Find out more <i class="fa fa-arrow-right" aria-hidden="true"></i></a>
+
+                    </div>
+                </div>
+            </div>
+
+                </div>
+                    <ol class="carousel-indicators">
+                                <li data-id="1" data-slide-to="0"  class="active" aria-label="current slide, carousel indicator for slide 1" tabindex="0"></li>
+                                <li data-id="2" data-slide-to="1"  aria-label="carousel indicator for slide 2" tabindex="0"></li>
+                                <li data-id="3" data-slide-to="2"  aria-label="carousel indicator for slide 3" tabindex="0"></li>
+                                <li data-id="4" data-slide-to="3"  aria-label="carousel indicator for slide 4" tabindex="0"></li>
+
+                    </ol>
+            </section>
+
+
+
+
+<!--<section class="journey-planner">
+    <div class="container">
+        <button type="button" class="journey-planner__toggle" data-toggle="modal" data-target="#journeyplanner">
+            Journey Planner
+            <span class="fa fa-arrow-right"></span>
+        </button>-->
+        
+    <!--</div>
+</section>-->
+
+
+
+        <section class="feature-boxes component--margin">
+            <div class="container clearfix">
+                <div class="row justify-content-center">
+                            <article class="col col-12 col-sm-6 col-md-4 feature-box">
+                                <a href="1701" class="feature-boxes__feature-box">
+                                        <img class="feature-box__image"
+                                             src="/media/1004/go-card.jpg?anchor=center&amp;mode=crop&amp;width=436&amp;height=325&amp;rnd=132205422540000000" />
+                                    <div class="feature-box__content">
+                                            <h3>Go Cards</h3>
+                                        <p>From commuting to exploring the Island there is a Go product for you! Find the travel pass that gives you what you want and get great value for money&hellip;</p>
+                                    </div>
+                               </a>
+                            </article>
+                            <article class="col col-12 col-sm-6 col-md-4 feature-box">
+                                <a href="1385" class="feature-boxes__feature-box">
+                                        <img class="feature-box__image"
+                                             src="/media/1005/gal-3.jpg?center=0.80241935483870963,0.52016129032258063&amp;mode=crop&amp;width=436&amp;height=325&amp;rnd=132206225730000000" />
+                                    <div class="feature-box__content">
+                                            <h3>Heritage Railways</h3>
+                                        <p>With four very different heritage railways offering the perfect combination of history, heritage charm, and stunning views of the Manx countryside, you're guaranteed to have a fantastic day out&hellip;</p>
+                                    </div>
+                               </a>
+                            </article>
+                            <article class="col col-12 col-sm-6 col-md-4 feature-box">
+                                <a href="5368" class="feature-boxes__feature-box">
+                                        <img class="feature-box__image"
+                                             src="/media/1006/bus.jpg?center=0.60307692307692307,0.52981651376146788&amp;mode=crop&amp;width=436&amp;height=325&amp;rnd=132212163210000000" />
+                                    <div class="feature-box__content">
+                                            <h3>Routes and Maps</h3>
+                                        <p>We offer bus services right across the Island - find more information about our routes and timetables and let us get you where you want to go&hellip;</p>
+                                    </div>
+                               </a>
+                            </article>
+                </div>
+            </div>
+        </section>
+
+
+
+
+<section class="homepage-social-media-events-list">
+    <div class="container">
+        
+
+
+                <div class="homepage-social-media">
+            <div class="fb-page" data-href="https://www.facebook.com/profile.php?id=61565568233512" data-show-posts="true"  data-width="450" data-height="750" data-small-header="false" data-adapt-container-width="true" data-hide-cover="false" data-show-facepile="true"><blockquote cite="https://www.facebook.com/profile.php?id=61565568233512" class="fb-xfbml-parse-ignore"><a https://www.facebook.com/profile.php?id=61565568233512">Bus Vannin</a></blockquote></div>
+        </div>
+
+
+
+
+
+
+    </div>
+</section>
+
+		<section class="call-to-action call-to-action__news-letter">
+			<div class="call-to-action__content background_red">
+				<div class="container clearfix">
+						<h2>Follow our Official Facebook Page </h2>
+											<div class="row subscribe-form">
+							<div class="col col-12 col-md-6">
+								<a class="btn-pill focus-white text_background_red" href="https://www.facebook.com/IoMTransport">Keep up to date with all our social media and travel updates <i class="fa fa-arrow-right"></i></a>
+							</div>
+						</div>
+				</div>
+			</div>
+		</section>
+
+
+
+
+
+
+
+
+
+
+
+    
+    <footer class="site-footer">
+        <div class="container clearfix">
+            <div class="row">
+                <div class="col col-12 col-md-6 col-lg-6">
+                        <img src="/img/logo.png" class="site-footer__logo" alt="company logo" />
+                    
+                        <div class="site-footer__social-links">
+                                    <a aria-label="SocialMediaLinks" href="https://www.facebook.com/IoMTransport" target="_blank"><i class="fab fa-facebook-square"></i></a>
+                                    <a aria-label="SocialMediaLinks" href="https://twitter.com/iombusandrail?lang=en " target="_blank"><i class="fab fa-twitter-square"></i></a>
+                        </div>
+                </div>
+
+                        <div class="col col-12 col-md-6 col-lg-6">
+                            <h3>Navigation</h3>
+                                <ul class="list-no-style site-footer__footer-links">
+                                            <li><a href="https://www.iombusandrail.im/site-map/">Site Map</a></li>
+                                </ul>
+                        </div>
+
+            </div>
+        </div>
+    </footer>
+    <footer class="sub-footer">
+        <div class="container clearfix">
+            <span class="sub-footer__copyright">&copy; Copyright 2026 Isle of Man Transport</span>
+        </div>
+    </footer>
+
+    <!-- CDF: No JS dependencies were declared //-->
+
+
+    <!-- Render Umbraco Forms -->
+
+    <!-- Core JS file-->
+    <script src="/js/photoswipe.min.js"></script>
+
+    <!-- UI JS file-->
+    <script src="/js/photoswipe-ui-default.min.js"></script>
+
+</body>
+</html>
