@@ -4,6 +4,7 @@ import PageHead from '../../components/PageHead.astro';
 import Icon from '../../components/Icon.astro';
 import Off from '../../components/Off.astro';
 import SaveButton from '../../components/SaveButton.astro';
+import AlertCta from '../../components/AlertCta.astro';
 import { jobs } from '../../lib/jobs';
 import { featureOff, load } from '../../lib/data';
 import { fmtDateTime, isoDay, excerpt } from '../../lib/format';
@@ -48,6 +49,7 @@ const short = (d: string | null) => (d ? new Date(d + 'T12:00:00Z').toLocaleDate
           <button class="chip" type="button" data-value="saved" aria-pressed="false"><Icon name="bookmark" /> Saved</button>
         </div>
         <p class="count-line"><span id="count">{list.length}</span> jobs</p>
+        <AlertCta kind="jobs" title="Get new jobs by email" text="One email in the evening when new jobs match what you want. Free, and you can stop any time." />
         <div class="rows" id="list">
           {list.map((j) => (
             <div class="item" data-cat={j.category || 'Other'} data-hours={hoursKind(j.hours)} data-id={j.id} data-closing={j.closingIso ?? '9999'} data-title={j.title.toLowerCase()}

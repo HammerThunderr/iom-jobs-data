@@ -1,6 +1,7 @@
 ---
 import Layout from '../../layouts/Layout.astro';
 import PageHead from '../../components/PageHead.astro';
+import AlertCta from '../../components/AlertCta.astro';
 import Icon from '../../components/Icon.astro';
 import Off from '../../components/Off.astro';
 import SaveButton from '../../components/SaveButton.astro';
@@ -33,6 +34,7 @@ const short = (d: string | null) => (d ? new Date(d + 'T12:00:00Z').toLocaleDate
           </select>
         </div>
         <p class="count-line"><span id="count">{list.length}</span> vacancies, closing soonest first</p>
+        <AlertCta kind="gov" title="Get new government jobs by email" text="One email in the evening when new government vacancies are posted. Free, and you can stop any time." />
         <div class="rows" id="list">
           {list.map((j) => (
             <div class="item" data-dept={j.department} data-closing={j.closingIso ?? '9999'} data-search={`${j.title} ${j.department} ${j.location} ${j.salary}`.toLowerCase()}>

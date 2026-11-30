@@ -87,6 +87,12 @@ const colour = (code: string) => { const n = parseInt(code, 10); return palette[
 </Layout>
 
 <style is:global>
+  .live-near { margin-top: 10px; padding: 10px 12px; border-radius: 12px; border: 1px solid color-mix(in srgb, #16a34a 35%, transparent); background: color-mix(in srgb, #16a34a 7%, var(--card, transparent)); }
+  .live-near .rows { margin: 6px 0; }
+  .live-near .rows > div { display: flex; align-items: center; gap: 10px; padding: 4px 0; }
+  .live-dot { display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: #16a34a; margin-right: 6px; animation: livepulse 1.6s ease-in-out infinite; }
+  @keyframes livepulse { 50% { opacity: .35; } }
+  @media (prefers-reduced-motion: reduce) { .live-dot { animation: none; } }
   .picker { position: relative; }
   .picker-list { position: absolute; left: 0; right: 0; top: calc(100% + 4px); background: var(--surface); border: 1px solid var(--border); border-radius: 12px; box-shadow: var(--shadow-lg); z-index: 20; max-height: 320px; overflow-y: auto; }
   .picker-list button { display: flex; gap: 10px; align-items: center; width: 100%; text-align: left; padding: 10px 14px; border: none; background: none; cursor: pointer; border-bottom: 1px solid var(--border); font-size: 0.92rem; }
@@ -108,6 +114,7 @@ const colour = (code: string) => { const n = parseInt(code, 10); return palette[
   const tabsEl = document.getElementById('tabs');
   if (tabsEl) {
     const $ = (id: string) => document.getElementById(id) as any;
+    const liveOff = !document.querySelector('#tabs [data-t="live"]');
     const started = new Set<string>();
     const showTab = (t: string) => {
       $$('#tabs .tab').forEach((o) => o.setAttribute('aria-selected', String(o.dataset.t === t)));
@@ -168,6 +175,7 @@ const colour = (code: string) => { const n = parseInt(code, 10); return palette[
       $('recent').innerHTML = r.map((s) => `<button class="chip" type="button" data-id="${s.id}">${ic('history')} ${esc(s.name)}</button>`).join('');
       $$('#recent .chip').forEach((c) => c.addEventListener('click', () => openStop(Number(c.dataset.id))));
     };
+    let liveNearToken = 0;
     const openStop = async (id: number) => {
       await ready;
       const s = allStops.find((x) => x.id === id);
@@ -195,11 +203,45 @@ const colour = (code: string) => { const n = parseInt(code, 10); return palette[
         .join('');
       $('board').innerHTML = `<div class="card"><div class="flex between"><div><h2 class="mb0">${esc(s.name)}</h2><p class="small muted mb0">${ctx.label} · ${wholeDay ? 'all of today' : 'next departures'}</p></div>
         <div class="flex"><button class="btn ghost sm" type="button" id="whole">${wholeDay ? 'Next only' : 'Whole day'}</button><a class="btn ghost sm" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=${s.lat},${s.lon}">${ic('map')} Map</a></div></div></div>
+        ${liveOff ? '' : '<div id="live-near" class="live-near" hidden></div>'}
         <div class="rows" style="margin-top:10px">${rows || '<div class="muted">No more buses from this stop today.</div>'}</div>`;
       $('whole').addEventListener('click', () => {
         wholeDay = !wholeDay;
         openStop(id);
       });
+      // Buses on these routes being tracked near the stop right now.
+      if (!liveOff) {
+        const routes = new Set(deps.filter((d) => d.t >= now - 5 && d.t <= now + 120).map((d) => d.r));
+        const token = ++liveNearToken;
+        const paintNear = async () => {
+          const box = document.getElementById('live-near');
+          if (!box || token !== liveNearToken || !routes.size) return;
+          try {
+            const { vehicles } = await bus.liveVehicles();
+            if (token !== liveNearToken) return;
+            const near = bus.busesNear(vehicles, s, routes);
+            box.hidden = !near.length;
+            box.innerHTML = `<div class="flex between"><strong class="small"><span class="live-dot"></span>Live now</strong><button class="linkish tiny" type="button" data-go-live>See them on the map</button></div>
+              <div class="rows">${near
+                .map((n) => `<div><span class="route-badge" style="background:${bus.routeColour(n.route)}">${esc(n.route)}</span>
+                  <span class="grow small">${n.km < 0.15 ? 'At or very near this stop' : `About ${n.km < 1 ? Math.round(n.km * 10) * 100 + ' m' : n.km.toFixed(1) + ' km'} away`}</span>
+                  <span class="tiny muted">${n.towards === true ? 'heading this way' : n.towards === false ? 'heading away' : 'not moving'}</span></div>`)
+                .join('')}</div>
+              <p class="tiny muted mb0">From the buses' GPS. Distance is in a straight line, so the road is a bit further.</p>`;
+            box.querySelector('[data-go-live]')?.addEventListener('click', () => {
+              showTab('live');
+              scrollTo({ top: 0, behavior: 'smooth' });
+            });
+          } catch {
+            box.hidden = true;
+          }
+        };
+        paintNear();
+        const timer = setInterval(() => {
+          if (token !== liveNearToken || !document.getElementById('live-near')) return clearInterval(timer);
+          if (document.visibilityState === 'visible') paintNear();
+        }, 20000);
+      }
       const u = new URL(location.href);
       u.searchParams.set('stop', String(id));
       history.replaceState(null, '', u.pathname + u.search + u.hash);

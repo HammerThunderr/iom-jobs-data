@@ -1,6 +1,7 @@
 ---
 import Layout from '../../layouts/Layout.astro';
 import PageHead from '../../components/PageHead.astro';
+import AlertCta from '../../components/AlertCta.astro';
 import Icon from '../../components/Icon.astro';
 import Off from '../../components/Off.astro';
 import EventCard from '../../components/EventCard.astro';
@@ -48,6 +49,7 @@ const updated = fmtDateTime(meta?.fetchedAt) || fmtDateTime(meta?.lastUpdated);
           <p class="tiny muted mb0">Pick a day to see what's on. Long-running exhibitions aren't counted.</p>
         </div>
         <p class="count-line"><span id="count">{list.length}</span> events<span id="day-label"></span></p>
+        <AlertCta kind="events" title="Get new events by email" text="One email in the evening when new events you'd like are added. Free, and you can stop any time." />
         <div class="grid" id="list">
           {list.map((e) => <EventCard e={e} />)}
         </div>

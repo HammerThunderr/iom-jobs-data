@@ -274,3 +274,39 @@ export async function liveVehicles(): Promise<{ updated: string; vehicles: any[]
   const d = await getJson<any>('https://manxone-live.hammerpunch786.workers.dev/', 12000);
   return { updated: d.updated || '', vehicles: d.vehicles || [] };
 }
+
+/** Initial compass bearing from one point to another, in degrees. */
+export function bearingTo(lat1: number, lon1: number, lat2: number, lon2: number) {
+  const r = Math.PI / 180;
+  const y = Math.sin((lon2 - lon1) * r) * Math.cos(lat2 * r);
+  const x = Math.cos(lat1 * r) * Math.sin(lat2 * r) - Math.sin(lat1 * r) * Math.cos(lat2 * r) * Math.cos((lon2 - lon1) * r);
+  return ((Math.atan2(y, x) / r) + 360) % 360;
+}
+
+export type NearbyBus = { route: string; km: number; towards: boolean | null };
+
+/**
+ * Tracked buses on the routes that serve a stop, nearest first. `towards` is
+ * true when the bus is pointing at the stop (within 70°), false when it's
+ * pointing away, and null when it's standing still. Distance is a straight
+ * line, so the road distance is a bit longer.
+ */
+export function busesNear(vehicles: any[], stop: Stop, routes: Set<string>, maxKm = 8, limit = 4): NearbyBus[] {
+  if (stop.lat == null || stop.lon == null) return [];
+  // The live feed says "12A" where the timetable says "12a".
+  const byUpper = new Map([...routes].map((r) => [r.toUpperCase(), r]));
+  const out: NearbyBus[] = [];
+  for (const v of vehicles) {
+    const route = byUpper.get(String(v.label || '').trim().toUpperCase());
+    if (!route || typeof v.lat !== 'number' || typeof v.lon !== 'number') continue;
+    const d = km(v.lat, v.lon, stop.lat, stop.lon);
+    if (d > maxKm) continue;
+    let towards: boolean | null = null;
+    if (typeof v.bearing === 'number' && v.bearing >= 0 && d > 0.05) {
+      const diff = Math.abs(((bearingTo(v.lat, v.lon, stop.lat, stop.lon) - v.bearing + 540) % 360) - 180);
+      towards = diff <= 70;
+    }
+    out.push({ route, km: d, towards });
+  }
+  return out.sort((a, b) => a.km - b.km).slice(0, limit);
+}

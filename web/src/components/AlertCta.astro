@@ -1,0 +1,66 @@
+---
+// A slim "email me new …" card for list pages. Pressing it switches that
+// interest on in My Manx One (using the page's current filter where there is
+// one) and opens the email alerts section. Hidden once alerts are on in this
+// browser, or after the person closes it.
+import Icon from './Icon.astro';
+
+interface Props {
+  kind: 'jobs' | 'gov' | 'events';
+  title: string;
+  text: string;
+}
+const { kind, title, text } = Astro.props;
+---
+<div class="card alert-cta" data-alert-cta={kind} hidden>
+  <Icon name="mark_email_unread" />
+  <div class="grow">
+    <strong>{title}</strong>
+    <p class="small muted mb0">{text}</p>
+  </div>
+  <button class="btn sm" type="button" data-cta-go>Email me</button>
+  <button class="icon-btn" type="button" data-cta-close aria-label="Hide this"><Icon name="close" /></button>
+</div>
+
+<style is:global>
+  .alert-cta { display: flex; align-items: center; gap: 12px; padding: 12px 14px; margin: 4px 0 12px; border-color: color-mix(in srgb, var(--accent) 40%, transparent); }
+  .alert-cta > .ms { color: var(--accent); font-size: 26px; }
+  .alert-cta .grow { min-width: 0; }
+  @media (max-width: 560px) {
+    .alert-cta { flex-wrap: wrap; position: relative; padding-right: 48px; }
+    .alert-cta .grow { flex-basis: calc(100% - 40px); }
+    .alert-cta [data-cta-go] { margin-left: 38px; }
+    .alert-cta [data-cta-close] { position: absolute; top: 6px; right: 6px; }
+  }
+</style>
+
+<script>
+  import { store } from '../lib/client';
+  import { loadMy, saveMy } from '../lib/my';
+
+  document.querySelectorAll<HTMLElement>('[data-alert-cta]').forEach((box) => {
+    const kind = box.dataset.alertCta!;
+    if (store.get('alerts:on', false) || store.get(`alertcta:hidden:${kind}`, false)) return;
+    box.hidden = false;
+    box.querySelector('[data-cta-close]')!.addEventListener('click', () => {
+      store.set(`alertcta:hidden:${kind}`, true);
+      box.hidden = true;
+    });
+    box.querySelector('[data-cta-go]')!.addEventListener('click', () => {
+      const my = loadMy();
+      if (kind === 'jobs' || kind === 'gov') {
+        if (!my.jobs.on) my.jobs = { ...my.jobs, on: true, categories: [], keywords: [] };
+        if (kind === 'gov') my.jobs.gov = true;
+        // Use the category picked on the jobs page, if any.
+        const cat = (document.getElementById('cat') as HTMLSelectElement | null)?.value;
+        if (kind === 'jobs' && cat && cat !== 'all' && !my.jobs.categories.includes(cat)) my.jobs.categories = [...my.jobs.categories, cat];
+      } else {
+        if (!my.events.on) my.events = { on: true, categories: [] };
+        const c = document.querySelector<HTMLElement>('#cats .chip[aria-pressed="true"]')?.dataset.value;
+        if (c && !my.events.categories.includes(c)) my.events.categories = [...my.events.categories, c];
+      }
+      saveMy(my);
+      location.href = '/my/#alerts';
+    });
+  });
+</script>

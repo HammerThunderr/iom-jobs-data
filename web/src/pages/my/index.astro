@@ -95,7 +95,7 @@ const eventCats = Object.keys(EVENT_STYLE);
   .alerts-card { border-color: color-mix(in srgb, var(--accent) 40%, var(--border)); }
 </style>
 <script>
-  import { $$, esc, ic } from '../../lib/client';
+  import { $$, esc, ic, store } from '../../lib/client';
   import { loadMy, saveMy, SALE_STEPS, RENT_STEPS, type My } from '../../lib/my';
   import { multiSelect } from '../../lib/multiselect';
 
@@ -224,6 +224,7 @@ const eventCats = Object.keys(EVENT_STYLE);
         const remote = await fa.loadAlerts(u);
         if (remote) {
           $('alert-on').checked = !!remote.enabled;
+          store.set('alerts:on', !!remote.enabled);
           // Bring settings from another device if this browser has none.
           if (!my.jobs.on && !my.property.on && !my.events.on) {
             my = { ...my, jobs: { ...my.jobs, ...remote.jobs }, property: { ...my.property, ...remote.property }, events: { ...my.events, ...remote.events } };
@@ -243,6 +244,7 @@ const eventCats = Object.keys(EVENT_STYLE);
       $('alert-save').disabled = true;
       try {
         await fa.saveAlerts(fa.auth.currentUser!, { enabled: on, jobs: my.jobs, property: my.property, events: my.events });
+        store.set('alerts:on', on);
         $('alert-msg').innerHTML = on
           ? `<p class="notice ok-notice">${ic('check_circle')}<span>Done! You'll get an email in the evening whenever something new matches. Change your interests above and press Save again any time.</span></p>`
           : `<p class="notice">${ic('info')}<span>Email alerts are off.</span></p>`;
