@@ -1,7 +1,7 @@
 {
   "success": true,
-  "fetchedAt": "2026-12-01T11:25:38.285226+00:00",
-  "lastUpdated": "11:25 UTC",
+  "fetchedAt": "2026-12-01T11:29:40.340629+00:00",
+  "lastUpdated": "11:29 UTC",
   "departures": [
     {
       "flightNo": "LM681",
@@ -31,9 +31,9 @@
       "flightNo": "EZY840",
       "airline": "easyJet",
       "scheduled": "11:00",
-      "status": "Gate closed",
+      "status": "Departed 11:25",
       "destination": "London Gatwick",
-      "statusType": "boarding"
+      "statusType": "departed"
     },
     {
       "flightNo": "EZY516",
@@ -47,7 +47,7 @@
       "flightNo": "LM637",
       "airline": "Loganair",
       "scheduled": "11:50",
-      "status": "Boarding shortly",
+      "status": "Boarding now",
       "destination": "Birmingham",
       "statusType": "boarding"
     },
