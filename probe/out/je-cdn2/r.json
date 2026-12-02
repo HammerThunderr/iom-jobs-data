@@ -1,0 +1,177 @@
+{
+ "GetHarbourLive": {
+  "code": 200,
+  "cors": "*",
+  "cache": null,
+  "keys": {
+   "Updated": "2026-12-02T15:05:00.0123568",
+   "HarbourData": 18
+  },
+  "samples": {
+   "HarbourData": [
+    {
+     "VisitNo": "2505787",
+     "MoveType": "DEPARTURE",
+     "MovementStatus": "SIGNOFF",
+     "Scheduled": "2026-12-01T09:30:00",
+     "Vessel": "CAESAREA TRADER ",
+     "FromLoc": "WEST RO-RO",
+     "ToLoc": "SEA",
+     "FromPort": "PORTSMOUTH",
+     "ToPort": "PORTSMOUTH",
+     "VisitReason": "RORO FREIGHT",
+     "Remark": "",
+     "Status": "departed",
+     "DelayReason": "",
+     "Estimated": "2026-12-01 09:35",
+     "AdditionalInfo4": "",
+     "AdditionalInfo5": "",
+     "AdditionalInfo6": "",
+     "AdditionalInfo7": "",
+     "AdditionalInfo8": "",
+     "AdditionalInfo9": "",
+     "AdditionalInfo10": ""
+    },
+    {
+     "VisitNo": "2505787",
+     "MoveType": "ARRIVAL",
+     "MovementStatus": "SIGNOFF",
+     "Scheduled": "2026-12-01T07:30:00",
+     "Vessel": "CAESAREA TRADER ",
+     "FromLoc": "SEA",
+     "ToLoc": "WEST RO-RO",
+     "FromPort": "PORTSMOUTH",
+     "ToPort": "PORTSMOUTH",
+     "VisitReason": "RORO FREIGHT",
+     "Remark": "",
+     "Status": "arrived",
+     "DelayReason": "",
+     "Estimated": "2026-12-01 07:25",
+     "AdditionalInfo4": "",
+     "AdditionalInfo5": "",
+     "AdditionalInfo6": "",
+     "AdditionalInfo7": "",
+     "AdditionalInfo8": "",
+     "AdditionalInfo9": "",
+     "AdditionalInfo10": ""
+    },
+    {
+     "VisitNo": "2505427",
+     "MoveType": "ARRIVAL",
+     "MovementStatus": "PENDING",
+     "Scheduled": "2026-12-02T16:30:00",
+     "Vessel": "CORBIERE SEAWAYS",
+     "FromLoc": "SEA",
+     "ToLoc": "WEST RO-RO",
+     "FromPort": "PORTSMOUTH",
+     "ToPort": "PORTSMOUTH",
+     "VisitReason": "RORO PAX",
+     "Remark": "",
+     "Status": "",
+     "DelayReason": "",
+     "Estimated": null,
+     "AdditionalInfo4": "",
+     "AdditionalInfo5": "",
+     "AdditionalInfo6": "",
+     "AdditionalInfo7": "",
+     "AdditionalInfo8": "",
+     "AdditionalInfo9": "",
+     "AdditionalInfo10": ""
+    }
+   ]
+  }
+ },
+ "HarbourData": {
+  "code": 200,
+  "cors": "*",
+  "cache": null,
+  "keys": {
+   "Updated": "2026-October-28 19:12",
+   "UpdatedTime": "7:12 PM",
+   "Arrivals": 0,
+   "Departures": 0,
+   "TodayName": "Wednesday",
+   "TomorrowName": "Thursday"
+  },
+  "samples": {
+   "Arrivals": [],
+   "Departures": []
+  }
+ },
+ "airportArrivals48h": {
+  "code": 200,
+  "cors": "*",
+  "cache": null,
+  "keys": {
+   "Updated": "02 Dec 2026 15:06",
+   "FlightDepartureDetails": 47,
+   "FlightArrivalDetails": 48
+  },
+  "samples": {
+   "FlightDepartureDetails": [
+    {
+     "Flightnumber": "EZY878",
+     "From": null,
+     "To": "London Gatwick",
+     "Scheduled": "07:00",
+     "Status": "Airborne at 07:01",
+     "Airline": "easyJet",
+     "display": false,
+     "Date": "2026-12-02 07:00"
+    },
+    {
+     "Flightnumber": "LM551",
+     "From": null,
+     "To": "Southampton",
+     "Scheduled": "07:05",
+     "Status": "Airborne at 07:08",
+     "Airline": "Loganair",
+     "display": false,
+     "Date": "2026-12-02 07:05"
+    },
+    {
+     "Flightnumber": "KL3178",
+     "From": null,
+     "To": "Southampton",
+     "Scheduled": "07:05",
+     "Status": "Airborne at 07:08",
+     "Airline": "Loganair",
+     "display": false,
+     "Date": "2026-12-02 07:05"
+    }
+   ],
+   "FlightArrivalDetails": [
+    {
+     "Flightnumber": "GR300",
+     "From": "Guernsey",
+     "To": null,
+     "Scheduled": "07:45",
+     "Status": "Landed at 07:38",
+     "Airline": "Aurigny",
+     "display": false,
+     "Date": "2026-12-02 07:45"
+    },
+    {
+     "Flightnumber": "EZY527",
+     "From": "Liverpool",
+     "To": null,
+     "Scheduled": "08:20",
+     "Status": "Landed at 07:56",
+     "Airline": "easyJet",
+     "display": false,
+     "Date": "2026-12-02 08:20"
+    },
+    {
+     "Flightnumber": "EZY873",
+     "From": "London Gatwick",
+     "To": null,
+     "Scheduled": "08:20",
+     "Status": "Landed at 08:01",
+     "Airline": "easyJet",
+     "display": false,
+     "Date": "2026-12-02 08:20"
+    }
+   ]
+  }
+ }
+}
