@@ -1,41 +1,36 @@
 import json, os, re, requests, io
 from urllib.parse import urljoin
-out = 'probe/out/je-sections2'; os.makedirs(out, exist_ok=True)
+out = 'probe/out/je-sections3'; os.makedirs(out, exist_ok=True)
 H = {"User-Agent": "JerseyNowBot/1.0 (+https://jersey.hammerlabs.app; hammerpunch786@gmail.com)", "Accept-Language": "en-GB"}
 res = {}
-def g(u, **k):
-    return requests.get(u, headers=H, timeout=40, **k)
-# toilets PDF
+def g(u, **k): return requests.get(u, headers=H, timeout=40, **k)
 try:
+    import pdfplumber
     r = g('https://www.gov.je/freedom of information library/id foi 7535 jersey public toilet locations 20240627.pdf')
-    from pypdf import PdfReader
-    pdf = PdfReader(io.BytesIO(r.content))
-    res['toilets_pdf'] = {'status': r.status_code, 'pages': len(pdf.pages), 'text': '\n'.join(p.extract_text() for p in pdf.pages)[:12000]}
+    rows = []
+    with pdfplumber.open(io.BytesIO(r.content)) as pdf:
+        for p in pdf.pages:
+            for t in p.extract_tables():
+                rows += t
+    res['toilets'] = rows
 except Exception as e:
-    res['toilets_pdf'] = {'err': repr(e)}
-try:
-    r = g('https://opendata.gov.je/dataset/5da76617-2f5f-47f7-85be-967b7336e6af/resource/b7cb5cf9-46e4-4da3-8ced-e2632062b8b3/download/public-toilet-location-in-jersey.json')
-    res['toilets_json'] = {'status': r.status_code, 'text': r.text[:3000], 'len': len(r.text)}
-except Exception as e:
-    res['toilets_json'] = {'err': repr(e)}
-for k, u in {'volunteer': 'https://volunteer.je/', 'volunteer_opps': 'https://volunteer.je/opportunities', 'c103': 'https://www.channel103.com/radio/listen/'}.items():
-    try:
-        r = g(u); t = r.text
-        res[k] = {'status': r.status_code, 'final': r.url, 'len': len(t),
-                  'links': sorted({urljoin(r.url, h) for h in re.findall(r'href=["\']([^"\'#]+)', t)})[:150],
-                  'streams': sorted(set(re.findall(r'https?://[^"\'\s<>]+(?:\.m3u8|\.mp3|\.aac|/stream[^"\'\s<>]*|\.pls|listen[^"\'\s<>]*)', t)))[:30],
-                  'ld': re.findall(r'"@type"\s*:\s*"(\w+)"', t)[:20], 'gen': re.findall(r'<meta name="generator"[^>]*>', t)}
-    except Exception as e:
-        res[k] = {'err': repr(e)}
+    res['toilets'] = repr(e)
+def page(u):
+    r = g(u); t = r.text
+    body = re.sub(r'<(script|style|svg|noscript)[^>]*>.*?</\1>', ' ', t, flags=re.S)
+    links = [(urljoin(r.url, h), re.sub(r'\s+', ' ', re.sub(r'<[^>]+>', ' ', a)).strip()) for h, a in re.findall(r'<a[^>]+href=["\']([^"\'#]+)["\'][^>]*>(.*?)</a>', body, re.S)]
+    txt = re.sub(r'\s+', ' ', re.sub(r'<[^>]+>', ' \n', body))
+    return {'status': r.status_code, 'final': r.url, 'links': links[:400], 'text': txt[:8000]}
+for k, u in {'vol_partners': 'https://www.volunteer.je/our-partner-organisations/',
+             'online_services': 'https://www.gov.je/onlineservices',
+             'gov_home': 'https://www.gov.je/'}.items():
+    try: res[k] = page(u)
+    except Exception as e: res[k] = repr(e)
 W = 'https://www.jersey.com/wp-json/wp/v2/'
-for t in ['food-and-drink', 'accommodation', 'attractions', 'activities', 'points-of-interest', 'shopping-and-markets']:
+for q in ['points-of-interest?per_page=2&lang=en', 'attractions?per_page=2&lang=en', 'food-and-drink?per_page=1&lang=en&_fields=id,link,lang,acf']:
     try:
-        r = g(W + t + '?per_page=3')
-        j = r.json()
-        res['wp_' + t] = {'status': r.status_code, 'total': r.headers.get('X-WP-Total'), 'pages': r.headers.get('X-WP-TotalPages'),
-                          'sample': [{'title': x.get('title', {}).get('rendered'), 'link': x.get('link'), 'keys': list(x.keys()),
-                                      'acf': {kk: (str(vv)[:200]) for kk, vv in (x.get('acf') or {}).items()} if isinstance(x.get('acf'), dict) else str(x.get('acf'))[:200],
-                                      'tax': {kk: x[kk] for kk in x if kk.endswith('-category') or kk.endswith('_category') or kk in ('categories', 'parish', 'area')}} for x in j[:2]]}
-    except Exception as e:
-        res['wp_' + t] = {'err': repr(e)}
+        r = g(W + q); j = r.json()
+        res['wp ' + q] = {'total': r.headers.get('X-WP-Total'), 'items': [{'lang': x.get('lang'), 'link': x.get('link'), 'featured_media': x.get('featured_media'),
+                         'acf': {kk: str(vv)[:400] for kk, vv in (x.get('acf') or {}).items() if not kk.startswith('shortened')}} for x in j]}
+    except Exception as e: res['wp ' + q] = repr(e)
 json.dump(res, open(f'{out}/r.json', 'w'), indent=1)
