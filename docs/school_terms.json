@@ -1,11 +1,11 @@
 {
   "meta": {
     "schemaVersion": 1,
-    "generated": "2026-08-22",
+    "generated": "2026-12-02",
     "source": "Department of Education, Sport and Culture (DESC)",
     "sourceUrl": "https://desc.gov.im/education/education/school-holidays/",
     "sourcePdf": "https://desc.gov.im/media/mjbffqyc/school-holidays-and-term-dates-2025-2028.pdf",
-    "published": "July 2025",
+    "published": "updated 2 December 2026",
     "licence": "Open Government Licence v3.0",
     "attribution": "Contains public sector information licensed under the Open Government Licence v3.0.",
     "notes": [
@@ -16,9 +16,10 @@
     ],
     "yearsIncluded": [
       "2025/2026",
-      "2026/2027"
-    ],
-    "missing": "2027/2028 not yet included - see sourcePdf"
+      "2026/2027",
+      "2027/2028",
+      "2028/2029"
+    ]
   },
   "years": [
     {
@@ -233,6 +234,215 @@
               "type": "term_end",
               "label": "Close for Summer",
               "start": "2027-07-23",
+              "note": ""
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "year": "2027/2028",
+      "terms": [
+        {
+          "name": "Autumn Term",
+          "events": [
+            {
+              "type": "in_service",
+              "label": "In-service days (closed to pupils)",
+              "start": "2027-09-06",
+              "note": "",
+              "end": "2027-09-07"
+            },
+            {
+              "type": "term_start",
+              "label": "Open to pupils",
+              "start": "2027-09-08",
+              "note": ""
+            },
+            {
+              "type": "half_term",
+              "label": "Half term",
+              "start": "2027-10-25",
+              "note": "",
+              "end": "2027-10-29"
+            },
+            {
+              "type": "term_end",
+              "label": "Close for Christmas",
+              "start": "2027-12-21",
+              "note": ""
+            }
+          ]
+        },
+        {
+          "name": "Spring Term",
+          "events": [
+            {
+              "type": "in_service",
+              "label": "In-service day (closed to pupils)",
+              "start": "2028-01-04",
+              "note": ""
+            },
+            {
+              "type": "term_start",
+              "label": "Open to pupils",
+              "start": "2028-01-05",
+              "note": ""
+            },
+            {
+              "type": "half_term",
+              "label": "Half term",
+              "start": "2028-02-14",
+              "note": "Includes 2 days in-service for all schools to be twilighted",
+              "end": "2028-02-18"
+            },
+            {
+              "type": "term_end",
+              "label": "Close for Easter",
+              "start": "2028-04-07",
+              "note": ""
+            }
+          ]
+        },
+        {
+          "name": "Summer Term",
+          "events": [
+            {
+              "type": "term_start",
+              "label": "Open to pupils",
+              "start": "2028-04-24",
+              "note": ""
+            },
+            {
+              "type": "bank_holiday",
+              "label": "Bank Holiday",
+              "start": "2028-05-01",
+              "note": ""
+            },
+            {
+              "type": "bank_holiday",
+              "label": "Bank Holiday",
+              "start": "2028-05-29",
+              "note": ""
+            },
+            {
+              "type": "half_term",
+              "label": "Half term (TT)",
+              "start": "2028-06-01",
+              "note": "",
+              "end": "2028-06-09"
+            },
+            {
+              "type": "bank_holiday",
+              "label": "Tynwald Day",
+              "start": "2028-07-05",
+              "note": ""
+            },
+            {
+              "type": "term_end",
+              "label": "Close for Summer",
+              "start": "2028-07-21",
+              "note": ""
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "year": "2028/2029",
+      "terms": [
+        {
+          "name": "Autumn Term",
+          "events": [
+            {
+              "type": "in_service",
+              "label": "In-service day (closed to pupils)",
+              "start": "2028-09-04",
+              "note": ""
+            },
+            {
+              "type": "term_start",
+              "label": "Open to pupils",
+              "start": "2028-09-05",
+              "note": ""
+            },
+            {
+              "type": "half_term",
+              "label": "Half term",
+              "start": "2028-10-30",
+              "note": "",
+              "end": "2028-11-03"
+            },
+            {
+              "type": "term_end",
+              "label": "Close for Christmas",
+              "start": "2028-12-21",
+              "note": ""
+            }
+          ]
+        },
+        {
+          "name": "Spring Term",
+          "events": [
+            {
+              "type": "term_start",
+              "label": "Open to pupils",
+              "start": "2029-01-04",
+              "note": ""
+            },
+            {
+              "type": "half_term",
+              "label": "Half term",
+              "start": "2029-02-12",
+              "note": "Includes 2 days in-service for all schools to be twilighted",
+              "end": "2029-02-16"
+            },
+            {
+              "type": "term_end",
+              "label": "Close for Easter",
+              "start": "2029-03-28",
+              "note": ""
+            }
+          ]
+        },
+        {
+          "name": "Summer Term",
+          "events": [
+            {
+              "type": "term_start",
+              "label": "Open to pupils",
+              "start": "2029-04-11",
+              "note": ""
+            },
+            {
+              "type": "bank_holiday",
+              "label": "Bank Holiday",
+              "start": "2029-05-07",
+              "note": ""
+            },
+            {
+              "type": "bank_holiday",
+              "label": "Bank Holiday",
+              "start": "2029-05-28",
+              "note": ""
+            },
+            {
+              "type": "half_term",
+              "label": "Half term (TT)",
+              "start": "2029-06-04",
+              "note": "Includes 2 days in-service for all schools to be twilighted",
+              "end": "2029-06-08"
+            },
+            {
+              "type": "bank_holiday",
+              "label": "Tynwald Day",
+              "start": "2029-07-05",
+              "note": ""
+            },
+            {
+              "type": "term_end",
+              "label": "Close for Summer",
+              "start": "2029-07-13",
               "note": ""
             }
           ]
