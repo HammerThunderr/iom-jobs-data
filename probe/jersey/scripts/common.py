@@ -82,8 +82,9 @@ PLACES = {
 
 
 def _norm(t):
-    low = re.sub(r"\bsaint\b", "st", (t or "").lower()).replace("st.", "st")
-    return re.sub(r"[-_,]", " ", low)
+    low = re.sub(r"\bsaint\b", "st", (t or "").lower())
+    low = re.sub(r"\bst\.\s*", "st ", low)
+    return re.sub(r"\s+", " ", re.sub(r"[-_,`]", " ", low))
 
 
 def parish_of(*texts):
