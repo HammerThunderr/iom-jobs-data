@@ -1,0 +1,759 @@
+{
+ "https://www.jersey.com/sitemap_index.xml": {
+  "code": 200,
+  "len": 3170,
+  "ctype": "text/xml; charset=UTF-8",
+  "locs": [
+   "https://www.jersey.com/page-sitemap.xml",
+   "https://www.jersey.com/inspiration-sitemap.xml",
+   "https://www.jersey.com/itineraries-sitemap.xml",
+   "https://www.jersey.com/travel-providers-sitemap.xml",
+   "https://www.jersey.com/accommodation-sitemap.xml",
+   "https://www.jersey.com/food-and-drink-sitemap.xml",
+   "https://www.jersey.com/attractions-sitemap.xml",
+   "https://www.jersey.com/activities-sitemap.xml",
+   "https://www.jersey.com/shopping-and-markets-sitemap.xml",
+   "https://www.jersey.com/tours-and-activities-sitemap.xml",
+   "https://www.jersey.com/tour-operators-sitemap.xml",
+   "https://www.jersey.com/events-sitemap.xml",
+   "https://www.jersey.com/category-sitemap.xml",
+   "https://www.jersey.com/accommodation-sitemap.xml",
+   "https://www.jersey.com/food-and-drink-sitemap.xml",
+   "https://www.jersey.com/tour-operators-sitemap.xml",
+   "https://www.jersey.com/offers-sitemap.xml",
+   "https://www.jersey.com/events-sitemap.xml",
+   "https://www.jersey.com/activities-sitemap.xml",
+   "https://www.jersey.com/attractions-sitemap.xml",
+   "https://www.jersey.com/shopping-and-markets-sitemap.xml",
+   "https://www.jersey.com/tours-and-activities-sitemap.xml"
+  ],
+  "n_items": 0,
+  "items": [],
+  "cats": []
+ },
+ "https://www.jersey.com/wp-json/": {
+  "code": 200,
+  "len": 393625,
+  "ctype": "application/json; charset=UTF-8",
+  "json_keys": [
+   "name",
+   "description",
+   "url",
+   "home",
+   "gmt_offset",
+   "timezone_string",
+   "page_for_posts",
+   "page_on_front",
+   "show_on_front",
+   "namespaces",
+   "authentication",
+   "routes",
+   "site_logo",
+   "site_icon",
+   "site_icon_url",
+   "_links"
+  ],
+  "namespaces": [
+   "oembed/1.0",
+   "wpe/cache-plugin/v1",
+   "wpe_sign_on_plugin/v1",
+   "rankmath/v1",
+   "rankmath/v1/setupWizard",
+   "rankmath/v1/an",
+   "vj/v1",
+   "vjtp/v1",
+   "vj-api/v1",
+   "pll/v1",
+   "duplicate-post/v1",
+   "custom/v1",
+   "rankmath/v1/ai-visibility",
+   "rankmath/v1/status",
+   "rankmath/v1/link-genius",
+   "wp-offload-ses/v1",
+   "wp/v2",
+   "wp-site-health/v1",
+   "wp-block-editor/v1",
+   "wp-abilities/v1",
+   "cloudinary/v1",
+   "acf/v3"
+  ]
+ },
+ "https://www.jersey.com/wp-json/wp/v2/types": {
+  "code": 200,
+  "len": 11089,
+  "ctype": "application/json; charset=UTF-8",
+  "json_keys": [
+   "post",
+   "page",
+   "attachment",
+   "nav_menu_item",
+   "wp_block",
+   "wp_template",
+   "wp_template_part",
+   "wp_global_styles",
+   "wp_navigation",
+   "wp_font_family",
+   "wp_font_face",
+   "accommodation",
+   "food-and-drink",
+   "attractions",
+   "activities",
+   "shopping-and-markets",
+   "tours-and-activities",
+   "tour-operators",
+   "events",
+   "offers",
+   "points-of-interest",
+   "rank_math_schema"
+  ],
+  "types": {
+   "post": [
+    "posts",
+    "Posts"
+   ],
+   "page": [
+    "pages",
+    "Pages"
+   ],
+   "attachment": [
+    "media",
+    "Media"
+   ],
+   "nav_menu_item": [
+    "menu-items",
+    "Navigation Menu Items"
+   ],
+   "wp_block": [
+    "blocks",
+    "Patterns"
+   ],
+   "wp_template": [
+    "templates",
+    "Templates"
+   ],
+   "wp_template_part": [
+    "template-parts",
+    "Template Parts"
+   ],
+   "wp_global_styles": [
+    "global-styles",
+    "Global Styles"
+   ],
+   "wp_navigation": [
+    "navigation",
+    "Navigation Menus"
+   ],
+   "wp_font_family": [
+    "font-families",
+    "Font Families"
+   ],
+   "wp_font_face": [
+    "font-families/(?P<font_family_id>[\\d]+)/font-faces",
+    "Font Faces"
+   ],
+   "accommodation": [
+    "accommodation",
+    "Accommodation"
+   ],
+   "food-and-drink": [
+    "food-and-drink",
+    "Food & Drink"
+   ],
+   "attractions": [
+    "attractions",
+    "Attractions"
+   ],
+   "activities": [
+    "activities",
+    "Activities"
+   ],
+   "shopping-and-markets": [
+    "shopping-and-markets",
+    "Shopping & Markets"
+   ],
+   "tours-and-activities": [
+    "tours-and-activities",
+    "Tours & Activity Sessions"
+   ],
+   "tour-operators": [
+    "tour-operators",
+    "Tour Operators"
+   ],
+   "events": [
+    "events",
+    "Events"
+   ],
+   "offers": [
+    "offers",
+    "Offers"
+   ],
+   "points-of-interest": [
+    "points-of-interest",
+    "Points of Interest"
+   ],
+   "rank_math_schema": [
+    "rank_math_schema",
+    "Schemas"
+   ]
+  }
+ },
+ "https://www.jersey.com/things-to-do/events/listings/a-white-christmas-concert-with-harmonious-friends/": {
+  "code": 200,
+  "len": 244397,
+  "ctype": "text/html; charset=UTF-8",
+  "ld": [
+   "{\"@context\":\"https://schema.org\",\"@graph\":[{\"@type\":\"BreadcrumbList\",\"@id\":\"https://www.jersey.com/things-to-do/events/listings/a-white-christmas-concert-with-harmonious-friends/#breadcrumb\",\"itemListElement\":[{\"@type\":\"ListItem\",\"position\":\"1\",\"item\":{\"@id\":\"https://www.jersey.com/things-to-do/events/listings/a-white-christmas-concert-with-harmonious-friends/\",\"name\":\"A White Christmas Concert with Harmonious Friends\"}}]}]}"
+  ],
+  "dates": [
+   "20th December 2026"
+  ],
+  "snip": " A White Christmas Concert with Harmonious Friends | Event | Visit Jersey Wifi Icon Wheelchair Icon Spa Icon Restaurant Icon Pool Icon Pets Icon Parking Icon Outdoors (Day) Icon Outdoors (Night) Icon  ... ",
+  "links": [
+   "https://www.jersey.com/things-to-do/activities/listings/national-trust-jersey/",
+   "https://www.jersey.com/things-to-do/attractions/listings/16-new-street-georgian-house-museum/",
+   "https://www.jersey.com/things-to-do/events/listings/",
+   "https://www.jersey.com/things-to-do/events/listings/a-white-christmas-concert-with-harmonious-friends/"
+  ]
+ },
+ "https://www.jersey.com/things-to-do/events/listings/13th-parish-festival-of-film-music/": {
+  "code": 200,
+  "len": 238391,
+  "ctype": "text/html; charset=UTF-8",
+  "ld": [
+   "{\"@context\":\"https://schema.org\",\"@graph\":[{\"@type\":\"BreadcrumbList\",\"@id\":\"https://www.jersey.com/things-to-do/events/listings/13th-parish-festival-of-film-music/#breadcrumb\",\"itemListElement\":[{\"@type\":\"ListItem\",\"position\":\"1\",\"item\":{\"@id\":\"https://www.jersey.com/things-to-do/events/listings/13th-parish-festival-of-film-music/\",\"name\":\"13th Parish: Jersey International Film Festival\"}}]}]}"
+  ],
+  "dates": [
+   "16th May 2027",
+   "17th May 2027",
+   "18th May 2027",
+   "19th May 2027",
+   "20th May 2027",
+   "21st May 2027",
+   "22nd May 2027",
+   "23rd May 2027"
+  ],
+  "snip": " 13th Parish: Jersey International Film Festival | Event | Visit Jersey Wifi Icon Wheelchair Icon Spa Icon Restaurant Icon Pool Icon Pets Icon Parking Icon Outdoors (Day) Icon Outdoors (Night) Icon In ... ",
+  "links": [
+   "https://www.jersey.com/de/unternehmungen/events/lanbieterverzeichnis/13th-parish-festival-of-film-music/",
+   "https://www.jersey.com/things-to-do/attractions/listings/jersey-arts-centre/",
+   "https://www.jersey.com/things-to-do/events/listings/",
+   "https://www.jersey.com/things-to-do/events/listings/13th-parish-festival-of-film-music/"
+  ]
+ },
+ "https://www.jerseyoperahouse.co.uk/events/?feed=rss2": {
+  "code": 200,
+  "len": 5554,
+  "ctype": "application/rss+xml; charset=UTF-8",
+  "locs": [],
+  "n_items": 9,
+  "items": [
+   {
+    "title": "Music in Action presents: Jersey Sings",
+    "link": "https://www.jerseyoperahouse.co.uk/events/music-in-action-presents-jersey-sings/",
+    "pubDate": "Wed, 02 Dec 2026 09:03:56 +0000",
+    "category": "",
+    "description": "<![CDATA[]]>"
+   },
+   {
+    "title": "Music In Action presents Phantom of The Opera and West End Classics",
+    "link": "https://www.jerseyoperahouse.co.uk/events/music-in-action-presents-phantom-of-the-opera-and-west-end-classics/",
+    "pubDate": "Wed, 02 Dec 2026 08:59:59 +0000",
+    "category": "",
+    "description": "<![CDATA[]]>"
+   },
+   {
+    "title": "Liberation Party with Clare Teal",
+    "link": "https://www.jerseyoperahouse.co.uk/events/liberation-party-with-clare-teal/",
+    "pubDate": "Wed, 02 Dec 2026 08:54:17 +0000",
+    "category": "",
+    "description": "<![CDATA[]]>"
+   }
+  ],
+  "cats": []
+ },
+ "https://www.jerseyoperahouse.co.uk/wp-json/wp/v2/types": {
+  "code": 200,
+  "len": 8343,
+  "ctype": "application/json; charset=UTF-8",
+  "json_keys": [
+   "post",
+   "page",
+   "attachment",
+   "nav_menu_item",
+   "wp_block",
+   "wp_template",
+   "wp_template_part",
+   "wp_global_styles",
+   "wp_navigation",
+   "wp_font_family",
+   "wp_font_face",
+   "careers",
+   "events",
+   "news",
+   "venue",
+   "rank_math_schema"
+  ],
+  "types": {
+   "post": [
+    "posts",
+    "Posts"
+   ],
+   "page": [
+    "pages",
+    "Pages"
+   ],
+   "attachment": [
+    "media",
+    "Media"
+   ],
+   "nav_menu_item": [
+    "menu-items",
+    "Navigation Menu Items"
+   ],
+   "wp_block": [
+    "blocks",
+    "Patterns"
+   ],
+   "wp_template": [
+    "templates",
+    "Templates"
+   ],
+   "wp_template_part": [
+    "template-parts",
+    "Template parts"
+   ],
+   "wp_global_styles": [
+    "global-styles",
+    "Global styles"
+   ],
+   "wp_navigation": [
+    "navigation",
+    "Navigation menus"
+   ],
+   "wp_font_family": [
+    "font-families",
+    "Font families"
+   ],
+   "wp_font_face": [
+    "font-families/(?P<font_family_id>[\\d]+)/font-faces",
+    "Font faces"
+   ],
+   "careers": [
+    "careers",
+    "Careers"
+   ],
+   "events": [
+    "events",
+    "Events"
+   ],
+   "news": [
+    "news",
+    "News"
+   ],
+   "venue": [
+    "venue",
+    "Spaces"
+   ],
+   "rank_math_schema": [
+    "rank_math_schema",
+    "Schemas"
+   ]
+  }
+ },
+ "https://www.jerseyoperahouse.co.uk/events/": {
+  "code": 200,
+  "len": 28265,
+  "ctype": "text/html; charset=UTF-8",
+  "ld": [
+   "{\"@context\":\"https://schema.org\",\"@graph\":[{\"@type\":\"Place\",\"@id\":\"https://www.jerseyoperahouse.co.uk/#place\",\"address\":{\"@type\":\"PostalAddress\",\"streetAddress\":\"Jersey Opera House\",\"addressLocality\":\"Gloucester Street\",\"addressRegion\":\"St Helier,\",\"postalCode\":\"Jersey\",\"addressCountry\":\"JE2 3QR\"}},{\"@type\":\"Organization\",\"@id\":\"https://www.jerseyoperahouse.co.uk/#organization\",\"name\":\"Jersey Opera House\",\"url\":\"https://www.jerseyoperahouse.co.uk\",\"email\":\"admin@jerseyoperahouse.co.uk\",\"address\":{\"@type\":\"PostalAddress\",\"streetAddress\":\"Jersey Opera House\",\"addressLocality\":\"Gloucester Street\",\"addressRegion\":\"St Helier,\",\"postalCode\":\"Jersey\",\"addressCountry\":\"JE2 3QR\"},\"logo\":{\"@type\":\"ImageObject\",\"@id\":\"https://www.jerseyoperahouse.co.uk/#logo\",\"url\":\"https://www.jerseyoperahouse.co.uk/wp-content/uploads/JOH-Master-Logo-CMYK-Coated-1.jpg\",\"contentUrl\":\"https://www.jerseyoperahouse.co.uk/wp-content/uploads/JOH-Master-Logo-CMYK-Coated-1.jpg\",\"caption\":\"Jersey Opera House\",\"inLanguage\":\"en-GB\",\"width\":\"2000\",\"height\":\"2000\"},\"contactPoint\":[{\"@type\":\"ContactPoint\",\"telephone\":\"01534 511110\",\"contactType\":\"customer support\"}],\"location\":{\"@id\":\"https://www.jerseyoperahouse.co.uk/#place\"}},{\"@type\":\"WebSite\",\"@id\":\"https://www.jerseyoperahouse.co.uk/#website\",\"url\":\"https://www.jerseyoperahouse.co.uk\",\"name\":\"Jersey Opera House\",\"publisher\":{\"@id\":\"https://www.jerseyoperahouse.co.uk/#organization\"},\"inLanguage\":\"en-GB\"},{\"@type\":\"BreadcrumbList\",\"@id\":\"https://www.jerseyoperah"
+  ],
+  "dates": [],
+  "snip": " Events | Jersey Opera House What&#8217;s On Visit Support What&#039;s On Classical Comedy Concert Literary Musical Theatre View all What&#039;s On Overview Classical Comedy Concert Literary Musical T ... ",
+  "links": [
+   "https://www.jerseyoperahouse.co.uk/events/page/2/"
+  ]
+ },
+ "https://artscentre.je/whats-on/feed/": {
+  "code": 200,
+  "len": 10713,
+  "ctype": "application/rss+xml; charset=UTF-8",
+  "locs": [],
+  "n_items": 10,
+  "items": [
+   {
+    "title": "The Jersey Debate",
+    "link": "https://artscentre.je/whats-on/the-jersey-debate/?utm_source=rss&#038;utm_medium=rss&#038;utm_campaign=the-jersey-debate",
+    "pubDate": "Wed, 02 Dec 2026 11:20:51 +0000",
+    "category": "",
+    "description": "<![CDATA[<p>The Jersey Funds Association introduces a new series of Oxford Union-style debates...</p> <p>The post <a href=\"https://artscentre.je/whats-on/the-jersey-debate/\">The Jersey Debate</a> appe"
+   },
+   {
+    "title": "The Wake of Yer Man",
+    "link": "https://artscentre.je/whats-on/the-wake-of-yer-man-2/?utm_source=rss&#038;utm_medium=rss&#038;utm_campaign=the-wake-of-yer-man-2",
+    "pubDate": "Wed, 25 Nov 2026 12:58:04 +0000",
+    "category": "",
+    "description": "<![CDATA[<p>Westmeath, 1995. A man is dead, a house is filling, and everybody has something to say...</p> <p>The post <a href=\"https://artscentre.je/whats-on/the-wake-of-yer-man-2/\">The Wake of Yer Ma"
+   },
+   {
+    "title": "Nature in Layers",
+    "link": "https://artscentre.je/whats-on/nature-in-layers/?utm_source=rss&#038;utm_medium=rss&#038;utm_campaign=nature-in-layers",
+    "pubDate": "Thu, 22 Oct 2026 14:36:36 +0000",
+    "category": "",
+    "description": "<![CDATA[<p>Suitable for beginners and experienced textile artists alike...</p> <p>The post <a href=\"https://artscentre.je/whats-on/nature-in-layers/\">Nature in Layers</a> appeared first on <a href=\"h"
+   }
+  ],
+  "cats": []
+ },
+ "https://artscentre.je/wp-json/wp/v2/types": {
+  "code": 200,
+  "len": 48944,
+  "ctype": "application/json; charset=UTF-8",
+  "json_keys": [
+   "post",
+   "page",
+   "attachment",
+   "nav_menu_item",
+   "wp_block",
+   "wp_template",
+   "wp_template_part",
+   "wp_global_styles",
+   "wp_navigation",
+   "wp_font_family",
+   "wp_font_face",
+   "elementor_library",
+   "elementor_snippet",
+   "whats-on",
+   "support",
+   "membership",
+   "get-involved",
+   "visit-us",
+   "about-us"
+  ],
+  "types": {
+   "post": [
+    "posts",
+    "Posts"
+   ],
+   "page": [
+    "pages",
+    "Pages"
+   ],
+   "attachment": [
+    "media",
+    "Media"
+   ],
+   "nav_menu_item": [
+    "menu-items",
+    "Navigation Menu Items"
+   ],
+   "wp_block": [
+    "blocks",
+    "Patterns"
+   ],
+   "wp_template": [
+    "templates",
+    "Templates"
+   ],
+   "wp_template_part": [
+    "template-parts",
+    "Template parts"
+   ],
+   "wp_global_styles": [
+    "global-styles",
+    "Global styles"
+   ],
+   "wp_navigation": [
+    "navigation",
+    "Navigation menus"
+   ],
+   "wp_font_family": [
+    "font-families",
+    "Font families"
+   ],
+   "wp_font_face": [
+    "font-families/(?P<font_family_id>[\\d]+)/font-faces",
+    "Font faces"
+   ],
+   "elementor_library": [
+    "elementor_library",
+    "My Templates"
+   ],
+   "elementor_snippet": [
+    "elementor_snippet",
+    "Custom Code"
+   ],
+   "whats-on": [
+    "whats-on",
+    "Whats on"
+   ],
+   "support": [
+    "support",
+    "Support"
+   ],
+   "membership": [
+    "membership",
+    "Membership"
+   ],
+   "get-involved": [
+    "get-involved",
+    "Get Involved"
+   ],
+   "visit-us": [
+    "visit-us",
+    "Visit us"
+   ],
+   "about-us": [
+    "about-us",
+    "About us"
+   ]
+  }
+ },
+ "https://artscentre.je/whats-on/cinderella-2/": {
+  "code": 200,
+  "len": 133845,
+  "ctype": "text/html; charset=UTF-8",
+  "ld": [
+   "{\"@context\":\"https:\\/\\/schema.org\",\"@graph\":[{\"@type\":\"WebPage\",\"@id\":\"https:\\/\\/artscentre.je\\/whats-on\\/cinderella-2\\/\",\"url\":\"https:\\/\\/artscentre.je\\/whats-on\\/cinderella-2\\/\",\"name\":\"Cinderella - Jersey Arts Centre\",\"isPartOf\":{\"@id\":\"https:\\/\\/artscentre.je\\/#website\"},\"primaryImageOfPage\":{\"@id\":\"https:\\/\\/artscentre.je\\/whats-on\\/cinderella-2\\/#primaryimage\"},\"image\":{\"@id\":\"https:\\/\\/artscentre.je\\/whats-on\\/cinderella-2\\/#primaryimage\"},\"thumbnailUrl\":\"https:\\/\\/artscentre.je\\/wp-content\\/uploads\\/2026\\/07\\/Featured-Image-1280-x-800.jpg\",\"datePublished\":\"2026-08-20T11:54:58+00:00\",\"breadcrumb\":{\"@id\":\"https:\\/\\/artscentre.je\\/whats-on\\/cinderella-2\\/#breadcrumb\"},\"inLanguage\":\"en-GB\",\"potentialAction\":[{\"@type\":\"ReadAction\",\"target\":[\"https:\\/\\/artscentre.je\\/whats-on\\/cinderella-2\\/\"]}]},{\"@type\":\"ImageObject\",\"inLanguage\":\"en-GB\",\"@id\":\"https:\\/\\/artscentre.je\\/whats-on\\/cinderella-2\\/#primaryimage\",\"url\":\"https:\\/\\/artscentre.je\\/wp-content\\/uploads\\/2026\\/07\\/Featured-Image-1280-x-800.jpg\",\"contentUrl\":\"https:\\/\\/artscentre.je\\/wp-content\\/uploads\\/2026\\/07\\/Featured-Image-1280-x-800.jpg\",\"width\":1280,\"height\":800},{\"@type\":\"BreadcrumbList\",\"@id\":\"https:\\/\\/artscentre.je\\/whats-on\\/cinderella-2\\/#breadcrumb\",\"itemListElement\":[{\"@type\":\"ListItem\",\"position\":1,\"name\":\"Home\",\"item\":\"https:\\/\\/artscentre.je\\/\"},{\"@type\":\"ListItem\",\"position\":2,\"name\":\"Whats on\",\"item\":\"https:\\/\\/artscentre.je\\/whats-on\\/\"},{\"@type\":\"ListItem\",\"position\":3,\"name\":\"Cinderella\"}]},{\"@"
+  ],
+  "dates": [
+   "Friday 15 January",
+   "Wednesday 6 January"
+  ],
+  "snip": " Cinderella - Jersey Arts Centre Skip to content What&#8217;s On Performances Courses Exhibitions Our Brochure Get Involved The Learning Centre Our Residencies Our Commissions Junior Drama youtheatre  ... kes, toe tapping music and fabulous costumes this pantomime is sure to chase away those January blues. BSL Interpreted Performance: Friday 15 January. Special Ticket Offers: Opening Night Wednesday 6 January: 2 tickets for the price of 1! All other performances: Buy 10 tickets and get 1 free! Price \u00a322 (\u00a318 seniors and students) Book Now You may also like View all What's On The Jersey Debate 22 February More Info The Wake of Yer Man 23 April - 24 April More Info Nature in Layers 14 November More",
+  "links": [
+   "https://artscentre.je/whats-on/an-audience-with/",
+   "https://artscentre.je/whats-on/bye-bye-tiberias/",
+   "https://artscentre.je/whats-on/cinderella-2/",
+   "https://artscentre.je/whats-on/fly-so-far/",
+   "https://artscentre.je/whats-on/house-dance-competition/",
+   "https://artscentre.je/whats-on/nature-in-layers/",
+   "https://artscentre.je/whats-on/seat-sponsorship/",
+   "https://artscentre.je/whats-on/the-jersey-debate/",
+   "https://artscentre.je/whats-on/the-wake-of-yer-man-2/",
+   "https://artscentre.je/whats-on/wendy-peter-pan-relaxed-performance/",
+   "https://artscentre.je/whats-on/wendy-peter-pan/",
+   "https://artscentre.je/wp-json/wp/v2/whats-on/4347"
+  ]
+ },
+ "https://www.jerseyheritage.org/visit/whats-on/family-days/": {
+  "code": 200,
+  "len": 103615,
+  "ctype": "text/html; charset=UTF-8",
+  "ld": [
+   "{\"@context\":\"https://schema.org\",\"@graph\":[{\"@type\":\"BreadcrumbList\",\"@id\":\"https://www.jerseyheritage.org/visit/whats-on/family-days/#breadcrumb\",\"itemListElement\":[{\"@type\":\"ListItem\",\"position\":\"1\",\"item\":{\"@id\":\"https://www.jerseyheritage.org/\",\"name\":\"Home\"}},{\"@type\":\"ListItem\",\"position\":\"2\",\"item\":{\"@id\":\"https://www.jerseyheritage.org/visit/whats-on/family-days/\",\"name\":\"Family Days\"}}]}]}"
+  ],
+  "dates": [
+   "3 December 2026",
+   "12 December 2026",
+   "20 January 2027",
+   "4 February 2027",
+   "12 December 2026",
+   "Saturday, 12 December ",
+   "Saturday, 12 December"
+  ],
+  "snip": " Family Days | Jersey Heritage Discover our Island story for less with a Jersey Heritage Pass! return back to the homepage Close Home Visit Visit Explore We're open all year, come and visit our landma ... ",
+  "links": [
+   "https://www.jerseyheritage.org/visit/whats-on/cold-war-bunker-tour-2/",
+   "https://www.jerseyheritage.org/visit/whats-on/death-by-a-deadly-brew/",
+   "https://www.jerseyheritage.org/visit/whats-on/family-days/",
+   "https://www.jerseyheritage.org/visit/whats-on/the-folklore-trail/"
+  ]
+ },
+ "https://www.jerseyheritage.org/wp-json/wp/v2/types": {
+  "code": 200,
+  "len": 6250,
+  "ctype": "application/json; charset=UTF-8",
+  "json_keys": [
+   "post",
+   "page",
+   "attachment",
+   "nav_menu_item",
+   "wp_block",
+   "wp_template",
+   "wp_template_part",
+   "wp_global_styles",
+   "wp_navigation",
+   "wp_font_family",
+   "wp_font_face",
+   "rank_math_schema"
+  ],
+  "types": {
+   "post": [
+    "posts",
+    "Posts"
+   ],
+   "page": [
+    "pages",
+    "Pages"
+   ],
+   "attachment": [
+    "media",
+    "Media"
+   ],
+   "nav_menu_item": [
+    "menu-items",
+    "Navigation Menu Items"
+   ],
+   "wp_block": [
+    "blocks",
+    "Patterns"
+   ],
+   "wp_template": [
+    "templates",
+    "Templates"
+   ],
+   "wp_template_part": [
+    "template-parts",
+    "Template Parts"
+   ],
+   "wp_global_styles": [
+    "global-styles",
+    "Global Styles"
+   ],
+   "wp_navigation": [
+    "navigation",
+    "Navigation Menus"
+   ],
+   "wp_font_family": [
+    "font-families",
+    "Font Families"
+   ],
+   "wp_font_face": [
+    "font-families/(?P<font_family_id>[\\d]+)/font-faces",
+    "Font Faces"
+   ],
+   "rank_math_schema": [
+    "rank_math_schema",
+    "Schemas"
+   ]
+  }
+ },
+ "https://www.channel103.com/news/jersey/feed.xml": {
+  "code": 200,
+  "len": 60172,
+  "ctype": "text/xml; charset=UTF-8",
+  "locs": [],
+  "n_items": 71,
+  "items": [
+   {
+    "title": "WATCH: Campaign launched to challenge mental health stigma",
+    "link": "https://www.channel103.com/news/jersey/watch-campaign-launched-to-challenge-mental-health-stigma/",
+    "pubDate": "Wed, 02 Dec 2026 13:33:00 +0000",
+    "category": "Jersey News",
+    "description": "<![CDATA[A new campaign has been launched in Jersey to challenge the stigma around mental illness.]]>"
+   },
+   {
+    "title": "Jersey man takes on December running challenge in memory of brother",
+    "link": "https://www.channel103.com/news/jersey/jersey-man-takes-on-december-running-challenge-in-memory-of-brother/",
+    "pubDate": "Wed, 02 Dec 2026 08:00:00 +0000",
+    "category": "Jersey News",
+    "description": "<![CDATA[The brother of Jayson Lee, who collapsed and died during a football match, is running a half marathon everyday in December for a Jersey heart charity.]]>"
+   },
+   {
+    "title": "Randalls offers free Christmas dinner to islanders facing a lonely day",
+    "link": "https://www.channel103.com/news/jersey/randalls-offers-free-christmas-dinner-to-islanders-facing-a-lonely-day/",
+    "pubDate": "Tue, 01 Dec 2026 11:00:00 +0000",
+    "category": "Jersey News",
+    "description": "<![CDATA[A Jersey pub group is offering free Christmas dinner to islanders who will otherwise spend the day alone.]]>"
+   }
+  ],
+  "cats": [
+   "Jersey News"
+  ]
+ },
+ "https://www.islandfm.com/news/jersey/feed.xml": {
+  "code": 200,
+  "len": 59882,
+  "ctype": "text/xml; charset=UTF-8",
+  "locs": [],
+  "n_items": 71,
+  "items": [
+   {
+    "title": "WATCH: Campaign launched to challenge mental health stigma",
+    "link": "https://www.islandfm.com/news/jersey/watch-campaign-launched-to-challenge-mental-health-stigma/",
+    "pubDate": "Wed, 02 Dec 2026 13:33:00 +0000",
+    "category": "Jersey News",
+    "description": "<![CDATA[A new campaign has been launched in Jersey to challenge the stigma around mental illness.]]>"
+   },
+   {
+    "title": "Jersey man takes on December running challenge in memory of brother",
+    "link": "https://www.islandfm.com/news/jersey/jersey-man-takes-on-december-running-challenge-in-memory-of-brother/",
+    "pubDate": "Wed, 02 Dec 2026 08:00:00 +0000",
+    "category": "Jersey News",
+    "description": "<![CDATA[The brother of Jayson Lee, who collapsed and died during a football match, is running a half marathon everyday in December for a Jersey heart charity.]]>"
+   },
+   {
+    "title": "Randalls offers free Christmas dinner to islanders facing a lonely day",
+    "link": "https://www.islandfm.com/news/jersey/randalls-offers-free-christmas-dinner-to-islanders-facing-a-lonely-day/",
+    "pubDate": "Tue, 01 Dec 2026 11:00:00 +0000",
+    "category": "Jersey News",
+    "description": "<![CDATA[A Jersey pub group is offering free Christmas dinner to islanders who will otherwise spend the day alone.]]>"
+   }
+  ],
+  "cats": [
+   "Jersey News"
+  ]
+ },
+ "https://www.bailiwickexpress.com/feed/": {
+  "code": 200,
+  "len": 148883,
+  "ctype": "application/rss+xml; charset=UTF-8",
+  "locs": [],
+  "n_items": 10,
+  "items": [
+   {
+    "title": "Polygon Pensions rebrands after BWCI takeover",
+    "link": "https://www.bailiwickexpress.com/business-ge/polygon-pensions-rebrands-after-bwci-takeover/",
+    "pubDate": "Wed, 02 Dec 2026 12:48:48 +0000",
+    "category": "<![CDATA[Guernsey Business]]>",
+    "description": "<![CDATA[<figure><img width=\"1024\" height=\"683\" src=\"https://www.bailiwickexpress.com/wp-content/uploads/2026/12/shutterstock_2245037687-1024x683.jpg\" class=\"attachment-rss-image-size size-rss-image-s"
+   },
+   {
+    "title": "Registration opens for 2027 Saffery Rotary Walk",
+    "link": "https://www.bailiwickexpress.com/news-ge/registration-opens-for-2027-saffery-rotary-walk/",
+    "pubDate": "Wed, 02 Dec 2026 12:46:23 +0000",
+    "category": "<![CDATA[Guernsey Business]]>",
+    "description": "<![CDATA[<figure><img width=\"1024\" height=\"623\" src=\"https://www.bailiwickexpress.com/wp-content/uploads/2026/12/reg-group-1024x623.jpeg\" class=\"attachment-rss-image-size size-rss-image-size wp-post-i"
+   },
+   {
+    "title": "Guernsey secondary pupils missing more than 12% of school time",
+    "link": "https://www.bailiwickexpress.com/news-ge/guernsey-secondary-pupils-missing-more-than-12-of-school-time/",
+    "pubDate": "Wed, 02 Dec 2026 12:41:17 +0000",
+    "category": "<![CDATA[GUERNSEY NEWS]]>",
+    "description": "<![CDATA[<figure><img width=\"1024\" height=\"683\" src=\"https://www.bailiwickexpress.com/wp-content/uploads/2026/12/shutterstock_2415891403-1024x683.jpg\" class=\"attachment-rss-image-size size-rss-image-s"
+   }
+  ],
+  "cats": [
+   "BWCI",
+   "BWCI Group",
+   "Business",
+   "CYPP",
+   "Campaign",
+   "Charity",
+   "Childcare",
+   "Children and Families Framework",
+   "Children and Young People's Plan",
+   "Children's Services Hub",
+   "Deputy Jennifer Strachan",
+   "Deputy Lindsay de Sausmarez",
+   "Dubai",
+   "ESC",
+   "EXPRESSO JSY",
+   "Education",
+   "Education Sport and Culture",
+   "Emma Hardy",
+   "Expresso GSY",
+   "ExpressoGSY",
+   "Family Support",
+   "Finance centre",
+   "Financial Services",
+   "GUERNSEY NEWS",
+   "Guernsey",
+   "Guernsey Business",
+   "Guernsey Institute",
+   "Guernsey Schools",
+   "Guernsey children",
+   "HSC"
+  ]
+ }
+}
