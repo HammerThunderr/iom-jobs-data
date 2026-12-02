@@ -1,0 +1,22 @@
+{
+ "visit/listings.py": [
+  "",
+  "Traceback (most recent call last):\n  File \"/home/runner/work/iom-jobs-data/iom-jobs-data/probe/jersey/scripts/visit/listings.py\", line 110, in <module>\n    main()\n    ~~~~^^\n  File \"/home/runner/work/iom-jobs-data/iom-jobs-data/probe/jersey/scripts/visit/listings.py\", line 93, in main\n    places = fetch(\"food-and-drink\", \"food\") + fetch(\"accommodation\", \"stay\")\n             ~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/iom-jobs-data/iom-jobs-data/probe/jersey/scripts/visit/listings.py\", line 85, in fetch\n    items += [convert(e, kind) for e in batch if e.get(\"lang\", \"en\") == \"en\"]\n              ~~~~~~~^^^^^^^^^\n  File \"/home/runner/work/iom-jobs-data/iom-jobs-data/probe/jersey/scripts/visit/listings.py\", line 60, in convert\n    \"priceFrom\": _num(a.get(\"price_from\") or a.get(\"low_season_rate\")),\n                 ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/iom-jobs-data/iom-jobs-data/probe/jersey/scripts/visit/listings.py\", line 28, in _num\n    return float(v) if str(v).strip() not in (\"\", \"0\") else None\n           ~~~~~^^^\nTypeError: float() argument must be a string or a real number, not 'NoneType'\n"
+ ],
+ "info/driving.py": [
+  "Wrote /home/runner/work/iom-jobs-data/iom-jobs-data/probe/out/je-sections5/driving.json\n",
+  ""
+ ],
+ "info/toilets.py": [
+  "Wrote /home/runner/work/iom-jobs-data/iom-jobs-data/probe/out/je-sections5/toilets.json\n",
+  ""
+ ],
+ "info/volunteer.py": [
+  "Wrote /home/runner/work/iom-jobs-data/iom-jobs-data/probe/out/je-sections5/volunteer.json\n",
+  ""
+ ],
+ "info/forms.py": [
+  "Wrote /home/runner/work/iom-jobs-data/iom-jobs-data/probe/out/je-sections5/forms.json\n",
+  ""
+ ]
+}
