@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <title>Just a moment&hellip;</title>
+  <style>
+    /* Defaults used when a site has no palette, or its palette omits a colour. */
+    :root {
+      --primary-colour: #1f2937;
+      --header-background-colour: #ffffff;
+      --header-text-colour: #1f2937;
+    }
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      -webkit-text-size-adjust: 100%;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 2rem 1rem;
+      background-color: #f4f5f7;
+      color: #1f2937;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      font-size: 1rem;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .card {
+      width: 100%;
+      max-width: 28rem;
+      overflow: hidden;
+      background-color: #ffffff;
+      border-radius: 12px;
+      box-shadow: 0 1px 2px rgba(16, 24, 40, 0.06), 0 12px 32px rgba(16, 24, 40, 0.08);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 6.5rem;
+      padding: 1.5rem 2rem;
+      background-color: var(--challenge-header-colour, var(--header-background-colour));
+      border-bottom: 4px solid var(--primary-colour);
+    }
+
+    .logo {
+      display: block;
+      max-width: 100%;
+      max-height: 4rem;
+      width: auto;
+      height: auto;
+    }
+
+    .site-name {
+      margin: 0;
+      font-size: 1.125rem;
+      font-weight: 600;
+      letter-spacing: 0.01em;
+      color: var(--header-text-colour);
+      overflow-wrap: anywhere;
+      text-align: center;
+    }
+
+    [hidden] {
+      display: none !important;
+    }
+
+    .body {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 2.25rem 2rem 2rem;
+      text-align: center;
+    }
+
+    .spinner {
+      width: 2.5rem;
+      height: 2.5rem;
+      margin-bottom: 1.25rem;
+      border: 3px solid #e5e7eb;
+      border-top-color: var(--primary-colour);
+      border-radius: 50%;
+      animation: spin 0.9s linear infinite;
+    }
+
+    @keyframes spin {
+      to {
+        transform: rotate(360deg);
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .spinner {
+        animation-duration: 3s;
+      }
+    }
+
+    h1 {
+      margin: 0 0 0.375rem;
+      font-size: 1.375rem;
+      font-weight: 600;
+      line-height: 1.3;
+      color: #111827;
+    }
+
+    .status {
+      margin: 0 0 1.75rem;
+      color: #4b5563;
+    }
+
+    .challenge {
+      display: flex;
+      justify-content: center;
+      width: 100%;
+      min-height: 65px;
+    }
+
+    .footer {
+      padding: 1rem 2rem;
+      border-top: 1px solid #eef0f3;
+      background-color: #fafbfc;
+      font-size: 0.8125rem;
+      color: #6b7280;
+      text-align: center;
+    }
+
+    @media (max-width: 30rem) {
+      body {
+        justify-content: flex-start;
+        padding: 1rem;
+      }
+
+      .brand {
+        padding: 1.25rem 1.5rem;
+      }
+
+      .body {
+        padding: 1.75rem 1.25rem 1.5rem;
+      }
+
+      .footer {
+        padding: 1rem 1.25rem;
+      }
+    }
+  </style>
+  <script>
+    (function () {
+      // Custom domain connected to the CHALLENGE_BRANDING_R2_BUCKET bucket.
+      var BRANDING_HOST = 'https://cf-assets.homeflow-assets.co.uk';
+
+      // Homeflow's own hostnames (e.g. the CMS) without branding of their own use Homeflow branding.
+      var HOMEFLOW_DOMAIN = 'homeflow.co.uk';
+
+      var hostname = window.location.hostname.toLowerCase();
+      var domain = hostname.indexOf('www.') === 0 ? hostname.slice(4) : hostname;
+      var subdomain = domain.slice(-HOMEFLOW_DOMAIN.length - 1) === '.' + HOMEFLOW_DOMAIN;
+      var fallback = subdomain ? HOMEFLOW_DOMAIN : null;
+
+      var logoUrl = function (name) { return BRANDING_HOST + '/logos/' + encodeURIComponent(name); };
+      var paletteUrl = function (name) { return BRANDING_HOST + '/palettes/' + encodeURIComponent(name) + '.css'; };
+
+      window.challengeBranding = {
+        domain: domain,
+        logoUrl: logoUrl(domain),
+        fallbackLogoUrl: fallback && logoUrl(fallback)
+      };
+
+      var palette = document.createElement('link');
+      palette.rel = 'stylesheet';
+      palette.href = paletteUrl(domain);
+      if (fallback) {
+        palette.onerror = function () {
+          palette.onerror = null;
+          palette.href = paletteUrl(fallback);
+        };
+      }
+      document.head.appendChild(palette);
+    })();
+  </script>
+<meta http-equiv="refresh" content="360"></head>
+<body>
+  <div class="card">
+    <div class="brand">
+      <img class="logo" id="logo" alt="" hidden>
+      <p class="site-name" id="site-name"></p>
+    </div>
+
+    <main class="body">
+      <div class="spinner" role="status" aria-label="Loading"></div>
+      <h1>Just a moment&hellip;</h1>
+      <p class="status">Verifying your browser.</p>
+      <div class="challenge"><div class="main-wrapper" role="main"><div class="main-content"><noscript><div class="h2"><span id="challenge-error-text">Enable JavaScript and cookies to continue</span></div></noscript></div></div><script>(function(){window._cf_chl_opt = {cFPWv: 'b',cH: '7O4CCuU.SIJxhqjBgpqRtaiVfU9ZIUWekYV4fVeZJG4-1796208631-1.2.1.1-.OdoiE9x82IFPueOOgRuz22ExPDKyeozgyZZfQazl.31qSPEx2ffRFKm9BNy_3lO',cITimeS: '1796208631',cRay: 'a639c56cdee11fd1',cTplC:1,cTplO:0,cTplV:5,cType: 'managed',cUPMDTk:"/?__cf_chl_tk=GVl4eJlW7DaCXQmKxADgAHArLU04SBKviyQO7xouHRs-1796208631-1.0.1.1-JXYEIrgolPDfXqOo7z16H0pTZ1MetVzyYGAEjOwTL3I",cvId: '3',cZone: 'www.best.je',fa:"/?__cf_chl_f_tk=GVl4eJlW7DaCXQmKxADgAHArLU04SBKviyQO7xouHRs-1796208631-1.0.1.1-JXYEIrgolPDfXqOo7z16H0pTZ1MetVzyYGAEjOwTL3I",md: '3K9.2gKzDTnkZAHRHwE2_E.2ra2iKjMuH0FQ7cQXOk8-1796208631-1.2.1.1-yZhwvO5kJazgDOExQItzlMBPNLCkiSPQPZzlHnCv_5PTboh5Lxp2NYhEK5b8jOTQ9SJJH8lGcqyK9.IwZFlI5v8Bos7eQ1MQlYwz81HGplT4qnEXqN6.PWFNR3KgKFBfkITw_3zyQpMPyFB1jgQHX2eeNyc07cg77Bl5N63OZr12RNVN7pI3tOqEZtPU6nPw6CR2cDJR0xdyTwpZ7UPDVYE3OeJhwlwi_f3CvUO_9dqJJeEj48ORX.ppGLNbVqhE.B8s5nncgpWonGPVWWm7JQLvAgK8YxMKQeIw61EIpUpurP87CdGgSIHFxu2xN8MnudutYEoWByLFeVbh.0ESIzpmiFVfkxxoPwSCJSgCejVOTDdHYw5GNx_gEzzTsOn3iu4uV2KXWt7tE2BA15ty86EayoInK2viPE_I.YpnNz.2o0dOh3VdKoZ2miZxIdLzVS1xTkFQx2VeZIeJGK9hT8OXcn93E62lTpOzioDVM6yEpz5NkQX4GatLfkYLlDeWB6EpFHm_C4MoPD07eQSajvW77BXTwgh5aCJGB9VDakmf.psakpF09S8imu3GBCowYAeGXo4C5f03skodj_prjSzA3Vq_Ih2tEKmFR6iXy_O20tO8CbnVaOPwBexsNnQa.9h1bFvGPwdEv5GaZR6qISOo_wp22hwBxgFLWB85uqaA5UeDDctrvq0LJeF3UwrZNYVf2UsrlESmcK9xfry7WHXI4oC_6FxR5YsZM4IK_9lzZDNWGFhpyGKVh4bWkBMLeijkvCUbJ0Fq7fU8avwtVFmFySD4uBqKuR2SQSqm2xA7rtlyxCqu1qoXrBZnygzyF3MnI_ineg9vdj_80ZGSGwhsOg6f7egiTqzRNPf1q9n9GVz910rusYPlcy0luMU_Arax.RELCvQENtPdkLvJ7wc8k5o.BKIZ3d23Ka8r34JMEKyP0amMipd9XHqhnT36glkKWCbfzksG.Ry9FRBsi0ooIklUQuS1cNNi4lhGwcNYlbjV8EeMbDW6tmLhsTOVFY9c9.B9TM2WOMn5jCHNFjBKAEmJdj3dlXu1y8eWOV0hBq7hPeMgpZL_qLHh6adEPhiP7kGagCzyMNg7W7i.P4zxxsEiXbph90qIVmf7N3QgrK3a5u_ATNj1SX6U6X8qF04Cusg5V5g689bE6foXjw',mdrd: 'hrLVd7MDBI67qc6zypJk46S3UJQMEWD5dNSukgFPCaI-1796208631-1.2.1.1-B9V3CqVs7auEig3wKI1wVpSzGiI8gQR49rZAYg3Js7xgoTiJ9C4_6x3cwveBSLjOyKT8wGk6x5nQDIJuZgGHufTQyvlfwUmi7Tr6M7T1oyiNxc0rVOx5NmN2_ZnUog5Peqze6DDzkXTbQ2yEIch65v9MHDqNjwOtd8Ah_vKXS0_RtFzJAncGRsrIX_jWhzD4tfvqeu1wANGHwc8jUQMWMOJ9nRTia0waV2voX4_Uvwvbi4f3YejMJTujPIJuaSg1FrjeIh39Fj8KUxumcHVcjIQ0amzxzOKZDvtmh.eyXTMSePQgTFPbGWvx9dbsV87NexBeunRteZteLEtTUXi2oZVOSj28y0b7E4BM4yLkvFYx3bEp92t4hxZk_xAbC.R3',};var a = document.createElement('script');a.src = '/cdn-cgi/challenge-platform/h/b/orchestrate/chl_page/v1?ray=a639c56cdee11fd1';window._cf_chl_opt.cOgUHash = location.hash === '' && location.href.indexOf('#') !== -1 ? '#' : location.hash;window._cf_chl_opt.cOgUQuery = location.search === '' && location.href.slice(0, location.href.length - window._cf_chl_opt.cOgUHash.length).indexOf('?') !== -1 ? '?' : location.search;if (window.history && window.history.replaceState) {var ogU = location.pathname + window._cf_chl_opt.cOgUQuery + window._cf_chl_opt.cOgUHash;history.replaceState(null, null,"/?__cf_chl_rt_tk=GVl4eJlW7DaCXQmKxADgAHArLU04SBKviyQO7xouHRs-1796208631-1.0.1.1-JXYEIrgolPDfXqOo7z16H0pTZ1MetVzyYGAEjOwTL3I"+ window._cf_chl_opt.cOgUHash);a.onload = function() {history.replaceState(null, null, ogU);}}document.getElementsByTagName('head')[0].appendChild(a);}());</script></div>
+    </main>
+
+    <div class="footer">
+      This check helps to protect the site from automated traffic.
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      var branding = window.challengeBranding;
+      var logo = document.getElementById('logo');
+      var siteName = document.getElementById('site-name');
+
+      siteName.textContent = branding.domain;
+
+      logo.onerror = function () {
+        logo.onerror = null;
+        if (branding.fallbackLogoUrl) logo.src = branding.fallbackLogoUrl;
+      };
+      logo.onload = function () {
+        logo.alt = branding.domain;
+        logo.hidden = false;
+        siteName.hidden = true;
+      };
+      logo.src = branding.logoUrl;
+    })();
+  </script>
+</body>
+</html>
