@@ -2,7 +2,7 @@ name: Probe roads (temporary)
 on:
   push:
     branches: [probe-roads]
-    paths: ['probe/probe.py', '.github/workflows/probe-roads.yml']
+    paths: ['probe/probe.py', 'probe/jersey/**', '.github/workflows/probe-roads.yml']
 jobs:
   probe:
     runs-on: ubuntu-latest
