@@ -19,6 +19,7 @@ sys.path.insert(0, os.path.dirname(HERE))
 sys.path.insert(0, HERE)
 import common  # noqa: E402
 import acquaint  # noqa: E402
+import generic  # noqa: E402
 
 DISCLAIMER = (
     "Listings collected from Jersey estate agents' websites. Always confirm price, "
@@ -26,7 +27,7 @@ DISCLAIMER = (
     "not an estate agent and is not affiliated with any agency listed."
 )
 
-SYSTEMS = [acquaint]
+SYSTEMS = [acquaint, generic]
 
 
 def main():

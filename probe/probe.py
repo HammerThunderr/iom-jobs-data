@@ -1,8 +1,17 @@
-import os, subprocess, sys
-out = 'probe/out/jersey-docs'; os.makedirs(out, exist_ok=True)
-env = dict(os.environ, DOCS_DIR=os.path.abspath(out), FORCE='1')
-log = []
-for s in ['jobs/jobs.py', 'jobs/gov_jobs.py', 'property/run.py']:
-    r = subprocess.run([sys.executable, f'probe/jersey/scripts/{s}'], env=env, capture_output=True, text=True, timeout=1800)
-    log.append(f'==== {s} rc={r.returncode}\n{r.stdout[-6000:]}\n{r.stderr[-3000:]}')
-open(f'{out}/log.txt', 'w').write('\n'.join(log))
+import os, sys, json
+sys.path.insert(0, 'probe/jersey/scripts'); sys.path.insert(0, 'probe/jersey/scripts/property')
+out = 'probe/out/generic'; os.makedirs(out, exist_ok=True)
+os.environ['AGENT_LIMIT'] = '4'; os.environ['SAVE_PAGES'] = out + '/pages'
+import io, contextlib
+import generic
+res = {}
+logbuf = io.StringIO()
+for a in generic.AGENTS:
+    with contextlib.redirect_stdout(logbuf):
+        print('==', a['name'])
+        try:
+            res[a['name']] = generic.scrape(a)
+        except Exception as e:
+            print('  ERROR', e); res[a['name']] = str(e)
+json.dump(res, open(out + '/results.json', 'w'), indent=1)
+open(out + '/log.txt', 'w').write(logbuf.getvalue())
