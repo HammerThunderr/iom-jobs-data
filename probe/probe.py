@@ -15,3 +15,4 @@ for a in generic.AGENTS:
             print('  ERROR', e); res[a['name']] = str(e)
 json.dump(res, open(out + '/results.json', 'w'), indent=1)
 open(out + '/log.txt', 'w').write(logbuf.getvalue())
+# rerun

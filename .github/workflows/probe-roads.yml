@@ -15,6 +15,7 @@ jobs:
       - run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add probe/out
+          git add -A probe/out
           git commit -m "probe output" || true
-          git push origin HEAD:probe-roads
+          git pull --rebase -X ours origin probe-roads || true
+          git push origin HEAD:probe-roads || (sleep 10; git pull --rebase -X ours origin probe-roads; git push origin HEAD:probe-roads)
