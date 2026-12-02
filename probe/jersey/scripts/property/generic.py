@@ -24,8 +24,9 @@ AGENTS = [
                ("https://indigo.je/property-search/page/{n}/?department=residential-lettings", "rent")],
      "link": r"^https://indigo\.je/property/[^/?#]+/?$"},
     {"name": "Hunt Estates", "url": "https://huntestates.com", "code": "hunt",
-     "index": [("https://huntestates.com/properties/type/sale/page/{n}/", "sale"),
-               ("https://huntestates.com/properties/type/rent/page/{n}/", "rent")],
+     # rentals first: the main list mixes both, and the first kind seen wins
+     "index": [("https://huntestates.com/properties/type/rent/page/{n}/", "rent"),
+               ("https://huntestates.com/properties/page/{n}/", "sale")],
      "link": r"^https://huntestates\.com/property/[^/?#]+/?$"},
     {"name": "Slomans", "url": "https://slomans.co.uk", "code": "slomans",
      "index": [("https://slomans.co.uk/buy?page={n}", "sale"), ("https://slomans.co.uk/rent?page={n}", "rent")],
@@ -57,7 +58,7 @@ AGENTS = [
     {"name": "ND Estates", "url": "https://ndestates.com", "code": "nd",
      "index": [("https://ndestates.com/properties/for-sale?page={n}", "sale"),
                ("https://ndestates.com/properties/for-rent?page={n}", "rent")],
-     "link": r"^https://ndestates\.com/properties/(?!for-sale|for-rent|featured|compare)[^/?#]+$"},
+     "link": r"^https://ndestates\.com/properties/(?!for-sale$|for-rent$|featured|compare$|sold$|let$)[^/?#]+$"},
     {"name": "Dandara Living", "url": "https://dandararentals.com", "code": "dandara",
      "index": [("https://dandararentals.com/location/jersey/", "rent")],
      "link": r"^https://dandararentals\.com/property-to-rent/jersey-[^/?#]+/?$"},
@@ -152,7 +153,29 @@ def _main_text(html):
     return common.clean(html)
 
 
-def parse(html, url, kind):
+BAD_ADDRESS = re.compile(r"^(£|\d[\d,]*$|key details|sold by|property (details|search)|home$)|\b(for sale|to rent|to let)\b", re.I)
+
+
+def _address(street, h1, title, url, agent=""):
+    """The best short address: structured street, else the heading or page
+    title, else the words of the listing's link."""
+    cands = [street, h1, title.split("|")[0], title.split(" - ")[0]]
+    for c in cands:
+        c = re.sub(r"\s*\n\s*", ", ", (c or "").strip())
+        c = c.split(", Asking")[0].split(", Per month")[0]
+        c = re.sub(r"\s*[|–-]\s*[^|–-]*(estates?|properties|homes|agents?|& co)\s*$", "", c, flags=re.I).strip(" ,")
+        first = agent.split()[0].lower() if agent else "\0"
+        if c and re.search(r"[a-z]{3}", c, re.I) and not BAD_ADDRESS.search(c) and len(c) < 160 \
+                and not c.lower().startswith(first) and len(c.split()) >= 2:
+            return c
+    slug = url.rstrip("/").rsplit("/", 1)[-1]
+    slug = re.sub(r"-\d{4,}$", "", slug)
+    small = {"de", "la", "du", "des", "le", "les", "of", "and", "l", "d"}
+    words = " ".join(w if w in small else w.capitalize() for w in slug.split("-"))
+    return "" if re.match(r"(?i)property( \d+)?$", words) else words
+
+
+def parse(html, url, kind, agent=""):
     """Facts from one listing page."""
     title = _meta(html, "og:title") or common.clean((re.search(r"<title>(.*?)</title>", html, re.S) or [None, ""])[1])
     h1 = common.clean((re.search(r"<h1[^>]*>(.*?)</h1>", html, re.S) or [None, ""])[1])
@@ -161,6 +184,10 @@ def parse(html, url, kind):
     info = {"price": None, "beds": None, "baths": None, "street": "", "locality": "", "postcode": None}
 
     for node in _jsonld(html):
+        types = node.get("@type")
+        types = " ".join(types) if isinstance(types, list) else str(types or "")
+        if re.search(r"Organization|Agent|LocalBusiness|WebSite|WebPage|Person|Breadcrumb|ImageObject|SearchAction", types):
+            continue  # the agent's own office address etc., not the listing
         offers = node.get("offers")
         for o in (offers if isinstance(offers, list) else [offers]):
             if isinstance(o, dict) and o.get("price") and not info["price"]:
@@ -194,14 +221,20 @@ def parse(html, url, kind):
         m = re.search(r"(\d+)\s*bath(?:room)?s?\b", low)
         info["baths"] = int(m.group(1)) if m and 0 < int(m.group(1)) < 15 else None
 
-    ptype = next((t for t in PROPERTY_TYPES if re.search(rf"\b{t}\b", low)), None)
-    qual = next((v for k, v in QUALIFICATIONS if re.search(rf"\b{k}\b", low)), None) if kind == "sale" else None
-    status = next((v for k, v in STATUSES if k in low[:1500]), None)
-    address = info["street"] or h1 or title.split("|")[0].split(" - ")[0]
-    address = re.sub(r"\s*[|–-]\s*[^|–-]*(estates?|properties|homes|agents?|& co).*$", "", address, flags=re.I).strip()
+    ptype = next((t for t in PROPERTY_TYPES if re.search(rf"\b{t}\b", head.lower())), None) or \
+        next((t for t in PROPERTY_TYPES if re.search(rf"\b{t}\b", low)), None)
+    # Housing status and sale status: only close to the title or the price, so
+    # a site-wide search filter ("First time buyer") isn't mistaken for it.
+    near = head.lower()
+    pm = re.search(r"£\s?[\d,]{3,}", text)
+    if pm:
+        near += " " + text[max(0, pm.start() - 250):pm.end() + 350].lower()
+    qual = next((v for k, v in QUALIFICATIONS if re.search(rf"\b{k}\b", near)), None) if kind == "sale" else None
+    status = next((v for k, v in STATUSES if k in near), None)
+    address = _address(info["street"], h1, title, url, agent)
     parish = common.parish_of(info["locality"], address, h1, title, url)
     category = "residential"
-    if ptype in ("office", "retail", "warehouse") or re.search(r"\b(commercial|office|retail unit|shop)\b", head.lower()):
+    if ptype in ("office", "retail", "warehouse") or re.search(r"\b(commercial|offices?|retail|shop|warehouse|industrial)\b", head.lower()):
         category = "commercial"
     elif ptype in ("land", "plot") and not info["beds"]:
         category = "land"
@@ -229,7 +262,9 @@ def scrape(agent):
         if SAVE:
             os.makedirs(SAVE, exist_ok=True)
             open(os.path.join(SAVE, f"{agent['code']}-{i}.html"), "w").write(res.text)
-        f = parse(res.text, url, kind)
+        f = parse(res.text, url, kind, agent["name"])
+        if not f["address"]:
+            f["address"] = f["parish"] or "Jersey"
         if f.pop("gone") or not f.pop("jersey"):
             continue
         slug = re.sub(r"[^a-z0-9]+", "-", url.lower().rstrip("/").rsplit("/", 1)[-1])[:60]

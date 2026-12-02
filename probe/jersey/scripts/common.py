@@ -64,14 +64,40 @@ def parse_date(s, fmts=("%d %b %Y", "%d %B %Y", "%a, %d %b %Y %H:%M:%S %Z")):
     return ""
 
 
+# Well-known places and the parish they're in.
+PLACES = {
+    "castle quay": "St Helier", "havre des pas": "St Helier", "first tower": "St Helier",
+    "west hill": "St Helier", "la pouquelaye": "St Helier", "town": None,
+    "st aubin": "St Brelade", "les quennevais": "St Brelade", "red houses": "St Brelade",
+    "la haule": "St Brelade", "noirmont": "St Brelade", "corbiere": "St Brelade", "la pulente": "St Brelade",
+    "portelet": "St Brelade", "ouaisne": "St Brelade", "beaumont": "St Peter",
+    "millbrook": "St Lawrence", "bel royal": "St Lawrence", "carrefour selous": "St Lawrence",
+    "gorey village": "Grouville", "la rocque": "Grouville", "gorey": "Grouville",
+    "rozel": "St Martin", "faldouet": "St Martin", "anne port": "St Martin",
+    "five oaks": "St Saviour", "maufant": "St Saviour", "longueville": "St Saviour", "grands vaux": "St Saviour",
+    "samares": "St Clement", "le hocq": "St Clement", "pontac": "St Clement", "green island": "St Clement",
+    "bouley bay": "Trinity", "victoria village": "Trinity", "bonne nuit": "St John", "sion": "St John",
+    "greve de lecq": "St Mary", "l'etacq": "St Ouen", "plemont": "St Ouen", "st peters valley": "St Peter",
+}
+
+
+def _norm(t):
+    low = re.sub(r"\bsaint\b", "st", (t or "").lower()).replace("st.", "st")
+    return re.sub(r"[-_,]", " ", low)
+
+
 def parish_of(*texts):
     """First Jersey parish named in any of the texts ("St. Helier" and
-    "Saint Helier" count)."""
+    "Saint Helier" count), else a well-known place within a parish."""
     for t in texts:
-        low = re.sub(r"\bsaint\b", "st", (t or "").lower()).replace("st.", "st")
-        low = re.sub(r"[-_]", " ", low)
+        low = _norm(t)
         for p in PARISHES:
             if re.search(r"\b" + re.escape(p.lower()) + r"\b", low):
+                return p
+    for t in texts:
+        low = _norm(t)
+        for place, p in PLACES.items():
+            if p and re.search(r"\b" + re.escape(place) + r"\b", low):
                 return p
     return None
 
