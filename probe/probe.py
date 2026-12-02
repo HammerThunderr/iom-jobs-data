@@ -1,8 +1,8 @@
-import os, subprocess, sys
-out = 'probe/out/je-docs2'; os.makedirs(out, exist_ok=True)
-env = dict(os.environ, DOCS_DIR=os.path.abspath(out), FORCE='1')
-log = []
-for s in ['events/visit_jersey.py', 'news/news.py']:
-    r = subprocess.run([sys.executable, f'probe/jersey/scripts/{s}'], env=env, capture_output=True, text=True, timeout=900)
-    log.append(f'==== {s} rc={r.returncode}\n{r.stdout[-3000:]}\n{r.stderr[-3000:]}')
-open(f'{out}/log.txt', 'w').write('\n'.join(log))
+import requests, json, os
+out='probe/out/img'; os.makedirs(out, exist_ok=True)
+res={}
+for u in ["https://cdn.jersey.com/image/upload/c_fill,w_800,h_450,q_auto,f_auto/v1786346987/Listings/Arthouse%20Jersey/138102142730_art-in-the-arches-project-visit-two.jpg","https://cdn.jersey.com/image/upload/v1786346987/Listings/Arthouse%20Jersey/138102142730_art-in-the-arches-project-visit-two.jpg"]:
+    try:
+        r=requests.get(u,timeout=40,headers={'User-Agent':'Mozilla/5.0'}); res[u]=[r.status_code,r.headers.get('content-type'),len(r.content)]
+    except Exception as e: res[u]=str(e)
+json.dump(res,open(out+'/r.json','w'),indent=1)
