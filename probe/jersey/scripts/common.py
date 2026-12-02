@@ -45,6 +45,7 @@ def clean(s):
     s = re.sub(r"<br\s*/?>", "\n", s or "", flags=re.I)
     s = re.sub(r"<[^>]+>", " ", s)
     s = unescape(unescape(s)).replace("\xa0", " ")
+    s = re.sub(r"[\u200b\u200c\u200d\ufeff]", "", s)
     s = re.sub(r"[ \t]+", " ", s)
     s = re.sub(r"\s*\n\s*", "\n", s)
     return s.strip()

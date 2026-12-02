@@ -29,7 +29,11 @@ def hours(lines):
     """{'monday': [['08:30','18:00']], ..., 'sunday': []} from lines like
     'Monday to Saturday: 8.30am to 6pm' or 'Sunday: Closed'."""
     out = {d: None for d in DAYS}
-    for line in lines:
+    text = " ".join(lines)
+    # one entry per "Day(s): times" (some cells run them together or split
+    # the times onto the next line)
+    entries = [e.strip() for e in re.split(r"(?<!to )(?<!and )(?=\b(?:Monday|Tuesday|Wednesday|Thursday|Friday|Saturday|Sunday)\b[^:]{0,40}:)", text) if e.strip()]
+    for line in entries:
         m = re.match(r"\s*([A-Za-z ]+?)\s*:\s*(.+)$", line)
         if not m:
             continue
@@ -44,11 +48,15 @@ def hours(lines):
             if "bank holiday" in span:
                 days.append("bankholiday")
         slots = []
-        if "closed" not in times:
+        lunch = re.search(r"\(closed\s+(.+?)\s+to\s+(.+?)\)", times)
+        times = re.sub(r"\(.*?\)", "", times)
+        if not times.strip().startswith("closed"):
             for a, b in re.findall(r"(\d{1,2}(?:[.:]\d{2})?\s*(?:am|pm|noon)?)\s*(?:to|-|–)\s*(\d{1,2}(?:[.:]\d{2})?\s*(?:am|pm|noon)?)", times):
                 ta, tb = _t(a), _t(b)
                 if ta and tb:
                     slots.append([ta, tb])
+        if lunch and len(slots) == 1 and _t(lunch.group(1)) and _t(lunch.group(2)):
+            slots = [[slots[0][0], _t(lunch.group(1))], [_t(lunch.group(2)), slots[0][1]]]
         for d in days:
             out[d] = (out.get(d) or []) + slots
     return out
