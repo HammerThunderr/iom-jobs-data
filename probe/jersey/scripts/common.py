@@ -78,6 +78,12 @@ PLACES = {
     "five oaks": "St Saviour", "maufant": "St Saviour", "longueville": "St Saviour", "grands vaux": "St Saviour",
     "samares": "St Clement", "le hocq": "St Clement", "pontac": "St Clement", "green island": "St Clement",
     "bouley bay": "Trinity", "victoria village": "Trinity", "bonne nuit": "St John", "sion": "St John",
+    "val plaisant": "St Helier", "rouge bouillon": "St Helier", "midvale road": "St Helier",
+    "gloucester street": "St Helier", "westmount": "St Helier", "kensington place": "St Helier",
+    "colomberie": "St Helier", "bath street": "St Helier", "queen street": "St Helier", "king street": "St Helier",
+    "la motte street": "St Helier", "hope street": "St Helier", "new street": "St Helier", "great union road": "St Helier",
+    "st saviours road": "St Helier", "st marks road": "St Helier", "trinity road": "St Helier", "brighton road": "St Helier",
+    "la moye": "St Brelade", "st brelades bay": "St Brelade", "st brelade's bay": "St Brelade", "le hocq": "St Clement",
     "greve de lecq": "St Mary", "l'etacq": "St Ouen", "plemont": "St Ouen", "st peters valley": "St Peter",
 }
 

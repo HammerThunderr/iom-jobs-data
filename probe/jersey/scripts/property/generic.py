@@ -82,9 +82,9 @@ AGENTS = [
      # skip "property wanted" adverts
      "link": r"^https://spiffy\.je/property/(?!page/|feed/)(?![^/]*(?:wanted|required))[^/?#]+/?$"},
     {"name": "Advance Property Management", "url": "https://www.apm.je", "code": "apm",
-     "index": [("https://www.apm.je/lettings/properties/?page={n}&propind=L&orderBy=LastPutOnMarket&orderDirection=DESC&businessCategoryId=1&sortBy=newest&searchType=grid", "rent"),
-               ("https://www.apm.je/sales/properties/?page={n}&propind=S&orderBy=LastPutOnMarket&orderDirection=DESC&businessCategoryId=1&sortBy=newest&searchType=grid", "sale")],
-     "link": r"^https://www\.apm\.je/(?:sales|lettings)/property/\d+/[^/?#]+/?$"},
+     # listing links on these pages are relative to the site root
+     "index": [("https://www.apm.je/lettings/", "rent"), ("https://www.apm.je/sales/", "sale")],
+     "link": r"^https://www\.apm\.je/(?:(?:sales|lettings)/)?property/\d+/[^/?#]+/?$"},
     {"name": "Select Property", "url": "https://www.selectpropertyjersey.com", "code": "select",
      "index": [("https://www.selectpropertyjersey.com/index.php/search-results/", "rent")],
      "link": r"^https://www\.selectpropertyjersey\.com/index\.php/property/[^/?#]+/?$"},
@@ -94,9 +94,6 @@ AGENTS = [
     {"name": "Clyde-Smith Property Services", "url": "https://csps.je", "code": "csps",
      "index": [("https://csps.je/property-list/", "rent")],
      "link": r"^https://csps\.je/property/[^/?#]+/?$"},
-    {"name": "Knight Frank Jersey", "url": "https://www.knightfrank.co.uk", "code": "knightfrank",
-     "index": [("https://www.knightfrank.co.uk/property-for-sale/jersey", "sale")],
-     "link": r"^https://www\.knightfrank\.co\.uk/properties/residential/for-sale/[^/?#]+/wils\d+$"},
 ]
 ONLY = [c for c in os.environ.get("AGENT_ONLY", "").split(",") if c]
 if ONLY:
@@ -229,7 +226,7 @@ def _main_text(html):
     return common.clean(html)
 
 
-BAD_ADDRESS = re.compile(r"^(£|\d[\d,]*$|key details|sold by|property (details|search)|home$|mortgage)|\b(for sale|to rent|to let)\b", re.I)
+BAD_ADDRESS = re.compile(r"^(£|\d[\d,]*$|key details|sold by|property (details|search)|home$|mortgage)|\b(for sale|to rent|to let|for rent)\b", re.I)
 
 
 def _address(street, h1, title, url, agent=""):
@@ -239,7 +236,7 @@ def _address(street, h1, title, url, agent=""):
     for c in cands:
         c = re.sub(r"\s*\n\s*", ", ", (c or "").strip())
         c = re.split(r",\s*(?:Asking|Per month|£|Guide|Offers)", c)[0]
-        m = re.search(r"\b(?:for sale|to rent|to let)\s+in\s+(.+)$", c, re.I)
+        m = re.search(r"\b(?:for sale|to rent|to let)\s+(?:in|with\s+\d+\s+bedrooms?,)\s+(.+)$", c, re.I)
         if m:
             c = m.group(1)
         c = re.sub(r"\s*[|–-]\s*[^|–-]*(estates?|properties|homes|agents?|& co)\s*$", "", c, flags=re.I).strip(" ,")
