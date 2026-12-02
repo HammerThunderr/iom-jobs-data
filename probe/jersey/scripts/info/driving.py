@@ -4,6 +4,7 @@ on gov.je, published by Driver and Vehicle Standards (DVS)."""
 import os
 import re
 import sys
+from html import unescape
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 import common  # noqa: E402
@@ -25,10 +26,11 @@ def main():
         name = common.clean(cells[0]).replace("\n", " ").strip()
         if not name or name.lower().startswith("name"):
             continue
-        contact_html = cells[1]
+        contact_html = unescape(cells[1]).replace("</p>", "<br>")
         contact = common.clean(contact_html)
-        site = next((h for h, t in re.findall(r'href="(https?://[^"]+)"[^>]*>(.*?)</a>', contact_html, re.S) if "mailto" not in h), "")
-        emails = sorted(set(e.lower() for e in re.findall(r"[\w.+-]+@[\w-]+(?:\.[\w-]+)+", contact.replace(" ", ""))))
+        site = next((h for h in re.findall(r'href="(https?://[^"]+)"', contact_html) if "gov.je" not in h), "")
+        emails = sorted({e.lower() for e in re.findall(r'href="mailto:([^"?]+)"', contact_html)}
+                        | {e.lower() for e in re.findall(r"[\w.+-]+@[\w-]+(?:\.[\w-]+)+", contact)})
         phones = []
         for m in re.finditer(r"(?:([A-Z][a-z]+)\s*:?\s*)?(\+44\s*\(0\)\s*[\d ]{9,14}\d)", contact):
             num = re.sub(r"\s+", " ", m.group(2).replace("+44 (0)", "0").replace("+44(0)", "0")).strip()

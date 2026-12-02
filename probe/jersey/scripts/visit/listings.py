@@ -25,8 +25,8 @@ def _labels(v):
 
 def _num(v):
     try:
-        return float(v) if str(v).strip() not in ("", "0") else None
-    except ValueError:
+        return float(v) if v is not None and str(v).strip() not in ("", "0") else None
+    except (TypeError, ValueError):
         return None
 
 
