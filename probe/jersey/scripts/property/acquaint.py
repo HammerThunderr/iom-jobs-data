@@ -116,7 +116,7 @@ def _category(type_text, title):
 def scrape(agent):
     out = []
     items = _rss_items(agent)
-    print(f"  {len(items)} in feed")
+    print(f"  {agent['name']}: {len(items)} in feed")
     for title, link in items:
         sale = "-for-sale-" in link.lower()
         rent = "-for-rent-" in link.lower()

@@ -32,18 +32,14 @@ AGENTS = [
      "index": [("https://slomans.co.uk/buy?page={n}", "sale"), ("https://slomans.co.uk/rent?page={n}", "rent")],
      "link": r"^https://slomans\.co\.uk/property/[^/?#]+/?$"},
     {"name": "Gaudin & Co", "url": "https://www.gaudin.je", "code": "gaudin",
-     "index": [("https://www.gaudin.je/property-for-sale?page={n}", "sale"),
-               ("https://www.gaudin.je/property-for-rent?page={n}", "rent"),
-               ("https://www.gaudin.je/commercial-for-sale?page={n}", "sale"),
-               ("https://www.gaudin.je/commercial-for-rent?page={n}", "rent")],
+     "index": [("https://www.gaudin.je/property-for-rent?page={n}", "rent", r"\b(rent|let)"),
+               ("https://www.gaudin.je/commercial-for-rent?page={n}", "rent", r"\b(rent|let)"),
+               ("https://www.gaudin.je/property-for-sale?page={n}", "sale", r"\bsale\b"),
+               ("https://www.gaudin.je/commercial-for-sale?page={n}", "sale", r"\bsale\b")],
      "link": r"^https://www\.gaudin\.je/property/[^/?#]+/\d+/?$"},
     {"name": "Huelin Homes", "url": "https://www.huelinhomes.com", "code": "huelin",
      "index": [("https://www.huelinhomes.com/sales/p{n}", "sale"), ("https://www.huelinhomes.com/lettings/p{n}", "rent")],
      "link": r"^https://www\.huelinhomes\.com/property/[^/?#]+/?$"},
-    {"name": "Reside Estates", "url": "https://reside.je", "code": "reside",
-     "index": [("https://reside.je/properties/?status=for-sale&paged={n}", "sale"),
-               ("https://reside.je/properties/?status=to-let&paged={n}", "rent")],
-     "link": r"^https://reside\.je/properties/[^/?#]+/?$"},
     {"name": "Red Properties", "url": "https://www.redproperties.je", "code": "red",
      "index": [("https://www.redproperties.je/properties-for-sale?start={o20}", "sale"),
                ("https://www.redproperties.je/properties-to-let?start={o20}", "rent")],
@@ -93,26 +89,65 @@ def _pages(url):
     return [url]
 
 
+CARD_STATUS = re.compile(r"\b(sold stc|sold subject to contract|sold|under offer|let agreed|let stc|reserved)\b", re.I)
+
+
+def _card_statuses(html, links, norm):
+    """Status shown on each listing's card in a results page ("Sold",
+    "Under Offer"), read from the stretch of page between it and its
+    neighbours."""
+    spots = []
+    for m in re.finditer(r'href=["\']([^"\']+)["\']', html):
+        l = norm(m.group(1))
+        if l in links:
+            spots.append((m.start(), l))
+    # Each card runs from its listing's first link to the next listing's first
+    # link (cards usually start with a linked photo, then the status badge).
+    firsts = []
+    for pos, link in spots:
+        if link not in {l for _, l in firsts}:
+            firsts.append((pos, link))
+    out = {}
+    for i, (pos, link) in enumerate(firsts):
+        end = firsts[i + 1][0] if i + 1 < len(firsts) else pos + 1500
+        text = common.clean(re.sub(r"<(script|style)[^>]*>.*?</\1>", " ", html[pos:end], flags=re.S | re.I))
+        m = CARD_STATUS.search(text)
+        out[link] = m.group(1).lower() if m else None
+    return out
+
+
 def discover(agent):
+    """{listing url: (sale/rent, status on its card)}."""
     found = {}
     pat = re.compile(agent["link"])
-    for index, kind in agent["index"]:
+    slash = agent["link"].endswith("/?$")
+
+    def norm(h):
+        l = _abs(agent["url"], h)
+        return l.rstrip("/") + ("/" if slash else "") if pat.match(l) else None
+
+    for entry in agent["index"]:
+        index, kind = entry[0], entry[1]
+        must = entry[2] if len(entry) > 2 else None
         seen_here = set()
         for page in _pages(index):
             res = common.get(page)
             if not res:
                 break
-            links = {_abs(agent["url"], h) for h in re.findall(r'href=["\']([^"\']+)["\']', res.text)}
-            links = {l.rstrip("/") + ("/" if agent["link"].endswith("/?$") else "") for l in links if pat.match(l)}
+            title = (re.search(r"<title>(.*?)</title>", res.text, re.S) or [None, ""])[1]
+            if must and not re.search(must, title, re.I):
+                break  # e.g. "page 2" quietly showing a different list
+            links = {n for n in (norm(h) for h in re.findall(r'href=["\']([^"\']+)["\']', res.text)) if n}
             fresh = links - seen_here
             if not fresh:
                 break
             seen_here |= fresh
+            statuses = _card_statuses(res.text, links, norm)
             for l in fresh:
-                found.setdefault(l, kind)
+                found.setdefault(l, (kind, statuses.get(l)))
             if LIMIT and len(found) >= LIMIT * 2:
                 break
-        print(f"  {kind}: {len(seen_here)} from {index.split('?')[0]}")
+        print(f"  {agent['name']} {kind}: {len(seen_here)} from {index.split('?')[0]}")
     return found
 
 
@@ -149,11 +184,11 @@ def _num(s):
 
 def _main_text(html):
     html = re.sub(r"<(script|style|noscript|svg)[^>]*>.*?</\1>", " ", html, flags=re.S | re.I)
-    html = re.sub(r"<(header|footer|nav)[^>]*>.*?</\1>", " ", html, flags=re.S | re.I)
+    html = re.sub(r"<(footer|nav)[^>]*>.*?</\1>", " ", html, flags=re.S | re.I)
     return common.clean(html)
 
 
-BAD_ADDRESS = re.compile(r"^(£|\d[\d,]*$|key details|sold by|property (details|search)|home$)|\b(for sale|to rent|to let)\b", re.I)
+BAD_ADDRESS = re.compile(r"^(£|\d[\d,]*$|key details|sold by|property (details|search)|home$|mortgage)|\b(for sale|to rent|to let)\b", re.I)
 
 
 def _address(street, h1, title, url, agent=""):
@@ -162,13 +197,17 @@ def _address(street, h1, title, url, agent=""):
     cands = [street, h1, title.split("|")[0], title.split(" - ")[0]]
     for c in cands:
         c = re.sub(r"\s*\n\s*", ", ", (c or "").strip())
-        c = c.split(", Asking")[0].split(", Per month")[0]
+        c = re.split(r",\s*(?:Asking|Per month|£|Guide|Offers)", c)[0]
+        m = re.search(r"\b(?:for sale|to rent|to let)\s+in\s+(.+)$", c, re.I)
+        if m:
+            c = m.group(1)
         c = re.sub(r"\s*[|–-]\s*[^|–-]*(estates?|properties|homes|agents?|& co)\s*$", "", c, flags=re.I).strip(" ,")
         first = agent.split()[0].lower() if agent else "\0"
         if c and re.search(r"[a-z]{3}", c, re.I) and not BAD_ADDRESS.search(c) and len(c) < 160 \
                 and not c.lower().startswith(first) and len(c.split()) >= 2:
             return c
-    slug = url.rstrip("/").rsplit("/", 1)[-1]
+    parts = url.rstrip("/").split("/")
+    slug = parts[-2] if parts[-1].isdigit() else parts[-1]
     slug = re.sub(r"-\d{4,}$", "", slug)
     small = {"de", "la", "du", "des", "le", "les", "of", "and", "l", "d"}
     words = " ".join(w if w in small else w.capitalize() for w in slug.split("-"))
@@ -208,7 +247,8 @@ def parse(html, url, kind, agent=""):
     if not info["price"]:
         # the first £ amount near the top of the page that looks like a price
         lo = 300 if kind == "rent" else 20000
-        for m in re.finditer(r"£\s?([\d,]{3,}(?:\.\d\d)?)", f"{head} {text[:3000]}"):
+        desc = _meta(html, "og:description")
+        for m in re.finditer(r"£\s?([\d,]{3,}(?:\.\d\d)?)", f"{head} {desc} {text[:6000]}"):
             v = _num(m.group(1))
             if v and lo <= v <= (50000 if kind == "rent" else 60_000_000):
                 info["price"] = v
@@ -253,7 +293,9 @@ def parse(html, url, kind, agent=""):
 def scrape(agent):
     links = discover(agent)
     out = []
-    for i, (url, kind) in enumerate(sorted(links.items())):
+    for i, (url, (kind, card)) in enumerate(sorted(links.items())):
+        if card in ("let",):
+            continue  # already let
         if LIMIT and i >= LIMIT:
             break
         res = common.get(url, delay=0.8)
@@ -267,6 +309,10 @@ def scrape(agent):
             f["address"] = f["parish"] or "Jersey"
         if f.pop("gone") or not f.pop("jersey"):
             continue
+        if card and not f["status"]:
+            f["status"] = {"sold": "Sold STC", "sold stc": "Sold STC", "sold subject to contract": "Sold STC",
+                           "under offer": "Under Offer", "let agreed": "Let Agreed", "let stc": "Let Agreed",
+                           "reserved": "Reserved"}.get(card)
         slug = re.sub(r"[^a-z0-9]+", "-", url.lower().rstrip("/").rsplit("/", 1)[-1])[:60]
         out.append({
             "id": f"{agent['code']}-{slug}",
