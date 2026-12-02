@@ -1,0 +1,853 @@
+<!DOCTYPE html>
+<html lang="en-gb" dir="ltr">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<meta name="description" content="Property for sale in Jersey.">
+	<meta name="generator" content="Joomla! - Open Source Content Management">
+	<title>Property for sale in Jersey - Watson Homes</title>
+	<link href="https://www.watsonhomes.je/properties-for-sale" rel="canonical">
+
+	<link href="/media/system/css/joomla-fontawesome.min.css?0407f6" rel="stylesheet">
+	<link href="/media/templates/site/cassiopeia/css/global/colors_standard.min.css?0407f6" rel="stylesheet">
+	<link href="/media/templates/site/cassiopeia/css/template.min.css?0407f6" rel="stylesheet">
+	<link href="/media/templates/site/cassiopeia/css/vendor/joomla-custom-elements/joomla-alert.min.css?0.4.1" rel="stylesheet">
+	<link href="/media/templates/site/atom/css/user.css?0407f6" rel="stylesheet">
+	<link href="/components/com_eapow/assets/css/eapow.css" rel="stylesheet">
+	<link href="/media/templates/site/atom/css/listings-styling-default.css" rel="stylesheet">
+	<link href="https://www.watsonhomes.je/media/templates/site/atom/css/overrides.css" rel="stylesheet">
+	<link href="//cdnjs.cloudflare.com/ajax/libs/jqueryui/1.12.1/themes/base/jquery-ui.css" rel="stylesheet">
+	<link href="/modules/mod_eapow_quicksearch/css/multiple-select.css" rel="stylesheet">
+	<link href="https://www.watsonhomes.je/modules/mod_eapow_cookie_consent/assets/style.css" rel="stylesheet">
+	<style>:root {
+--cassiopeia-color-primary: rgba(255, 255, 255, 1);
+--cassiopeia-color-text: rgba(82, 82, 82, 1);
+--cassiopeia-color-link: rgba(82, 82, 82, 1);
+--cassiopeia-color-hover: rgba(1, 125, 195, 1);
+--cassiopeia-color-primary-topbar: rgba(19, 169, 254, 1);
+--cassiopeia-color-text-topbar: rgba(255, 255, 255, 1);
+--cassiopeia-color-link-topbar: rgba(255, 255, 255, 1);
+--cassiopeia-color-hover-topbar: rgba(255, 255, 255, 1);
+--cassiopeia-color-primary-thead: rgba(255, 255, 255, 1);
+--cassiopeia-color-text-thead: rgba(1, 125, 195, 1);
+--cassiopeia-color-link-thead: rgba(1, 125, 195, 1);
+--cassiopeia-color-hover-thead: rgba(19, 169, 254, 1);
+--cassiopeia-color-primary-belowtop: rgba(19, 169, 254, 1);
+--cassiopeia-color-primary-advert: rgba(221, 234, 247, 1);
+--cassiopeia-color-primary-bnr: rgba(221, 234, 247, 1);
+--cassiopeia-color-primary-search: rgba(24, 106, 199, 0.5);
+--cassiopeia-color-text-search: rgba(255, 255, 255, 1);
+--cassiopeia-color-link-search: rgba(255, 255, 255, 1);
+--cassiopeia-color-hover-search: rgba(255, 255, 255, 1);
+--cassiopeia-color-primary-topa: rgba(19, 169, 254, 1);
+--cassiopeia-color-primary-topb: rgba(1, 125, 195, 1);
+--cassiopeia-color-primary-topc: rgba(19, 169, 254, 1);
+--cassiopeia-color-text-topc: rgba(24, 106, 199, 0.5);
+--cassiopeia-color-link-topc: rgba(255, 255, 255, 1);
+--cassiopeia-color-hover-topc: rgba(24, 106, 199, 0.5);
+--cassiopeia-color-primary-bottoma: rgba(24, 106, 199, 0.5);
+--cassiopeia-color-primary-bottomb: rgba(1, 125, 195, 1);
+--cassiopeia-color-text-bottomb: rgba(255, 255, 255, 1);
+--cassiopeia-color-primary-bottomc: rgba(1, 125, 195, 1);
+--cassiopeia-color-text-bottomc: rgba(24, 106, 199, 0.5);
+--cassiopeia-color-link-bottomc: rgba(24, 106, 199, 0.5);
+--cassiopeia-color-hover-bottomc: rgba(221, 234, 247, 1);
+--cassiopeia-color-primary-featured-prop: rgba(24, 106, 199, 0.5);
+--cassiopeia-color-text-featured-prop: rgba(255, 255, 255, 1);
+--cassiopeia-color-link-featured-prop: rgba(255, 255, 255, 1);
+--cassiopeia-color-hover-featured-prop: rgba(255, 255, 255, 1);
+--cassiopeia-color-primary-latest-prop: rgba(221, 234, 247, 1);
+--cassiopeia-color-primary-testimonials: rgba(1, 125, 195, 1);
+--cassiopeia-color-text-testimonials: rgba(255, 255, 255, 1);
+--cassiopeia-color-link-testimonials: rgba(255, 255, 255, 1);
+--cassiopeia-color-hover-testimonials: rgba(255, 255, 255, 1);
+--cassiopeia-color-primary-call-to-actions: rgba(221, 234, 247, 1);
+--cassiopeia-color-primary-latest-news: rgba(1, 125, 195, 1);
+--cassiopeia-color-text-latest-news: rgba(255, 255, 255, 1);
+--cassiopeia-color-link-latest-news: rgba(255, 255, 255, 1);
+--cassiopeia-color-hover-latest-news: rgba(255, 255, 255, 1);
+--cassiopeia-color-primary-get-social: rgba(255, 255, 255, 1);
+--cassiopeia-color-primary-staff: rgba(221, 234, 247, 1);
+--cassiopeia-color-primary-affiliates: rgba(255, 255, 255, 1);
+--cassiopeia-color-primary-footer: rgba(221, 234, 247, 1);
+--cassiopeia-color-primary-copyright: rgba(1, 125, 195, 1);
+--cassiopeia-color-text-copyright: rgba(255, 255, 255, 1);
+--cassiopeia-color-link-copyright: rgba(255, 255, 255, 1);
+--cassiopeia-color-hover-copyright: rgba(255, 255, 255, 1);
+--cassiopeia-color-primary-tcard: rgba(255, 255, 255, 1);
+--cassiopeia-color-text-tcard: rgba(255, 255, 255, 1);
+--cassiopeia-color-link-tcard: rgba(255, 255, 255, 1);
+--cassiopeia-color-hover-tcard: rgba(255, 255, 255, 1);
+--cassiopeia-color-primary-btns: rgba(1, 125, 195, 1);
+--cassiopeia-color-text-btns: rgba(19, 169, 254, 1);
+--cassiopeia-color-link-btns: rgba(255, 255, 255, 1);
+--cassiopeia-color-hover-btns: rgba(255, 255, 255, 1);
+--cassiopeia-color-primary-sbtns: rgba(1, 125, 195, 1);
+--cassiopeia-color-text-sbtns: rgba(19, 169, 254, 1);
+--cassiopeia-color-link-sbtns: rgba(255, 255, 255, 1);
+--cassiopeia-color-hover-sbtns: rgba(255, 255, 255, 1);
+}</style>
+
+	<script src="/media/vendor/metismenujs/js/metismenujs.min.js?1.4.0" defer></script>
+	<script src="/media/vendor/jquery/js/jquery.min.js?3.7.1"></script>
+	<script src="https://cdn.jsdelivr.net/npm/lozad/dist/lozad.min.js?0407f6"></script>
+	<script src="/media/templates/site/cassiopeia/js/mod_menu/menu-metismenu.min.js?0407f6" defer></script>
+	<script src="/media/mod_menu/js/menu.min.js?0407f6" type="module"></script>
+	<script type="application/json" class="joomla-script-options new">{"joomla.jtext":{"ERROR":"Error","MESSAGE":"Message","NOTICE":"Notice","WARNING":"Warning","SUCCESS":"Success","JCLOSE":"Close","JOK":"OK","JOPEN":"Open"},"system.paths":{"root":"","rootFull":"https:\/\/www.watsonhomes.je\/","base":"","baseFull":"https:\/\/www.watsonhomes.je\/"},"csrf.token":"23679c738696f6ccc3b8ec166341ddc1"}</script>
+	<script src="/media/system/js/core.min.js?a3d8f8"></script>
+	<script src="/media/templates/site/cassiopeia/js/template.min.js?0407f6" type="module"></script>
+	<script src="/media/vendor/bootstrap/js/tab.min.js?5.3.8" type="module"></script>
+	<script src="/media/vendor/bootstrap/js/popover.min.js?5.3.8" type="module"></script>
+	<script src="/media/vendor/bootstrap/js/offcanvas.min.js?5.3.8" type="module"></script>
+	<script src="/media/vendor/bootstrap/js/alert.min.js?5.3.8" type="module"></script>
+	<script src="/media/vendor/bootstrap/js/button.min.js?5.3.8" type="module"></script>
+	<script src="/media/vendor/bootstrap/js/carousel.min.js?5.3.8" type="module"></script>
+	<script src="/media/vendor/bootstrap/js/collapse.min.js?5.3.8" type="module"></script>
+	<script src="/media/vendor/bootstrap/js/dropdown.min.js?5.3.8" type="module"></script>
+	<script src="/media/vendor/bootstrap/js/modal.min.js?5.3.8" type="module"></script>
+	<script src="/media/vendor/bootstrap/js/scrollspy.min.js?5.3.8" type="module"></script>
+	<script src="/media/vendor/bootstrap/js/toast.min.js?5.3.8" type="module"></script>
+	<script src="/media/templates/site/atom/js/user.js?0407f6"></script>
+	<script src="/media/system/js/messages.min.js?9a4811" type="module"></script>
+	<script src="/components/com_eapow/assets/js/eapowcommon.js"></script>
+	<script src="https://cdn.jsdelivr.net/npm/js-cookie@3.0.5/dist/js.cookie.min.js"></script>
+	<script src="/components/com_eapow/assets/js/saved-properties.min.js"></script>
+	<script src="/components/com_eapow/assets/js/jcombo.js" defer></script>
+	<script src="https://www.watsonhomes.je/media/templates/site/atom/js/overrides.js" defer></script>
+	<script src="https://code.jquery.com/ui/1.12.1/jquery-ui.min.js" defer></script>
+	<script src="/modules/mod_eapow_quicksearch/js/jcombo_qs.js" defer></script>
+	<script src="/modules/mod_eapow_quicksearch/js/jquery.multiple.select.js" defer></script>
+	<script src="//cdnjs.cloudflare.com/ajax/libs/jquery-autocomplete/1.0.7/jquery.auto-complete.js" defer></script>
+	<script src="//www.termsfeed.com/public/cookie-consent/4.2.0/cookie-consent.js"></script>
+	<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","@id":"https://www.watsonhomes.je/#/schema/BreadcrumbList/17","itemListElement":[{"@type":"ListItem","position":1,"item":{"@id":"https://www.watsonhomes.je/","name":"Home"}},{"@type":"ListItem","position":2,"item":{"@id":"https://www.watsonhomes.je/properties-for-sale","name":"For Sale"}}]}</script>
+	<script>window.localStorage.setItem('grid-layout', 'set');</script>
+	<script>
+var globalParent = null;
+jQuery(document).ready(function($){
+    var url = '/index.php?option=com_eapow&format=raw&task=ajax.getLocOptions&23679c738696f6ccc3b8ec166341ddc1=1';
+})</script>
+	<script>
+var resetForm = function(){
+    jQuery("select[name='eapow-qsmod-location']").multipleSelect('uncheckAll');
+    jQuery("select[name='eapow-qsmod-city']").val('');
+    jQuery("select[name='filter_beds']").val('');
+    jQuery("select[name='filter_baths']").val('');
+    jQuery("select[name='filter_cat']").val('');
+    jQuery("select[name='filter_stype']").val('');
+    jQuery("select[name='filter_price_low']").val('');
+    jQuery("select[name='filter_price_high']").val('');
+    jQuery("select[name='filter_rad']").val('5');
+    jQuery("input[name='tx_placename']").val('');
+    jQuery("input[name='filter_lat']").val(0);
+    jQuery("input[name='filter_lon']").val(0);
+    jQuery("input[name='filter_location']").val('');
+    jQuery("select[name='eapow-qsmod-types']").multipleSelect('uncheckAll');
+    jQuery("select[name='eapow-qsmod-styles']").multipleSelect('uncheckAll');
+    jQuery("input[name='filter_keyword']").val('');
+    jQuery("select[name='eapow-qsmod-ctype']").multipleSelect('uncheckAll');
+    jQuery("select[name='filter_tenure']").val('');
+    jQuery("select[name='filter_essentials3']").val('');
+    OnDeptChange();
+};var deptSettings = {
+        'sales': {
+            'isCommercial': false, 
+            'currency': "&pound;",
+            'suffix': '',
+            'minPrices': [25000,
+50000,
+75000,
+100000,
+125000,
+150000,
+175000,
+200000,
+225000,
+250000,
+275000,
+300000,
+350000,
+400000,
+450000,
+500000,
+550000,
+600000,
+700000,
+800000,
+900000,
+1000000],
+            'maxPrices': [25000,
+50000,
+75000,
+100000,
+125000,
+150000,
+175000,
+200000,
+225000,
+250000,
+275000,
+300000,
+350000,
+400000,
+450000,
+500000,
+550000,
+600000,
+700000,
+800000,
+900000,
+1000000]
+        },
+        'lettings': {
+            'isCommercial': false, 
+            'currency': "&pound;",
+            'suffix': " PCM",
+            'minPrices': [100,
+200,
+300,
+400,
+500,
+600,
+700,
+800,
+900,
+1000,
+1250,
+1500,
+2000],
+            'maxPrices': [100,
+200,
+300,
+400,
+500,
+600,
+700,
+800,
+900,
+1000,
+1250,
+1500,
+2000]
+        }};
+function onPageLoad(){var options = deptSettings['sales'];
+    jQuery("select[name='filter_price_low']").each(function(){
+        jQuery(this).empty();
+        jQuery(this).append(jQuery('<option value=\'\'>Price From</option>'));
+    });
+    jQuery("select[name='filter_price_high']").each(function(){
+        jQuery(this).empty();
+        jQuery(this).append(jQuery('<option value=\'\'>Price To</option>'));
+    });
+    jQuery.each(options.minPrices, function(idx,val) {
+        jQuery('<option></option>').val(val).html(options.currency + val.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ',') + options.suffix).prop('selected', false).appendTo(jQuery("select[name='filter_price_low']"));
+    });
+    jQuery.each(options.maxPrices, function(idx,val) {
+        jQuery('<option></option>').val(val).html(options.currency + val.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ',') + options.suffix).prop('selected', false).appendTo(jQuery("select[name='filter_price_high']"));
+    });
+    jQuery("select[name='filter_price_low']").each(function(){
+        jQuery(this).append(jQuery('<option value="">No Min Price</option>'));
+    });
+    jQuery("select[name='filter_price_high']").each(function(){
+        jQuery(this).append(jQuery('<option value="">No Max Price</option>'));
+    });
+      $("select[name='filter_price_low']").each(function(){
+        $(this).val();
+    });
+      $("select[name='filter_price_high']").each(function(){
+        $(this).val();
+    })
+
+    }
+function OnDeptChange(){
+    var formParent = $(this).parent() || $("body");
+    var dep = parseInt(formParent.find("select[name='filter_cat']").val());
+    var options = deptSettings[dep];
+    if (options == null){
+        var isLettings = formParent.find("select[name='filter_cat']>[value="+dep+"]").text().toLowerCase().indexOf('lettings') >= 0;
+        options = deptSettings[(isLettings)? 'lettings':'sales'];
+    }
+    jQuery("select[name='filter_price_low']").each(function(){
+        jQuery(this).empty();
+        jQuery(this).append(jQuery('<option value=\'\'>Price From</option>'));
+    });
+    jQuery("select[name='filter_price_high']").each(function(){
+        jQuery(this).empty();
+        jQuery(this).append(jQuery('<option value=\'\'>Price To</option>'));
+    });
+    jQuery.each(options.minPrices, function(idx,val) {
+        jQuery('<option></option>').val(val).html(options.currency + val.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ',') + options.suffix).prop('selected', false).appendTo(jQuery("select[name='filter_price_low']"));
+    });
+    jQuery.each(options.maxPrices, function(idx,val) {
+        jQuery('<option></option>').val(val).html(options.currency + val.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ',') + options.suffix).prop('selected', false).appendTo(jQuery("select[name='filter_price_high']"));
+    });
+    jQuery("select[name='filter_price_low']").each(function(){
+        jQuery(this).append(jQuery('<option value="">No Min Price</option>'));
+    });
+    jQuery("select[name='filter_price_high']").each(function(){
+        jQuery(this).append(jQuery('<option value="">No Max Price</option>'));
+    });
+    
+}
+var globalParentQs = null;
+jQuery(document).ready(function($){
+    $("button[name='reset-form']").click(function(){
+        resetForm();
+        return false;
+    });
+    var url = '/index.php?option=com_eapow&format=raw&task=ajax.getLocOptions&23679c738696f6ccc3b8ec166341ddc1=1';
+    $("select[name='filter_cat']").change(OnDeptChange);
+    var selectedTypes = $("input[name='filter_types']").val().split(',');
+    $("select[name='eapow-qsmod-types']").each(function(){
+        $(this).empty();
+    });
+    $.getJSON(url + '&loctype=types', function(data){
+        $.each(data, function(index, text) {
+            $("select[name='eapow-qsmod-types']").each(function(){
+                $(this).append($('<option></option>').val(index).html(text).prop('selected', selectedTypes.indexOf(index) != -1));
+            });
+        });
+        $("select[name='eapow-qsmod-types']").each(function(){
+            $(this).multipleSelect({ placeholder: 'Property Types', minumimCountSelected: 1, countSelected: '# of % types', allSelected: 'All types' });
+        });
+        //$("select[name='eapow-qsmod-types']").multipleSelect({ placeholder: 'Choose types', minumimCountSelected: 1, countSelected: '# of % types', allSelected: 'All types' });
+    });
+    $("select[name='filter_cat']").on('change',function(){
+        $("select[name='filter_cat']").val( $(this).val() );
+    });$("form[name='eapow_searchmod'").submit(function(e){
+    var submittedForm = this;
+    $("input[name='filter_types']").each(function(){
+        $(this).val($("select[name='eapow-qsmod-types']", submittedForm).multipleSelect('getSelects'));
+    });    return true;
+});
+OnDeptChange();OnDeptChange();onPageLoad();
+});</script>
+	<script>document.addEventListener('DOMContentLoaded', function () {
+cookieconsent.run({'notice_banner_type':'interstitial','consent_type':'express','palette':'light','language':'en','page_load_consent_levels':['strictly-necessary'],'notice_banner_reject_button_hide':false,'preferences_center_close_button_hide':false,'page_refresh_confirmation_buttons':true,'website_name':'https://www.watsonhomes.je/','website_privacy_policy_url':'https://www.watsonhomes.je/images/pdf/privacy-policy.pdf',
+
+'callbacks': {
+	'scripts_specific_loaded': (level) => {
+		switch(level) {
+			case 'targeting':
+				gtag('consent', 'update', {
+					'ad_storage': 'granted',
+					'ad_user_data': 'granted',
+					'ad_personalization': 'granted',
+					'analytics_storage': 'granted'
+				});
+				break;
+		}
+	}
+},
+'callbacks_force': true
+}); });</script>
+
+			  
+		<link href="/media/templates/site/atom/images/favicon.ico" rel="shortcut icon" type="image/vnd.microsoft.icon" />
+    <link rel="apple-touch-icon-precomposed" href="/media/templates/site/atom/images/apple-touch-icon-57x57-precomposed.png">
+	<link rel="apple-touch-icon-precomposed" sizes="72x72" href="/media/templates/site/atom/images/apple-touch-icon-72x72-precomposed.png">
+	<link rel="apple-touch-icon-precomposed" sizes="114x114" href="/media/templates/site/atom/images/apple-touch-icon-114x114-precomposed.png">
+	<link rel="apple-touch-icon-precomposed" sizes="144x144" href="/media/templates/site/atom/images/apple-touch-icon-144x144-precomposed.png">
+</head>
+
+<body class="site com_eapow wrapper-static view-cat no-layout no-task itemid-188 properties-for-sale property-page">
+<header class="header w-100  mhover container-header full-width">
+			
+	    <div class="grid-child brand d-flex flex-column flex-lg-row justify-content-center justify-content-lg-start position-relative">
+        <div class="navbar-brand p-xl-3"> <a class="brand-logo top-0" href="/"> <img width="320" height="129" src="/images/watson-homes-logo.png#joomlaImage://local-images/watson-homes-logo.png?width=870&amp;height=441" alt="Watson Homes"> </a> </div>
+		<div class="contact pt-2 p-xl-3">
+			
+<div class="header-contact d-flex flex-column flex-lg-row py-2 pt-md-3 pt-lg-0">
+        <div class="header-branch d-flex gap-2 justify-content-center align-items-center me-0 me-md-3 flex-column flex-md-row">
+                <a href="tel:01534879879">
+        <div class="header-tel"> <i class="fas fa-phone"></i>&nbsp; <span>01534 879879</span> </div>
+        </a>
+        
+        
+        
+                <a href="mailto:info@watsonhomes.je" aria-label="Email: info@watsonhomes.je">
+        <div class="header-email"> <i class="fas fa-envelope"></i>&nbsp; <span class="hidden-phone">info@watsonhomes.je</span> </div>
+        </a>
+        
+        
+         
+    </div>
+    
+        
+	
+<div class="social-media d-inline-flex flex-wrap justify-content-center justify-content-lg-end gap-2 mt-3 mt-lg-0 mb-1 ">
+<a href="https://www.facebook.com/watsonhomesje" rel="noopener" target="_blank" aria-label="External Link: Facebook">
+<div class="social-icon"> <i class="fab fa-facebook-f"></i> </div>
+</a>
+
+
+</div></div>
+
+					</div>
+	</div>
+    	
+	    <div class="grid-child container-nav mobile-nav p-0 pb-1 justify-content-lg-end">
+                
+<nav class="navbar navbar-expand-lg">
+	<button class="navbar-toggler navbar-toggler-right" type="button" data-bs-toggle="offcanvas" data-bs-target="#navbar194" aria-controls="navbar194" aria-expanded="false" aria-label="Toggle Navigation">
+		<span class="icon-menu" aria-hidden="true"></span>
+	</button>
+	<div class="offcanvas offcanvas-start" id="navbar194">
+		<div class="offcanvas-header">
+			<button type="button" class="btn-close btn-close" data-bs-dismiss="offcanvas" aria-label="Close"></button>
+		</div>
+		<div class="offcanvas-body">
+			<ul class="mod-menu mod-menu_dropdown-metismenu metismenu mod-list ">
+<li class="metismenu-item item-101 level-1 default"><a href="/" >Home</a></li><li class="metismenu-item item-178 level-1"><a href="/latest-properties" >Latest Properties</a></li><li class="metismenu-item item-188 level-1 current active deeper parent"><a href="/properties-for-sale" aria-current="page">For Sale</a><button class="mm-collapsed mm-toggler mm-toggler-link" aria-haspopup="true" aria-expanded="false" aria-label="For Sale"></button><ul class="mm-collapse"><li class="metismenu-item item-354 level-2"><a href="/properties-for-sale/top-tips-for-sellers" >Top Tips for Sellers</a></li><li class="metismenu-item item-355 level-2"><a href="/properties-for-sale/top-tips-for-buyers" >Top Tips for Buyers</a></li></ul></li><li class="metismenu-item item-189 level-1 deeper parent"><a href="/properties-to-let" >To Let</a><button class="mm-collapsed mm-toggler mm-toggler-link" aria-haspopup="true" aria-expanded="false" aria-label="To Let"></button><ul class="mm-collapse"><li class="metismenu-item item-356 level-2"><a href="/properties-to-let/top-tips-for-landlords-and-tenants" >Top Tips for Landlords and Tenants</a></li></ul></li><li class="metismenu-item item-103 level-1"><a href="/valuation" >Valuation</a></li><li class="metismenu-item item-102 level-1"><a href="/register-with-us" >Register</a></li><li class="metismenu-item item-104 level-1"><a href="/about-us" >About Us</a></li><li class="metismenu-item item-108 level-1"><a href="/contact-us" >Contact Us</a></li></ul>
+		</div>
+	</div>
+</nav>
+                                <div class="navbar navbar-expand-lg mobile-search">
+            <button class="navbar-toggler navbar-toggler-right" type="button" data-bs-toggle="offcanvas" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle Navigation"> <span class="icon-menu" aria-hidden="true"></span> </button>
+            <div class="offcanvas offcanvas-start" id="navbar">
+                <div class="offcanvas-header">
+                    <button type="button" class="btn-close btn-close" data-bs-dismiss="offcanvas" aria-label=" "></button>
+                </div>
+                <div class="offcanvas-body d-block d-lg-none">
+                    <div class="zw-search-mobile no-card ">
+        <p class="btn btn-primary search-toggle">Search Properties &nbsp;
+    <i class="fas fa-chevron-down" aria-hidden="true"></i>
+</p>
+
+<div class="close position-absolute top-0">Close <i class="fas fa-times"></i></div>
+
+<div class="eapow_qsmod_holder">
+    <form action="/search-results?eapowquicksearch=1&limitstart=0" method="post" name="eapow_searchmod" id="eapow_searchmod" class="eapow_quicksearch_form">
+        <div class="row">
+            
+                         
+                                    <div class="col-12 col-lg-3 mb-3">
+                <input type="text" class="form-control eapow-qssearch" placeholder="Enter a District, Town, County or Postcode" name="filter_keyword" value="">
+            </div>
+                                                             <div class="col-12 col-lg-3 mb-3 ptype">
+                <div class="col-12">
+                    <select aria-label="Select Property Types" name="eapow-qsmod-types" class="form-select" multiple="" ></select>
+                </div>
+            </div>
+                                                                           <div class="col-12 col-lg-3 mb-3">
+                <select aria-label="Select Minimum Number of Beds" name="filter_beds"  class="form-select">
+                    <option value="">Minimum Beds</option>
+                    <option value="0">0</option>
+<option value="1">1</option>
+<option value="2">2</option>
+<option value="3">3</option>
+<option value="4">4</option>
+<option value="5">5</option>
+<option value="6">6</option>
+<option value="7">7</option>
+<option value="8">8</option>
+<option value="9">9</option>
+<option value="10">10</option>
+                </select>
+            </div>
+                                                <div class="col-12 col-lg-3 mb-3">
+                <select aria-label="Price From" name="filter_price_low" class="form-select">
+                </select>
+            </div>
+            <div class="col-12 col-lg-3 mb-3">
+                <select aria-label="Size To" name="filter_price_high" class="form-select">
+                </select>
+            </div>
+                       
+            
+                     </div>
+        <div class="search-buttons d-flex justify-content-end">
+            <a href="/draw-search" class="btn btn-secondary me-1"><i class="fas fa-pencil-alt"></i> Draw Search</a>
+            <div class="d-flex flex-row-reverse">
+                <button class="btn btn-primary" name="commit" type="submit">Search</button>
+                <button class="btn btn-secondary me-1" name="reset-form">Clear</button>
+            </div>
+             </div>
+                <input type="hidden" name="filter_essentials1" value="" />
+        <input type="hidden" name="filter_lat" value="">
+        <input type="hidden" name="filter_lon" value="">
+        <input type="hidden" name="filter_location" value="">
+        <input name="filter_types" type="hidden" value="">
+        <input name="filter_styles" type="hidden" value="">
+        <input name="filter_ctype" type="hidden" value="">
+            </form>
+</div>
+</div>
+
+                </div>
+            </div>
+        </div>
+            </div>
+    </header>
+	
+<div class="container-banner banner position-relative  full-width" >
+    <div class="zw-banner no-card full-width-search d-none d-lg-block">
+        <p class="btn btn-primary search-toggle">Search Properties &nbsp;
+    <i class="fas fa-chevron-down" aria-hidden="true"></i>
+</p>
+
+<div class="close position-absolute top-0">Close <i class="fas fa-times"></i></div>
+
+<div class="eapow_qsmod_holder">
+    <form action="/search-results?eapowquicksearch=1&limitstart=0" method="post" name="eapow_searchmod" id="eapow_searchmod" class="eapow_quicksearch_form">
+        <div class="row">
+            
+                         
+                                    <div class="col-12 col-lg-3 mb-3">
+                <input type="text" class="form-control eapow-qssearch" placeholder="Enter a District, Town, County or Postcode" name="filter_keyword" value="">
+            </div>
+                                                             <div class="col-12 col-lg-3 mb-3 ptype">
+                <div class="col-12">
+                    <select aria-label="Select Property Types" name="eapow-qsmod-types" class="form-select" multiple="" ></select>
+                </div>
+            </div>
+                                                                           <div class="col-12 col-lg-3 mb-3">
+                <select aria-label="Select Minimum Number of Beds" name="filter_beds"  class="form-select">
+                    <option value="">Minimum Beds</option>
+                    <option value="0">0</option>
+<option value="1">1</option>
+<option value="2">2</option>
+<option value="3">3</option>
+<option value="4">4</option>
+<option value="5">5</option>
+<option value="6">6</option>
+<option value="7">7</option>
+<option value="8">8</option>
+<option value="9">9</option>
+<option value="10">10</option>
+                </select>
+            </div>
+                                                <div class="col-12 col-lg-3 mb-3">
+                <select aria-label="Price From" name="filter_price_low" class="form-select">
+                </select>
+            </div>
+            <div class="col-12 col-lg-3 mb-3">
+                <select aria-label="Size To" name="filter_price_high" class="form-select">
+                </select>
+            </div>
+                       
+            
+                     </div>
+        <div class="search-buttons d-flex justify-content-end">
+            <a href="/draw-search" class="btn btn-secondary me-1"><i class="fas fa-pencil-alt"></i> Draw Search</a>
+            <div class="d-flex flex-row-reverse">
+                <button class="btn btn-primary" name="commit" type="submit">Search</button>
+                <button class="btn btn-secondary me-1" name="reset-form">Clear</button>
+            </div>
+             </div>
+                <input type="hidden" name="filter_essentials1" value="" />
+        <input type="hidden" name="filter_lat" value="">
+        <input type="hidden" name="filter_lon" value="">
+        <input type="hidden" name="filter_location" value="">
+        <input name="filter_types" type="hidden" value="">
+        <input name="filter_styles" type="hidden" value="">
+        <input name="filter_ctype" type="hidden" value="">
+            </form>
+</div>
+</div>
+
+	</div>
+
+<div class="site-grid">
+                    <div class="grid-child container-component">
+                <div class="zw-breadcrumbs no-card ">
+        <nav class="mod-breadcrumbs__wrapper" aria-label="Breadcrumbs">
+    <ol class="mod-breadcrumbs breadcrumb px-3 py-2">
+                    <li class="mod-breadcrumbs__here float-start">
+                You are here: &#160;
+            </li>
+        
+        <li class="mod-breadcrumbs__item breadcrumb-item"><a href="/" class="pathway"><span>Home</span></a></li><li class="mod-breadcrumbs__item breadcrumb-item active"><span>For Sale</span></li>    </ol>
+    </nav>
+</div>
+
+        
+        <div id="system-message-container" aria-live="polite"></div>
+
+        <main class="mb-md-5">
+            <!-- Generated by EA Powering v5.0.10 by Expert Agent. http://www.expertagent.co.uk --><div class="eapow-proplistproperty-page">
+        <div class="page-header">
+        <h1> Properties for Sale </h1>
+    </div>
+        <div class="property-listings-map w-100">
+        <div class="alert alert-danger" role="alert">
+    <i class="fa-solid fa-cookie"></i> Please <a href="#" id="open_preferences_center">enable functionality cookies</a> to view map
+    </div><span class="small eapow-pagination-results mt-2 mx-3">Map Only Showing
+Results 1 - 1 of 1</span>    </div>
+	<div class="eapow-proplist-exc-map">
+        
+<div id="eapow-searchfilter-wrapper" class="d-none d-md-block mt-5 mb-4">
+    <div id="eapow-mainfilter-container">        
+        <form action="/properties-for-sale" method="post" name="eapow_quick_search" class="eapow-quicksearch-form" id="eapow-quicksearch-form" novalidate="novalidate">
+            <div class="eapow-quicksearch-optholder">
+                <!-- Basic filters -->
+                <div class="row">
+                                            <div class="col">
+                        <input type="text" class="form-control eapow-qssearch" placeholder="Keyword" name="filter_keyword" value="" />
+                        </div>
+                                                                                <div class="col">
+                        <select name="filter_stype" class="form-select">
+                            <option value="">Status</option>
+                            <option value="1">For Sale</option>
+<option value="4">For Rent</option>
+<option value="10">Agreement Signed</option>
+<option value="11">Sold</option>
+                        </select>
+                    </div>
+                                                                                                                                                            
+                                                                                                                                                <div class="col">
+                    <select name="filter_order" class="form-select">
+                        <option value="">Sort By</option>
+                        <option value="p.address2">Street</option>
+<option value="p.beds">Beds</option>
+<option value="p.baths">Baths</option>
+<option value="p.sqft">Square Ft</option>
+<option value="p.price" selected="selected">Price</option>
+<option value="p.created">Listed Date</option>
+<option value="p.modified">Modified Date</option>
+<option value="p.stype">Sale Type</option>
+                    </select> 
+                </div>
+                <div class="col">
+                    <select name="filter_order_Dir" class="form-select">
+                        <option value="">Order By</option>
+                        <option value="ASC">Ascending</option>
+<option value="DESC" selected="selected">Descending</option>
+                    </select>  
+                </div>
+                    <div class="btn-group col">
+                        <button class="btn btn-secondary" aria-label="Reset Filters" onclick="clearForm(this.form);this.form.submit();" type="button"><i class="fas fa-times"></i></button>
+                        <button class="btn btn-primary" name="commit" type="submit">Filter</button>
+                    </div>
+                </div>
+            </div>
+            <input type="hidden" name="commit" value="1" />
+            <input type="hidden" name="23679c738696f6ccc3b8ec166341ddc1" value="1">        </form>
+    </div>
+    <div class="clearfix"></div>
+</div>
+<div class="clearfix"></div>	
+    <div class="eapow-listing-switcher row mt-5 mb-4">
+        <div class="col-12 col-md-12 col-lg-8 col-xl-6 d-none d-md-block">
+               <div class="switcher">
+                    <button id="grid-layout" class="gridlayout btn btn-primary active"><i class="fa fa-th" aria-hidden="true"></i> Grid Layout</button>
+                    <button id="row-layout" class="rowlayout btn btn-primary me-2"><i class="fa fa-th-list" aria-hidden="true"></i> List Layout</button>
+                    <!-- <a href="/map-search" class="btn btn-primary><i class="fas fa-map-marked-alt"></i> Map Search</a> -->
+					<a href="/favourite-properties" class="btn btn-primary"><i class="fas fa-heart"></i> Favourite Properties</a>
+                </div>
+        </div>
+        
+        <div class="col-12 col-md-12 col-lg-4 col-xl-6">
+        <div class="float-end">
+        <div class="pagination listings-pagination">
+        
+        </div>
+         <div class="page-counter float-end"></div>
+        </div>
+        </div>
+            </div>
+    <div class="columnProps"><div class="propertyContainer d-flex"><div class="col agency37912 eapow-row0 eapow-overview-row mb-3 card" id="eapow-listing-34995871">
+    <div class="card-body">
+        <div class="col-12 eapow-overview-img">
+                         <div class="eapow-property-thumb-holder"> 
+                <a href="/properties-for-sale/property/34995871-la-grande-route-de-la-cote-jersey" title="View La Grande Route De La Cote, St. Clement, Jersey">
+                     <img class="lozad eapow-overview-thumb lazyFade" alt="2 bed property in La Grande Route De La Cote, Jersey" data-src="https://alto2-live.s3.amazonaws.com/U3M3yNRlbYYsEueUJ8kjK1t9gD4/tFeYBCzUPyIKnrOkUVbIQojz71E/Photo/[3]/jQVLzImNskOc3b3owkJOgQ.jpg" >             
+                </a> 
+                                                            </div>
+        </div>
+        <div class="row eapow-property-thumbs">
+            <div class="col-4"> <a href="/properties-for-sale/property/34995871-la-grande-route-de-la-cote-jersey">
+                <div class="eapow-property-thumb-holder"> <img class="lozad lazyFade img" alt="2 bed property in La Grande Route De La Cote, Jersey" data-src="https://alto2-live.s3.amazonaws.com/U3M3yNRlbYYsEueUJ8kjK1t9gD4/tFeYBCzUPyIKnrOkUVbIQojz71E/Photo/[3]/uFVQSUF25kyrmNW41IsGTQ.jpg" /> </div>
+                </a> </div>
+            <div class="col-4"> <a href="/properties-for-sale/property/34995871-la-grande-route-de-la-cote-jersey">
+                <div class="eapow-property-thumb-holder"> <img class="lozad lazyFade img" alt="2 bed property in La Grande Route De La Cote, Jersey" data-src="https://alto2-live.s3.amazonaws.com/U3M3yNRlbYYsEueUJ8kjK1t9gD4/tFeYBCzUPyIKnrOkUVbIQojz71E/Photo/[3]/uqCSuUhY8ES5BKabgOYRjg.jpg" /> </div>
+                </a> </div>
+            <div class="col-4"> <a href="/properties-for-sale/property/34995871-la-grande-route-de-la-cote-jersey">
+                <div class="eapow-property-thumb-holder"> <img class="lozad lazyFade img" alt="2 bed property in La Grande Route De La Cote, Jersey" data-src="https://alto2-live.s3.amazonaws.com/U3M3yNRlbYYsEueUJ8kjK1t9gD4/tFeYBCzUPyIKnrOkUVbIQojz71E/Photo/[3]/_ka8Tp_yhUq_CdcbxqxJ3g.jpg" /> </div>
+                </a> </div>
+        </div>
+        <div class="row">
+            <div class="col-12 eapow-overview-desc">
+                                                <div class="col-12 eapow-overview-title">
+                    <h3>La Grande Route De La Cote, St. Clement, Jersey</h3>
+                    <p><span class="eapow-overview-price propPrice">Asking price £795,000</span></p>
+                </div>
+                <ul class="col-12 eapow-listings-icons">
+                    <li><i class="fas fa-bed"></i><span class="IconNum">2 </span></li><li><i class="fas fa-bath"></i><span class="IconNum">2 </span></li><li><i class="fas fa-couch"></i><span class="IconNum">1 </span></li>                </ul>
+                <div class="col-12">
+                    <div class="eapow-overview-short-desc"><p>Flying Freehold / Qualified status - ** OPEN VIEWING SATURDAY 21st NOVEMBER FROM 11.00 AM TO 12.00 **  Sea view ground floor apartment. 2 bedroom/ 2 bathroom plus study, (with only 3 apartments in...</p></div><div class="eapow-mod-readmore">
+                <a href="/properties-for-sale/property/34995871-la-grande-route-de-la-cote-jersey" class="btn btn-primary">View Full Details</a></div>                </div>
+            </div>
+        </div>
+    </div>
+</div>
+</div></div><div class="rowProps" style="display:none"><div class="eapow-row0 eapow-overview-row mb-3 card agency37912" id="eapow-row-listing-34995871">
+    <div class="card-body">
+        <div class="row">
+            <div class="col-md-5 col-lg-6 eapow-overview-img">
+                <div class="row">
+                    <div class="col-md-12 col-lg-9">
+                        <div class="eapow-property-thumb-holder mb-3 mb-lg-0">
+                            <a href="/properties-for-sale/property/34995871-la-grande-route-de-la-cote-jersey"> 
+                               <img id="target" class="lozad lazyFade eapow-overview-thumb" alt="2 bed property in La Grande Route De La Cote, Jersey" data-src="https://alto2-live.s3.amazonaws.com/U3M3yNRlbYYsEueUJ8kjK1t9gD4/tFeYBCzUPyIKnrOkUVbIQojz71E/Photo/[3]/jQVLzImNskOc3b3owkJOgQ.jpg" >
+                            </a>
+                                                         </div>
+                    </div>
+                    <div class="d-none d-md-inline d-lg-flex justify-content-evenly col-lg-3">
+                        <div class="row">
+                            <div class="col-4 col-sm-4 col-md-4 col-lg-12 col-xl-12"> <a href="/properties-for-sale/property/34995871-la-grande-route-de-la-cote-jersey">
+                                <div class="eapow-property-thumb-holder mb-2"> <img class="lozad lazyFade img" alt="2 bed property in La Grande Route De La Cote, Jersey" data-src="https://alto2-live.s3.amazonaws.com/U3M3yNRlbYYsEueUJ8kjK1t9gD4/tFeYBCzUPyIKnrOkUVbIQojz71E/Photo/[3]/uFVQSUF25kyrmNW41IsGTQ.jpg" /> </div>
+                                </a> </div>
+                            <div class="col-4 col-sm-4 col-md-4 col-lg-12 col-xl-12"> <a href="/properties-for-sale/property/34995871-la-grande-route-de-la-cote-jersey">
+                                <div class="eapow-property-thumb-holder mb-2"> <img class="lozad lazyFade img" alt="2 bed property in La Grande Route De La Cote, Jersey" data-src="https://alto2-live.s3.amazonaws.com/U3M3yNRlbYYsEueUJ8kjK1t9gD4/tFeYBCzUPyIKnrOkUVbIQojz71E/Photo/[3]/uqCSuUhY8ES5BKabgOYRjg.jpg" /> </div>
+                                </a> </div>
+                            <div class="col-4 col-sm-4 col-md-4 col-lg-12 col-xl-12"> <a href="/properties-for-sale/property/34995871-la-grande-route-de-la-cote-jersey">
+                                <div class="eapow-property-thumb-holder"> <img class="lozad lazyFade img" alt="2 bed property in La Grande Route De La Cote, Jersey" data-src="https://alto2-live.s3.amazonaws.com/U3M3yNRlbYYsEueUJ8kjK1t9gD4/tFeYBCzUPyIKnrOkUVbIQojz71E/Photo/[3]/_ka8Tp_yhUq_CdcbxqxJ3g.jpg" /> </div>
+                                </a> </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-7 col-lg-6 eapow-overview-desc">
+                                                                <div class="col-12 eapow-overview-title">
+                    <h3>La Grande Route De La Cote, St. Clement, Jersey</h3>
+                    <p><span class="eapow-overview-price propPrice">Asking price £795,000</span></p>
+                </div>
+                <ul class="col-12 eapow-listings-icons">
+                    <li><i class="fas fa-bed"></i> <span class="IconNum">2 </span></li><li><i class="fas fa-bath"></i> <span class="IconNum">2  </span></li><li><i class="fas fa-couch"></i> <span class="IconNum">1 </span></li>                </ul>
+                <div class="eapow-overview-short-desc"><p>Flying Freehold / Qualified status - ** OPEN VIEWING SATURDAY 21st NOVEMBER FROM 11.00 AM TO 12.00 **  Sea view ground floor apartment. 2 bedroom/ 2 bathroom plus study, (with only 3 apartments in...</p></div>
+                    <a href="/properties-for-sale/property/34995871-la-grande-route-de-la-cote-jersey" class="btn btn-primary">Property Details</a>            </div>
+        </div>
+    </div>
+</div>
+</div><br><div class="row">
+        <div class="col">
+        <div class="float-end">
+        <div class="pagination listings-pagination">
+        
+        </div>
+         <div class="page-counter float-end"></div>
+        </div>
+        </div>
+        </div>
+        </div>
+</div>
+        </main>
+        
+    </div>
+                                    					<div class="container-affiliates affiliates">
+		<div class="zw-affiliates no-card ">
+        <div class="portal-logos">
+
+
+
+	<img width="116" height="40" data-src="https://www.watsonhomes.je/modules/mod_eapow_affiliations/images/tpo.png" class="lozad" alt="tpo"/><img width="110" height="40" data-src="https://www.watsonhomes.je/modules/mod_eapow_affiliations/images/naea.png" class="lozad" alt="naea"/><img data-src="/images/affiliates/jeaa-sm.png#joomlaImage://local-images/affiliates/jeaa-sm.png?width=112&height=38" class="lozad" alt=""/>	
+
+</div></div>
+
+	</div>
+	</div>
+<footer class="grid-child container-copyright copyright" >
+    
+<div class="social-media d-inline-flex flex-wrap justify-content-center justify-content-lg-end gap-2 mt-3 mt-lg-0 mb-1 ">
+<a href="https://www.facebook.com/watsonhomesje" rel="noopener" target="_blank" aria-label="External Link: Facebook">
+<div class="social-icon"> <i class="fab fa-facebook-f"></i> </div>
+</a>
+
+
+</div>    <div class="footer-company-branches row mt-3">
+            <p>
+        <b>Watson Homes</b>, 77 King Street, St Helier, JE2 4WE Jersey  &nbsp; Tel: <a href="tel:01534879879">01534 879879</a>Email: <a href="mailto:info@watsonhomes.je">info@watsonhomes.je</a>    </p>
+            <p> &copy; 2026 Watson Homes Jersey All rights reserved.</p>
+	
+	    
+        <div class="footer-statutory-company-info">
+        <p><small>
+            Company Name: Watson Homes Jersey | Registered Address: 77 King Street, St Helier, Jersey, JE2 4WE | Company Number: RBN33522        </small></p>
+    </div>
+    </div>
+<hr>
+        <div class="zw-copyright no-card ">
+        <ul class="mod-menu mod-list nav ">
+<li class="nav-item item-112"><a href="/privacy-policy" target="_blank">Privacy Policy</a></li><li class="nav-item item-113"><a href="/cookie-policy" >Cookie Policy</a></li><li class="nav-item item-114"><a href="/terms-conditions" >Terms &amp; Conditions</a></li><li class="nav-item item-116"><a href="/complaints-procedure" target="_blank">Complaints Procedure</a></li><li class="nav-item item-179"><a href="/favourite-properties" >Favourite Properties</a></li></ul>
+</div>
+
+    </footer>
+<button id="back-to-top" aria-label="Back to Top" class="back-to-top justify-content-center align-items-center btn-primary"><i class="fas fa-arrow-up"></i></button>
+
+<script type="application/ld+json">
+    {
+        "@context": "http://schema.org",
+        "@type": "RealEstateAgent",
+        "@id": "",
+        "name": "",
+        "logo": "",
+        "image": "",
+        "sameAs": [
+            "",
+            "",
+            "",
+            "",
+            "",
+            ""
+        ],
+        "address": {
+            "@type": "PostalAddress",
+            "streetAddress": "",
+            "addressLocality": "",
+            "addressRegion": "",
+            "postalCode": "",
+            "addressCountry": "UK"
+        },
+        "geo": { "@type": "GeoCoordinates", "latitude": "", "longitude": "" },
+        "url": "",
+        "hasMap": "",
+        "telephone": "",
+        "email": "",
+        "openingHoursSpecification": [
+            { "@type": "OpeningHoursSpecification", "dayOfWeek": "http://schema.org/Monday", "opens": "09:00", "closes": "17:00" },
+            { "@type": "OpeningHoursSpecification", "dayOfWeek": "http://schema.org/Tuesday", "opens": "09:00", "closes": "17:00" },
+            { "@type": "OpeningHoursSpecification", "dayOfWeek": "http://schema.org/Wednesday", "opens": "09:00", "closes": "17:00" },
+            { "@type": "OpeningHoursSpecification", "dayOfWeek": "http://schema.org/Thursday", "opens": "09:00", "closes": "17:00" },
+            { "@type": "OpeningHoursSpecification", "dayOfWeek": "http://schema.org/Friday", "opens": "09:00", "closes": "17:00" },
+            { "@type": "OpeningHoursSpecification", "dayOfWeek": "http://schema.org/Saturday", "opens": "09:00", "closes": "17:00" },
+            { "@type": "OpeningHoursSpecification", "dayOfWeek": "http://schema.org/Sunday", "opens": "Closed", "closes": "Closed" }
+        ] 
+         
+
+
+
+ 
+
+
+ 
+
+  
+
+  
+
+    
+
+
+     
+
+
+     
+
+     
+
+
+
+    }
+</script>
+
+<!-- Cookie Consent by TermsFeed https://www.TermsFeed.com -->
+<noscript>Free cookie consent management tool by <a href="https://www.termsfeed.com/">TermsFeed Generator</a></noscript>
+<!-- End Cookie Consent by TermsFeed https://www.TermsFeed.com -->
+
+
+<div class="cookie-preferences btn btn-primary cookie-consent-right">
+<a href="#" id="open_preferences_center" aria-label="Open Cookie Preferences"><i class="fas fa-cookie"></i></a>
+</div>
+
+</body>
+</html>

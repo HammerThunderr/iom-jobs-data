@@ -1,0 +1,292 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+<!-- FROM CMS: http://apm.10ninety.co.uk/websitecontent/v1/apm/sectioncontent?keys=buyersMetaDescription&keys=buyersPageTitle&keys=buyersMetaKeywords -->
+<!-- 10ninety CMS Meta Start -->
+<title>Advance Property Management - Buyers</title>
+<meta name="og:title" content="Advance Property Management - Buyers"/>
+<meta name="keywords" content="Advance Property Management - Buyers"/>
+<meta name="description" content="Advance Property Management - Buyers"/>
+<meta name="og:description" content="Advance Property Management - Buyers"/>
+<!-- 10ninety CMS Meta End -->
+<meta name="og:url" content="http://www.apm.je/buyers/"/>
+<meta name="og:image" content="https://www.apm.je/images/logo-social.png"/>
+<meta property="og:image:width" content="500" />
+<meta property="og:image:height" content="500" />
+<meta charset="utf-8">
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+<meta name="copyright" content="&copy; 2026 Advance Property">
+<meta name="ROBOTS" content="ALL">
+<meta name="revisit-after" content="14 days">
+
+	<base href="https://www.apm.je/" target="_self">
+    <!-- Bootstrap -->
+    <link href="css/bootstrap.min.css" rel="stylesheet">
+    <!-- site styles -->
+    <!--
+    <link href="https://fonts.googleapis.com/css?family=Open+Sans" rel="stylesheet">
+    -->
+    <link rel="stylesheet" type="text/css" href="//fonts.googleapis.com/css?family=Gotham:100,200,300,400" />
+    <link href="css/fontello.css" rel="stylesheet">
+	<link href="css/site.css?110214=110214" rel="stylesheet">
+	<link href="css/navbar.css?110214=110214" rel="stylesheet">
+	<link href="css/custom-checkbox.css" rel="stylesheet">
+	<link href="css/custom-dropdown.css?110214=110214" rel="stylesheet">
+	<link href="css/navigation.css?110214=110214" rel="stylesheet">
+	<link href="css/topsearch.css?110214=110214" rel="stylesheet">
+	<link href="css/font-awesome.min.css" rel="stylesheet">
+	<link href="css/jssocials.css" rel="stylesheet">
+	<link href="css/jssocials.theme.flat.css" rel="stylesheet">
+    <!-- HTML5 shim and Respond.js for IE8 support of HTML5 elements and media queries -->
+    <!-- WARNING: Respond.js doesn't work if you view the page via file:// -->
+    <!--[if lt IE 9]>
+      <script src="https://oss.maxcdn.com/html5shiv/3.7.2/html5shiv.min.js"></script>
+      <script src="https://oss.maxcdn.com/respond/1.4.2/respond.min.js"></script>
+    <![endif]-->
+    <link rel="stylesheet" type="text/css" href="css/recaptcha.css?110214=110214">
+	
+	<link rel="stylesheet" type="text/css" href="//cdnjs.cloudflare.com/ajax/libs/cookieconsent2/3.0.3/cookieconsent.min.css" />
+	<script type="text/javascript" src="//cdnjs.cloudflare.com/ajax/libs/cookieconsent2/3.0.3/cookieconsent.min.js"></script>
+	<script type="text/javascript" src="js/consent.js?110214=110214"></script>
+	<link rel="stylesheet" type="text/css" href="css/consent.css" />
+    
+	<link rel="icon" type="image/png" href="images/favicon-96x96.png" sizes="96x96" />
+	<link rel="icon" type="image/svg+xml" href="images/favicon.svg" />
+	<link rel="shortcut icon" href="images/favicon.ico" />
+	<link rel="apple-touch-icon" sizes="180x180" href="images/apple-touch-icon.png" />
+	<meta name="apple-mobile-web-app-title" content="Advance Property" />
+	<link rel="manifest" href="images/site.webmanifest" />
+	<!-- Google tag (gtag.js) -->
+	<script async src="https://www.googletagmanager.com/gtag/js?id=G-4DE64MYP7M"></script>
+	<script>
+	  window.dataLayer = window.dataLayer || [];
+	  function gtag(){dataLayer.push(arguments);}
+	  gtag('js', new Date());
+
+	  gtag('config', 'G-4DE64MYP7M');
+	</script>
+    
+</head>
+<body>
+  
+    <input type="checkbox" id="search-trigger" class="search-trigger shrink" />
+    <input type="checkbox" id="navsearch-trigger" class="navsearch-trigger" />
+    <label for="search-trigger" class="shrink"></label>
+    <div id="topsearch">
+        <form name="propsearch" id="propsearch" method="POST" action="properties.asp"><div class="container-fluid searchcontainer"><a href="#" title="Close search" class="closesearch">Close Search</a><div class="row searchcontent"><div class="locationcontainer col-xs-12 col-sm-4 col-md-3 col-lg-3 formfield"><label class="formheading">Location</label><input id="Location" placeholder="Search Address or Postcode" name="Location" type="text" value="" /></div><div class="bedscontainer col-xs-12 col-sm-4 col-md-1 col-lg-1 formfield"><label class="formheading">Bedrooms</label><div class="formelement"><select class="beds" id="BedsEqual" name="BedsEqual"><option value="">All</option><option value="0">0</option><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option><option value="6">6</option><option value="7">7</option><option value="8">8</option><option value="9">9</option></select></div><div class="formsep">&nbsp;</div></div><div class="pricecontainer col-xs-12 col-sm-6 col-md-3 col-lg-3 formfield"><label class="formheading">Price</label><div class="formelement"><select class="price" id="MinPrice" name="MinPrice"><option value="">No Min.</option><option value="100">&#163;100</option><option value="150">&#163;150</option><option value="200">&#163;200</option><option value="250">&#163;250</option><option value="300">&#163;300</option><option value="350">&#163;350</option><option value="400">&#163;400</option><option value="450">&#163;450</option><option value="500">&#163;500</option><option value="600">&#163;600</option><option value="700">&#163;700</option><option value="800">&#163;800</option><option value="900">&#163;900</option><option value="1000">&#163;1,000</option><option value="1250">&#163;1,250</option><option value="1500">&#163;1,500</option><option value="1750">&#163;1,750</option><option value="2000">&#163;2,000</option><option value="3000">&#163;3,000</option><option value="4000">&#163;4,000</option><option value="5000">&#163;5,000</option></select><div class="pricesep">to</div><select class="price" id="MaxPrice" name="MaxPrice"><option value="">No Max.</option><option value="100">&#163;100</option><option value="150">&#163;150</option><option value="200">&#163;200</option><option value="250">&#163;250</option><option value="300">&#163;300</option><option value="350">&#163;350</option><option value="400">&#163;400</option><option value="450">&#163;450</option><option value="500">&#163;500</option><option value="600">&#163;600</option><option value="700">&#163;700</option><option value="800">&#163;800</option><option value="900">&#163;900</option><option value="1000">&#163;1,000</option><option value="1250">&#163;1,250</option><option value="1500">&#163;1,500</option><option value="1750">&#163;1,750</option><option value="2000">&#163;2,000</option><option value="3000">&#163;3,000</option><option value="4000">&#163;4,000</option><option value="5000">&#163;5,000</option></select><input id="RentPricelist" name="RentPricelist" type="hidden" value="100;150;200;250;300;350;400;450;500;600;700;800;900;1000;1250;1500;1750;2000;3000;4000;5000" /><input id="SalesPricelist" name="SalesPricelist" type="hidden" value="100000;125000;150000;175000;200000;225000;250000;275000;300000;325000;350000;375000;400000;425000;450000;475000;500000;550000;600000;650000;700000;750000;800000;850000;900000;950000;1000000" /></div><div class="formsep">&nbsp;</div></div><div class="buttondiv col-xs-12 col-sm-2 col-md-2 col-lg-2"><input type="submit" class="submit" value="Search"/><input type="hidden" name="sortBy" id="hiddenSortBy" value=""/><input type="hidden" name="searchType" id="hiddenSearchType" value=""/><input type="hidden" name="SalesClassificationRefId" id="hiddenSalesClassificationRefId" value=""/><input type="hidden" name="hideProps" id="hiddenHideProps" value=""/><input id="PropInd" name="PropInd" type="hidden" value="L" /></div><div class="clearboth">&nbsp;</div></div></div></form>
+    </div>
+
+    <div class="navigation">
+        <a href="#" title="Close menu" class="closemenu shrink">Close Menu</a>
+        <ul>
+	    <li class="nav-item"><a href="https://www.apm.je/">Home</a></li>
+	    <li class="nav-item"><a href="lettings/" title="Lettings">Properties</a></li>
+	    <li class="nav-item"><a href="block-and-estate-management/" title="Block Management">Block Management</a></li>
+	    <li class="nav-item"><a href="rental-management/" title="Rental Management">Rental Management</a></li>
+	    <li class="nav-item has-submenu">
+            <input type="checkbox" id="submenu-aboutus-trigger" class="submenu-aboutus-trigger submenu-trigger" />
+            <label for="submenu-aboutus-trigger">About Us</label>
+				<ul class="submenu shrink">
+				<li class="nav-item"><a href="our-story/">Our Story</a></li>
+				<li class="nav-item"><a href="meet-the-team/">Meet The Team</a></li>
+				<li class="nav-item"><a href="testimonials/">Testimonials</a></li>
+				<li class="nav-item"><a href="#" class="submenu-back">Back</a></li>
+			</ul>
+	    </li>
+	    <li class="nav-item"><a href="contact-us/" title="Contact Us">Contact Us</a></li>
+	    <li class="nav-item"><a href="valuation/">Valuation</a></li>
+	    <li class="nav-item"><a href="landlords/register/">Landlord Registration</a></li>
+	    <li class="nav-item"><a href="tenants/register/">Tenant Registration</a></li>
+	    <!--
+	    <li class="nav-item has-submenu">
+            <input type="checkbox" id="submenu-sales-trigger" class="submenu-sales-trigger submenu-trigger" />
+            <label for="submenu-sales-trigger">Sales</label>
+            <ul class="submenu shrink">
+	        <li class="nav-item"><a href="sales/">Properties for Sale</a></li>
+	        <li class="nav-item"><a href="vendors/">Vendors</a></li>
+	        <li class="nav-item"><a href="valuation/?enquirytype=sale">Request a Valuation</a></li>
+	        <li class="nav-item"><a href="vendors/register/">Vendor Registration</a></li>
+	        <li class="nav-item"><a href="buyers/">Buyers</a></li>
+	        <li class="nav-item"><a href="buyers/register/">Buyer Registration</a></li>
+	        <li class="nav-item"><a href="#" class="submenu-back">Back</a></li>
+            </ul>
+	    </li>
+	    <li class="nav-item has-submenu">
+            <input type="checkbox" id="submenu-lettings-trigger" class="submenu-lettings-trigger submenu-trigger" />
+            <label for="submenu-lettings-trigger">Lettings</label>
+            <ul class="submenu shrink">
+	        <li class="nav-item"><a href="lettings/">Properties to Let</a></li>
+	        <li class="nav-item"><a href="landlords/">Landlords</a></li>
+	        <li class="nav-item"><a href="valuation/?enquirytype=let">Request a Valuation</a></li>
+	        <li class="nav-item"><a href="landlords/register/">Landlord Registration</a></li>
+	        <li class="nav-item"><a href="tenants/">Tenants</a></li>
+	        <li class="nav-item"><a href="tenants/register/">Tenant Registration</a></li>
+	        <li class="nav-item"><a href="#" class="submenu-back">Back</a></li>
+            </ul>
+	    </li>
+	    <li class="nav-item has-submenu">
+            <input type="checkbox" id="submenu-commercial-trigger" class="submenu-commercial-trigger submenu-trigger" />
+            <label for="submenu-commercial-trigger">Commercial</label>
+            <ul class="submenu shrink">
+	        <li class="nav-item"><a href="commercial/sales/">Properties for Sale</a></li>
+	        <li class="nav-item"><a href="commercial/lettings/">Properties to Let</a></li>
+	        <li class="nav-item"><a href="register/commercial/">Register</a></li>
+	        <li class="nav-item"><a href="#" class="submenu-back">Back</a></li>
+            </ul>
+	    </li>
+	    <li class="nav-item"><a href="valuation/">Valuation</a></li>
+	    <li class="nav-item"><a href="register/">Register</a></li>
+	    <li class="nav-item has-submenu">
+            <input type="checkbox" id="submenu-aboutus-trigger" class="submenu-aboutus-trigger submenu-trigger" />
+            <label for="submenu-aboutus-trigger">About Us</label>
+            <ul class="submenu shrink">
+	        <li class="nav-item"><a href="about-us/">About Us</a></li>
+	        <li class="nav-item"><a href="testimonials/">Testimonials</a></li>
+	        <li class="nav-item"><a href="blog/">Blog</a></li>
+	        <li class="nav-item"><a href="#" class="submenu-back">Back</a></li>
+            </ul>
+	    </li>
+	    <li class="nav-item"><a href="contact-us/">Contact Us</a></li>
+	    -->
+        </ul>
+    </div>
+    <input type="checkbox" id="nav-trigger" class="nav-trigger shrink" />
+    <label for="nav-trigger" class="shrink"></label>
+
+  <div class="site-wrap">
+	
+    <input type="checkbox" id="bannernavx-trigger" class="bannernavx-trigger" />
+	<nav class="navbar navbar-default navbar-fixed-top shrink">
+		<div class="container-fluid">
+			<div class="row">
+				<div class="navbar-header">
+					<a class="navbar-brand" href="https://www.apm.je/">
+						<img alt="Advance Property" src="images/logo.png">
+					</a>
+				</div>
+                <!--<button id="navbar-searchicon"></button>-->
+                <div id="nav-contact">
+                    <a href="tel:+441534 633020"><span>01534 633020</span></a>
+                    <a href="tel:+441534 633020"><img src="images/phone.png" alt="Phone us on 01534 633020" /></a>
+                </div>
+				<div id="navbar">
+				  <ul class="nav navbar-nav navbar-right">
+					<li><a href="lettings/" class="" title="Lettings">Properties</a></li>
+					<li><a href="block-and-estate-management/" class="" title="Block Management">Block Management</a></li>
+					<li><a href="rental-management/" class="" title="Rental Management">Rental Management</a></li>
+					<li class="dropdown">
+						<a data-toggle="dropdown" href="#" class="dropdown-toggle js-activated " title="About Us">About Us<b class="caret"></b></a>
+						<ul class="dropdown-menu" id="salesmenu">
+							<li><a href="our-story/">Our Story</a></li>
+							<li><a href="meet-the-team/">Meet The Team</a></li>
+							<li><a href="testimonials/">Testimonials</a></li>
+						</ul>
+					</li>
+					<li><a href="contact-us/" class="" title="Contact Us">Contact Us</a></li>
+					<li><a href="register/" class="" title="Register">Register</a></li>
+				  </ul>
+				</div>
+			</div>
+		</div>
+	</nav>
+	
+	<div id="header">
+		<div id="header-overlay">
+			<div class="container"></div>
+		</div>
+	</div>
+	<div class="container">
+		<div class="row">
+			<div class="col-xs-12 col-sm-12 col-md-8 col-lg-9">
+				<h1 class="title">Buyers</h1>
+				<div class="shareWrapper">
+					<div class="shareIcons"></div>
+				</div>
+                <div class="shareClear">&nbsp;</div>
+                <div class="row">
+                	<!-- FROM CMS: http://apm.10ninety.co.uk/websitecontent/v1/apm/sectioncontent?keys=Buyers2016 -->
+
+                </div>
+            </div>
+            <div class="col-md-4 col-lg-3">
+                
+<div class="leftmenu">
+	<div class="heading">
+		<h2>Buyers</h2>
+	</div>
+	<div class="menuwrap">
+		<a href="buyers/" title="Buyers">Buyers</a>
+		<a href="sales/" title="Property Search">Property Search</a>
+		<a href="buyers/register/" title="Register With Us">Register With Us</a>
+	</div>
+</div>
+
+<a class="registerlink-side" href="buyers/register/">Register With Us</a>
+
+            </div>
+		</div>
+	</div>
+	
+<!--
+<div class="prefooterlogos">
+	<a href="http://www.rightmove.co.uk/#" target="_blank" rel="noopener noreferrer"><img src="images/logo-rightmove.png?cache=false" alt=""/></a>
+	<a href="http://www.zoopla.co.uk/#" target="_blank" rel="noopener noreferrer"><img src="images/logo-zoopla.png" alt=""/></a>
+	<a href="http://www.primelocation.com/#" target="_blank" rel="noopener noreferrer"><img src="images/logo-primelocation.png" alt=""/></a>
+	<a href="https://www.tpos.co.uk/" target="_blank" rel="noopener noreferrer"><img src="images/logo-tpos.png" alt=""/></a>
+	<a href="https://www.depositprotection.com/" target="_blank" rel="noopener noreferrer"><img src="images/logo-dps.png" alt="" class="dps"/></a>
+	<a href="http://www.arla.co.uk/" target="_blank" rel="noopener noreferrer"><img src="images/logo-arla.png" alt="" class="arla"/></a>
+</div>
+-->
+<div id="footercontainer"><div class="container"><div class="row"><div id="footer"><div id="link-wrapper" class="row"><div class="col-lg-6 col-md-4 col-sm-4 footerlogo"><img src="images/footer-logo.png?" alt="Advance Property" id="footerlogo" /></div><div class="col-lg-3 col-md-4 col-sm-4"><h2>Useful Links</h2><a href="lettings/">Properties to Let</a><br/><a href="block-and-estate-management/">Block Management</a><br/><a href="rental-management/">Rental Management</a><br/><a href="our-story/">Our Story</a><br/><a href="meet-the-team/">Meet The Team</a><br/><a href="testimonials/">Testimonials</a><br/><a href="contact-us/">Contact Us</a><br/><a href="register/">Register</a><br/></div><div class="col-lg-3 col-md-4 col-sm-4 address"><h2>Contact Us</h2>Bond Street Chambers<br/> 1 Bond Street<br/> St. Helier<br/> Jersey<br/>JE2 3NP<br/><br/>Tel: 01534 633020<br/>Email: <a href="mailto:team@apm.je">team@apm.je</a></div><div class="clearfix">&nbsp;</div><div class="social-footer col-lg-6">
+	<div class="icon-outer">
+		<a href="https://www.facebook.com/apmjersey" target="_blank" rel="noopener noreferrer"><span class="icon-facebook" aria-hidden="true"></span></a>
+	</div>
+	<div class="icon-outer">
+		<a href="https://www.instagram.com/apmjsy/" target="_blank" rel="noopener noreferrer"><span class="icon-instagram-1" aria-hidden="true"></span></a>
+	</div>
+	<!--
+	<div class="icon-outer">
+		<a href="#" target="_blank" rel="noopener noreferrer"><span class="icon-twitter" aria-hidden="true"></span></a>
+	</div>
+	<div class="icon-outer">
+		<a href="#" target="_blank" rel="noopener noreferrer"><span class="icon-linkedin" aria-hidden="true"></span></a>
+	</div>
+	<div class="icon-outer">
+		<a href="#" target="_blank" rel="noopener noreferrer"><span class="icon-youtube-play" aria-hidden="true"></span></a>
+	</div>
+	-->
+<div class="clearfix">&nbsp;</div><div class="copy">Copyright &copy 2026 Advance Property&nbsp;&nbsp;|&nbsp;&nbsp;<a href="privacy-policy/">Privacy Policy</a></div></div></div></div><div class="clearfix">&nbsp;</div></div></div><div class="clearfix">&nbsp;</div></div>
+  </div>
+
+    <!-- jQuery (necessary for Bootstrap's JavaScript plugins) -->
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/1.11.2/jquery.min.js"></script>
+    <!-- Include all compiled plugins (below), or include individual files as needed -->
+    <script src="js/bootstrap.min.js"></script>
+    <!-- Dropdown enhancement -->
+    <script src="js/bootstrap-hover-dropdown.min.js"></script>
+    <!-- 10ninety scripts -->
+    <script src="js/scripts.js?110214=110214"></script>
+    <script src="js/topsearch-navigation.js"></script>
+    <!--
+    <script src="js/resizeNavbar.js"></script>
+    -->
+	<script type="text/javascript" src="js/jssocials.min.js"></script>
+	<script type="text/javascript">
+	$(function () {
+		$(".shareIcons").jsSocials({
+			showLabel: false,
+			showCount: false,
+			shares: ["email","facebook"],
+			url: "http://www.apm.je/buyers/"
+		});
+	});
+	</script>
+	<!-- share end -->
+    
+    <script type="text/javascript" src="https://www.google.com/recaptcha/api.js"></script>
+    
+</body>
+</html>

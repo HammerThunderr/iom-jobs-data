@@ -1,0 +1,1200 @@
+<!DOCTYPE html>
+<html lang="en-gb" dir="ltr">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<meta name="description" content="Property to let in Jersey.">
+	<meta name="generator" content="Joomla! - Open Source Content Management">
+	<title>Property to let in Jersey - Red Properties</title>
+	<link href="http://redproperties.je/properties-to-let" rel="canonical">
+
+	<link href="/media/system/css/joomla-fontawesome.min.css?e4b1b2" rel="stylesheet">
+	<link href="/media/templates/site/cassiopeia/css/global/colors_standard.min.css?e4b1b2" rel="stylesheet">
+	<link href="/media/templates/site/cassiopeia/css/template.min.css?e4b1b2" rel="stylesheet">
+	<link href="/media/templates/site/cassiopeia/css/vendor/joomla-custom-elements/joomla-alert.min.css?0.4.1" rel="stylesheet">
+	<link href="/media/templates/site/eos/css/user.css?e4b1b2" rel="stylesheet">
+	<link href="/components/com_eapow/assets/css/eapow.css" rel="stylesheet">
+	<link href="/media/templates/site/eos/css/listings-styling-default.css" rel="stylesheet">
+	<link href="https://www.redproperties.je/media/templates/site/eos/css/overrides.css" rel="stylesheet">
+	<link href="//cdnjs.cloudflare.com/ajax/libs/jqueryui/1.12.1/themes/base/jquery-ui.css" rel="stylesheet">
+	<link href="/modules/mod_eapow_quicksearch/css/multiple-select.css" rel="stylesheet">
+	<link href="https://www.redproperties.je/modules/mod_eapow_cookie_consent/assets/style.css" rel="stylesheet">
+	<style>:root {
+--cassiopeia-color-primary: rgba(255, 255, 255, 1);
+--cassiopeia-color-text: rgba(37, 37, 37, 1);
+--cassiopeia-color-link: rgba(227, 30, 39, 1);
+--cassiopeia-color-hover: rgba(37, 37, 37, 1);
+--cassiopeia-color-primary-topbar: rgba(227, 30, 39, 1);
+--cassiopeia-color-text-topbar: rgba(255, 255, 255, 1);
+--cassiopeia-color-link-topbar: rgba(255, 255, 255, 1);
+--cassiopeia-color-hover-topbar: rgba(245, 245, 245, 1);
+--cassiopeia-color-primary-thead: rgba(227, 30, 39, 1);
+--cassiopeia-color-text-thead: rgba(37, 37, 37, 1);
+--cassiopeia-color-link-thead: rgba(255, 255, 255, 1);
+--cassiopeia-color-hover-thead: rgba(245, 245, 245, 1);
+--cassiopeia-color-primary-sub: rgba(245, 245, 245, 1);
+--cassiopeia-color-primary-belowtop: rgba(227, 30, 39, 1);
+--cassiopeia-color-text-belowtop: rgba(255, 255, 255, 1);
+--cassiopeia-color-link-belowtop: rgba(255, 255, 255, 1);
+--cassiopeia-color-hover-belowtop: rgba(250, 212, 213, 1);
+--cassiopeia-color-primary-advert: rgba(255, 255, 255, 1);
+--cassiopeia-color-primary-bnr: rgba(227, 30, 39, 1);
+--cassiopeia-color-text-bnr: rgba(255, 255, 255, 1);
+--cassiopeia-color-primary-search: rgba(227, 30, 39, 1);
+--cassiopeia-color-text-search: rgba(255, 255, 255, 1);
+--cassiopeia-color-primary-topa: rgba(227, 30, 39, 1);
+--cassiopeia-color-primary-topb: rgba(227, 30, 39, 1);
+--cassiopeia-color-text-topb: rgba(255, 255, 255, 1);
+--cassiopeia-color-primary-topc: rgba(0, 0, 0, 1);
+--cassiopeia-color-text-topc: rgba(255, 255, 255, 1);
+--cassiopeia-color-link-topc: rgba(250, 212, 213, 1);
+--cassiopeia-color-hover-topc: rgba(255, 255, 255, 1);
+--cassiopeia-color-primary-bottoma: rgba(227, 30, 39, 1);
+--cassiopeia-color-text-bottoma: rgba(255, 255, 255, 1);
+--cassiopeia-color-primary-bottomb: rgba(227, 30, 39, 1);
+--cassiopeia-color-text-bottomb: rgba(250, 212, 213, 1);
+--cassiopeia-color-primary-featured-prop: rgba(245, 245, 245, 1);
+--cassiopeia-color-primary-latest-prop: rgba(245, 245, 245, 1);
+--cassiopeia-color-primary-testimonials: rgba(250, 212, 213, 1);
+--cassiopeia-color-text-testimonials: rgba(255, 255, 255, 1);
+--cassiopeia-color-primary-call-to-actions: rgba(245, 245, 245, 1);
+--cassiopeia-color-text-call-to-actions: rgba(255, 255, 255, 1);
+--cassiopeia-color-link-call-to-actions: rgba(255, 255, 255, 1);
+--cassiopeia-color-hover-call-to-actions: rgba(255, 255, 255, 1);
+--cassiopeia-color-primary-calculator: rgba(255, 255, 255, 1);
+--cassiopeia-color-primary-latest-news: rgba(0, 0, 0, 1);
+--cassiopeia-color-text-latest-news: rgba(255, 255, 255, 1);
+--cassiopeia-color-link-latest-news: rgba(250, 212, 213, 1);
+--cassiopeia-color-hover-latest-news: rgba(250, 212, 213, 1);
+--cassiopeia-color-primary-get-social: rgba(255, 255, 255, 1);
+--cassiopeia-color-link-get-social: rgba(227, 30, 39, 1);
+--cassiopeia-color-primary-staff: rgba(245, 245, 245, 1);
+--cassiopeia-color-text-staff: rgba(0, 0, 0, 1);
+--cassiopeia-color-primary-affiliates: rgba(250, 212, 213, 1);
+--cassiopeia-color-primary-footer: rgba(0, 0, 0, 1);
+--cassiopeia-color-text-footer: rgba(255, 255, 255, 1);
+--cassiopeia-color-link-footer: rgba(255, 255, 255, 1);
+--cassiopeia-color-hover-footer: rgba(255, 255, 255, 1);
+--cassiopeia-color-primary-copyright: rgba(227, 30, 39, 1);
+--cassiopeia-color-text-copyright: rgba(255, 255, 255, 1);
+--cassiopeia-color-link-copyright: rgba(255, 255, 255, 1);
+--cassiopeia-color-hover-copyright: rgba(0, 0, 0, 1);
+--cassiopeia-color-primary-tcard: rgba(245, 245, 245, 1);
+--cassiopeia-color-text-tcard: rgba(245, 245, 245, 1);
+--cassiopeia-color-link-tcard: rgba(245, 245, 245, 1);
+--cassiopeia-color-hover-tcard: rgba(245, 245, 245, 1);
+--cassiopeia-color-primary-btns: rgba(0, 0, 0, 1);
+--cassiopeia-color-text-btns: rgba(227, 30, 39, 1);
+--cassiopeia-color-link-btns: rgba(255, 255, 255, 1);
+--cassiopeia-color-hover-btns: rgba(255, 255, 255, 1);
+--cassiopeia-color-primary-sbtns: rgba(227, 30, 39, 1);
+--cassiopeia-color-text-sbtns: rgba(0, 0, 0, 1);
+--cassiopeia-color-link-sbtns: rgba(255, 255, 255, 1);
+--cassiopeia-color-hover-sbtns: rgba(255, 255, 255, 1);
+}</style>
+
+	<script src="/media/vendor/metismenujs/js/metismenujs.min.js?1.4.0" defer></script>
+	<script src="/media/vendor/jquery/js/jquery.min.js?3.7.1"></script>
+	<script src="https://cdn.jsdelivr.net/npm/lozad/dist/lozad.min.js?e4b1b2"></script>
+	<script src="/media/templates/site/cassiopeia/js/mod_menu/menu-metismenu.min.js?e4b1b2" defer></script>
+	<script src="/media/mod_menu/js/menu.min.js?e4b1b2" type="module"></script>
+	<script type="application/json" class="joomla-script-options new">{"joomla.jtext":{"ERROR":"Error","MESSAGE":"Message","NOTICE":"Notice","WARNING":"Warning","JCLOSE":"Close","JOK":"OK","JOPEN":"Open"},"system.paths":{"root":"","rootFull":"https:\/\/www.redproperties.je\/","base":"","baseFull":"https:\/\/www.redproperties.je\/"},"csrf.token":"aab4831ebb5931786fb63f35ee92690a","plg_system_schedulerunner":{"interval":"300"}}</script>
+	<script src="/media/system/js/core.min.js?a3d8f8"></script>
+	<script src="/media/templates/site/cassiopeia/js/template.min.js?e4b1b2" type="module"></script>
+	<script src="/media/vendor/bootstrap/js/popover.min.js?5.3.8" type="module"></script>
+	<script src="/media/vendor/bootstrap/js/alert.min.js?5.3.8" type="module"></script>
+	<script src="/media/vendor/bootstrap/js/button.min.js?5.3.8" type="module"></script>
+	<script src="/media/vendor/bootstrap/js/carousel.min.js?5.3.8" type="module"></script>
+	<script src="/media/vendor/bootstrap/js/collapse.min.js?5.3.8" type="module"></script>
+	<script src="/media/vendor/bootstrap/js/dropdown.min.js?5.3.8" type="module"></script>
+	<script src="/media/vendor/bootstrap/js/modal.min.js?5.3.8" type="module"></script>
+	<script src="/media/vendor/bootstrap/js/offcanvas.min.js?5.3.8" type="module"></script>
+	<script src="/media/vendor/bootstrap/js/scrollspy.min.js?5.3.8" type="module"></script>
+	<script src="/media/vendor/bootstrap/js/tab.min.js?5.3.8" type="module"></script>
+	<script src="/media/vendor/bootstrap/js/toast.min.js?5.3.8" type="module"></script>
+	<script src="/media/templates/site/eos/js/user.js?e4b1b2"></script>
+	<script src="/media/system/js/messages.min.js?9a4811" type="module"></script>
+	<script src="/media/plg_system_schedulerunner/js/run-schedule.min.js?229d3b" type="module"></script>
+	<script src="/components/com_eapow/assets/js/eapowcommon.js"></script>
+	<script src="https://cdn.jsdelivr.net/npm/js-cookie@3.0.5/dist/js.cookie.min.js"></script>
+	<script src="/components/com_eapow/assets/js/saved-properties.min.js"></script>
+	<script src="/components/com_eapow/assets/js/jcombo.js" defer></script>
+	<script src="https://www.redproperties.je/media/templates/site/eos/js/overrides.js" defer></script>
+	<script src="https://code.jquery.com/ui/1.12.1/jquery-ui.min.js" defer></script>
+	<script src="/modules/mod_eapow_quicksearch/js/jcombo_qs.js" defer></script>
+	<script src="/modules/mod_eapow_quicksearch/js/jquery.multiple.select.js" defer></script>
+	<script src="//cdnjs.cloudflare.com/ajax/libs/jquery-autocomplete/1.0.7/jquery.auto-complete.js" defer></script>
+	<script src="//www.termsfeed.com/public/cookie-consent/4.2.0/cookie-consent.js"></script>
+	<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","@id":"https://www.redproperties.je/#/schema/BreadcrumbList/17","itemListElement":[{"@type":"ListItem","position":1,"item":{"@id":"https://www.redproperties.je/","name":"Home"}},{"@type":"ListItem","position":2,"item":{"@id":"https://www.redproperties.je/properties-to-let","name":"To Let"}}]}</script>
+	<script>window.localStorage.setItem('grid-layout', 'set');</script>
+	<script>
+var globalParent = null;
+jQuery(document).ready(function($){
+    var url = '/index.php?option=com_eapow&format=raw&task=ajax.getLocOptions&aab4831ebb5931786fb63f35ee92690a=1';
+})</script>
+	<script>
+var resetForm = function(){
+    jQuery("select[name='eapow-qsmod-location']").multipleSelect('uncheckAll');
+    jQuery("select[name='eapow-qsmod-city']").val('');
+    jQuery("select[name='filter_beds']").val('');
+    jQuery("select[name='filter_baths']").val('');
+    jQuery("select[name='filter_cat']").val('');
+    jQuery("select[name='filter_stype']").val('');
+    jQuery("select[name='filter_price_low']").val('');
+    jQuery("select[name='filter_price_high']").val('');
+    jQuery("select[name='filter_rad']").val('5');
+    jQuery("input[name='tx_placename']").val('');
+    jQuery("input[name='filter_lat']").val(0);
+    jQuery("input[name='filter_lon']").val(0);
+    jQuery("input[name='filter_location']").val('');
+    jQuery("select[name='eapow-qsmod-types']").multipleSelect('uncheckAll');
+    jQuery("select[name='eapow-qsmod-styles']").multipleSelect('uncheckAll');
+    jQuery("input[name='filter_keyword']").val('');
+    jQuery("select[name='eapow-qsmod-ctype']").multipleSelect('uncheckAll');
+    jQuery("select[name='filter_tenure']").val('');
+    jQuery("select[name='filter_essentials3']").val('');
+    OnDeptChange();
+};var deptSettings = {
+        'sales': {
+            'isCommercial': false, 
+            'currency': "&pound;",
+            'suffix': '',
+            'minPrices': [25000,
+50000,
+75000,
+100000,
+125000,
+150000,
+175000,
+200000,
+225000,
+250000,
+275000,
+300000,
+350000,
+400000,
+450000,
+500000,
+550000,
+600000,
+700000,
+800000,
+900000,
+1000000],
+            'maxPrices': [25000,
+50000,
+75000,
+100000,
+125000,
+150000,
+175000,
+200000,
+225000,
+250000,
+275000,
+300000,
+350000,
+400000,
+450000,
+500000,
+550000,
+600000,
+700000,
+800000,
+900000,
+1000000]
+        },
+        'lettings': {
+            'isCommercial': false, 
+            'currency': "&pound;",
+            'suffix': " PCM",
+            'minPrices': [100,
+200,
+300,
+400,
+500,
+600,
+700,
+800,
+900,
+1000,
+1250,
+1500,
+2000],
+            'maxPrices': [100,
+200,
+300,
+400,
+500,
+600,
+700,
+800,
+900,
+1000,
+1250,
+1500,
+2000]
+        },3: {'isCommercial': true,'currency': "&pound;",'suffix': " Per Annum",'minPrices': [30000,
+50000,
+75000,
+100000,
+125000,
+150000,
+175000,
+200000,
+225000,
+250000,
+275000,
+300000,
+350000,
+400000,
+450000,
+500000,
+550000,
+600000,
+700000,
+800000,
+900000,
+1000000],'maxPrices': [25000,
+50000,
+75000,
+100000,
+125000,
+150000,
+175000,
+200000,
+225000,
+250000,
+275000,
+300000,
+350000,
+400000,
+450000,
+500000,
+550000,
+600000,
+700000,
+800000,
+900000,
+1000000]},4: {'isCommercial': true,'currency': "&pound;",'suffix': " Per Annum",'minPrices': [25000,
+50000,
+75000,
+100000,
+125000,
+150000,
+175000,
+200000,
+225000,
+250000,
+275000,
+300000,
+350000,
+400000,
+450000,
+500000,
+550000,
+600000,
+700000,
+800000,
+900000,
+1000000],'maxPrices': [30000,
+50000,
+75000,
+100000,
+125000,
+150000,
+175000,
+200000,
+225000,
+250000,
+275000,
+300000,
+350000,
+400000,
+450000,
+500000,
+550000,
+600000,
+700000,
+800000,
+900000,
+1000000]}};
+function onPageLoad(){var options = deptSettings['sales'];
+    jQuery("select[name='filter_price_low']").each(function(){
+        jQuery(this).empty();
+        jQuery(this).append(jQuery('<option value=\'\'>Price From</option>'));
+    });
+    jQuery("select[name='filter_price_high']").each(function(){
+        jQuery(this).empty();
+        jQuery(this).append(jQuery('<option value=\'\'>Price To</option>'));
+    });
+    jQuery.each(options.minPrices, function(idx,val) {
+        jQuery('<option></option>').val(val).html(options.currency + val.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ',') + options.suffix).prop('selected', false).appendTo(jQuery("select[name='filter_price_low']"));
+    });
+    jQuery.each(options.maxPrices, function(idx,val) {
+        jQuery('<option></option>').val(val).html(options.currency + val.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ',') + options.suffix).prop('selected', false).appendTo(jQuery("select[name='filter_price_high']"));
+    });
+    jQuery("select[name='filter_price_low']").each(function(){
+        jQuery(this).append(jQuery('<option value="">No Min Price</option>'));
+    });
+    jQuery("select[name='filter_price_high']").each(function(){
+        jQuery(this).append(jQuery('<option value="">No Max Price</option>'));
+    });
+      $("select[name='filter_price_low']").each(function(){
+        $(this).val();
+    });
+      $("select[name='filter_price_high']").each(function(){
+        $(this).val();
+    })
+
+    }
+function OnDeptChange(){
+    var formParent = $(this).parent() || $("body");
+    var dep = parseInt(formParent.find("select[name='filter_cat']").val());
+    var options = deptSettings[dep];
+    if (options == null){
+        var isLettings = formParent.find("select[name='filter_cat']>[value="+dep+"]").text().toLowerCase().indexOf('lettings') >= 0;
+        options = deptSettings[(isLettings)? 'lettings':'sales'];
+    }
+    jQuery("select[name='filter_price_low']").each(function(){
+        jQuery(this).empty();
+        jQuery(this).append(jQuery('<option value=\'\'>Price From</option>'));
+    });
+    jQuery("select[name='filter_price_high']").each(function(){
+        jQuery(this).empty();
+        jQuery(this).append(jQuery('<option value=\'\'>Price To</option>'));
+    });
+    jQuery.each(options.minPrices, function(idx,val) {
+        jQuery('<option></option>').val(val).html(options.currency + val.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ',') + options.suffix).prop('selected', false).appendTo(jQuery("select[name='filter_price_low']"));
+    });
+    jQuery.each(options.maxPrices, function(idx,val) {
+        jQuery('<option></option>').val(val).html(options.currency + val.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ',') + options.suffix).prop('selected', false).appendTo(jQuery("select[name='filter_price_high']"));
+    });
+    jQuery("select[name='filter_price_low']").each(function(){
+        jQuery(this).append(jQuery('<option value="">No Min Price</option>'));
+    });
+    jQuery("select[name='filter_price_high']").each(function(){
+        jQuery(this).append(jQuery('<option value="">No Max Price</option>'));
+    });
+    
+}
+var globalParentQs = null;
+jQuery(document).ready(function($){
+    $("button[name='reset-form']").click(function(){
+        resetForm();
+        return false;
+    });
+    var url = '/index.php?option=com_eapow&format=raw&task=ajax.getLocOptions&aab4831ebb5931786fb63f35ee92690a=1';
+    $("select[name='filter_cat']").change(OnDeptChange);    
+    $("input[name='tx_placename']").each(function(){
+        $(this).autocomplete({
+            source: function (request, response) {
+                $.ajax({
+                    url: '//pub01.expertagent.co.uk/powering/csplacenames3.aspx',
+                    dataType: 'jsonp',
+                    data: {
+                      pn: request.term,max:5
+                    },
+                    success: function (data) {
+                        response(data.results);
+                    }
+                });
+            },
+            minLength: 3,
+            select: function (event, ui) {
+                event.preventDefault();
+                $("input[name='filter_lat']").each(function(){
+                    $(this).val(ui.item ? ui.item.lat : '0');
+                });
+                $("input[name='filter_lon']").each(function(){
+                    $(this).val(ui.item ? ui.item.lon : '0');
+                });
+                $("input[name='tx_placename']").each(function() {
+                    $(this).val(ui.item ? ui.item.label : '');
+                });
+            },
+            open: function () {},
+            close: function () {}
+        });
+    });
+    var selectedTypes = $("input[name='filter_types']").val().split(',');
+    $("select[name='eapow-qsmod-types']").each(function(){
+        $(this).empty();
+    });
+    $.getJSON(url + '&loctype=types', function(data){
+        $.each(data, function(index, text) {
+            $("select[name='eapow-qsmod-types']").each(function(){
+                $(this).append($('<option></option>').val(index).html(text).prop('selected', selectedTypes.indexOf(index) != -1));
+            });
+        });
+        $("select[name='eapow-qsmod-types']").each(function(){
+            $(this).multipleSelect({ placeholder: 'Property Types', minumimCountSelected: 1, countSelected: '# of % types', allSelected: 'All types' });
+        });
+        //$("select[name='eapow-qsmod-types']").multipleSelect({ placeholder: 'Choose types', minumimCountSelected: 1, countSelected: '# of % types', allSelected: 'All types' });
+    });
+    $("select[name='filter_cat']").on('change',function(){
+        $("select[name='filter_cat']").val( $(this).val() );
+    });$("form[name='eapow_searchmod'").submit(function(e){
+    var submittedForm = this;
+    $("input[name='filter_types']").each(function(){
+        $(this).val($("select[name='eapow-qsmod-types']", submittedForm).multipleSelect('getSelects'));
+    });    return true;
+});
+OnDeptChange();OnDeptChange();onPageLoad();
+});</script>
+	<script>document.addEventListener('DOMContentLoaded', function () {
+cookieconsent.run({'notice_banner_type':'interstitial','consent_type':'express','palette':'light','language':'en','page_load_consent_levels':['strictly-necessary'],'notice_banner_reject_button_hide':false,'preferences_center_close_button_hide':false,'page_refresh_confirmation_buttons':true,'website_name':'https://www.redproperties.je/','website_privacy_policy_url':'https://www.redproperties.je/images/pdf/privacy-policy.pdf',
+
+'callbacks': {
+	'scripts_specific_loaded': (level) => {
+		switch(level) {
+			case 'targeting':
+				gtag('consent', 'update', {
+					'ad_storage': 'granted',
+					'ad_user_data': 'granted',
+					'ad_personalization': 'granted',
+					'analytics_storage': 'granted'
+				});
+				break;
+		}
+	}
+},
+'callbacks_force': true
+}); });</script>
+
+			  
+		<link href="/media/templates/site/eos/images/favicon.ico" rel="shortcut icon" type="image/vnd.microsoft.icon" />
+    <link rel="apple-touch-icon-precomposed" href="/media/templates/site/eos/images/apple-touch-icon-57x57-precomposed.png">
+	<link rel="apple-touch-icon-precomposed" sizes="72x72" href="/media/templates/site/eos/images/apple-touch-icon-72x72-precomposed.png">
+	<link rel="apple-touch-icon-precomposed" sizes="114x114" href="/media/templates/site/eos/images/apple-touch-icon-114x114-precomposed.png">
+	<link rel="apple-touch-icon-precomposed" sizes="144x144" href="/media/templates/site/eos/images/apple-touch-icon-144x144-precomposed.png">
+</head>
+
+<body class="site com_eapow wrapper-static view-cat no-layout no-task itemid-189 properties-to-let property-page">
+
+<div class="container-search search d-none d-lg-block py-md-5 px-md-3 justify-content-center position-fixed top-0 start-0 bottom-0 end-0 " >
+        <div class="zw-search no-card ">
+        <p class="btn btn-primary search-toggle">Search Properties &nbsp;
+    <i class="fas fa-chevron-down" aria-hidden="true"></i>
+</p>
+
+<div class="close position-absolute top-0">Close <i class="fas fa-times"></i></div>
+
+<div class="eapow_qsmod_holder">
+    <form action="/search-results?eapowquicksearch=1&limitstart=0" method="post" name="eapow_searchmod" id="eapow_searchmod" class="eapow_quicksearch_form">
+        <div class="row">
+                        <div class="col-12 col-lg-3 mb-3">
+                <select aria-label="Select Department" name="filter_cat" class="form-select">
+                    <option value="">Department</option>
+                    <option value="1">- Residential Sales</option>
+<option value="2">- Residential Lettings</option>
+                </select>
+            </div>
+            
+                         
+                                    <div class="col-12 col-lg-3 mb-3">
+                <input type="text" class="form-control eapow-qssearch" placeholder="Enter a District, Town, County or Postcode" name="filter_keyword" value="">
+            </div>
+                                                             <div class="col-12 col-lg-3 mb-3 ptype">
+                <div class="col-12">
+                    <select aria-label="Select Property Types" name="eapow-qsmod-types" class="form-select" multiple="" ></select>
+                </div>
+            </div>
+                                                                           <div class="col-12 col-lg-3 mb-3">
+                <select aria-label="Select Minimum Number of Beds" name="filter_beds"  class="form-select">
+                    <option value="">Minimum Beds</option>
+                    <option value="0">0</option>
+<option value="1">1</option>
+<option value="2">2</option>
+<option value="3">3</option>
+<option value="4">4</option>
+<option value="5">5</option>
+<option value="6">6</option>
+<option value="7">7</option>
+<option value="8">8</option>
+<option value="9">9</option>
+<option value="10">10</option>
+                </select>
+            </div>
+                                                <div class="col-12 col-lg-3 mb-3">
+                <select aria-label="Price From" name="filter_price_low" class="form-select">
+                </select>
+            </div>
+            <div class="col-12 col-lg-3 mb-3">
+                <select aria-label="Size To" name="filter_price_high" class="form-select">
+                </select>
+            </div>
+                       
+            
+                     </div>
+        <div class="search-buttons d-flex justify-content-end">
+            <a href="/draw-search" class="btn btn-secondary me-1"><i class="fas fa-pencil-alt"></i> Draw Search</a>
+            <div class="d-flex flex-row-reverse">
+                <button class="btn btn-primary" name="commit" type="submit">Search</button>
+                <button class="btn btn-secondary me-1" name="reset-form">Clear</button>
+            </div>
+             </div>
+                <input type="hidden" name="filter_essentials1" value="" />
+        <input type="hidden" name="filter_lat" value="">
+        <input type="hidden" name="filter_lon" value="">
+        <input type="hidden" name="filter_location" value="">
+        <input name="filter_types" type="hidden" value="">
+        <input name="filter_styles" type="hidden" value="">
+        <input name="filter_ctype" type="hidden" value="">
+            </form>
+</div>
+</div>
+
+    </div>
+    
+<header class="header w-100 d-block d-lg-flex p-lg-3  mhover container-header full-width">
+        <div class="grid-child brand justify-content-center justify-content-lg-start">
+            <div class="navbar-brand"> <a class="brand-logo top-0" href="/"> <img width="320" height="129" src="/images/redproperties-logo.png#joomlaImage://local-images/redproperties-logo.png?width=289&amp;height=125" alt="Red Properties"> </a> </div>
+        </div>
+            <div class="grid-child container-nav mobile-nav p-1 justify-content-lg-end">
+                
+<nav class="navbar navbar-expand-lg">
+	<button class="navbar-toggler navbar-toggler-right" type="button" data-bs-toggle="offcanvas" data-bs-target="#navbar194" aria-controls="navbar194" aria-expanded="false" aria-label="Toggle Navigation">
+		<span class="icon-menu" aria-hidden="true"></span>
+	</button>
+	<div class="offcanvas offcanvas-start" id="navbar194">
+		<div class="offcanvas-header">
+			<button type="button" class="btn-close btn-close" data-bs-dismiss="offcanvas" aria-label="Close"></button>
+		</div>
+		<div class="offcanvas-body">
+			<ul class="mod-menu mod-menu_dropdown-metismenu metismenu mod-list ">
+<li class="metismenu-item item-101 level-1 default"><a href="/" >Home</a></li><li class="metismenu-item item-104 level-1"><a href="/about-us" >About Us</a></li><li class="metismenu-item item-105 level-1"><a href="/services" >Services</a></li><li class="metismenu-item item-178 level-1"><a href="/latest-properties" >Latest Properties</a></li><li class="metismenu-item item-188 level-1"><a href="/properties-for-sale" >For Sale</a></li><li class="metismenu-item item-189 level-1 current active"><a href="/properties-to-let" aria-current="page">To Let</a></li><li class="metismenu-item item-103 level-1"><a href="/valuation" >Valuation</a></li><li class="metismenu-item item-108 level-1"><a href="/contact-us" >Contact Us</a></li><li class="metismenu-item item-102 level-1"><a href="/register-with-us" >Register</a></li><li class="metismenu-item item-226 level-1"><span class="mod-menu__heading nav-header search-toggler"><img src="/images/search.png" alt="Search" width="100" height="100" loading="lazy"></span></li></ul>
+		</div>
+	</div>
+</nav>
+                                <div class="navbar navbar-expand-lg mobile-search">
+            <button class="navbar-toggler navbar-toggler-right" type="button" data-bs-toggle="offcanvas" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle Navigation"> <span class="icon-menu" aria-hidden="true"></span> </button>
+            <div class="offcanvas offcanvas-start" id="navbar">
+                <div class="offcanvas-header">
+                    <button type="button" class="btn-close btn-close" data-bs-dismiss="offcanvas" aria-label=" "></button>
+                </div>
+                <div class="offcanvas-body d-block d-lg-none">
+                    <div class="zw-search-mobile no-card ">
+                                <p class="btn btn-primary search-toggle">Search Properties &nbsp;
+    <i class="fas fa-chevron-down" aria-hidden="true"></i>
+</p>
+
+<div class="close position-absolute top-0">Close <i class="fas fa-times"></i></div>
+
+<div class="eapow_qsmod_holder">
+    <form action="/search-results?eapowquicksearch=1&limitstart=0" method="post" name="eapow_searchmod" id="eapow_searchmod" class="eapow_quicksearch_form">
+        <div class="row">
+                        <div class="col-12 col-lg-3 mb-3">
+                <select aria-label="Select Department" name="filter_cat" class="form-select">
+                    <option value="">Department</option>
+                    <option value="1">- Residential Sales</option>
+<option value="2">- Residential Lettings</option>
+                </select>
+            </div>
+            
+                         
+                        <div class="col-12 col-lg-3 mb-3">
+                <input type="text" class="form-control eapow-qssearch" placeholder="Enter & Select Town or City" name="tx_placename" value="">
+            </div>
+            <div class="col-12 col-lg-3 mb-3">
+                <select aria-label="Select Radius" name="filter_rad" class="form-select">
+                    <option value="">Radius</option>
+                    <option  value="1">Within 1 mile</option><option  value="2">Within 2 miles</option><option  value="3">Within 3 miles</option><option  value="4">Within 4 miles</option><option selected="selected" value="5">Within 5 miles</option>                </select>
+            </div>
+                                                            <div class="col-12 col-lg-3 mb-3">
+                <input type="text" class="form-control eapow-qssearch" placeholder="Keyword" name="filter_keyword" value="">
+            </div>
+                                     <div class="col-12 col-lg-3 mb-3 ptype">
+                <div class="col-12">
+                    <select aria-label="Select Property Types" name="eapow-qsmod-types" class="form-select" multiple="" ></select>
+                </div>
+            </div>
+                                                                           <div class="col-12 col-lg-3 mb-3">
+                <select aria-label="Select Minimum Number of Beds" name="filter_beds"  class="form-select">
+                    <option value="">Minimum Beds</option>
+                    <option value="0">0</option>
+<option value="1">1</option>
+<option value="2">2</option>
+<option value="3">3</option>
+<option value="4">4</option>
+<option value="5">5</option>
+<option value="6">6</option>
+<option value="7">7</option>
+<option value="8">8</option>
+<option value="9">9</option>
+<option value="10">10</option>
+                </select>
+            </div>
+                                                <div class="col-12 col-lg-3 mb-3">
+                <select aria-label="Price From" name="filter_price_low" class="form-select">
+                </select>
+            </div>
+            <div class="col-12 col-lg-3 mb-3">
+                <select aria-label="Size To" name="filter_price_high" class="form-select">
+                </select>
+            </div>
+                       
+            
+                     </div>
+        <div class="search-buttons d-flex justify-content-end">
+            <a href="/draw-search" class="btn btn-secondary me-1"><i class="fas fa-pencil-alt"></i> Draw Search</a>
+            <div class="d-flex flex-row-reverse">
+                <button class="btn btn-primary" name="commit" type="submit">Search</button>
+                <button class="btn btn-secondary me-1" name="reset-form">Clear</button>
+            </div>
+             </div>
+                <input type="hidden" name="filter_essentials1" value="" />
+        <input type="hidden" name="filter_lat" value="">
+        <input type="hidden" name="filter_lon" value="">
+        <input type="hidden" name="filter_location" value="">
+        <input name="filter_types" type="hidden" value="">
+        <input name="filter_styles" type="hidden" value="">
+        <input name="filter_ctype" type="hidden" value="">
+            </form>
+</div>
+</div>
+
+                </div>
+            </div>
+        </div>
+            </div>
+    </header>
+    
+<div class="site-grid">
+                    <div class="grid-child container-component mb-5">
+                <div class="zw-breadcrumbs no-card ">
+        <nav class="mod-breadcrumbs__wrapper" aria-label="Breadcrumbs">
+    <ol class="mod-breadcrumbs breadcrumb px-3 py-2">
+                    <li class="mod-breadcrumbs__here float-start">
+                You are here: &#160;
+            </li>
+        
+        <li class="mod-breadcrumbs__item breadcrumb-item"><a href="/" class="pathway"><span>Home</span></a></li><li class="mod-breadcrumbs__item breadcrumb-item active"><span>To Let</span></li>    </ol>
+    </nav>
+</div>
+
+        
+        <div id="system-message-container" aria-live="polite"></div>
+
+        <main class="mb-3 mb-md-5">
+            <!-- Generated by EA Powering v5.0.10 by Expert Agent. http://www.expertagent.co.uk --><div class="eapow-proplistproperty-page">
+        <div class="page-header">
+        <h1> Properties To Let </h1>
+    </div>
+        <div class="property-listings-map w-100">
+        <div class="alert alert-danger" role="alert">
+    <i class="fa-solid fa-cookie"></i> Please <a href="#" id="open_preferences_center">enable functionality cookies</a> to view map
+    </div><span class="small eapow-pagination-results mt-2 mx-3">Map Only Showing
+Results 1 - 4 of 4</span>    </div>
+	<div class="eapow-proplist-exc-map">
+        
+<div id="eapow-searchfilter-wrapper" class="d-none d-md-block mt-5 mb-4">
+    <div id="eapow-mainfilter-container">        
+        <form action="/properties-to-let" method="post" name="eapow_quick_search" class="eapow-quicksearch-form" id="eapow-quicksearch-form" novalidate="novalidate">
+            <div class="eapow-quicksearch-optholder">
+                <!-- Basic filters -->
+                <div class="row">
+                                            <div class="col">
+                        <input type="text" class="form-control eapow-qssearch" placeholder="Keyword" name="filter_keyword" value="" />
+                        </div>
+                                                                                <div class="col">
+                        <select name="filter_stype" class="form-select">
+                            <option value="">Status</option>
+                            <option value="1">For Sale</option>
+<option value="4">For Rent</option>
+<option value="6">Sold STC</option>
+<option value="10">Agreement Signed</option>
+                        </select>
+                    </div>
+                                                                                                                                                            
+                                                                                                                                                <div class="col">
+                    <select name="filter_order" class="form-select">
+                        <option value="">Sort By</option>
+                        <option value="p.address2">Street</option>
+<option value="p.beds">Beds</option>
+<option value="p.baths">Baths</option>
+<option value="p.sqft">Square Ft</option>
+<option value="p.price" selected="selected">Price</option>
+<option value="p.created">Listed Date</option>
+<option value="p.modified">Modified Date</option>
+<option value="p.stype">Sale Type</option>
+                    </select> 
+                </div>
+                <div class="col">
+                    <select name="filter_order_Dir" class="form-select">
+                        <option value="">Order By</option>
+                        <option value="ASC">Ascending</option>
+<option value="DESC" selected="selected">Descending</option>
+                    </select>  
+                </div>
+                    <div class="btn-group col">
+                        <button class="btn btn-secondary" aria-label="Reset Filters" onclick="clearForm(this.form);this.form.submit();" type="button"><i class="fas fa-times"></i></button>
+                        <button class="btn btn-primary" name="commit" type="submit">Filter</button>
+                    </div>
+                </div>
+            </div>
+            <input type="hidden" name="commit" value="1" />
+            <input type="hidden" name="aab4831ebb5931786fb63f35ee92690a" value="1">        </form>
+    </div>
+    <div class="clearfix"></div>
+</div>
+<div class="clearfix"></div>	
+    <div class="eapow-listing-switcher row mt-5 mb-4">
+        <div class="col-12 col-md-12 col-lg-8 col-xl-6 d-none d-md-block">
+               <div class="switcher">
+                    <button id="grid-layout" class="gridlayout btn btn-primary active"><i class="fa fa-th" aria-hidden="true"></i> Grid Layout</button>
+                    <button id="row-layout" class="rowlayout btn btn-primary me-2"><i class="fa fa-th-list" aria-hidden="true"></i> List Layout</button>
+                    <!-- <a href="/map-search" class="btn btn-primary><i class="fas fa-map-marked-alt"></i> Map Search</a> -->
+					<a href="/favourite-properties" class="btn btn-primary"><i class="fas fa-heart"></i> Favourite Properties</a>
+                </div>
+        </div>
+        
+        <div class="col-12 col-md-12 col-lg-4 col-xl-6">
+        <div class="float-end">
+        <div class="pagination listings-pagination">
+        
+        </div>
+         <div class="page-counter float-end"></div>
+        </div>
+        </div>
+            </div>
+    <div class="columnProps"><div class="propertyContainer d-flex"><div class="col agency4 eapow-row0 eapow-overview-row mb-3 card" id="eapow-listing-179">
+    <div class="card-body">
+        <div class="col-12 eapow-overview-img">
+                         <div class="eapow-property-thumb-holder"> 
+                <a href="/properties-to-let/property/179-la-rue-du-pont-marquet-st-brelade" title="View La Rue Du Pont Marquet, St. Brelade">
+                     <img class="lozad eapow-overview-thumb lazyFade" alt="3 bed property in La Rue Du Pont Marquet, St. Brelade" data-src="https://cdns3.estateweb.com/assets/10210/of/4/pro/35018720/main/1.jpg" >             
+                </a> 
+                                                            </div>
+        </div>
+        <div class="row eapow-property-thumbs">
+            <div class="col-4"> <a href="/properties-to-let/property/179-la-rue-du-pont-marquet-st-brelade">
+                <div class="eapow-property-thumb-holder"> <img class="lozad lazyFade img" alt="3 bed property in La Rue Du Pont Marquet, St. Brelade" data-src="https://cdns3.estateweb.com/assets/10210/of/4/pro/35018720/thumb/2.jpg" /> </div>
+                </a> </div>
+            <div class="col-4"> <a href="/properties-to-let/property/179-la-rue-du-pont-marquet-st-brelade">
+                <div class="eapow-property-thumb-holder"> <img class="lozad lazyFade img" alt="3 bed property in La Rue Du Pont Marquet, St. Brelade" data-src="https://cdns3.estateweb.com/assets/10210/of/4/pro/35018720/thumb/3.jpg" /> </div>
+                </a> </div>
+            <div class="col-4"> <a href="/properties-to-let/property/179-la-rue-du-pont-marquet-st-brelade">
+                <div class="eapow-property-thumb-holder"> <img class="lozad lazyFade img" alt="3 bed property in La Rue Du Pont Marquet, St. Brelade" data-src="https://cdns3.estateweb.com/assets/10210/of/4/pro/35018720/thumb/4.jpg" /> </div>
+                </a> </div>
+        </div>
+        <div class="row">
+            <div class="col-12 eapow-overview-desc">
+                                                <div class="col-12 eapow-overview-title">
+                    <h3>La Rue Du Pont Marquet, St. Brelade</h3>
+                    <p><span class="eapow-overview-price propPrice">£5,100 PCM</span></p>
+                </div>
+                <ul class="col-12 eapow-listings-icons">
+                    <li><i class="fas fa-bed"></i><span class="IconNum">3 </span></li><li><i class="fas fa-bath"></i><span class="IconNum">2 </span></li><li><i class="fas fa-couch"></i><span class="IconNum">2 </span></li>                </ul>
+                <div class="col-12">
+                    <div class="eapow-overview-short-desc"><p>Ren873 NON QUALIFIED This detached non qualified property is situated in the desirable parish of St Brelade. In 2022 this property had a full refurbishment throughout both internally and externally....</p></div><div class="eapow-mod-readmore">
+                <a href="/properties-to-let/property/179-la-rue-du-pont-marquet-st-brelade" class="btn btn-primary">View Full Details</a></div>                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<div class="col agency4 eapow-row1 eapow-overview-row mb-3 card" id="eapow-listing-186">
+    <div class="card-body">
+        <div class="col-12 eapow-overview-img">
+                         <div class="eapow-property-thumb-holder"> 
+                <a href="/properties-to-let/property/186-la-rue-de-l-etau-st-helier" title="View La Rue De L'etau, St Helier">
+                     <img class="lozad eapow-overview-thumb lazyFade" alt="2 bed property in La Rue De L'etau, St Helier" data-src="https://cdns3.estateweb.com/assets/10210/of/4/pro/35050374/main/1.jpg" >             
+                </a> 
+                                                            </div>
+        </div>
+        <div class="row eapow-property-thumbs">
+            <div class="col-4"> <a href="/properties-to-let/property/186-la-rue-de-l-etau-st-helier">
+                <div class="eapow-property-thumb-holder"> <img class="lozad lazyFade img" alt="2 bed property in La Rue De L'etau, St Helier" data-src="https://cdns3.estateweb.com/assets/10210/of/4/pro/35050374/thumb/2.jpg" /> </div>
+                </a> </div>
+            <div class="col-4"> <a href="/properties-to-let/property/186-la-rue-de-l-etau-st-helier">
+                <div class="eapow-property-thumb-holder"> <img class="lozad lazyFade img" alt="2 bed property in La Rue De L'etau, St Helier" data-src="https://cdns3.estateweb.com/assets/10210/of/4/pro/35050374/thumb/3.jpg" /> </div>
+                </a> </div>
+            <div class="col-4"> <a href="/properties-to-let/property/186-la-rue-de-l-etau-st-helier">
+                <div class="eapow-property-thumb-holder"> <img class="lozad lazyFade img" alt="2 bed property in La Rue De L'etau, St Helier" data-src="https://cdns3.estateweb.com/assets/10210/of/4/pro/35050374/thumb/4.jpg" /> </div>
+                </a> </div>
+        </div>
+        <div class="row">
+            <div class="col-12 eapow-overview-desc">
+                                                <div class="col-12 eapow-overview-title">
+                    <h3>La Rue De L'etau, St Helier</h3>
+                    <p><span class="eapow-overview-price propPrice">£2,500 PCM</span></p>
+                </div>
+                <ul class="col-12 eapow-listings-icons">
+                    <li><i class="fas fa-bed"></i><span class="IconNum">2 </span></li><li><i class="fas fa-bath"></i><span class="IconNum">2 </span></li><li><i class="fas fa-couch"></i><span class="IconNum">1 </span></li>                </ul>
+                <div class="col-12">
+                    <div class="eapow-overview-short-desc"><p>Ren951. Qualified. This two bedroom, two bathroom marina facing apartment is situated on the third floor in Millais House, Castle quay. Internally this property benefits from: Entrance hall, Open...</p></div><div class="eapow-mod-readmore">
+                <a href="/properties-to-let/property/186-la-rue-de-l-etau-st-helier" class="btn btn-primary">View Full Details</a></div>                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<div class="col agency4 eapow-row0 eapow-overview-row mb-3 card" id="eapow-listing-187">
+    <div class="card-body">
+        <div class="col-12 eapow-overview-img">
+                         <div class="eapow-property-thumb-holder"> 
+                <a href="/properties-to-let/property/187-la-rue-de-l-etau-castle-quay-st-helier" title="View La Rue De L'etau, Castle Quay, St Helier">
+                     <img class="lozad eapow-overview-thumb lazyFade" alt="2 bed property in La Rue De L'etau, St Helier" data-src="https://cdns3.estateweb.com/assets/10210/of/4/pro/35051998/main/1.jpg" >             
+                </a> 
+                                                            </div>
+        </div>
+        <div class="row eapow-property-thumbs">
+            <div class="col-4"> <a href="/properties-to-let/property/187-la-rue-de-l-etau-castle-quay-st-helier">
+                <div class="eapow-property-thumb-holder"> <img class="lozad lazyFade img" alt="2 bed property in La Rue De L'etau, St Helier" data-src="https://cdns3.estateweb.com/assets/10210/of/4/pro/35051998/thumb/2.jpg" /> </div>
+                </a> </div>
+            <div class="col-4"> <a href="/properties-to-let/property/187-la-rue-de-l-etau-castle-quay-st-helier">
+                <div class="eapow-property-thumb-holder"> <img class="lozad lazyFade img" alt="2 bed property in La Rue De L'etau, St Helier" data-src="https://cdns3.estateweb.com/assets/10210/of/4/pro/35051998/thumb/3.jpg" /> </div>
+                </a> </div>
+            <div class="col-4"> <a href="/properties-to-let/property/187-la-rue-de-l-etau-castle-quay-st-helier">
+                <div class="eapow-property-thumb-holder"> <img class="lozad lazyFade img" alt="2 bed property in La Rue De L'etau, St Helier" data-src="https://cdns3.estateweb.com/assets/10210/of/4/pro/35051998/thumb/4.jpg" /> </div>
+                </a> </div>
+        </div>
+        <div class="row">
+            <div class="col-12 eapow-overview-desc">
+                                                <div class="col-12 eapow-overview-title">
+                    <h3>La Rue De L'etau, Castle Quay, St Helier</h3>
+                    <p><span class="eapow-overview-price propPrice">£2,250 PCM</span></p>
+                </div>
+                <ul class="col-12 eapow-listings-icons">
+                    <li><i class="fas fa-bed"></i><span class="IconNum">2 </span></li><li><i class="fas fa-bath"></i><span class="IconNum">2 </span></li><li><i class="fas fa-couch"></i><span class="IconNum">1 </span></li>                </ul>
+                <div class="col-12">
+                    <div class="eapow-overview-short-desc"><p>Ren838 - Qualified. AVAILABLE IMMEDIATELY, this 2 bedroom / 2 bathroom apartment is located on the sixth floor, Penthouse floor of Millais House within the ever popular Castle Quay development. Only...</p></div><div class="eapow-mod-readmore">
+                <a href="/properties-to-let/property/187-la-rue-de-l-etau-castle-quay-st-helier" class="btn btn-primary">View Full Details</a></div>                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<div class="col agency4 eapow-row1 eapow-overview-row mb-3 card" id="eapow-listing-189">
+    <div class="card-body">
+        <div class="col-12 eapow-overview-img">
+                         <div class="eapow-property-thumb-holder"> 
+                <a href="/properties-to-let/property/189-16-hilary-street-st-helier" title="View 16 Hilary Street, St Helier">
+                     <img class="lozad eapow-overview-thumb lazyFade" alt="2 bed property in 16 Hilary Street, St Helier" data-src="https://cdns3.estateweb.com/assets/10210/of/4/pro/35071848/main/1.jpg" >             
+                </a> 
+                
+                <div class="eapow-bannerbotleft">
+                <img width="80px" height="80px" class="svg" src="/media/templates/site/eos/images/banner_new.svg" alt="New" title="New" />
+                </div><div class="eapow-bannertopright"><img class="svg" src="/media/templates/site/eos/images/banner_agreementsigned.svg" alt="Agreement Signed" /></div>                                            </div>
+        </div>
+        <div class="row eapow-property-thumbs">
+            <div class="col-4"> <a href="/properties-to-let/property/189-16-hilary-street-st-helier">
+                <div class="eapow-property-thumb-holder"> <img class="lozad lazyFade img" alt="2 bed property in 16 Hilary Street, St Helier" data-src="https://cdns3.estateweb.com/assets/10210/of/4/pro/35071848/thumb/2.jpg" /> </div>
+                </a> </div>
+            <div class="col-4"> <a href="/properties-to-let/property/189-16-hilary-street-st-helier">
+                <div class="eapow-property-thumb-holder"> <img class="lozad lazyFade img" alt="2 bed property in 16 Hilary Street, St Helier" data-src="https://cdns3.estateweb.com/assets/10210/of/4/pro/35071848/thumb/3.jpg" /> </div>
+                </a> </div>
+            <div class="col-4"> <a href="/properties-to-let/property/189-16-hilary-street-st-helier">
+                <div class="eapow-property-thumb-holder"> <img class="lozad lazyFade img" alt="2 bed property in 16 Hilary Street, St Helier" data-src="https://cdns3.estateweb.com/assets/10210/of/4/pro/35071848/thumb/4.jpg" /> </div>
+                </a> </div>
+        </div>
+        <div class="row">
+            <div class="col-12 eapow-overview-desc">
+                                                <div class="col-12 eapow-overview-title">
+                    <h3>16 Hilary Street, St Helier</h3>
+                    <p><span class="eapow-overview-price propPrice">£1,800 PCM</span></p>
+                </div>
+                <ul class="col-12 eapow-listings-icons">
+                    <li><i class="fas fa-bed"></i><span class="IconNum">2 </span></li><li><i class="fas fa-bath"></i><span class="IconNum">2 </span></li><li><i class="fas fa-couch"></i><span class="IconNum">1 </span></li>                </ul>
+                <div class="col-12">
+                    <div class="eapow-overview-short-desc"><p>Ren897. Qualified. This recently constructed, purpose built, second floor apartment is simply perfect to enjoy all of town living being situated on a quiet street in the heart of St Helier. The very...</p></div><div class="eapow-mod-readmore">
+                <a href="/properties-to-let/property/189-16-hilary-street-st-helier" class="btn btn-primary">View Full Details</a></div>                </div>
+            </div>
+        </div>
+    </div>
+</div>
+</div></div><div class="rowProps" style="display:none"><div class="eapow-row0 eapow-overview-row mb-3 card agency4" id="eapow-row-listing-179">
+    <div class="card-body">
+        <div class="row">
+            <div class="col-md-5 col-lg-6 eapow-overview-img">
+                <div class="row">
+                    <div class="col-md-12 col-lg-9">
+                        <div class="eapow-property-thumb-holder mb-3 mb-lg-0">
+                            <a href="/properties-to-let/property/179-la-rue-du-pont-marquet-st-brelade"> 
+                               <img id="target" class="lozad lazyFade eapow-overview-thumb" alt="3 bed property in La Rue Du Pont Marquet, St. Brelade" data-src="https://cdns3.estateweb.com/assets/10210/of/4/pro/35018720/main/1.jpg" >
+                            </a>
+                                                         </div>
+                    </div>
+                    <div class="d-none d-md-inline d-lg-flex justify-content-evenly col-lg-3">
+                        <div class="row">
+                            <div class="col-4 col-sm-4 col-md-4 col-lg-12 col-xl-12"> <a href="/properties-to-let/property/179-la-rue-du-pont-marquet-st-brelade">
+                                <div class="eapow-property-thumb-holder mb-2"> <img class="lozad lazyFade img" alt="3 bed property in La Rue Du Pont Marquet, St. Brelade" data-src="https://cdns3.estateweb.com/assets/10210/of/4/pro/35018720/thumb/2.jpg" /> </div>
+                                </a> </div>
+                            <div class="col-4 col-sm-4 col-md-4 col-lg-12 col-xl-12"> <a href="/properties-to-let/property/179-la-rue-du-pont-marquet-st-brelade">
+                                <div class="eapow-property-thumb-holder mb-2"> <img class="lozad lazyFade img" alt="3 bed property in La Rue Du Pont Marquet, St. Brelade" data-src="https://cdns3.estateweb.com/assets/10210/of/4/pro/35018720/thumb/3.jpg" /> </div>
+                                </a> </div>
+                            <div class="col-4 col-sm-4 col-md-4 col-lg-12 col-xl-12"> <a href="/properties-to-let/property/179-la-rue-du-pont-marquet-st-brelade">
+                                <div class="eapow-property-thumb-holder"> <img class="lozad lazyFade img" alt="3 bed property in La Rue Du Pont Marquet, St. Brelade" data-src="https://cdns3.estateweb.com/assets/10210/of/4/pro/35018720/thumb/4.jpg" /> </div>
+                                </a> </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-7 col-lg-6 eapow-overview-desc">
+                                                                <div class="col-12 eapow-overview-title">
+                    <h3>La Rue Du Pont Marquet, St. Brelade</h3>
+                    <p><span class="eapow-overview-price propPrice">£5,100 PCM</span></p>
+                </div>
+                <ul class="col-12 eapow-listings-icons">
+                    <li><i class="fas fa-bed"></i> <span class="IconNum">3 </span></li><li><i class="fas fa-bath"></i> <span class="IconNum">2  </span></li><li><i class="fas fa-couch"></i> <span class="IconNum">2 </span></li>                </ul>
+                <div class="eapow-overview-short-desc"><p>Ren873 NON QUALIFIED This detached non qualified property is situated in the desirable parish of St Brelade. In 2022 this property had a full refurbishment throughout both internally and externally....</p></div>
+                    <a href="/properties-to-let/property/179-la-rue-du-pont-marquet-st-brelade" class="btn btn-primary">Property Details</a>            </div>
+        </div>
+    </div>
+</div>
+<div class="eapow-row1 eapow-overview-row mb-3 card agency4" id="eapow-row-listing-186">
+    <div class="card-body">
+        <div class="row">
+            <div class="col-md-5 col-lg-6 eapow-overview-img">
+                <div class="row">
+                    <div class="col-md-12 col-lg-9">
+                        <div class="eapow-property-thumb-holder mb-3 mb-lg-0">
+                            <a href="/properties-to-let/property/186-la-rue-de-l-etau-st-helier"> 
+                               <img id="target" class="lozad lazyFade eapow-overview-thumb" alt="2 bed property in La Rue De L'etau, St Helier" data-src="https://cdns3.estateweb.com/assets/10210/of/4/pro/35050374/main/1.jpg" >
+                            </a>
+                                                         </div>
+                    </div>
+                    <div class="d-none d-md-inline d-lg-flex justify-content-evenly col-lg-3">
+                        <div class="row">
+                            <div class="col-4 col-sm-4 col-md-4 col-lg-12 col-xl-12"> <a href="/properties-to-let/property/186-la-rue-de-l-etau-st-helier">
+                                <div class="eapow-property-thumb-holder mb-2"> <img class="lozad lazyFade img" alt="2 bed property in La Rue De L'etau, St Helier" data-src="https://cdns3.estateweb.com/assets/10210/of/4/pro/35050374/thumb/2.jpg" /> </div>
+                                </a> </div>
+                            <div class="col-4 col-sm-4 col-md-4 col-lg-12 col-xl-12"> <a href="/properties-to-let/property/186-la-rue-de-l-etau-st-helier">
+                                <div class="eapow-property-thumb-holder mb-2"> <img class="lozad lazyFade img" alt="2 bed property in La Rue De L'etau, St Helier" data-src="https://cdns3.estateweb.com/assets/10210/of/4/pro/35050374/thumb/3.jpg" /> </div>
+                                </a> </div>
+                            <div class="col-4 col-sm-4 col-md-4 col-lg-12 col-xl-12"> <a href="/properties-to-let/property/186-la-rue-de-l-etau-st-helier">
+                                <div class="eapow-property-thumb-holder"> <img class="lozad lazyFade img" alt="2 bed property in La Rue De L'etau, St Helier" data-src="https://cdns3.estateweb.com/assets/10210/of/4/pro/35050374/thumb/4.jpg" /> </div>
+                                </a> </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-7 col-lg-6 eapow-overview-desc">
+                                                                <div class="col-12 eapow-overview-title">
+                    <h3>La Rue De L'etau, St Helier</h3>
+                    <p><span class="eapow-overview-price propPrice">£2,500 PCM</span></p>
+                </div>
+                <ul class="col-12 eapow-listings-icons">
+                    <li><i class="fas fa-bed"></i> <span class="IconNum">2 </span></li><li><i class="fas fa-bath"></i> <span class="IconNum">2  </span></li><li><i class="fas fa-couch"></i> <span class="IconNum">1 </span></li>                </ul>
+                <div class="eapow-overview-short-desc"><p>Ren951. Qualified. This two bedroom, two bathroom marina facing apartment is situated on the third floor in Millais House, Castle quay. Internally this property benefits from: Entrance hall, Open...</p></div>
+                    <a href="/properties-to-let/property/186-la-rue-de-l-etau-st-helier" class="btn btn-primary">Property Details</a>            </div>
+        </div>
+    </div>
+</div>
+<div class="eapow-row0 eapow-overview-row mb-3 card agency4" id="eapow-row-listing-187">
+    <div class="card-body">
+        <div class="row">
+            <div class="col-md-5 col-lg-6 eapow-overview-img">
+                <div class="row">
+                    <div class="col-md-12 col-lg-9">
+                        <div class="eapow-property-thumb-holder mb-3 mb-lg-0">
+                            <a href="/properties-to-let/property/187-la-rue-de-l-etau-castle-quay-st-helier"> 
+                               <img id="target" class="lozad lazyFade eapow-overview-thumb" alt="2 bed property in La Rue De L'etau, St Helier" data-src="https://cdns3.estateweb.com/assets/10210/of/4/pro/35051998/main/1.jpg" >
+                            </a>
+                                                         </div>
+                    </div>
+                    <div class="d-none d-md-inline d-lg-flex justify-content-evenly col-lg-3">
+                        <div class="row">
+                            <div class="col-4 col-sm-4 col-md-4 col-lg-12 col-xl-12"> <a href="/properties-to-let/property/187-la-rue-de-l-etau-castle-quay-st-helier">
+                                <div class="eapow-property-thumb-holder mb-2"> <img class="lozad lazyFade img" alt="2 bed property in La Rue De L'etau, St Helier" data-src="https://cdns3.estateweb.com/assets/10210/of/4/pro/35051998/thumb/2.jpg" /> </div>
+                                </a> </div>
+                            <div class="col-4 col-sm-4 col-md-4 col-lg-12 col-xl-12"> <a href="/properties-to-let/property/187-la-rue-de-l-etau-castle-quay-st-helier">
+                                <div class="eapow-property-thumb-holder mb-2"> <img class="lozad lazyFade img" alt="2 bed property in La Rue De L'etau, St Helier" data-src="https://cdns3.estateweb.com/assets/10210/of/4/pro/35051998/thumb/3.jpg" /> </div>
+                                </a> </div>
+                            <div class="col-4 col-sm-4 col-md-4 col-lg-12 col-xl-12"> <a href="/properties-to-let/property/187-la-rue-de-l-etau-castle-quay-st-helier">
+                                <div class="eapow-property-thumb-holder"> <img class="lozad lazyFade img" alt="2 bed property in La Rue De L'etau, St Helier" data-src="https://cdns3.estateweb.com/assets/10210/of/4/pro/35051998/thumb/4.jpg" /> </div>
+                                </a> </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-7 col-lg-6 eapow-overview-desc">
+                                                                <div class="col-12 eapow-overview-title">
+                    <h3>La Rue De L'etau, Castle Quay, St Helier</h3>
+                    <p><span class="eapow-overview-price propPrice">£2,250 PCM</span></p>
+                </div>
+                <ul class="col-12 eapow-listings-icons">
+                    <li><i class="fas fa-bed"></i> <span class="IconNum">2 </span></li><li><i class="fas fa-bath"></i> <span class="IconNum">2  </span></li><li><i class="fas fa-couch"></i> <span class="IconNum">1 </span></li>                </ul>
+                <div class="eapow-overview-short-desc"><p>Ren838 - Qualified. AVAILABLE IMMEDIATELY, this 2 bedroom / 2 bathroom apartment is located on the sixth floor, Penthouse floor of Millais House within the ever popular Castle Quay development. Only...</p></div>
+                    <a href="/properties-to-let/property/187-la-rue-de-l-etau-castle-quay-st-helier" class="btn btn-primary">Property Details</a>            </div>
+        </div>
+    </div>
+</div>
+<div class="eapow-row1 eapow-overview-row mb-3 card agency4" id="eapow-row-listing-189">
+    <div class="card-body">
+        <div class="row">
+            <div class="col-md-5 col-lg-6 eapow-overview-img">
+                <div class="row">
+                    <div class="col-md-12 col-lg-9">
+                        <div class="eapow-property-thumb-holder mb-3 mb-lg-0">
+                            <a href="/properties-to-let/property/189-16-hilary-street-st-helier"> 
+                               <img id="target" class="lozad lazyFade eapow-overview-thumb" alt="2 bed property in 16 Hilary Street, St Helier" data-src="https://cdns3.estateweb.com/assets/10210/of/4/pro/35071848/main/1.jpg" >
+                            </a>
+                                                        
+                <div class="eapow-bannerbotleft">
+                <img width="80px" height="80px" class="svg" src="/media/templates/site/eos/images/banner_new.svg" alt="New" title="New" />
+                </div><div class="eapow-bannertopright"><img class="svg" src="/media/templates/site/eos/images/banner_agreementsigned.svg" alt="Agreement Signed" /></div> </div>
+                    </div>
+                    <div class="d-none d-md-inline d-lg-flex justify-content-evenly col-lg-3">
+                        <div class="row">
+                            <div class="col-4 col-sm-4 col-md-4 col-lg-12 col-xl-12"> <a href="/properties-to-let/property/189-16-hilary-street-st-helier">
+                                <div class="eapow-property-thumb-holder mb-2"> <img class="lozad lazyFade img" alt="2 bed property in 16 Hilary Street, St Helier" data-src="https://cdns3.estateweb.com/assets/10210/of/4/pro/35071848/thumb/2.jpg" /> </div>
+                                </a> </div>
+                            <div class="col-4 col-sm-4 col-md-4 col-lg-12 col-xl-12"> <a href="/properties-to-let/property/189-16-hilary-street-st-helier">
+                                <div class="eapow-property-thumb-holder mb-2"> <img class="lozad lazyFade img" alt="2 bed property in 16 Hilary Street, St Helier" data-src="https://cdns3.estateweb.com/assets/10210/of/4/pro/35071848/thumb/3.jpg" /> </div>
+                                </a> </div>
+                            <div class="col-4 col-sm-4 col-md-4 col-lg-12 col-xl-12"> <a href="/properties-to-let/property/189-16-hilary-street-st-helier">
+                                <div class="eapow-property-thumb-holder"> <img class="lozad lazyFade img" alt="2 bed property in 16 Hilary Street, St Helier" data-src="https://cdns3.estateweb.com/assets/10210/of/4/pro/35071848/thumb/4.jpg" /> </div>
+                                </a> </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-7 col-lg-6 eapow-overview-desc">
+                                                                <div class="col-12 eapow-overview-title">
+                    <h3>16 Hilary Street, St Helier</h3>
+                    <p><span class="eapow-overview-price propPrice">£1,800 PCM</span></p>
+                </div>
+                <ul class="col-12 eapow-listings-icons">
+                    <li><i class="fas fa-bed"></i> <span class="IconNum">2 </span></li><li><i class="fas fa-bath"></i> <span class="IconNum">2  </span></li><li><i class="fas fa-couch"></i> <span class="IconNum">1 </span></li>                </ul>
+                <div class="eapow-overview-short-desc"><p>Ren897. Qualified. This recently constructed, purpose built, second floor apartment is simply perfect to enjoy all of town living being situated on a quiet street in the heart of St Helier. The very...</p></div>
+                    <a href="/properties-to-let/property/189-16-hilary-street-st-helier" class="btn btn-primary">Property Details</a>            </div>
+        </div>
+    </div>
+</div>
+</div><br><div class="row">
+        <div class="col">
+        <div class="float-end">
+        <div class="pagination listings-pagination">
+        
+        </div>
+         <div class="page-counter float-end"></div>
+        </div>
+        </div>
+        </div>
+        </div>
+</div>
+        </main>
+        
+    </div>
+    	                            	        	        <div class="grid-child container-affiliates affiliates " >
+        <div class="zw-affiliates no-card ">
+        <div class="portal-logos">
+
+
+
+	<img width="110" height="40" data-src="https://www.redproperties.je/modules/mod_eapow_affiliations/images/naea.png" class="lozad" alt="naea"/><img width="116" height="40" data-src="https://www.redproperties.je/modules/mod_eapow_affiliations/images/tpo.png" class="lozad" alt="tpo"/><img data-src="/images/affiliates/jeaa-sm.png#joomlaImage://local-images/affiliates/jeaa-sm.png?width=112&height=38" class="lozad" alt="Jersey Estate Agents' Association (JEAA)"/>	
+
+</div></div>
+
+    </div>
+    </div>
+
+<footer class="grid-child container-copyright copyright" >
+    
+<div class="social-media d-inline-flex gap-2 mt-1 mb-1 flex-wrap">
+<a href="https://www.facebook.com/RedPropertiesLimited/" rel="noopener" target="_blank" aria-label="External Link: Facebook">
+<div class="social-icon"> <i class="fab fa-facebook-f"></i> </div>
+</a>
+<a href="https://www.instagram.com/redpropertiesltd" rel="noopener" target="_blank" aria-label="External Link: Instagram">
+<div class="social-icon"> <i class="fab fa-instagram"></i> </div>
+</a>
+<a href="https://www.linkedin.com/company/redpropertiesltd/" rel="noopener" target="_blank" aria-label="External Link: Linkedin">
+<div class="social-icon"> <i class="fab fa-linkedin-in"></i> </div>
+</a>
+
+</div>    <div class="footer-company-branches row mt-3">
+            <p>
+        <b>Red Properties Limited</b>, Unit 12, Le Capelain House, Castle Quay, St Helier, Jersey, JE2 3EQ  &nbsp; Tel: <a href="tel:01534710710">01534 710710</a>Email: <a href="mailto:info@redproperties.je">info@redproperties.je</a>    </p>
+            <p> &copy; 2026 Red Properties Limited All rights reserved.</p>
+	
+		
+		<div class="footer-statutory-company-info">
+		<p><small>
+			Company Name: Red Properties Limited | Registered Address: Unit 12, La Capelain House, Castle Quay, St Helier, JE2 3EQ GST | Company Number: 0033886		</small></p>
+	</div>
+		</div>
+<hr>
+        <div class="zw-copyright no-card ">
+        <ul class="mod-menu mod-list nav ">
+<li class="nav-item item-112"><a href="/images/pdf/privacy-policy.pdf" target="_blank" rel="noopener noreferrer"><span class="p-2 fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></span>Privacy Policy</a></li><li class="nav-item item-113"><a href="/cookie-policy" >Cookie Policy</a></li><li class="nav-item item-114"><a href="/terms-conditions" >Terms &amp; Conditions</a></li><li class="nav-item item-116"><a href="/complaints-procedure" >Complaints Procedure</a></li><li class="nav-item item-179"><a href="/favourite-properties" >Favourite Properties</a></li></ul>
+</div>
+
+    </footer>
+<button id="back-to-top" aria-label="Back to Top" class="back-to-top justify-content-center align-items-center btn-primary"><i class="fas fa-arrow-up"></i></button>
+
+<script type="application/ld+json">
+    {
+        "@context": "http://schema.org",
+        "@type": "RealEstateAgent",
+        "@id": "redproperties.je",
+        "name": "Red Properties Limited",
+        "logo": "https://www.redproperties.je/images/redproperties-logo.png#joomlaImage://local-images/redproperties-logo.png?width=289&height=125",
+        "image": "",
+        "sameAs": [
+            "https://www.facebook.com/RedPropertiesLimited/",
+            "",
+            "",
+            "",
+            "https://www.linkedin.com/company/redpropertiesltd/",
+            ""
+        ],
+        "address": {
+            "@type": "PostalAddress",
+            "streetAddress": "Unit 12 Le Capelain House Castle Quay ",
+            "addressLocality": "St Helier ",
+            "addressRegion": "Jersey ",
+            "postalCode": "JE2 3EQ",
+            "addressCountry": "UK"
+        },
+        "geo": { "@type": "GeoCoordinates", "latitude": "49.182188869879354", "longitude": "-2.1153181441556685" },
+        "url": "redproperties.je",
+        "hasMap": "https://www.google.com/maps/place/Red+Properties+Limited/@49.1820311,-2.1179145,17z/data=!4m14!1m7!3m6!1s0x480c52a7f8de1d95:0x932614d38da391af!2sRed+Properties+Limited!8m2!3d49.1820276!4d-2.1153396!16s%2Fg%2F1td2yw19!3m5!1s0x480c52a7f8de1d95:0x932614d38da391af!8m2!3d49.1820276!4d-2.1153396!16s%2Fg%2F1td2yw19?entry=ttu&g_ep=EgoyMDI2MDUwNi4wIKXMDSoASAFQAw%3D%3D",
+        "telephone": "01534 710710",
+        "email": "info@redproperties.je",
+        "openingHoursSpecification": [
+            { "@type": "OpeningHoursSpecification", "dayOfWeek": "http://schema.org/Monday", "opens": "09:00", "closes": "17:00" },
+            { "@type": "OpeningHoursSpecification", "dayOfWeek": "http://schema.org/Tuesday", "opens": "09:00", "closes": "17:00" },
+            { "@type": "OpeningHoursSpecification", "dayOfWeek": "http://schema.org/Wednesday", "opens": "09:00", "closes": "17:00" },
+            { "@type": "OpeningHoursSpecification", "dayOfWeek": "http://schema.org/Thursday", "opens": "09:00", "closes": "17:00" },
+            { "@type": "OpeningHoursSpecification", "dayOfWeek": "http://schema.org/Friday", "opens": "09:00", "closes": "17:00" },
+            { "@type": "OpeningHoursSpecification", "dayOfWeek": "http://schema.org/Saturday", "opens": "Closed", "closes": "Closed" },
+            { "@type": "OpeningHoursSpecification", "dayOfWeek": "http://schema.org/Sunday", "opens": "Closed", "closes": "Closed" }
+        ] 
+         
+
+
+
+ 
+
+
+ 
+
+  
+
+  
+
+    
+
+
+     
+
+
+     
+
+     
+
+
+
+    }
+</script>
+
+<!-- Cookie Consent by TermsFeed https://www.TermsFeed.com -->
+<noscript>Free cookie consent management tool by <a href="https://www.termsfeed.com/">TermsFeed Generator</a></noscript>
+<!-- End Cookie Consent by TermsFeed https://www.TermsFeed.com -->
+
+
+<div class="cookie-preferences btn btn-primary cookie-consent-right">
+<a href="#" id="open_preferences_center" aria-label="Open Cookie Preferences"><i class="fas fa-cookie"></i></a>
+</div>
+
+</body>
+</html>

@@ -1,0 +1,1434 @@
+<!DOCTYPE html>
+<html>
+	<head>
+	<meta http-equiv="X-UA-Compatible" content="IE=edge"/>
+	<meta charset="utf-8"/>
+	<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover"/>
+	<meta name="referrer" content="origin-when-cross-origin"/>
+		<link
+	rel="stylesheet" href="https://maillardandco.com/build/css/styles.css?v=6">
+		<link rel="apple-touch-icon" sizes="57x57" href="https://maillardandco.com/build/img/fav/apple-icon-57x57.png">
+	<link rel="apple-touch-icon" sizes="60x60" href="https://maillardandco.com/build/img/fav/apple-icon-60x60.png">
+	<link rel="apple-touch-icon" sizes="72x72" href="https://maillardandco.com/build/img/fav/apple-icon-72x72.png">
+	<link rel="apple-touch-icon" sizes="76x76" href="https://maillardandco.com/build/img/fav/apple-icon-76x76.png">
+	<link rel="apple-touch-icon" sizes="114x114" href="https://maillardandco.com/build/img/fav/apple-icon-114x114.png">
+	<link rel="apple-touch-icon" sizes="120x120" href="https://maillardandco.com/build/img/fav/apple-icon-120x120.png">
+	<link rel="apple-touch-icon" sizes="144x144" href="https://maillardandco.com/build/img/fav/apple-icon-144x144.png">
+	<link rel="apple-touch-icon" sizes="152x152" href="https://maillardandco.com/build/img/fav/apple-icon-152x152.png">
+	<link rel="apple-touch-icon" sizes="180x180" href="https://maillardandco.com/build/img/fav/apple-icon-180x180.png">
+	<link rel="icon" type="image/png" sizes="192x192" href="https://maillardandco.com/build/img/fav/android-icon-192x192.png">
+	<link rel="icon" type="image/png" sizes="32x32" href="https://maillardandco.com/build/img/fav/favicon-32x32.png">
+	<link rel="icon" type="image/png" sizes="96x96" href="https://maillardandco.com/build/img/fav/favicon-96x96.png">
+	<link rel="icon" type="image/png" sizes="16x16" href="https://maillardandco.com/build/img/fav/favicon-16x16.png">
+	<link rel="manifest" href="/build/img/fav/manifest.json">
+	<meta name="msapplication-TileColor" content="#ffffff">
+	<meta name="msapplication-TileImage" content="https://maillardandco.com/build/img/fav/ms-icon-144x144.png">
+	<meta name="theme-color" content="#ffffff">
+	<link rel="preconnect" href="https://fonts.googleapis.com">
+	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+	<link href="https://fonts.googleapis.com/css2?family=Playfair+Display&display=swap" rel="stylesheet">
+
+<title>Maillard and Co | Jersey Estate Agents &amp; Property Services</title>
+<script>
+            if ((navigator.doNotTrack != "1" && 0) || !0) {
+                window.addEventListener("load", function(){
+                    window.cookieconsent.initialise({
+                        "palette": {
+                            "popup": {
+                                "background": "#000000",
+                                "text": "#ffffff",
+                                "link": "#ffffff"
+                            },
+                            "button": {
+                                "background":  "block" === "wire" ? "transparent" :  "#148879",
+                                "text": "block" === "wire" ? "#148879" : "#ffffff",
+                                "border":  "block" === "wire" ? "#148879" : undefined
+                            },
+                            "highlight": {
+                                "background":  "block" === "wire" ? "transparent" :  "#f8e71c",
+                                "text": "block" === "wire" ? "#f8e71c" : "#000000",
+                                "border":  "block" === "wire" ? "#f8e71c" : undefined
+                            }
+                        },
+                        "position": "bottom" === "toppush" ? "top" : "bottom",
+                        "static": "bottom" === "toppush",
+                        "theme": "block",
+                        "type": "info",
+                        "content": {
+                            "message": "This website uses cookies to ensure you get the best experience on our website.&nbsp;",
+                            "dismiss": "Got it!",
+                            "link": "Learn More",
+                            "href": "http://cookiesandyou.com/",
+                            "allow":"Allow cookies",
+                            "deny":"Decline",
+                            "target":"_blank"
+                        },
+                        "revokable":0 === 1 ? true : false,
+                        "dismissOnScroll":0 > 0 ? 0 : false,
+                        "dismissOnTimeout":0 > 0 ? (0 * 1000) : false,
+                        "cookie": {
+                            "expiryDays":365 !== 0 ? 365 : 365,
+                            "secure":0 === 1 ? true : false
+                        },
+                        onInitialise: function (status) {
+                            var type = this.options.type;
+                            var didConsent = this.hasConsented();
+                            if (type == "opt-in" && didConsent) {
+                                // enable cookies
+                                if (typeof optInCookiesConsented === "function") {
+                                    optInCookiesConsented();
+                                    console.log("Opt in cookies consented");
+                                } else {
+                                    console.log("Opt in function not defined!");
+                                }
+                            }
+                            if (type == "opt-out" && !didConsent) {
+                                // disable cookies
+                                if (typeof optOutCookiesNotConsented === "function") {
+                                    optOutCookiesNotConsented();
+                                    console.log("Opt out cookies not consented");
+                                } else {
+                                    console.log("Opt out function not defined!");
+                                }
+                            }
+                        },
+                        onStatusChange: function(status, chosenBefore) {
+                            var type = this.options.type;
+                            var didConsent = this.hasConsented();
+                            if (type == "opt-in" && didConsent) {
+                                // enable cookies
+                                if (typeof optInCookiesConsented === "function") {
+                                    optInCookiesConsented();
+                                    console.log("Opt in cookies consented");
+                                } else {
+                                    console.log("Opt in function not defined!");
+                                }
+                            }
+                            if (type == "opt-out" && !didConsent) {
+                                // disable cookies
+                                if (typeof optOutCookiesNotConsented === "function") {
+                                    optOutCookiesNotConsented();
+                                    console.log("Opt out cookies not consented");
+                                } else {
+                                    console.log("Opt out function not defined!");
+                                }
+                            }
+                        },
+                        onRevokeChoice: function() {
+                            var type = this.options.type;
+                            if (type == "opt-in") {
+                                // disable cookies
+                                if (typeof optInCookiesRevoked === "function") {
+                                    optInCookiesRevoked();
+                                    console.log("Opt in cookies revoked");
+                                } else {
+                                    console.log("Opt in revoked function not defined!");
+                                }
+                            }
+                            if (type == "opt-out") {
+                                // enable cookies
+                                if (typeof optOutCookiesRevoked === "function") {
+                                    optOutCookiesRevoked();
+                                    console.log("Opt out cookies revoked");
+                                } else {
+                                    console.log("Opt out revoked function not defined!");
+                                }
+                            }
+                        }
+                    });
+                });
+            } else if (0) {
+                // disable cookies
+                if (typeof optOutCookiesNotConsented === "function") {
+                    optOutCookiesNotConsented();
+                    console.log("Opt out cookies not consented");
+                } else {
+                    console.log("Opt out function not defined!");
+                }
+            }
+        </script>
+<script>dataLayer = [];
+(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-TSGD27H');
+</script>
+<script>!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;
+n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;
+t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,
+document,'script','https://connect.facebook.net/en_US/fbevents.js');
+fbq('init', '1716061385372823');
+fbq('track', 'PageView');
+</script><meta name="generator" content="SEOmatic">
+<meta name="keywords" content="Jersey Real Estate,Maillard &amp; Co,property for rent,property for sale,property jersey,jersey property,surveying,RICS accredited real estate agents,voisin hunter,maillards,buckley and co,mdw,jersey estate agents">
+<meta name="description" content="Are you looking for a joined-up, intelligent property solution? We’re here to get you started. Our property experience in Jersey is your advantange">
+<meta name="referrer" content="no-referrer-when-downgrade">
+<meta name="robots" content="all">
+<meta content="310079169046641" property="fb:profile_id">
+<meta content="en_JE" property="og:locale">
+<meta content="Maillard &amp; Co Jersey Estate Agents" property="og:site_name">
+<meta content="website" property="og:type">
+<meta content="https://maillardandco.com/residential/sales" property="og:url">
+<meta content="Maillard and Co | Jersey Estate Agents &amp; Property Services" property="og:title">
+<meta content="Are you looking for a joined-up, intelligent property solution? We’re here to get you started. Our property experience in Jersey is your advantange" property="og:description">
+<meta content="Maillard and Co" property="og:image:alt">
+<meta content="www.instagram.com/maillardsestates" property="og:see_also">
+<meta content="www.linkedin.com/maillardsestates" property="og:see_also">
+<meta content="www.facebook.com/maillardsestates" property="og:see_also">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:creator" content="@">
+<meta name="twitter:title" content="Maillard and Co | Jersey Estate Agents &amp; Property Services">
+<meta name="twitter:description" content="Are you looking for a joined-up, intelligent property solution? We’re here to get you started. Our property experience in Jersey is your advantange">
+<meta name="twitter:image:alt" content="Maillard and Co">
+<link href="https://maillardandco.com/residential/sales" rel="canonical">
+<link href="https://maillardandco.com/" rel="home">
+<link type="text/plain" href="https://maillardandco.com/humans.txt" rel="author">
+<link href="https://maillardandco.com/cpresources/830c51e6/css/cookieconsent.min.css?v=1790852459" rel="stylesheet"></head>
+	<body data-barba="wrapper"><noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-TSGD27H"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+
+<noscript><img height="1" width="1" style="display:none"
+src="https://www.facebook.com/tr?id=1716061385372823&ev=PageView&noscript=1" /></noscript>
+
+		<div data-barba="container" data-barba-namespace="pages"> 	
+
+<header id="header" class="light">
+	<a class="head-logo" href="https://maillardandco.com/">
+		<svg version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" x="0px" y="0px" viewbox="0 0 612.4 276.8" style="enable-background:new 0 0 612.4 276.8;" xml:space="preserve">
+	<g>
+		<path class="logo-color" d="M104.9,124.6L78.5,59.9l-10.6,64.8H45.9l20.7-110h13.7L110,87l30.6-72.3h13.6l19,110H151L141.3,60l-27.4,64.6                H104.9z"></path>
+		<path class="logo-color" d="M179.5,88.9c0-20.6,14.1-37.3,34.3-37.3c8.9,0,16.2,2.8,22.9,9.8h0.1l-0.1-8h21v71.3h-21l0.1-8.3h-0.1                c-7,7-13.9,10.4-22.8,10.4C193.5,126.7,179.5,109.7,179.5,88.9z M237.7,89c0-11.1-7.4-19.5-18.5-19.5c-11.1,0-18.4,8.5-18.4,19.4                c0,11.4,6.9,19.8,18.2,19.8C230.3,108.7,237.7,100.3,237.7,89z"></path>
+		<path class="logo-color" d="M271.3,24.1c0-6.9,5.7-12.1,12.8-12.1c7.3,0,13.1,5.1,13.1,12.1c0,7.3-6,12.4-13,12.4                C277.1,36.5,271.3,31.4,271.3,24.1z M273.7,124.6V53.3h21.1v71.3H273.7z"></path>
+		<path class="logo-color" d="M311.2,124.6V5.3h21.1v119.3H311.2z"></path>
+		<path class="logo-color" d="M348.3,124.6V5.3h21.1v119.3H348.3z"></path>
+		<path class="logo-color" d="M380.8,88.9c0-20.6,14.1-37.3,34.3-37.3c8.9,0,16.2,2.8,22.9,9.8h0.1l-0.1-8h21v71.3h-21l0.1-8.3H438                c-7,7-13.9,10.4-22.8,10.4C394.8,126.7,380.8,109.7,380.8,88.9z M439,89c0-11.1-7.4-19.5-18.5-19.5c-11.1,0-18.4,8.5-18.4,19.4                c0,11.4,6.9,19.8,18.2,19.8C431.5,108.7,439,100.3,439,89z"></path>
+		<path class="logo-color" d="M475,124.6V53.3h21.1l-0.3,7.3h0.4c5.4-6.6,9.9-9.2,17.8-9.2c3.2,0,6.9,1.2,10.6,3.2L519,74.9                c-3.1-2.2-6.1-3.5-9.8-3.5c-8.6,0-13.1,6.4-13.1,18.7v34.6H475z"></path>
+		<path class="logo-color" d="M528.4,89c0-20.9,13.7-37.6,34.3-37.6c8.9,0,16.3,3.4,22.8,10.2h0.1c-0.1-3.4-0.1-7.4-0.1-10.6V5.3h21.1v119.3                h-21l0.1-8.6h-0.3c-6.4,7.1-13.9,10.4-22.8,10.4C542.2,126.4,528.4,109.6,528.4,89z M586.6,88.9c0-11.4-7.4-19.5-18.7-19.5                c-11.5,0-18.2,8.2-18.2,19.7c0,10.9,7.3,19.4,18.4,19.4C579.1,108.4,586.6,100,586.6,88.9z"></path>
+		<path class="logo-color" d="M111.4,269.4H84.9l-10.1-11.7c-11.5,9.3-19.5,13.7-33.5,13.7c-19.3,0-35.7-12.4-35.7-32.2                c0-16.9,11.7-25.5,25.5-32.8c-7.9-9.6-11.5-15.8-11.5-24.5c0-14.7,11.7-24.5,29.9-24.5c17.6,0,29.8,9.9,29.8,24.2                c0,11.8-6.7,19.8-19.5,28.6l17.9,20.6c4.7-4.8,8.9-9.6,13-15l13.1,14.1c-5.3,5.7-9.6,10.4-14,14.7L111.4,269.4z M63.1,244                l-21.3-24.9c-9.2,5.7-15.3,10.9-15.3,19.5c0,8.3,7,14.9,16,14.9C50.6,253.5,56.7,249.6,63.1,244z M40.2,182.5c0,4.1,2.3,7.6,8,14.6                c7.4-5,11.4-8.9,11.4-14.4c0-5.4-4.2-8.8-9.8-8.8C44.8,173.9,40.2,177.2,40.2,182.5z"></path>
+		<g>
+			<path class="logo-color" d="M118.1,215c0-31.5,24.8-57.6,57.9-57.6c9.6,0,19,2.5,28.1,7.3l0.3,24.8c-9.2-7.9-18.5-11.8-28.3-11.8                    c-19.5,0-35.9,15.9-35.9,37c0,20.1,15.9,36.5,36.2,36.5c10.8,0,18.2-3.5,28-12.1l-0.3,25.1c-8.7,4.8-19.8,7.3-29.6,7.3                    C142.7,271.5,118.1,246.5,118.1,215z"></path>
+			<path class="logo-color" d="M217.7,185.3c0-14,11.1-22.8,24.9-22.8c14,0,25.2,8.8,25.2,22.9c0,14.3-11.1,22.9-25.2,22.9                    C228.6,208.4,217.7,199.8,217.7,185.3z M253.4,185.5c0-6.3-4.4-11.1-10.8-11.1c-6.1,0-10.5,4.8-10.5,10.9                    c0,6.4,4.4,11.2,10.5,11.2C248.9,196.6,253.4,191.9,253.4,185.5z"></path>
+			<path class="logo-color" d="M220.7,264.2v-14.6h44.2v14.6H220.7z"></path>
+		</g>
+	</g>
+</svg>
+		<p>
+			<span>Property managers</span><br><span>Agents &amp; Surveyors</span><br><span>All under one roof</span>
+		</p>
+	</a>
+
+	<button class='nav-search'>
+		<svg xmlns="http://www.w3.org/2000/svg" fill="none" viewbox="0 0 24 24" stroke="currentColor">
+			<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
+		</svg>
+	</button>
+
+	<div class="nav-links">
+		<a class="menu-btn" href="#menu-btn">
+			<div class="text1">
+				<div class="tn-atom">
+					<div class="block">
+						<span class="letter">M</span>
+						<span class="letter">e</span>
+						<span class="letter">n</span>
+						<span class="letter">u</span>
+					</div>
+					<div class="block">
+						<span class="letter">M</span>
+						<span class="letter">e</span>
+						<span class="letter">n</span>
+						<span class="letter">u</span>
+					</div>
+				</div>
+			</div>
+		</a>
+		<ul>
+			<li>
+				<span>
+					<a href="https://maillardandco.com/property-management">Property Management</a>
+				</span>
+			</li>
+			<li>
+				<span>
+					<a href='https://maillardandco.com/residential'>Residential</a>
+				</span>
+			</li>
+			<li>
+				<span>
+					<a href="https://www.sarreandco.com/">Commercial</a>
+				</span>
+			</li>
+
+		</ul>
+	</div>
+</header>
+<div class="mega-menu">
+	<header>
+		<a class="head-logo" href="https://maillardandco.com/">
+			<svg version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" x="0px" y="0px" viewbox="0 0 612.4 276.8" style="enable-background:new 0 0 612.4 276.8;" xml:space="preserve">
+	<g>
+		<path class="logo-color" d="M104.9,124.6L78.5,59.9l-10.6,64.8H45.9l20.7-110h13.7L110,87l30.6-72.3h13.6l19,110H151L141.3,60l-27.4,64.6                H104.9z"></path>
+		<path class="logo-color" d="M179.5,88.9c0-20.6,14.1-37.3,34.3-37.3c8.9,0,16.2,2.8,22.9,9.8h0.1l-0.1-8h21v71.3h-21l0.1-8.3h-0.1                c-7,7-13.9,10.4-22.8,10.4C193.5,126.7,179.5,109.7,179.5,88.9z M237.7,89c0-11.1-7.4-19.5-18.5-19.5c-11.1,0-18.4,8.5-18.4,19.4                c0,11.4,6.9,19.8,18.2,19.8C230.3,108.7,237.7,100.3,237.7,89z"></path>
+		<path class="logo-color" d="M271.3,24.1c0-6.9,5.7-12.1,12.8-12.1c7.3,0,13.1,5.1,13.1,12.1c0,7.3-6,12.4-13,12.4                C277.1,36.5,271.3,31.4,271.3,24.1z M273.7,124.6V53.3h21.1v71.3H273.7z"></path>
+		<path class="logo-color" d="M311.2,124.6V5.3h21.1v119.3H311.2z"></path>
+		<path class="logo-color" d="M348.3,124.6V5.3h21.1v119.3H348.3z"></path>
+		<path class="logo-color" d="M380.8,88.9c0-20.6,14.1-37.3,34.3-37.3c8.9,0,16.2,2.8,22.9,9.8h0.1l-0.1-8h21v71.3h-21l0.1-8.3H438                c-7,7-13.9,10.4-22.8,10.4C394.8,126.7,380.8,109.7,380.8,88.9z M439,89c0-11.1-7.4-19.5-18.5-19.5c-11.1,0-18.4,8.5-18.4,19.4                c0,11.4,6.9,19.8,18.2,19.8C431.5,108.7,439,100.3,439,89z"></path>
+		<path class="logo-color" d="M475,124.6V53.3h21.1l-0.3,7.3h0.4c5.4-6.6,9.9-9.2,17.8-9.2c3.2,0,6.9,1.2,10.6,3.2L519,74.9                c-3.1-2.2-6.1-3.5-9.8-3.5c-8.6,0-13.1,6.4-13.1,18.7v34.6H475z"></path>
+		<path class="logo-color" d="M528.4,89c0-20.9,13.7-37.6,34.3-37.6c8.9,0,16.3,3.4,22.8,10.2h0.1c-0.1-3.4-0.1-7.4-0.1-10.6V5.3h21.1v119.3                h-21l0.1-8.6h-0.3c-6.4,7.1-13.9,10.4-22.8,10.4C542.2,126.4,528.4,109.6,528.4,89z M586.6,88.9c0-11.4-7.4-19.5-18.7-19.5                c-11.5,0-18.2,8.2-18.2,19.7c0,10.9,7.3,19.4,18.4,19.4C579.1,108.4,586.6,100,586.6,88.9z"></path>
+		<path class="logo-color" d="M111.4,269.4H84.9l-10.1-11.7c-11.5,9.3-19.5,13.7-33.5,13.7c-19.3,0-35.7-12.4-35.7-32.2                c0-16.9,11.7-25.5,25.5-32.8c-7.9-9.6-11.5-15.8-11.5-24.5c0-14.7,11.7-24.5,29.9-24.5c17.6,0,29.8,9.9,29.8,24.2                c0,11.8-6.7,19.8-19.5,28.6l17.9,20.6c4.7-4.8,8.9-9.6,13-15l13.1,14.1c-5.3,5.7-9.6,10.4-14,14.7L111.4,269.4z M63.1,244                l-21.3-24.9c-9.2,5.7-15.3,10.9-15.3,19.5c0,8.3,7,14.9,16,14.9C50.6,253.5,56.7,249.6,63.1,244z M40.2,182.5c0,4.1,2.3,7.6,8,14.6                c7.4-5,11.4-8.9,11.4-14.4c0-5.4-4.2-8.8-9.8-8.8C44.8,173.9,40.2,177.2,40.2,182.5z"></path>
+		<g>
+			<path class="logo-color" d="M118.1,215c0-31.5,24.8-57.6,57.9-57.6c9.6,0,19,2.5,28.1,7.3l0.3,24.8c-9.2-7.9-18.5-11.8-28.3-11.8                    c-19.5,0-35.9,15.9-35.9,37c0,20.1,15.9,36.5,36.2,36.5c10.8,0,18.2-3.5,28-12.1l-0.3,25.1c-8.7,4.8-19.8,7.3-29.6,7.3                    C142.7,271.5,118.1,246.5,118.1,215z"></path>
+			<path class="logo-color" d="M217.7,185.3c0-14,11.1-22.8,24.9-22.8c14,0,25.2,8.8,25.2,22.9c0,14.3-11.1,22.9-25.2,22.9                    C228.6,208.4,217.7,199.8,217.7,185.3z M253.4,185.5c0-6.3-4.4-11.1-10.8-11.1c-6.1,0-10.5,4.8-10.5,10.9                    c0,6.4,4.4,11.2,10.5,11.2C248.9,196.6,253.4,191.9,253.4,185.5z"></path>
+			<path class="logo-color" d="M220.7,264.2v-14.6h44.2v14.6H220.7z"></path>
+		</g>
+	</g>
+</svg>
+			<p>Property managers<br>Agents &amp; Surveyors<br>All under one roof</p>
+		</a>
+		<div class="nav-links">
+			<a class="close-btn" href="#menu-btn">
+				<div class="text1">
+					<div class="tn-atom">
+						<div class="block">
+							<span class="letter">C</span>
+							<span class="letter">l</span>
+							<span class="letter">o</span>
+							<span class="letter">s</span>
+							<span class="letter">e</span>
+						</div>
+						<div class="block">
+							<span class="letter">C</span>
+							<span class="letter">l</span>
+							<span class="letter">o</span>
+							<span class="letter">s</span>
+							<span class="letter">e</span>
+						</div>
+					</div>
+				</div>
+			</a>
+		</div>
+	</header>
+	<div class="gutter">
+		<div class="menu-holder">
+			<div class="left-col">
+				<ul>
+					<li>
+						<a class="menu-item brown" href="https://maillardandco.com/property-management">
+															<span class="menu-letter">P</span>
+															<span class="menu-letter">r</span>
+															<span class="menu-letter">o</span>
+															<span class="menu-letter">p</span>
+															<span class="menu-letter">e</span>
+															<span class="menu-letter">r</span>
+															<span class="menu-letter">t</span>
+															<span class="menu-letter">y</span>
+															<span class="menu-letter">&nbsp;</span>
+															<span class="menu-letter">M</span>
+															<span class="menu-letter">a</span>
+															<span class="menu-letter">n</span>
+															<span class="menu-letter">a</span>
+															<span class="menu-letter">g</span>
+															<span class="menu-letter">e</span>
+															<span class="menu-letter">m</span>
+															<span class="menu-letter">e</span>
+															<span class="menu-letter">n</span>
+															<span class="menu-letter">t</span>
+													</a>
+					</li>
+					<li>
+						<a class="menu-item blue margin-right-small" href="https://maillardandco.com/residential">
+															<span class="menu-letter">R</span>
+															<span class="menu-letter">e</span>
+															<span class="menu-letter">s</span>
+															<span class="menu-letter">i</span>
+															<span class="menu-letter">d</span>
+															<span class="menu-letter">e</span>
+															<span class="menu-letter">n</span>
+															<span class="menu-letter">t</span>
+															<span class="menu-letter">i</span>
+															<span class="menu-letter">a</span>
+															<span class="menu-letter">l</span>
+													</a>
+						<ul class="nav-inner-quick-links">
+							<li>
+								<a href="https://maillardandco.com/residential/sales">Sales</a>
+							</li>
+							<li>
+								<a href="https://maillardandco.com/residential/lettings">Lettings</a>
+							</li>
+							<li>
+								<a href="https://maillardandco.com/residential/land">Land</a>
+							</li>
+						</ul>
+
+					</li>
+					<li>
+						<a class="menu-item orange" href="https://www.sarreandco.com/">
+															<span class="menu-letter">C</span>
+															<span class="menu-letter">o</span>
+															<span class="menu-letter">m</span>
+															<span class="menu-letter">m</span>
+															<span class="menu-letter">e</span>
+															<span class="menu-letter">r</span>
+															<span class="menu-letter">c</span>
+															<span class="menu-letter">i</span>
+															<span class="menu-letter">a</span>
+															<span class="menu-letter">l</span>
+													</a>
+
+					</li>
+
+				</ul>
+				<ul class="nav-quick-links">
+					<li>
+						<a href="https://maillardandco.com/residential/property-alerts">Residential property alerts</a>
+					</li>
+					<li>
+						<a href="https://maillardandco.com/residential/valuation">What's my property worth?</a>
+					</li>
+
+					<li>
+						<a href="https://maillardandco.com/property-management/pay-online">Make a payment</a>
+					</li>
+					<li>
+						<a href="https://maillardandco.fixflo.com/issuereport/CreateIssue">Rectifi – Report your maintenance</a>
+					</li>
+					<li>
+						<a href="https://maillardandco.com/sign-up-to-our-newsletter-m-co-insights">M&amp;Co Insights - sign up</a>
+					</li>
+				</ul>
+			</div>
+			<div class="right-col">
+				<ul>
+					<li><a class="menu-item"href="https://maillardandco.com/about-us"><span class="menu-letter">A</span><span class="menu-letter">b</span><span class="menu-letter">o</span><span class="menu-letter">u</span><span class="menu-letter">t</span></a></li>
+					<li><a class="menu-item"href="https://maillardandco.com/our-people"><span class="menu-letter">O</span><span class="menu-letter">u</span><span class="menu-letter">r</span><span class="menu-letter">&nbsp;</span><span class="menu-letter">P</span><span class="menu-letter">e</span><span class="menu-letter">o</span><span class="menu-letter">p</span><span class="menu-letter">l</span><span class="menu-letter">e</span></a></li>
+					<li><a class="menu-item"href="https://maillardandco.com/news"><span class="menu-letter">J</span><span class="menu-letter">o</span><span class="menu-letter">u</span><span class="menu-letter">r</span><span class="menu-letter">n</span><span class="menu-letter">a</span><span class="menu-letter">l</span></a></li>
+					<li><a class="menu-item"href="https://maillardandco.com/contact"><span class="menu-letter">C</span><span class="menu-letter">o</span><span class="menu-letter">n</span><span class="menu-letter">t</span><span class="menu-letter">a</span><span class="menu-letter">c</span><span class="menu-letter">t</span></a></li>
+					<li><a class="menu-item"href="https://maillardandco.com/careers"><span class="menu-letter">C</span><span class="menu-letter">a</span><span class="menu-letter">r</span><span class="menu-letter">e</span><span class="menu-letter">e</span><span class="menu-letter">r</span><span class="menu-letter">s</span></a></li>
+				</ul>
+			</div>
+			<div class="menu-email">
+									<a href="mailto:hello@maillardandco.com">hello@maillardandco.com</a>
+							</div>
+			<div class="menu-tel">
+									<a href="tel:01534 880880">01534 880880</a>
+							</div>
+			<div class="menu-address">
+				<p><a href="https://www.google.com/maps/search/1+Commercial+Street,+%0D%0A+St+Helier,+Jersey+JE2?entry=gmail&amp;source=g">Victoria House, 1 Commercial Street, St Helier, Jersey JE2 3RA</a></p>
+			</div>
+			<div class="menu-social">
+									<a href="https://www.facebook.com/maillardandco" target="_blank"><img class="lazyload" data-src="https://maillardandco.com/build/img/facebook-black.svg" alt="Facebook icon"/></a>
+													<a href="https://www.instagram.com/maillardandco_/" target="_blank"><img class="lazyload" data-src="https://maillardandco.com/build/img/instagram-black.svg" alt="instagram icon"/></a>
+													<a href="https://www.linkedin.com/company/maillardandco" target="_blank"><img class="lazyload" data-src="https://maillardandco.com/build/img/linkedin.svg" alt="linkedin icon"/></a>
+											</div>
+		</div>
+	</div>
+</div>
+										<main>
+									<div class="header-cont">
+					<div class="header-decal"></div>
+					<div class="video-header  ">
+													
+
+
+	<picture
+		class='w-full h-full block'>
+				<source
+		type="image/webp" media="(min-width: 700px)" data-srcset="https://maillardandco.com/build/img/full-width-images/_1350xAUTO_crop_center-center_98_none/11094/Looking-for-a-property-4.webp"/>
+				<source
+		type="image/webp" media="(max-width: 700px)" data-srcset="https://maillardandco.com/build/img/full-width-images/_600xAUTO_crop_center-center_98_none/11094/Looking-for-a-property-4.webp"/>
+				<img style='object-position: 50% 50%' class='object-cover w-full h-full lazyload' data-src="https://maillardandco.com/build/img/full-width-images/_1350xAUTO_crop_center-center_none/Looking-for-a-property-4.jpg" alt="Residential">
+	</picture>
+						
+																			<div class="header-logo ">
+																							</div>
+						
+						<div class="head-gutter-text">
+							<div class="header-intro">
+								<h2>Good moves start with <br />Maillard &amp; Co</h2>
+															</div>
+							<div class="est">
+								<img class="lazyload" data-src="https://maillardandco.com/build/img/MAILLARDS_1928_white.svg" alt="Maillard 1928">
+							</div>
+						</div>
+					</div>
+
+												<div class="head-gutter">
+		<div class="head-action">
+			<div class="insert">
+									
+
+
+	
+
+
+
+
+
+
+
+
+
+
+<form class="wrapper text-xs filter lg:py-9" id="property-filter" action="https://maillardandco.com/residential" data-action='ResidentialFilter'>
+
+	<input type="hidden" name="tag" value="3697">
+	<div class="flex justify-between">
+		<h2 class="search-heading">New search</h2>
+		<button class='clear-button' type="reset">Clear search</button>
+	</div>
+
+
+	<div class="flex flex-wrap items-end filter__wrap ">
+
+		<div class="pb-0 pt-9 filter__item flex-1">
+			<select name="saleType" id="saleType" class="multiselect" data-action="MultiSelect">
+				<option data-type='selling' value="">Sale Type</option>
+				<option data-type='selling' value="600"  selected >Buy</option>
+				<option data-type='letting' value="3492" >Rent</option>
+			</select>
+		</div>
+
+		<div class="pb-0 pt-9 filter__item flex-1">
+			<select name="beds" id="beds" class="multiselect" data-action="MultiSelect">
+				<option value="0">
+					Beds / Any
+				</option>
+									<option  value="1">
+						Beds /
+						1
+					</option>
+									<option  value="2">
+						Beds /
+						2
+					</option>
+									<option  value="3">
+						Beds /
+						3
+					</option>
+									<option  value="4">
+						Beds /
+						4
+					</option>
+							</select>
+		</div>
+
+		<div class="pb-0 pt-9 filter__item flex-1">
+			<select name="parking" id="parking" class="multiselect" data-action="MultiSelect">
+				<option value="0">
+					Parking / Any
+				</option>
+									<option  value="1">
+						Parking /
+						1					</option>
+									<option  value="2">
+						Parking /
+						2					</option>
+									<option  value="3">
+						Parking /
+						3					</option>
+									<option  value="4">
+						Parking /
+						4					</option>
+									<option  value="5">
+						Parking /
+						5+					</option>
+							</select>
+		</div>
+
+		<div class="pb-0 pt-9 filter__item filter__parish flex-1">
+			<select class="multiselect" id="parish" data-placeholder="Parish" data-action="MultiSelect" name="parish[]" multiple="multiple">
+									<option  value="313957">St Clement</option>
+									<option  value="313958">St Helier</option>
+									<option  value="313959">St Saviour</option>
+									<option  value="313960">St Peter</option>
+									<option  value="313961">St Martin</option>
+									<option  value="313962">St Brelade</option>
+									<option  value="313963">St Ouen</option>
+									<option  value="313965">St Lawrence</option>
+									<option  value="313967">Trinity</option>
+									<option  value="313970">St Mary</option>
+									<option  value="313971">St John</option>
+									<option  value="313972">Grouville</option>
+							</select>
+		</div>
+
+		<div class="pb-0 pt-9 filter__item flex-1">
+				
+	
+																																																																																				
+	
+																																																																																																					
+	<select name="min" id="min"  class="multiselect" data-action="MultiSelect"  data-placeholder="Min price" data-type='price' data-letting="[{&quot;value&quot;:0,&quot;label&quot;:&quot;No min&quot;},{&quot;value&quot;:250,&quot;label&quot;:&quot;Min 250 pcm&quot;},{&quot;value&quot;:500,&quot;label&quot;:&quot;Min 500 pcm&quot;},{&quot;value&quot;:750,&quot;label&quot;:&quot;Min 750 pcm&quot;},{&quot;value&quot;:1000,&quot;label&quot;:&quot;Min 1,000 pcm&quot;},{&quot;value&quot;:1250,&quot;label&quot;:&quot;Min 1,250 pcm&quot;},{&quot;value&quot;:1500,&quot;label&quot;:&quot;Min 1,500 pcm&quot;},{&quot;value&quot;:1750,&quot;label&quot;:&quot;Min 1,750 pcm&quot;},{&quot;value&quot;:2000,&quot;label&quot;:&quot;Min 2,000 pcm&quot;},{&quot;value&quot;:2250,&quot;label&quot;:&quot;Min 2,250 pcm&quot;},{&quot;value&quot;:2500,&quot;label&quot;:&quot;Min 2,500 pcm&quot;}]" data-selling="[{&quot;value&quot;:0,&quot;label&quot;:&quot;No min&quot;},{&quot;value&quot;:50000,&quot;label&quot;:&quot;\u00a3 50,000&quot;},{&quot;value&quot;:100000,&quot;label&quot;:&quot;\u00a3 100,000&quot;},{&quot;value&quot;:150000,&quot;label&quot;:&quot;\u00a3 150,000&quot;},{&quot;value&quot;:200000,&quot;label&quot;:&quot;\u00a3 200,000&quot;},{&quot;value&quot;:250000,&quot;label&quot;:&quot;\u00a3 250,000&quot;},{&quot;value&quot;:300000,&quot;label&quot;:&quot;\u00a3 300,000&quot;},{&quot;value&quot;:350000,&quot;label&quot;:&quot;\u00a3 350,000&quot;},{&quot;value&quot;:400000,&quot;label&quot;:&quot;\u00a3 400,000&quot;},{&quot;value&quot;:450000,&quot;label&quot;:&quot;\u00a3 450,000&quot;},{&quot;value&quot;:500000,&quot;label&quot;:&quot;\u00a3 500,000&quot;},{&quot;value&quot;:550000,&quot;label&quot;:&quot;\u00a3 550,000&quot;},{&quot;value&quot;:600000,&quot;label&quot;:&quot;\u00a3 600,000&quot;},{&quot;value&quot;:650000,&quot;label&quot;:&quot;\u00a3 650,000&quot;},{&quot;value&quot;:700000,&quot;label&quot;:&quot;\u00a3 700,000&quot;},{&quot;value&quot;:750000,&quot;label&quot;:&quot;\u00a3 750,000&quot;},{&quot;value&quot;:800000,&quot;label&quot;:&quot;\u00a3 800,000&quot;},{&quot;value&quot;:850000,&quot;label&quot;:&quot;\u00a3 850,000&quot;},{&quot;value&quot;:900000,&quot;label&quot;:&quot;\u00a3 900,000&quot;},{&quot;value&quot;:950000,&quot;label&quot;:&quot;\u00a3 950,000&quot;},{&quot;value&quot;:1000000,&quot;label&quot;:&quot;\u00a3 1,000,000&quot;}]">
+									<option  selected  value="0">No min</option>
+							<option  value="50000">£ 50,000</option>
+							<option  value="100000">£ 100,000</option>
+							<option  value="150000">£ 150,000</option>
+							<option  value="200000">£ 200,000</option>
+							<option  value="250000">£ 250,000</option>
+							<option  value="300000">£ 300,000</option>
+							<option  value="350000">£ 350,000</option>
+							<option  value="400000">£ 400,000</option>
+							<option  value="450000">£ 450,000</option>
+							<option  value="500000">£ 500,000</option>
+							<option  value="550000">£ 550,000</option>
+							<option  value="600000">£ 600,000</option>
+							<option  value="650000">£ 650,000</option>
+							<option  value="700000">£ 700,000</option>
+							<option  value="750000">£ 750,000</option>
+							<option  value="800000">£ 800,000</option>
+							<option  value="850000">£ 850,000</option>
+							<option  value="900000">£ 900,000</option>
+							<option  value="950000">£ 950,000</option>
+							<option  value="1000000">£ 1,000,000</option>
+						</select>
+
+		</div>
+
+		<div class="pb-0 pt-9 filter__item flex-1">
+				
+	
+																																																																																				
+	
+																																																																																																																																																							
+	<select name="max" id="max"  class="multiselect" data-action="MultiSelect"  data-placeholder="Max price" data-type='price' data-letting="[{&quot;value&quot;:999999999,&quot;label&quot;:&quot;No max&quot;},{&quot;value&quot;:500,&quot;label&quot;:&quot;Max 500 pcm&quot;},{&quot;value&quot;:1000,&quot;label&quot;:&quot;Max 1,000 pcm&quot;},{&quot;value&quot;:1500,&quot;label&quot;:&quot;Max 1,500 pcm&quot;},{&quot;value&quot;:2000,&quot;label&quot;:&quot;Max 2,000 pcm&quot;},{&quot;value&quot;:2500,&quot;label&quot;:&quot;Max 2,500 pcm&quot;},{&quot;value&quot;:3000,&quot;label&quot;:&quot;Max 3,000 pcm&quot;},{&quot;value&quot;:3500,&quot;label&quot;:&quot;Max 3,500 pcm&quot;},{&quot;value&quot;:4000,&quot;label&quot;:&quot;Max 4,000 pcm&quot;},{&quot;value&quot;:4500,&quot;label&quot;:&quot;Max 4,500 pcm&quot;},{&quot;value&quot;:5000,&quot;label&quot;:&quot;Max 5,000 pcm&quot;}]" data-selling="[{&quot;value&quot;:999999999,&quot;label&quot;:&quot;No max&quot;},{&quot;value&quot;:100000,&quot;label&quot;:&quot;\u00a3 100,000&quot;},{&quot;value&quot;:200000,&quot;label&quot;:&quot;\u00a3 200,000&quot;},{&quot;value&quot;:300000,&quot;label&quot;:&quot;\u00a3 300,000&quot;},{&quot;value&quot;:400000,&quot;label&quot;:&quot;\u00a3 400,000&quot;},{&quot;value&quot;:500000,&quot;label&quot;:&quot;\u00a3 500,000&quot;},{&quot;value&quot;:600000,&quot;label&quot;:&quot;\u00a3 600,000&quot;},{&quot;value&quot;:700000,&quot;label&quot;:&quot;\u00a3 700,000&quot;},{&quot;value&quot;:800000,&quot;label&quot;:&quot;\u00a3 800,000&quot;},{&quot;value&quot;:900000,&quot;label&quot;:&quot;\u00a3 900,000&quot;},{&quot;value&quot;:1000000,&quot;label&quot;:&quot;\u00a3 1,000,000&quot;},{&quot;value&quot;:1100000,&quot;label&quot;:&quot;\u00a3 1,100,000&quot;},{&quot;value&quot;:1200000,&quot;label&quot;:&quot;\u00a3 1,200,000&quot;},{&quot;value&quot;:1300000,&quot;label&quot;:&quot;\u00a3 1,300,000&quot;},{&quot;value&quot;:1400000,&quot;label&quot;:&quot;\u00a3 1,400,000&quot;},{&quot;value&quot;:1500000,&quot;label&quot;:&quot;\u00a3 1,500,000&quot;},{&quot;value&quot;:1600000,&quot;label&quot;:&quot;\u00a3 1,600,000&quot;},{&quot;value&quot;:1700000,&quot;label&quot;:&quot;\u00a3 1,700,000&quot;},{&quot;value&quot;:1800000,&quot;label&quot;:&quot;\u00a3 1,800,000&quot;},{&quot;value&quot;:1900000,&quot;label&quot;:&quot;\u00a3 1,900,000&quot;},{&quot;value&quot;:2000000,&quot;label&quot;:&quot;\u00a3 2,000,000&quot;},{&quot;value&quot;:2100000,&quot;label&quot;:&quot;\u00a3 2,100,000&quot;},{&quot;value&quot;:2200000,&quot;label&quot;:&quot;\u00a3 2,200,000&quot;},{&quot;value&quot;:2300000,&quot;label&quot;:&quot;\u00a3 2,300,000&quot;},{&quot;value&quot;:2400000,&quot;label&quot;:&quot;\u00a3 2,400,000&quot;},{&quot;value&quot;:2500000,&quot;label&quot;:&quot;\u00a3 2,500,000&quot;},{&quot;value&quot;:2600000,&quot;label&quot;:&quot;\u00a3 2,600,000&quot;},{&quot;value&quot;:2700000,&quot;label&quot;:&quot;\u00a3 2,700,000&quot;},{&quot;value&quot;:2800000,&quot;label&quot;:&quot;\u00a3 2,800,000&quot;},{&quot;value&quot;:2900000,&quot;label&quot;:&quot;\u00a3 2,900,000&quot;},{&quot;value&quot;:3000000,&quot;label&quot;:&quot;\u00a3 3,000,000&quot;}]">
+									<option  value="999999999">No max</option>
+							<option  value="100000">£ 100,000</option>
+							<option  value="200000">£ 200,000</option>
+							<option  value="300000">£ 300,000</option>
+							<option  value="400000">£ 400,000</option>
+							<option  value="500000">£ 500,000</option>
+							<option  value="600000">£ 600,000</option>
+							<option  value="700000">£ 700,000</option>
+							<option  value="800000">£ 800,000</option>
+							<option  value="900000">£ 900,000</option>
+							<option  value="1000000">£ 1,000,000</option>
+							<option  value="1100000">£ 1,100,000</option>
+							<option  value="1200000">£ 1,200,000</option>
+							<option  value="1300000">£ 1,300,000</option>
+							<option  value="1400000">£ 1,400,000</option>
+							<option  value="1500000">£ 1,500,000</option>
+							<option  value="1600000">£ 1,600,000</option>
+							<option  value="1700000">£ 1,700,000</option>
+							<option  value="1800000">£ 1,800,000</option>
+							<option  value="1900000">£ 1,900,000</option>
+							<option  value="2000000">£ 2,000,000</option>
+							<option  value="2100000">£ 2,100,000</option>
+							<option  value="2200000">£ 2,200,000</option>
+							<option  value="2300000">£ 2,300,000</option>
+							<option  value="2400000">£ 2,400,000</option>
+							<option  value="2500000">£ 2,500,000</option>
+							<option  value="2600000">£ 2,600,000</option>
+							<option  value="2700000">£ 2,700,000</option>
+							<option  value="2800000">£ 2,800,000</option>
+							<option  value="2900000">£ 2,900,000</option>
+							<option  value="3000000">£ 3,000,000</option>
+						</select>
+
+
+		</div>
+
+		<div class="pb-9 flex justify-center filter__item">
+			<button type="submit" class="classes p-3 transition-all green-btn hover:bg-grey-light">
+				<span>Find my home</span>
+			</button>
+		</div>
+
+	</div>
+</form>
+							</div>
+		</div>
+	</div>
+									</div>
+														<div id='listing'></div>
+
+<section class="props-cont residential" data-action='PropertyListing' data-base-url="https://maillardandco.com/api">
+
+	<div class="gutter">
+		<div class="left-pattern" style="background-image:url(https://maillardandco.com/build/img/top-left-shapes.svg)"></div>
+		<div class="u-max-cont-m">
+
+			<div class="row">
+				<div class="col col--2-of-2">
+					<h1 data-heading>Properties available</h1>
+				</div>
+				<div class="col col--2-of-2">
+					<div class="search-filters">
+						<p data-meta></p>
+					</div>
+				</div>
+				<div class="flex justify-end items-center prop-sort">
+					<label class='filter-check' for="under-offer">
+						<span class="under-offer">Show under offer</span>
+						<input type="checkbox" name="underOffer" id="under-offer" data-action='UnderOffer' checked>
+					</label>
+
+					<select name="order" id="order" style='max-width: 150px' class='multiselect' data-action='OrderFilter'>
+						<option value="postDate desc">Date / Newest</option>
+						<option value="postDate asc">Date / Oldest</option>
+						<option value="price asc">Price / Lowest</option>
+						<option value="price desc" selected>Price / Highest</option>
+					</select>
+				</div>
+			</div>
+			<div class="row property-feed" data-feed>
+				<img src="/load.gif" style="margin: 0px auto 100px auto; display: block; padding-left: 30px;" width="100px" height="100px" alt="Loading">
+			</div>
+			<div class="row btn-cont">
+				<div class="col col--2-of-2 u-text-center">
+					<button class="green-btn hidden" href="#" data-loadmore>
+						<span>Load more</span>
+					</button>
+				</div>
+			</div>
+		</div>
+		<div class="right-pattern" style="background-image:url(https://maillardandco.com/build/img/bottom-right-shapes.svg)"></div>
+	</div>
+</section>
+												<section class="large-img-text ">
+	<div class="gutter" data-action='Animate' data-class='fade-in'>
+		<div class="u-max-cont-m flex">
+			<div class="table-cell-img">
+				<div class="img-full-height ">
+											
+
+
+	<picture
+		class='absolute inset-0 block'>
+				<source
+		type="image/webp" media="(min-width: 700px)" data-srcset="https://maillardandco.com/build/img/general-images/_1200xAUTO_crop_center-center_98_none/308712/Screenshot-2025-09-29-at-17.48.49.webp"/>
+				<source
+		type="image/webp" media="(max-width: 700px)" data-srcset="https://maillardandco.com/build/img/general-images/_600xAUTO_crop_center-center_98_none/308712/Screenshot-2025-09-29-at-17.48.49.webp"/>
+				<img style='object-position: 50% 50%' class='object-cover w-full h-full lazyload' data-src="https://maillardandco.com/build/img/general-images/_1200xAUTO_crop_center-center_none/Screenshot-2025-09-29-at-17.48.49.png" alt="Residential">
+	</picture>
+									</div>
+
+			</div>
+			<div class="table-cell-text">
+				<div class="cell-text-cont">
+					<h2>
+						What’s my Home worth?</h2>
+										<p>Book a valuation with one of our experienced team and find out what your home is worth.</p>
+											<a class="green-btn" href="https://maillardandco.com/residential/valuation">
+							<span>Book a valuation</span>
+						</a>
+									</div>
+			</div>
+		</div>
+	</div>
+</section>
+												<section data-action='Animate' data-class='fade-in' class="property-alerts white text-dark">
+	<div class="full-bg ">
+					
+
+
+	<picture
+		class='inset-0 absolute block'>
+				<source
+		type="image/webp" media="(min-width: 700px)" data-srcset="https://maillardandco.com/build/img/full-width-images/_1350xAUTO_crop_center-center_98_none/11094/Looking-for-a-property-4.webp"/>
+				<source
+		type="image/webp" media="(max-width: 700px)" data-srcset="https://maillardandco.com/build/img/full-width-images/_600xAUTO_crop_center-center_98_none/11094/Looking-for-a-property-4.webp"/>
+				<img style='object-position: 50% 50%' class='object-cover w-full h-full  lazyload' data-src="https://maillardandco.com/build/img/full-width-images/_1350xAUTO_crop_center-center_none/Looking-for-a-property-4.jpg" alt="Residential">
+	</picture>
+				<div class="gutter">
+			<div class="u-max-cont-m">
+				<div class="row">
+					<div class="col col--2-of-2">
+						<h3>Looking for a property?</h3>
+						<p>Register for property alerts</p>
+													<a class="green-btn" href="https://maillardandco.com/residential/property-alerts">
+								<span>Register</span>
+							</a>
+											</div>
+				</div>
+			</div>
+		</div>
+	</div>
+</section>
+												<section class="img-text">
+	<div class="gutter">
+		<div class="u-max-cont-m mobile-flip flex">
+			<div class="table-cell" data-action='Animate' data-class='fade-in'>
+				<div class="cell-text-cont">
+					<h2>
+						What we do</h2>
+					<h3>
+						Trusted reliable professionals, on your side</h3>
+					<p>A good move is about more than finding a place to live, or getting the price you wanted. It’s knowing you made the right decision, with the confidence that comes from having an outstanding team on your side. </p>
+<p>We have a track record of success that stems from our passion for beautiful real estate, our close connection to island properties, our experience in the market and understanding of the diverse aspects of home purchases, sales and letting in Jersey. </p>
+<p>We all have a love for property but we never lose sight of the fact that our business is people. That’s why at Maillard &amp; Co, we are committed to working in your best interests, taking time to understand you and your individual requirements and making sure we achieve the outcome that suits you.</p>
+									</div>
+			</div>
+			<div class="table-cell" data-action='Animate' data-class='fade-in'>
+				<div class="img-full-height ">
+											
+
+
+	<picture
+		class='absolute inset-0 block'>
+				<source
+		type="image/webp" media="(min-width: 700px)" data-srcset="https://maillardandco.com/build/img/general-images/_1200xAUTO_crop_center-center_98_none/103817/MAILLARD-CO-823.webp"/>
+				<source
+		type="image/webp" media="(max-width: 700px)" data-srcset="https://maillardandco.com/build/img/general-images/_600xAUTO_crop_center-center_98_none/103817/MAILLARD-CO-823.webp"/>
+				<img style='object-position: 50% 50%' class='object-cover w-full h-full lazyload' data-src="https://maillardandco.com/build/img/general-images/_1200xAUTO_crop_center-center_none/MAILLARD-CO-823.jpg" alt="Residential">
+	</picture>
+									</div>
+			</div>
+		</div>
+		<div class="right-pattern" style="background-image:url(https://maillardandco.com/build/img/bottom-right-shapes.svg)"></div>
+	</div>
+
+</section>
+												<section class="large-img-text ">
+	<div class="gutter" data-action='Animate' data-class='fade-in'>
+		<div class="u-max-cont-m flex">
+			<div class="table-cell-img">
+				<div class="img-full-height ">
+											
+
+
+	<picture
+		class='absolute inset-0 block'>
+				<source
+		type="image/webp" media="(min-width: 700px)" data-srcset="https://maillardandco.com/build/img/general-images/_1200xAUTO_crop_center-center_98_none/310474/Untitled-design-3.webp"/>
+				<source
+		type="image/webp" media="(max-width: 700px)" data-srcset="https://maillardandco.com/build/img/general-images/_600xAUTO_crop_center-center_98_none/310474/Untitled-design-3.webp"/>
+				<img style='object-position: 50% 50%' class='object-cover w-full h-full lazyload' data-src="https://maillardandco.com/build/img/general-images/_1200xAUTO_crop_center-center_none/Untitled-design-3.png" alt="Residential">
+	</picture>
+									</div>
+
+			</div>
+			<div class="table-cell-text">
+				<div class="cell-text-cont">
+					<h2>
+						Our People</h2>
+										<p>An outstanding team of experts on your side</p>
+											<a class="green-btn" href="https://maillardandco.com/our-people?team=residential">
+							<span>View our people</span>
+						</a>
+									</div>
+			</div>
+		</div>
+	</div>
+</section>
+												<section data-action='Animate' data-class='fade-in' class="property-alerts white text-light">
+	<div class="full-bg ">
+					
+
+
+	<picture
+		class='inset-0 absolute block'>
+				<source
+		type="image/webp" media="(min-width: 700px)" data-srcset="https://maillardandco.com/build/img/full-width-images/_1350xAUTO_crop_center-center_98_none/96929/maillard-co-team-overview2.webp"/>
+				<source
+		type="image/webp" media="(max-width: 700px)" data-srcset="https://maillardandco.com/build/img/full-width-images/_600xAUTO_crop_center-center_98_none/96929/maillard-co-team-overview2.webp"/>
+				<img style='object-position: 50% 50%' class='object-cover w-full h-full  lazyload' data-src="https://maillardandco.com/build/img/full-width-images/_1350xAUTO_crop_center-center_none/maillard-co-team-overview2.jpg" alt="Residential">
+	</picture>
+				<div class="gutter">
+			<div class="u-max-cont-m">
+				<div class="row">
+					<div class="col col--2-of-2">
+						<h3>M&amp;Co Insights</h3>
+						<p>Sign up to our newsletter. Your no-nonsense property update.</p>
+													<a class="green-btn" href="https://maillardandco.com/sign-up-to-our-newsletter-m-co-insights">
+								<span>Sign up</span>
+							</a>
+											</div>
+				</div>
+			</div>
+		</div>
+	</div>
+</section>
+												<section class="page-intro  mob-padding-bottom ">
+	<div class="gutter">
+		<div class="u-max-cont-m" data-action='Animate' data-class='fade-in'>
+			<div class="pattern-grid">
+				<img src="https://maillardandco.com/build/img/random-shapes.svg" alt="Pattern Grid"/></div>
+			<h2>A unified team of property professionals with a single vision. Being ethical, honest and trustworthy comes first in everything we do.</h2>
+			
+		</div>
+	</div>
+</section>
+						</main>
+			<footer>
+	<div class="foot-logo">
+		<a href="https://maillardandco.com/">
+			<img loading='lazy' src="https://maillardandco.com/build/img/maillard-co-logo-green.svg" alt="Maillard &amp; Co logo green"/></a>
+	</div>
+	<div class="gutter">
+		<div class="u-max-cont-m">
+			<div class="row foot-row">
+				<div class="col col--1-of-4">
+					<h4>Pages
+					</h4>
+					<div class="foot-links">
+						<ul>
+							<li>
+								<span>
+									<a href="https://maillardandco.com/property-management">Property management</a>
+								</span>
+							</li>
+							<li>
+								<span>
+									<a href="https://maillardandco.com/residential">Residential</a>
+								</span>
+							</li>
+							<li>
+								<span>
+									<a href="https://maillardandco.com/commercial">Commercial</a>
+								</span>
+							</li>
+							<li>
+								<span>
+									<a href="https://maillardandco.com/surveying">Surveying</a>
+								</span>
+							</li>
+						</ul>
+					</div>
+				</div>
+				<div class="col col--1-of-4">
+					<div class="foot-links no-heading">
+						<ul>
+							<li>
+								<span>
+									<a href="https://maillardandco.com/terms-and-conditions">Terms &amp; Conditions</a>
+								</span>
+							</li>
+							<li>
+								<span>
+									<a href="https://maillardandco.com/news">News</a>
+								</span>
+							</li>
+							<li>
+								<span>
+									<a href="https://maillardandco.com/contact">Contact</a>
+								</span>
+							</li>
+							<li>
+								<span>
+									<a href="https://maillardandco.com/privacy-policy">Privacy Policy</a>
+								</span>
+							</li>
+							<li>
+								<span>
+									<a href="https://maillardandco.com/complaint-handling-procedure">Complaint Procedure</a>
+								</span>
+							</li>
+						</ul>
+					</div>
+				</div>
+				<div class="col col--1-of-4">
+					<h4>Social</h4>
+					<div class="foot-links foot-social">
+													<a href="https://www.facebook.com/maillardandco" target="_blank"><img class="lazyload" data-src="https://maillardandco.com/build/img/facebook-white.svg" alt="Facebook icon"></a>
+																			<a href="https://www.instagram.com/maillardandco_/" target="_blank"><img class="lazyload" data-src="https://maillardandco.com/build/img/instagram-white.svg" alt="instagram icon"></a>
+																			<a href="https://www.linkedin.com/company/maillardandco" target="_blank"><img class="lazyload" data-src="https://maillardandco.com/build/img/linkedin-white.svg" alt="linkedin icon"></a>
+																	</div>
+				</div>
+				<div class="col col--1-of-4">
+					<h4>Contact
+					</h4>
+					<div class="foot-links">
+						<ul>
+							<li>
+								<a href="tel:4401534880880">+44 (0) 01534 880880</a>
+							</li>
+							<li>
+								<a href="" data-action='MailLink'></a>
+							</li>
+						</ul>
+						<p><a href="https://www.google.com/maps/search/1+Commercial+Street,+%0D%0A+St+Helier,+Jersey+JE2?entry=gmail&amp;source=g">Victoria House, 1 Commercial Street,<br>St Helier, Jersey JE2 3RA</a></p>
+					</div>
+				</div>
+			</div>
+			<div class="row">
+				<div class="col col--2-of-2">
+					<div class="footer-logos">
+													<div class="single-logo">
+								<img class="lazyload" data-src="https://maillardandco.com/build/img/general-images/rics.png" alt="Rics">
+							</div>
+													<div class="single-logo">
+								<img class="lazyload" data-src="https://maillardandco.com/build/img/general-images/property-mark.png" alt="Property mark">
+							</div>
+													<div class="single-logo">
+								<img class="lazyload" data-src="https://maillardandco.com/build/img/general-images/jeaa-logo.png" alt="Jeaa logo">
+							</div>
+											</div>
+				</div>
+			</div>
+
+		</div>
+	</div>
+</footer>
+
+				<a href="https://maillardandco.com/residential/property-alerts">
+		<div class="fixed-btn">
+			<div class="fixed-pad">
+				<h1>Book a Property Valuation</h1>
+			</div>
+		</div>
+	</a>
+			
+
+	<div class="hidden popup popup-fixed" data-expires="7" data-name="one">
+		<div class="popup-body">
+
+			<div class="popup-text">
+				<div class="bg-image">
+					<img src="/build/img/grey-line-circle-pattern.svg" alt="">
+				</div>
+				<div class="content">
+
+					<h1 class="h1">Sign up to our property alert emails</h1>
+
+					<div><p>Stay up to date with all our latest properties</p></div>
+
+					<a class="popup-btn popup " href=" https://maillardandco.com/residential/property-alerts ">
+						Register interest
+					</a>
+
+				</div>
+			</div>
+
+			<div class="popup-img">
+									<img src="https://maillardandco.com/build/img/general-images/MAILLARD-CO-823.jpg" alt="main image">
+								<button class="popup-close close">
+					X Close
+				</button>
+			</div>
+		</div>
+	</div>
+					</div>
+		<!-- Root element of PhotoSwipe. Must have class pswp. -->
+<div style='overflow: hidden; height: 0'>
+	<div
+		class="pswp" tabindex="-1" role="dialog" aria-hidden="true">
+
+		<!-- Background of PhotoSwipe.
+								 It's a separate element as animating opacity is faster than rgba(). -->
+		<div class="pswp__bg"></div>
+
+		<!-- Slides wrapper with overflow:hidden. -->
+		<div
+			class="pswp__scroll-wrap">
+
+			<!-- Container that holds slides.
+												PhotoSwipe keeps only 3 of them in the DOM to save memory.
+												Don't modify these 3 pswp__item elements, data is added later on. -->
+			<div class="pswp__container">
+				<div class="pswp__item"></div>
+				<div class="pswp__item"></div>
+				<div class="pswp__item"></div>
+			</div>
+
+			<!-- Default (PhotoSwipeUI_Default) interface on top of sliding area. Can be changed. -->
+			<div class="pswp__ui pswp__ui--hidden">
+
+				<div
+					class="pswp__top-bar">
+
+					<!--  Controls are self-explanatory. Order can be changed. -->
+
+					<div class="pswp__counter"></div>
+
+					<button class="pswp__button pswp__button--close" title="Close (Esc)"></button>
+
+					<button class="pswp__button pswp__button--share" title="Share"></button>
+
+					<button class="pswp__button pswp__button--fs" title="Toggle fullscreen"></button>
+
+					<button class="pswp__button pswp__button--zoom" title="Zoom in/out"></button>
+
+					<!-- Preloader demo https://codepen.io/dimsemenov/pen/yyBWoR -->
+					<!-- element will get class pswp__preloader--active when preloader is running -->
+					<div class="pswp__preloader">
+						<div class="pswp__preloader__icn">
+							<div class="pswp__preloader__cut">
+								<div class="pswp__preloader__donut"></div>
+							</div>
+						</div>
+					</div>
+				</div>
+
+				<div class="pswp__share-modal pswp__share-modal--hidden pswp__single-tap">
+					<div class="pswp__share-tooltip"></div>
+				</div>
+
+				<button class="pswp__button pswp__button--arrow--left" title="Previous (arrow left)"></button>
+
+				<button class="pswp__button pswp__button--arrow--right" title="Next (arrow right)"></button>
+
+				<div class="pswp__caption">
+					<div class="pswp__caption__center"></div>
+				</div>
+
+			</div>
+
+		</div>
+
+	</div>
+</div>
+		
+
+	
+
+
+
+
+
+<section class="ms" data-action='MobileSearch'>
+	<div class="ms__header">
+		<svg version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" x="0px" y="0px" viewbox="0 0 612.4 276.8" style="enable-background:new 0 0 612.4 276.8;" xml:space="preserve">
+	<g>
+		<path class="logo-color" d="M104.9,124.6L78.5,59.9l-10.6,64.8H45.9l20.7-110h13.7L110,87l30.6-72.3h13.6l19,110H151L141.3,60l-27.4,64.6                H104.9z"></path>
+		<path class="logo-color" d="M179.5,88.9c0-20.6,14.1-37.3,34.3-37.3c8.9,0,16.2,2.8,22.9,9.8h0.1l-0.1-8h21v71.3h-21l0.1-8.3h-0.1                c-7,7-13.9,10.4-22.8,10.4C193.5,126.7,179.5,109.7,179.5,88.9z M237.7,89c0-11.1-7.4-19.5-18.5-19.5c-11.1,0-18.4,8.5-18.4,19.4                c0,11.4,6.9,19.8,18.2,19.8C230.3,108.7,237.7,100.3,237.7,89z"></path>
+		<path class="logo-color" d="M271.3,24.1c0-6.9,5.7-12.1,12.8-12.1c7.3,0,13.1,5.1,13.1,12.1c0,7.3-6,12.4-13,12.4                C277.1,36.5,271.3,31.4,271.3,24.1z M273.7,124.6V53.3h21.1v71.3H273.7z"></path>
+		<path class="logo-color" d="M311.2,124.6V5.3h21.1v119.3H311.2z"></path>
+		<path class="logo-color" d="M348.3,124.6V5.3h21.1v119.3H348.3z"></path>
+		<path class="logo-color" d="M380.8,88.9c0-20.6,14.1-37.3,34.3-37.3c8.9,0,16.2,2.8,22.9,9.8h0.1l-0.1-8h21v71.3h-21l0.1-8.3H438                c-7,7-13.9,10.4-22.8,10.4C394.8,126.7,380.8,109.7,380.8,88.9z M439,89c0-11.1-7.4-19.5-18.5-19.5c-11.1,0-18.4,8.5-18.4,19.4                c0,11.4,6.9,19.8,18.2,19.8C431.5,108.7,439,100.3,439,89z"></path>
+		<path class="logo-color" d="M475,124.6V53.3h21.1l-0.3,7.3h0.4c5.4-6.6,9.9-9.2,17.8-9.2c3.2,0,6.9,1.2,10.6,3.2L519,74.9                c-3.1-2.2-6.1-3.5-9.8-3.5c-8.6,0-13.1,6.4-13.1,18.7v34.6H475z"></path>
+		<path class="logo-color" d="M528.4,89c0-20.9,13.7-37.6,34.3-37.6c8.9,0,16.3,3.4,22.8,10.2h0.1c-0.1-3.4-0.1-7.4-0.1-10.6V5.3h21.1v119.3                h-21l0.1-8.6h-0.3c-6.4,7.1-13.9,10.4-22.8,10.4C542.2,126.4,528.4,109.6,528.4,89z M586.6,88.9c0-11.4-7.4-19.5-18.7-19.5                c-11.5,0-18.2,8.2-18.2,19.7c0,10.9,7.3,19.4,18.4,19.4C579.1,108.4,586.6,100,586.6,88.9z"></path>
+		<path class="logo-color" d="M111.4,269.4H84.9l-10.1-11.7c-11.5,9.3-19.5,13.7-33.5,13.7c-19.3,0-35.7-12.4-35.7-32.2                c0-16.9,11.7-25.5,25.5-32.8c-7.9-9.6-11.5-15.8-11.5-24.5c0-14.7,11.7-24.5,29.9-24.5c17.6,0,29.8,9.9,29.8,24.2                c0,11.8-6.7,19.8-19.5,28.6l17.9,20.6c4.7-4.8,8.9-9.6,13-15l13.1,14.1c-5.3,5.7-9.6,10.4-14,14.7L111.4,269.4z M63.1,244                l-21.3-24.9c-9.2,5.7-15.3,10.9-15.3,19.5c0,8.3,7,14.9,16,14.9C50.6,253.5,56.7,249.6,63.1,244z M40.2,182.5c0,4.1,2.3,7.6,8,14.6                c7.4-5,11.4-8.9,11.4-14.4c0-5.4-4.2-8.8-9.8-8.8C44.8,173.9,40.2,177.2,40.2,182.5z"></path>
+		<g>
+			<path class="logo-color" d="M118.1,215c0-31.5,24.8-57.6,57.9-57.6c9.6,0,19,2.5,28.1,7.3l0.3,24.8c-9.2-7.9-18.5-11.8-28.3-11.8                    c-19.5,0-35.9,15.9-35.9,37c0,20.1,15.9,36.5,36.2,36.5c10.8,0,18.2-3.5,28-12.1l-0.3,25.1c-8.7,4.8-19.8,7.3-29.6,7.3                    C142.7,271.5,118.1,246.5,118.1,215z"></path>
+			<path class="logo-color" d="M217.7,185.3c0-14,11.1-22.8,24.9-22.8c14,0,25.2,8.8,25.2,22.9c0,14.3-11.1,22.9-25.2,22.9                    C228.6,208.4,217.7,199.8,217.7,185.3z M253.4,185.5c0-6.3-4.4-11.1-10.8-11.1c-6.1,0-10.5,4.8-10.5,10.9                    c0,6.4,4.4,11.2,10.5,11.2C248.9,196.6,253.4,191.9,253.4,185.5z"></path>
+			<path class="logo-color" d="M220.7,264.2v-14.6h44.2v14.6H220.7z"></path>
+		</g>
+	</g>
+</svg>
+		<h2>Quick Search</h2>
+		<svg xmlns="http://www.w3.org/2000/svg" class="ms__close" viewbox="0 0 20 20" fill="currentColor">
+			<path fill-rule="evenodd" d="M4.293 4.293a1 1 0 011.414 0L10 8.586l4.293-4.293a1 1 0 111.414 1.414L11.414 10l4.293 4.293a1 1 0 01-1.414 1.414L10 11.414l-4.293 4.293a1 1 0 01-1.414-1.414L8.586 10 4.293 5.707a1 1 0 010-1.414z" clip-rule="evenodd"/>
+		</svg>
+	</div>
+
+	<div class="ms__inner">
+		<div class="ms__field">
+			<div class="ms__radio">
+				<input id='mb-res' type="radio" name="purchaseType" value='residential' checked>
+				<label for="mb-res">Residential</label>
+				<input id='mb-com' type="radio" name="purchaseType" value='commercial'>
+				<label for="mb-com">Commercial</label>
+			</div>
+		</div>
+
+		<form action='https://maillardandco.com/residential/sales#listing'>
+
+
+			<div class="ms__field">
+				<div class="ms__radio">
+					<input id='mb-buy' type="radio" name="saleType" checked value='https://maillardandco.com/residential/sales#listing'>
+					<label for="mb-buy">Buy</label>
+					<input id='mb-rent' type="radio" name="saleType" value='https://maillardandco.com/residential/lettings#listing'>
+					<label for="mb-rent">Rent</label>
+				</div>
+			</div>
+
+			<div class="ms__field">
+				<label for="ms-parish" class="ms__label">Beds</label>
+				<select name="beds" id="ms-beds">
+					<option value="0">
+						Beds / Any
+					</option>
+											<option value="1">
+							Beds /
+							1
+						</option>
+											<option value="2">
+							Beds /
+							2
+						</option>
+											<option value="3">
+							Beds /
+							3
+						</option>
+											<option value="4">
+							Beds /
+							4
+						</option>
+									</select>
+			</div>
+			<div class="ms__field">
+				<label for="ms-parish" class="ms__label">Parish</label>
+				<select id="ms-parish" placeholder='parish' name="parish[]" multiple="multiple">
+											<option value="313957">St Clement</option>
+											<option value="313958">St Helier</option>
+											<option value="313959">St Saviour</option>
+											<option value="313960">St Peter</option>
+											<option value="313961">St Martin</option>
+											<option value="313962">St Brelade</option>
+											<option value="313963">St Ouen</option>
+											<option value="313965">St Lawrence</option>
+											<option value="313967">Trinity</option>
+											<option value="313970">St Mary</option>
+											<option value="313971">St John</option>
+											<option value="313972">Grouville</option>
+									</select>
+			</div>
+			<div class="ms__field">
+				<label for="ms-parish" class="ms__label">Price</label>
+				<div class="ms__two">
+					<div>
+							
+	
+																																																																																				
+	
+																																																																																																					
+	<select name="min" id="min"  data-placeholder="Min price" data-type='price' data-letting="[{&quot;value&quot;:0,&quot;label&quot;:&quot;No min&quot;},{&quot;value&quot;:250,&quot;label&quot;:&quot;Min 250 pcm&quot;},{&quot;value&quot;:500,&quot;label&quot;:&quot;Min 500 pcm&quot;},{&quot;value&quot;:750,&quot;label&quot;:&quot;Min 750 pcm&quot;},{&quot;value&quot;:1000,&quot;label&quot;:&quot;Min 1,000 pcm&quot;},{&quot;value&quot;:1250,&quot;label&quot;:&quot;Min 1,250 pcm&quot;},{&quot;value&quot;:1500,&quot;label&quot;:&quot;Min 1,500 pcm&quot;},{&quot;value&quot;:1750,&quot;label&quot;:&quot;Min 1,750 pcm&quot;},{&quot;value&quot;:2000,&quot;label&quot;:&quot;Min 2,000 pcm&quot;},{&quot;value&quot;:2250,&quot;label&quot;:&quot;Min 2,250 pcm&quot;},{&quot;value&quot;:2500,&quot;label&quot;:&quot;Min 2,500 pcm&quot;}]" data-selling="[{&quot;value&quot;:0,&quot;label&quot;:&quot;No min&quot;},{&quot;value&quot;:50000,&quot;label&quot;:&quot;\u00a3 50,000&quot;},{&quot;value&quot;:100000,&quot;label&quot;:&quot;\u00a3 100,000&quot;},{&quot;value&quot;:150000,&quot;label&quot;:&quot;\u00a3 150,000&quot;},{&quot;value&quot;:200000,&quot;label&quot;:&quot;\u00a3 200,000&quot;},{&quot;value&quot;:250000,&quot;label&quot;:&quot;\u00a3 250,000&quot;},{&quot;value&quot;:300000,&quot;label&quot;:&quot;\u00a3 300,000&quot;},{&quot;value&quot;:350000,&quot;label&quot;:&quot;\u00a3 350,000&quot;},{&quot;value&quot;:400000,&quot;label&quot;:&quot;\u00a3 400,000&quot;},{&quot;value&quot;:450000,&quot;label&quot;:&quot;\u00a3 450,000&quot;},{&quot;value&quot;:500000,&quot;label&quot;:&quot;\u00a3 500,000&quot;},{&quot;value&quot;:550000,&quot;label&quot;:&quot;\u00a3 550,000&quot;},{&quot;value&quot;:600000,&quot;label&quot;:&quot;\u00a3 600,000&quot;},{&quot;value&quot;:650000,&quot;label&quot;:&quot;\u00a3 650,000&quot;},{&quot;value&quot;:700000,&quot;label&quot;:&quot;\u00a3 700,000&quot;},{&quot;value&quot;:750000,&quot;label&quot;:&quot;\u00a3 750,000&quot;},{&quot;value&quot;:800000,&quot;label&quot;:&quot;\u00a3 800,000&quot;},{&quot;value&quot;:850000,&quot;label&quot;:&quot;\u00a3 850,000&quot;},{&quot;value&quot;:900000,&quot;label&quot;:&quot;\u00a3 900,000&quot;},{&quot;value&quot;:950000,&quot;label&quot;:&quot;\u00a3 950,000&quot;},{&quot;value&quot;:1000000,&quot;label&quot;:&quot;\u00a3 1,000,000&quot;}]">
+									<option  selected  value="0">No min</option>
+							<option  value="50000">£ 50,000</option>
+							<option  value="100000">£ 100,000</option>
+							<option  value="150000">£ 150,000</option>
+							<option  value="200000">£ 200,000</option>
+							<option  value="250000">£ 250,000</option>
+							<option  value="300000">£ 300,000</option>
+							<option  value="350000">£ 350,000</option>
+							<option  value="400000">£ 400,000</option>
+							<option  value="450000">£ 450,000</option>
+							<option  value="500000">£ 500,000</option>
+							<option  value="550000">£ 550,000</option>
+							<option  value="600000">£ 600,000</option>
+							<option  value="650000">£ 650,000</option>
+							<option  value="700000">£ 700,000</option>
+							<option  value="750000">£ 750,000</option>
+							<option  value="800000">£ 800,000</option>
+							<option  value="850000">£ 850,000</option>
+							<option  value="900000">£ 900,000</option>
+							<option  value="950000">£ 950,000</option>
+							<option  value="1000000">£ 1,000,000</option>
+						</select>
+
+					</div>
+					<div>
+							
+	
+																																																																																				
+	
+																																																																																																																																																							
+	<select name="max" id="max"  data-placeholder="Max price" data-type='price' data-letting="[{&quot;value&quot;:999999999,&quot;label&quot;:&quot;No max&quot;},{&quot;value&quot;:500,&quot;label&quot;:&quot;Max 500 pcm&quot;},{&quot;value&quot;:1000,&quot;label&quot;:&quot;Max 1,000 pcm&quot;},{&quot;value&quot;:1500,&quot;label&quot;:&quot;Max 1,500 pcm&quot;},{&quot;value&quot;:2000,&quot;label&quot;:&quot;Max 2,000 pcm&quot;},{&quot;value&quot;:2500,&quot;label&quot;:&quot;Max 2,500 pcm&quot;},{&quot;value&quot;:3000,&quot;label&quot;:&quot;Max 3,000 pcm&quot;},{&quot;value&quot;:3500,&quot;label&quot;:&quot;Max 3,500 pcm&quot;},{&quot;value&quot;:4000,&quot;label&quot;:&quot;Max 4,000 pcm&quot;},{&quot;value&quot;:4500,&quot;label&quot;:&quot;Max 4,500 pcm&quot;},{&quot;value&quot;:5000,&quot;label&quot;:&quot;Max 5,000 pcm&quot;}]" data-selling="[{&quot;value&quot;:999999999,&quot;label&quot;:&quot;No max&quot;},{&quot;value&quot;:100000,&quot;label&quot;:&quot;\u00a3 100,000&quot;},{&quot;value&quot;:200000,&quot;label&quot;:&quot;\u00a3 200,000&quot;},{&quot;value&quot;:300000,&quot;label&quot;:&quot;\u00a3 300,000&quot;},{&quot;value&quot;:400000,&quot;label&quot;:&quot;\u00a3 400,000&quot;},{&quot;value&quot;:500000,&quot;label&quot;:&quot;\u00a3 500,000&quot;},{&quot;value&quot;:600000,&quot;label&quot;:&quot;\u00a3 600,000&quot;},{&quot;value&quot;:700000,&quot;label&quot;:&quot;\u00a3 700,000&quot;},{&quot;value&quot;:800000,&quot;label&quot;:&quot;\u00a3 800,000&quot;},{&quot;value&quot;:900000,&quot;label&quot;:&quot;\u00a3 900,000&quot;},{&quot;value&quot;:1000000,&quot;label&quot;:&quot;\u00a3 1,000,000&quot;},{&quot;value&quot;:1100000,&quot;label&quot;:&quot;\u00a3 1,100,000&quot;},{&quot;value&quot;:1200000,&quot;label&quot;:&quot;\u00a3 1,200,000&quot;},{&quot;value&quot;:1300000,&quot;label&quot;:&quot;\u00a3 1,300,000&quot;},{&quot;value&quot;:1400000,&quot;label&quot;:&quot;\u00a3 1,400,000&quot;},{&quot;value&quot;:1500000,&quot;label&quot;:&quot;\u00a3 1,500,000&quot;},{&quot;value&quot;:1600000,&quot;label&quot;:&quot;\u00a3 1,600,000&quot;},{&quot;value&quot;:1700000,&quot;label&quot;:&quot;\u00a3 1,700,000&quot;},{&quot;value&quot;:1800000,&quot;label&quot;:&quot;\u00a3 1,800,000&quot;},{&quot;value&quot;:1900000,&quot;label&quot;:&quot;\u00a3 1,900,000&quot;},{&quot;value&quot;:2000000,&quot;label&quot;:&quot;\u00a3 2,000,000&quot;},{&quot;value&quot;:2100000,&quot;label&quot;:&quot;\u00a3 2,100,000&quot;},{&quot;value&quot;:2200000,&quot;label&quot;:&quot;\u00a3 2,200,000&quot;},{&quot;value&quot;:2300000,&quot;label&quot;:&quot;\u00a3 2,300,000&quot;},{&quot;value&quot;:2400000,&quot;label&quot;:&quot;\u00a3 2,400,000&quot;},{&quot;value&quot;:2500000,&quot;label&quot;:&quot;\u00a3 2,500,000&quot;},{&quot;value&quot;:2600000,&quot;label&quot;:&quot;\u00a3 2,600,000&quot;},{&quot;value&quot;:2700000,&quot;label&quot;:&quot;\u00a3 2,700,000&quot;},{&quot;value&quot;:2800000,&quot;label&quot;:&quot;\u00a3 2,800,000&quot;},{&quot;value&quot;:2900000,&quot;label&quot;:&quot;\u00a3 2,900,000&quot;},{&quot;value&quot;:3000000,&quot;label&quot;:&quot;\u00a3 3,000,000&quot;}]">
+									<option  value="999999999">No max</option>
+							<option  value="100000">£ 100,000</option>
+							<option  value="200000">£ 200,000</option>
+							<option  value="300000">£ 300,000</option>
+							<option  value="400000">£ 400,000</option>
+							<option  value="500000">£ 500,000</option>
+							<option  value="600000">£ 600,000</option>
+							<option  value="700000">£ 700,000</option>
+							<option  value="800000">£ 800,000</option>
+							<option  value="900000">£ 900,000</option>
+							<option  value="1000000">£ 1,000,000</option>
+							<option  value="1100000">£ 1,100,000</option>
+							<option  value="1200000">£ 1,200,000</option>
+							<option  value="1300000">£ 1,300,000</option>
+							<option  value="1400000">£ 1,400,000</option>
+							<option  value="1500000">£ 1,500,000</option>
+							<option  value="1600000">£ 1,600,000</option>
+							<option  value="1700000">£ 1,700,000</option>
+							<option  value="1800000">£ 1,800,000</option>
+							<option  value="1900000">£ 1,900,000</option>
+							<option  value="2000000">£ 2,000,000</option>
+							<option  value="2100000">£ 2,100,000</option>
+							<option  value="2200000">£ 2,200,000</option>
+							<option  value="2300000">£ 2,300,000</option>
+							<option  value="2400000">£ 2,400,000</option>
+							<option  value="2500000">£ 2,500,000</option>
+							<option  value="2600000">£ 2,600,000</option>
+							<option  value="2700000">£ 2,700,000</option>
+							<option  value="2800000">£ 2,800,000</option>
+							<option  value="2900000">£ 2,900,000</option>
+							<option  value="3000000">£ 3,000,000</option>
+						</select>
+
+
+					</div>
+				</div>
+			</div>
+			<div style="text-align: right">
+				<button type="submit" class=" green-btn ">
+					<span>Find my home</span>
+				</button>
+			</div>
+		</form>
+
+		<form class='hidden' action='https://maillardandco.com/commercial/lettings#listing'>
+
+			<div class="ms__field">
+				<div class="ms__radio">
+					<input id='mb-buy-com' type="radio" name="saleTypeCom" value='https://maillardandco.com/commercial/sales#listing'>
+					<label for="mb-buy-com">Buy</label>
+					<input id='mb-rent-com' type="radio" name="saleTypeCom" checked value='https://maillardandco.com/commercial/lettings#listing'>
+					<label for="mb-rent-com">Rent</label>
+				</div>
+			</div>
+
+			<div class="ms__field">
+				<label for="ms-parish" class="ms__label">Property Type</label>
+								<select id="ms-types" data-placeholder="Property Type" name="propertyTypes[]" multiple="multiple">
+											<option value="5272">Guest House</option>
+											<option value="84653">Mixed Use</option>
+									</select>
+			</div>
+
+			<div class="ms__field">
+				<label for="ms-parish" class="ms__label">Price</label>
+				<div class="ms__two">
+					<div>
+							
+	
+																																																																																																																																																																				
+	
+																																																																																																					
+	<select name="min" id="min"  data-placeholder="Min price" data-type='price' data-letting="[{&quot;value&quot;:0,&quot;label&quot;:&quot;No min&quot;},{&quot;value&quot;:5000,&quot;label&quot;:&quot;Min 5,000 PA&quot;},{&quot;value&quot;:10000,&quot;label&quot;:&quot;Min 10,000 PA&quot;},{&quot;value&quot;:15000,&quot;label&quot;:&quot;Min 15,000 PA&quot;},{&quot;value&quot;:20000,&quot;label&quot;:&quot;Min 20,000 PA&quot;},{&quot;value&quot;:25000,&quot;label&quot;:&quot;Min 25,000 PA&quot;},{&quot;value&quot;:30000,&quot;label&quot;:&quot;Min 30,000 PA&quot;},{&quot;value&quot;:35000,&quot;label&quot;:&quot;Min 35,000 PA&quot;},{&quot;value&quot;:40000,&quot;label&quot;:&quot;Min 40,000 PA&quot;},{&quot;value&quot;:45000,&quot;label&quot;:&quot;Min 45,000 PA&quot;},{&quot;value&quot;:50000,&quot;label&quot;:&quot;Min 50,000 PA&quot;},{&quot;value&quot;:55000,&quot;label&quot;:&quot;Min 55,000 PA&quot;},{&quot;value&quot;:60000,&quot;label&quot;:&quot;Min 60,000 PA&quot;},{&quot;value&quot;:65000,&quot;label&quot;:&quot;Min 65,000 PA&quot;},{&quot;value&quot;:70000,&quot;label&quot;:&quot;Min 70,000 PA&quot;},{&quot;value&quot;:75000,&quot;label&quot;:&quot;Min 75,000 PA&quot;},{&quot;value&quot;:80000,&quot;label&quot;:&quot;Min 80,000 PA&quot;},{&quot;value&quot;:85000,&quot;label&quot;:&quot;Min 85,000 PA&quot;},{&quot;value&quot;:90000,&quot;label&quot;:&quot;Min 90,000 PA&quot;},{&quot;value&quot;:95000,&quot;label&quot;:&quot;Min 95,000 PA&quot;},{&quot;value&quot;:100000,&quot;label&quot;:&quot;Min 100,000 PA&quot;}]" data-selling="[{&quot;value&quot;:0,&quot;label&quot;:&quot;No min&quot;},{&quot;value&quot;:50000,&quot;label&quot;:&quot;\u00a3 50,000&quot;},{&quot;value&quot;:100000,&quot;label&quot;:&quot;\u00a3 100,000&quot;},{&quot;value&quot;:150000,&quot;label&quot;:&quot;\u00a3 150,000&quot;},{&quot;value&quot;:200000,&quot;label&quot;:&quot;\u00a3 200,000&quot;},{&quot;value&quot;:250000,&quot;label&quot;:&quot;\u00a3 250,000&quot;},{&quot;value&quot;:300000,&quot;label&quot;:&quot;\u00a3 300,000&quot;},{&quot;value&quot;:350000,&quot;label&quot;:&quot;\u00a3 350,000&quot;},{&quot;value&quot;:400000,&quot;label&quot;:&quot;\u00a3 400,000&quot;},{&quot;value&quot;:450000,&quot;label&quot;:&quot;\u00a3 450,000&quot;},{&quot;value&quot;:500000,&quot;label&quot;:&quot;\u00a3 500,000&quot;},{&quot;value&quot;:550000,&quot;label&quot;:&quot;\u00a3 550,000&quot;},{&quot;value&quot;:600000,&quot;label&quot;:&quot;\u00a3 600,000&quot;},{&quot;value&quot;:650000,&quot;label&quot;:&quot;\u00a3 650,000&quot;},{&quot;value&quot;:700000,&quot;label&quot;:&quot;\u00a3 700,000&quot;},{&quot;value&quot;:750000,&quot;label&quot;:&quot;\u00a3 750,000&quot;},{&quot;value&quot;:800000,&quot;label&quot;:&quot;\u00a3 800,000&quot;},{&quot;value&quot;:850000,&quot;label&quot;:&quot;\u00a3 850,000&quot;},{&quot;value&quot;:900000,&quot;label&quot;:&quot;\u00a3 900,000&quot;},{&quot;value&quot;:950000,&quot;label&quot;:&quot;\u00a3 950,000&quot;},{&quot;value&quot;:1000000,&quot;label&quot;:&quot;\u00a3 1,000,000&quot;}]">
+									<option  selected  value="0">No min</option>
+							<option  value="5000">Min 5,000 PA</option>
+							<option  value="10000">Min 10,000 PA</option>
+							<option  value="15000">Min 15,000 PA</option>
+							<option  value="20000">Min 20,000 PA</option>
+							<option  value="25000">Min 25,000 PA</option>
+							<option  value="30000">Min 30,000 PA</option>
+							<option  value="35000">Min 35,000 PA</option>
+							<option  value="40000">Min 40,000 PA</option>
+							<option  value="45000">Min 45,000 PA</option>
+							<option  value="50000">Min 50,000 PA</option>
+							<option  value="55000">Min 55,000 PA</option>
+							<option  value="60000">Min 60,000 PA</option>
+							<option  value="65000">Min 65,000 PA</option>
+							<option  value="70000">Min 70,000 PA</option>
+							<option  value="75000">Min 75,000 PA</option>
+							<option  value="80000">Min 80,000 PA</option>
+							<option  value="85000">Min 85,000 PA</option>
+							<option  value="90000">Min 90,000 PA</option>
+							<option  value="95000">Min 95,000 PA</option>
+							<option  value="100000">Min 100,000 PA</option>
+						</select>
+
+					</div>
+					<div>
+							
+	
+																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																			
+	
+	
+																																																																																																																																																							
+	<select name="max" id="max"  data-placeholder="Max price" data-type='price' data-letting="[{&quot;value&quot;:999999999,&quot;label&quot;:&quot;No max&quot;},{&quot;value&quot;:10000,&quot;label&quot;:&quot;Max 10,000 PA&quot;},{&quot;value&quot;:20000,&quot;label&quot;:&quot;Max 20,000 PA&quot;},{&quot;value&quot;:30000,&quot;label&quot;:&quot;Max 30,000 PA&quot;},{&quot;value&quot;:40000,&quot;label&quot;:&quot;Max 40,000 PA&quot;},{&quot;value&quot;:50000,&quot;label&quot;:&quot;Max 50,000 PA&quot;},{&quot;value&quot;:60000,&quot;label&quot;:&quot;Max 60,000 PA&quot;},{&quot;value&quot;:70000,&quot;label&quot;:&quot;Max 70,000 PA&quot;},{&quot;value&quot;:80000,&quot;label&quot;:&quot;Max 80,000 PA&quot;},{&quot;value&quot;:90000,&quot;label&quot;:&quot;Max 90,000 PA&quot;},{&quot;value&quot;:100000,&quot;label&quot;:&quot;Max 100,000 PA&quot;},{&quot;value&quot;:110000,&quot;label&quot;:&quot;Max 110,000 PA&quot;},{&quot;value&quot;:120000,&quot;label&quot;:&quot;Max 120,000 PA&quot;},{&quot;value&quot;:130000,&quot;label&quot;:&quot;Max 130,000 PA&quot;},{&quot;value&quot;:140000,&quot;label&quot;:&quot;Max 140,000 PA&quot;},{&quot;value&quot;:150000,&quot;label&quot;:&quot;Max 150,000 PA&quot;},{&quot;value&quot;:160000,&quot;label&quot;:&quot;Max 160,000 PA&quot;},{&quot;value&quot;:170000,&quot;label&quot;:&quot;Max 170,000 PA&quot;},{&quot;value&quot;:180000,&quot;label&quot;:&quot;Max 180,000 PA&quot;},{&quot;value&quot;:190000,&quot;label&quot;:&quot;Max 190,000 PA&quot;},{&quot;value&quot;:200000,&quot;label&quot;:&quot;Max 200,000 PA&quot;},{&quot;value&quot;:210000,&quot;label&quot;:&quot;Max 210,000 PA&quot;},{&quot;value&quot;:220000,&quot;label&quot;:&quot;Max 220,000 PA&quot;},{&quot;value&quot;:230000,&quot;label&quot;:&quot;Max 230,000 PA&quot;},{&quot;value&quot;:240000,&quot;label&quot;:&quot;Max 240,000 PA&quot;},{&quot;value&quot;:250000,&quot;label&quot;:&quot;Max 250,000 PA&quot;},{&quot;value&quot;:260000,&quot;label&quot;:&quot;Max 260,000 PA&quot;},{&quot;value&quot;:270000,&quot;label&quot;:&quot;Max 270,000 PA&quot;},{&quot;value&quot;:280000,&quot;label&quot;:&quot;Max 280,000 PA&quot;},{&quot;value&quot;:290000,&quot;label&quot;:&quot;Max 290,000 PA&quot;},{&quot;value&quot;:300000,&quot;label&quot;:&quot;Max 300,000 PA&quot;},{&quot;value&quot;:310000,&quot;label&quot;:&quot;Max 310,000 PA&quot;},{&quot;value&quot;:320000,&quot;label&quot;:&quot;Max 320,000 PA&quot;},{&quot;value&quot;:330000,&quot;label&quot;:&quot;Max 330,000 PA&quot;},{&quot;value&quot;:340000,&quot;label&quot;:&quot;Max 340,000 PA&quot;},{&quot;value&quot;:350000,&quot;label&quot;:&quot;Max 350,000 PA&quot;},{&quot;value&quot;:360000,&quot;label&quot;:&quot;Max 360,000 PA&quot;},{&quot;value&quot;:370000,&quot;label&quot;:&quot;Max 370,000 PA&quot;},{&quot;value&quot;:380000,&quot;label&quot;:&quot;Max 380,000 PA&quot;},{&quot;value&quot;:390000,&quot;label&quot;:&quot;Max 390,000 PA&quot;},{&quot;value&quot;:400000,&quot;label&quot;:&quot;Max 400,000 PA&quot;},{&quot;value&quot;:410000,&quot;label&quot;:&quot;Max 410,000 PA&quot;},{&quot;value&quot;:420000,&quot;label&quot;:&quot;Max 420,000 PA&quot;},{&quot;value&quot;:430000,&quot;label&quot;:&quot;Max 430,000 PA&quot;},{&quot;value&quot;:440000,&quot;label&quot;:&quot;Max 440,000 PA&quot;},{&quot;value&quot;:450000,&quot;label&quot;:&quot;Max 450,000 PA&quot;},{&quot;value&quot;:460000,&quot;label&quot;:&quot;Max 460,000 PA&quot;},{&quot;value&quot;:470000,&quot;label&quot;:&quot;Max 470,000 PA&quot;},{&quot;value&quot;:480000,&quot;label&quot;:&quot;Max 480,000 PA&quot;},{&quot;value&quot;:490000,&quot;label&quot;:&quot;Max 490,000 PA&quot;},{&quot;value&quot;:500000,&quot;label&quot;:&quot;Max 500,000 PA&quot;},{&quot;value&quot;:510000,&quot;label&quot;:&quot;Max 510,000 PA&quot;},{&quot;value&quot;:520000,&quot;label&quot;:&quot;Max 520,000 PA&quot;},{&quot;value&quot;:530000,&quot;label&quot;:&quot;Max 530,000 PA&quot;},{&quot;value&quot;:540000,&quot;label&quot;:&quot;Max 540,000 PA&quot;},{&quot;value&quot;:550000,&quot;label&quot;:&quot;Max 550,000 PA&quot;},{&quot;value&quot;:560000,&quot;label&quot;:&quot;Max 560,000 PA&quot;},{&quot;value&quot;:570000,&quot;label&quot;:&quot;Max 570,000 PA&quot;},{&quot;value&quot;:580000,&quot;label&quot;:&quot;Max 580,000 PA&quot;},{&quot;value&quot;:590000,&quot;label&quot;:&quot;Max 590,000 PA&quot;},{&quot;value&quot;:600000,&quot;label&quot;:&quot;Max 600,000 PA&quot;},{&quot;value&quot;:610000,&quot;label&quot;:&quot;Max 610,000 PA&quot;},{&quot;value&quot;:620000,&quot;label&quot;:&quot;Max 620,000 PA&quot;},{&quot;value&quot;:630000,&quot;label&quot;:&quot;Max 630,000 PA&quot;},{&quot;value&quot;:640000,&quot;label&quot;:&quot;Max 640,000 PA&quot;},{&quot;value&quot;:650000,&quot;label&quot;:&quot;Max 650,000 PA&quot;},{&quot;value&quot;:660000,&quot;label&quot;:&quot;Max 660,000 PA&quot;},{&quot;value&quot;:670000,&quot;label&quot;:&quot;Max 670,000 PA&quot;},{&quot;value&quot;:680000,&quot;label&quot;:&quot;Max 680,000 PA&quot;},{&quot;value&quot;:690000,&quot;label&quot;:&quot;Max 690,000 PA&quot;},{&quot;value&quot;:700000,&quot;label&quot;:&quot;Max 700,000 PA&quot;},{&quot;value&quot;:710000,&quot;label&quot;:&quot;Max 710,000 PA&quot;},{&quot;value&quot;:720000,&quot;label&quot;:&quot;Max 720,000 PA&quot;},{&quot;value&quot;:730000,&quot;label&quot;:&quot;Max 730,000 PA&quot;},{&quot;value&quot;:740000,&quot;label&quot;:&quot;Max 740,000 PA&quot;},{&quot;value&quot;:750000,&quot;label&quot;:&quot;Max 750,000 PA&quot;},{&quot;value&quot;:760000,&quot;label&quot;:&quot;Max 760,000 PA&quot;},{&quot;value&quot;:770000,&quot;label&quot;:&quot;Max 770,000 PA&quot;},{&quot;value&quot;:780000,&quot;label&quot;:&quot;Max 780,000 PA&quot;},{&quot;value&quot;:790000,&quot;label&quot;:&quot;Max 790,000 PA&quot;},{&quot;value&quot;:800000,&quot;label&quot;:&quot;Max 800,000 PA&quot;},{&quot;value&quot;:810000,&quot;label&quot;:&quot;Max 810,000 PA&quot;},{&quot;value&quot;:820000,&quot;label&quot;:&quot;Max 820,000 PA&quot;},{&quot;value&quot;:830000,&quot;label&quot;:&quot;Max 830,000 PA&quot;},{&quot;value&quot;:840000,&quot;label&quot;:&quot;Max 840,000 PA&quot;},{&quot;value&quot;:850000,&quot;label&quot;:&quot;Max 850,000 PA&quot;},{&quot;value&quot;:860000,&quot;label&quot;:&quot;Max 860,000 PA&quot;},{&quot;value&quot;:870000,&quot;label&quot;:&quot;Max 870,000 PA&quot;},{&quot;value&quot;:880000,&quot;label&quot;:&quot;Max 880,000 PA&quot;},{&quot;value&quot;:890000,&quot;label&quot;:&quot;Max 890,000 PA&quot;},{&quot;value&quot;:900000,&quot;label&quot;:&quot;Max 900,000 PA&quot;},{&quot;value&quot;:910000,&quot;label&quot;:&quot;Max 910,000 PA&quot;},{&quot;value&quot;:920000,&quot;label&quot;:&quot;Max 920,000 PA&quot;},{&quot;value&quot;:930000,&quot;label&quot;:&quot;Max 930,000 PA&quot;},{&quot;value&quot;:940000,&quot;label&quot;:&quot;Max 940,000 PA&quot;},{&quot;value&quot;:950000,&quot;label&quot;:&quot;Max 950,000 PA&quot;},{&quot;value&quot;:960000,&quot;label&quot;:&quot;Max 960,000 PA&quot;},{&quot;value&quot;:970000,&quot;label&quot;:&quot;Max 970,000 PA&quot;},{&quot;value&quot;:980000,&quot;label&quot;:&quot;Max 980,000 PA&quot;},{&quot;value&quot;:990000,&quot;label&quot;:&quot;Max 990,000 PA&quot;},{&quot;value&quot;:1000000,&quot;label&quot;:&quot;Max 1,000,000 PA&quot;}]" data-selling="[{&quot;value&quot;:999999999,&quot;label&quot;:&quot;No max&quot;},{&quot;value&quot;:100000,&quot;label&quot;:&quot;\u00a3 100,000&quot;},{&quot;value&quot;:200000,&quot;label&quot;:&quot;\u00a3 200,000&quot;},{&quot;value&quot;:300000,&quot;label&quot;:&quot;\u00a3 300,000&quot;},{&quot;value&quot;:400000,&quot;label&quot;:&quot;\u00a3 400,000&quot;},{&quot;value&quot;:500000,&quot;label&quot;:&quot;\u00a3 500,000&quot;},{&quot;value&quot;:600000,&quot;label&quot;:&quot;\u00a3 600,000&quot;},{&quot;value&quot;:700000,&quot;label&quot;:&quot;\u00a3 700,000&quot;},{&quot;value&quot;:800000,&quot;label&quot;:&quot;\u00a3 800,000&quot;},{&quot;value&quot;:900000,&quot;label&quot;:&quot;\u00a3 900,000&quot;},{&quot;value&quot;:1000000,&quot;label&quot;:&quot;\u00a3 1,000,000&quot;},{&quot;value&quot;:1100000,&quot;label&quot;:&quot;\u00a3 1,100,000&quot;},{&quot;value&quot;:1200000,&quot;label&quot;:&quot;\u00a3 1,200,000&quot;},{&quot;value&quot;:1300000,&quot;label&quot;:&quot;\u00a3 1,300,000&quot;},{&quot;value&quot;:1400000,&quot;label&quot;:&quot;\u00a3 1,400,000&quot;},{&quot;value&quot;:1500000,&quot;label&quot;:&quot;\u00a3 1,500,000&quot;},{&quot;value&quot;:1600000,&quot;label&quot;:&quot;\u00a3 1,600,000&quot;},{&quot;value&quot;:1700000,&quot;label&quot;:&quot;\u00a3 1,700,000&quot;},{&quot;value&quot;:1800000,&quot;label&quot;:&quot;\u00a3 1,800,000&quot;},{&quot;value&quot;:1900000,&quot;label&quot;:&quot;\u00a3 1,900,000&quot;},{&quot;value&quot;:2000000,&quot;label&quot;:&quot;\u00a3 2,000,000&quot;},{&quot;value&quot;:2100000,&quot;label&quot;:&quot;\u00a3 2,100,000&quot;},{&quot;value&quot;:2200000,&quot;label&quot;:&quot;\u00a3 2,200,000&quot;},{&quot;value&quot;:2300000,&quot;label&quot;:&quot;\u00a3 2,300,000&quot;},{&quot;value&quot;:2400000,&quot;label&quot;:&quot;\u00a3 2,400,000&quot;},{&quot;value&quot;:2500000,&quot;label&quot;:&quot;\u00a3 2,500,000&quot;},{&quot;value&quot;:2600000,&quot;label&quot;:&quot;\u00a3 2,600,000&quot;},{&quot;value&quot;:2700000,&quot;label&quot;:&quot;\u00a3 2,700,000&quot;},{&quot;value&quot;:2800000,&quot;label&quot;:&quot;\u00a3 2,800,000&quot;},{&quot;value&quot;:2900000,&quot;label&quot;:&quot;\u00a3 2,900,000&quot;},{&quot;value&quot;:3000000,&quot;label&quot;:&quot;\u00a3 3,000,000&quot;}]">
+									<option  value="999999999">No max</option>
+							<option  value="10000">Max 10,000 PA</option>
+							<option  value="20000">Max 20,000 PA</option>
+							<option  value="30000">Max 30,000 PA</option>
+							<option  value="40000">Max 40,000 PA</option>
+							<option  value="50000">Max 50,000 PA</option>
+							<option  value="60000">Max 60,000 PA</option>
+							<option  value="70000">Max 70,000 PA</option>
+							<option  value="80000">Max 80,000 PA</option>
+							<option  value="90000">Max 90,000 PA</option>
+							<option  value="100000">Max 100,000 PA</option>
+							<option  value="110000">Max 110,000 PA</option>
+							<option  value="120000">Max 120,000 PA</option>
+							<option  value="130000">Max 130,000 PA</option>
+							<option  value="140000">Max 140,000 PA</option>
+							<option  value="150000">Max 150,000 PA</option>
+							<option  value="160000">Max 160,000 PA</option>
+							<option  value="170000">Max 170,000 PA</option>
+							<option  value="180000">Max 180,000 PA</option>
+							<option  value="190000">Max 190,000 PA</option>
+							<option  value="200000">Max 200,000 PA</option>
+							<option  value="210000">Max 210,000 PA</option>
+							<option  value="220000">Max 220,000 PA</option>
+							<option  value="230000">Max 230,000 PA</option>
+							<option  value="240000">Max 240,000 PA</option>
+							<option  value="250000">Max 250,000 PA</option>
+							<option  value="260000">Max 260,000 PA</option>
+							<option  value="270000">Max 270,000 PA</option>
+							<option  value="280000">Max 280,000 PA</option>
+							<option  value="290000">Max 290,000 PA</option>
+							<option  value="300000">Max 300,000 PA</option>
+							<option  value="310000">Max 310,000 PA</option>
+							<option  value="320000">Max 320,000 PA</option>
+							<option  value="330000">Max 330,000 PA</option>
+							<option  value="340000">Max 340,000 PA</option>
+							<option  value="350000">Max 350,000 PA</option>
+							<option  value="360000">Max 360,000 PA</option>
+							<option  value="370000">Max 370,000 PA</option>
+							<option  value="380000">Max 380,000 PA</option>
+							<option  value="390000">Max 390,000 PA</option>
+							<option  value="400000">Max 400,000 PA</option>
+							<option  value="410000">Max 410,000 PA</option>
+							<option  value="420000">Max 420,000 PA</option>
+							<option  value="430000">Max 430,000 PA</option>
+							<option  value="440000">Max 440,000 PA</option>
+							<option  value="450000">Max 450,000 PA</option>
+							<option  value="460000">Max 460,000 PA</option>
+							<option  value="470000">Max 470,000 PA</option>
+							<option  value="480000">Max 480,000 PA</option>
+							<option  value="490000">Max 490,000 PA</option>
+							<option  value="500000">Max 500,000 PA</option>
+							<option  value="510000">Max 510,000 PA</option>
+							<option  value="520000">Max 520,000 PA</option>
+							<option  value="530000">Max 530,000 PA</option>
+							<option  value="540000">Max 540,000 PA</option>
+							<option  value="550000">Max 550,000 PA</option>
+							<option  value="560000">Max 560,000 PA</option>
+							<option  value="570000">Max 570,000 PA</option>
+							<option  value="580000">Max 580,000 PA</option>
+							<option  value="590000">Max 590,000 PA</option>
+							<option  value="600000">Max 600,000 PA</option>
+							<option  value="610000">Max 610,000 PA</option>
+							<option  value="620000">Max 620,000 PA</option>
+							<option  value="630000">Max 630,000 PA</option>
+							<option  value="640000">Max 640,000 PA</option>
+							<option  value="650000">Max 650,000 PA</option>
+							<option  value="660000">Max 660,000 PA</option>
+							<option  value="670000">Max 670,000 PA</option>
+							<option  value="680000">Max 680,000 PA</option>
+							<option  value="690000">Max 690,000 PA</option>
+							<option  value="700000">Max 700,000 PA</option>
+							<option  value="710000">Max 710,000 PA</option>
+							<option  value="720000">Max 720,000 PA</option>
+							<option  value="730000">Max 730,000 PA</option>
+							<option  value="740000">Max 740,000 PA</option>
+							<option  value="750000">Max 750,000 PA</option>
+							<option  value="760000">Max 760,000 PA</option>
+							<option  value="770000">Max 770,000 PA</option>
+							<option  value="780000">Max 780,000 PA</option>
+							<option  value="790000">Max 790,000 PA</option>
+							<option  value="800000">Max 800,000 PA</option>
+							<option  value="810000">Max 810,000 PA</option>
+							<option  value="820000">Max 820,000 PA</option>
+							<option  value="830000">Max 830,000 PA</option>
+							<option  value="840000">Max 840,000 PA</option>
+							<option  value="850000">Max 850,000 PA</option>
+							<option  value="860000">Max 860,000 PA</option>
+							<option  value="870000">Max 870,000 PA</option>
+							<option  value="880000">Max 880,000 PA</option>
+							<option  value="890000">Max 890,000 PA</option>
+							<option  value="900000">Max 900,000 PA</option>
+							<option  value="910000">Max 910,000 PA</option>
+							<option  value="920000">Max 920,000 PA</option>
+							<option  value="930000">Max 930,000 PA</option>
+							<option  value="940000">Max 940,000 PA</option>
+							<option  value="950000">Max 950,000 PA</option>
+							<option  value="960000">Max 960,000 PA</option>
+							<option  value="970000">Max 970,000 PA</option>
+							<option  value="980000">Max 980,000 PA</option>
+							<option  value="990000">Max 990,000 PA</option>
+							<option  value="1000000">Max 1,000,000 PA</option>
+						</select>
+
+
+					</div>
+				</div>
+			</div>
+			<div style="text-align: right">
+				<button type="submit" class=" green-btn ">
+					<span>Search commercial</span>
+				</button>
+			</div>
+		</form>
+	</div>
+</section>
+													<script src="https://maillardandco.com/build/js/bundle.js?v=35"></script>
+		<script type="text/javascript" id="hs-script-loader" async defer src="//js-eu1.hs-scripts.com/25347034.js"></script>
+	<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"RealEstateAgent","description":"Are you looking for a joined-up, intelligent property solution? We’re here to get you started. Our property experience in Jersey is your advantange","mainEntityOfPage":"https://maillardandco.com/residential/sales","name":"Maillard and Co | Jersey Estate Agents & Property Services","url":"https://maillardandco.com/residential/sales"},{"@id":"https://www.maillardandco.com#identity","@type":"RealEstateAgent","address":{"@type":"PostalAddress","addressCountry":"Jersey","addressLocality":"St Helier","addressRegion":"Jersey","postalCode":"JE2 3RA","streetAddress":"31-33 New St"},"alternateName":"Maillards","description":"Our name stands for integrity and trust. No other team provides you with better local market knowledge and a more thorough range of professional property services when it comes to residential and commercial sales, lettings and surveying in Jersey.\r\n\r\nWith a history of property expertise dating back to 1928, Maillard & Co have adapted and evolved to become the Channel Islands’ largest and longest-standing team of property professionals, all under one roof. The professional, knowledgeable and reliable choice when it comes to your property.","email":"hello@maillardandco.com","image":{"@type":"ImageObject","height":"630","url":"https://maillardandco.com/build/img/general-images/Home-page-100.jpg","width":"1200"},"name":"Maillard & Co","priceRange":"$","sameAs":["www.facebook.com/maillardsestates","www.linkedin.com/maillardsestates","www.instagram.com/maillardsestates"],"telephone":"01534 880880","url":"https://www.maillardandco.com"},{"@id":"https://www.ipopdigital.com#creator","@type":"LocalBusiness","address":{"@type":"PostalAddress","addressCountry":"Jersey","addressRegion":"Select a state","postalCode":"JE23SG","streetAddress":"1st Floor Ingouville House"},"alternateName":"iPOP","duns":"iPop Digital","founder":"iPop Digital","foundingDate":"iPop Digital","foundingLocation":"iPop Digital","name":"iPOP Digital","priceRange":"$","telephone":"01534734508","url":"https://www.ipopdigital.com"},{"@type":"BreadcrumbList","description":"Breadcrumbs list","itemListElement":[{"@type":"ListItem","item":"https://maillardandco.com/","name":"Home","position":1},{"@type":"ListItem","item":"https://maillardandco.com/residential","name":"Residential","position":2}],"name":"Breadcrumbs"}]}</script><script src="https://maillardandco.com/cpresources/830c51e6/js/cookieconsent.min.js?v=1790852459" async="async" defer="defer"></script></body>
+</html>

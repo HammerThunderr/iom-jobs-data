@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html class="no-js" lang="en">
+
+<head>
+        <link rel="apple-touch-icon" sizes="57x57" href="/apple-icon-57x57.png">
+    <link rel="apple-touch-icon" sizes="60x60" href="/apple-icon-60x60.png">
+    <link rel="apple-touch-icon" sizes="72x72" href="/apple-icon-72x72.png">
+    <link rel="apple-touch-icon" sizes="76x76" href="/apple-icon-76x76.png">
+    <link rel="apple-touch-icon" sizes="114x114" href="/apple-icon-114x114.png">
+    <link rel="apple-touch-icon" sizes="120x120" href="/apple-icon-120x120.png">
+    <link rel="apple-touch-icon" sizes="144x144" href="/apple-icon-144x144.png">
+    <link rel="apple-touch-icon" sizes="152x152" href="/apple-icon-152x152.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-icon-180x180.png">
+    <link rel="icon" type="image/png" sizes="192x192"  href="/android-icon-192x192.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="96x96" href="/favicon-96x96.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
+    <link rel="manifest" href="/manifest.json">
+    <meta name="msapplication-TileColor" content="#ffffff">
+    <meta name="msapplication-TileImage" content="/ms-icon-144x144.png">
+    <meta name="theme-color" content="#ffffff">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, minimum-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+    <meta name="author" content="iPOP Digital">
+    <meta charset="utf-8" />
+    <meta name="robots" content="INDEX,FOLLOW">
+    <meta name="email" content="info@ipopdigital.com" />
+    <meta name="format-detection" content="telephone=no">
+
+    <link rel="stylesheet" href="https://www.finderskeepers.je/res/css/styles.min.css?v=4.11432">
+    <link rel="stylesheet" href="https://use.typekit.net/nua5uue.css">
+    <script>
+        window.siteUrl = "https://www.finderskeepers.je/";
+    </script>
+<title>Finders Keepers | Property for Sale | Buying &amp; Selling Jersey Property</title><meta name="generator" content="SEOmatic">
+<meta name="keywords" content="Jersey Property, houses for sale st helier, houses for rent st helier, buying property Jersey, Places.je">
+<meta name="description" content="We offer our expertise and personalized techniques for managing your property.">
+<meta name="referrer" content="no-referrer-when-downgrade">
+<meta name="robots" content="all">
+<meta content="en_GB" property="og:locale">
+<meta content="Finders Keepers" property="og:site_name">
+<meta content="business.business" property="og:type">
+<meta content="https://www.finderskeepers.je/sales" property="og:url">
+<meta content="Property for Sale | Buying &amp; Selling Jersey Property" property="og:title">
+<meta content="We offer our expertise and personalized techniques for managing your property." property="og:description">
+<link href="https://www.finderskeepers.je/sales" rel="canonical">
+<link href="https://www.finderskeepers.je/" rel="home">
+<link type="text/plain" href="https://www.finderskeepers.je/humans.txt" rel="author">
+<link href="https://www.finderskeepers.je/sales" rel="alternate" hreflang="x-default">
+<script>dl = [];
+(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'//www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dl','GTM-NK7JMBT');</script></head>
+<body><noscript><iframe src="//www.googletagmanager.com/ns.html?id=GTM-NK7JMBT"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+
+<noscript>
+    <div class="uk-alert-danger uk-alert uk-text-center" uk-alert>
+        <p>
+                Please enable JavaScript to use this website!
+        </p>
+    </div>
+</noscript>
+<div id="app">
+	<div class="light-grey-bg stickyNav">
+	<nav class="main-nav large-max-width">
+		<div>
+			<a href="" @click.prevent="menuOpen=!menuOpen" class="hamburger stickyHamburger">
+				<span uk-icon="menu" class="uk-margin-small-right"></span>MENU</a>
+			<a href="https://www.finderskeepers.je/sales">SALES</a>
+			<a href="https://www.finderskeepers.je/lettings">RENTALS</a>
+			<a href="https://www.finderskeepers.je/selling">SELLING</a>
+
+			<!--a(href="" @click.prevent="showFavs()") FAVOURITES-->
+		</div>
+		<div>
+			<a href="https://www.finderskeepers.je/" class="logo"><img src="https://www.finderskeepers.je/res/img/logo-dark.svg"/></a>
+		</div>
+		<div>
+			<!--a(href="" @click.prevent="showFavs()") FAVOURITES-->
+
+			<a href="https://www.finderskeepers.je/sold">SOLD</a>
+			<a href="https://www.finderskeepers.je/about">ABOUT</a>
+			<a href="https://www.finderskeepers.je/contact">CONTACT</a>
+		</div>
+	</nav>
+</div>
+<nav v-bind:class="{ 'open-menu' : menuOpen  }" v-cloak="v-cloak" class="mobile-nav">
+	<div class="inner">
+		<div class="nav-head">
+			<span uk-icon="icon: close; ratio: 1.5" @click="menuOpen=!menuOpen"></span>
+		</div>
+		<div class="nav-links">
+			<a href="https://www.finderskeepers.je/">Home</a>
+			<a href="https://www.finderskeepers.je/sales">Sales</a>
+			<a href="https://www.finderskeepers.je/sold">Sold</a>
+			<a href="https://www.finderskeepers.je/wanted">Wanted</a>
+			<a href="https://www.finderskeepers.je/about">About</a>
+			<a href="" @click.prevent="showFavs()">Favourites</a>
+			<a href="https://www.finderskeepers.je/contact">Contact</a>
+		</div>
+		<div class="nav-footer">
+			<span class="uk-text-small">follow us</span>
+			<div class="tab-row">
+				<a uk-icon="linkedin" href="https://www.linkedin.com/company/finders-keepers-estates-jersey/" target="_blank" class="navy"></a>
+				<a uk-icon="instagram" href="https://www.instagram.com/finderskeepersestatesjersey/" target="_blank" class="navy"></a>
+				<a uk-icon="icon: mail; ratio: 1.1" href="mailto:info@finderkeepers.je" target="_blank" class="navy"></a>
+				<a uk-icon="facebook" href="https://www.facebook.com/finderskeepersestatesjersey/" target="_blank" class="navy"></a>
+			</div>
+		</div><img src="https://www.finderskeepers.je/res/img/logo.svg" class="mob-nav-logo"/></div>
+</nav>
+<transition name="fade">
+	<div v-if="menuOpen" @click.prevent="menuOpen=!menuOpen" v-cloak="v-cloak" class="overlay"></div>
+</transition>
+	<header v-bind:style="{ height : mapHeight }" class="search-header">
+		<transition name="fade" mode="out-in">
+			<google-map v-if="showMap"></google-map>
+		</transition>
+		<nav class="main-nav large-max-width">
+	<div>
+		<a href="" @click.prevent="menuOpen=!menuOpen" class="hamburger">
+			<span uk-icon="menu" class="uk-margin-small-right"></span>MENU</a>
+
+		<a href="https://www.finderskeepers.je/sales">SALES</a>
+		<a href="https://www.finderskeepers.je/lettings">RENTALS</a>
+
+		<a href="https://www.finderskeepers.je/selling">SELLING</a>
+
+		<!--a(href="" @click.prevent="showFavs()") FAVOURITES-->
+	</div>
+	<div>
+		<a href="https://www.finderskeepers.je/" class="logo"><img src="https://www.finderskeepers.je/res/img/logo.svg"/></a>
+	</div>
+	<div>
+		<a href="https://www.finderskeepers.je/sold">SOLD</a>
+		<!--a(href="" @click.prevent="showFavs()") FAVOURITES-->
+				<a href="https://www.finderskeepers.je/about">
+			ABOUT</a>
+		<a href="https://www.finderskeepers.je/contact">CONTACT</a>
+	</div>
+</nav>
+<nav v-bind:class="{ 'open-menu' : menuOpen  }" v-cloak="v-cloak" class="mobile-nav">
+	<div class="inner">
+		<div class="nav-head">
+			<span uk-icon="icon: close; ratio: 1.5" @click="menuOpen=!menuOpen"></span>
+		</div>
+		<div class="nav-links">
+			<a href="https://www.finderskeepers.je/">Home</a>
+			<a href="https://www.finderskeepers.je/sales">Sales</a>
+			<a href="https://www.finderskeepers.je/lettings">Rentals</a>
+			<a href="https://www.finderskeepers.je/sold">Sold</a>
+						<a href="https://www.finderskeepers.je/about">About</a>
+			<a href="" @click.prevent="showFavs()">Favourites</a>
+			<a href="https://www.finderskeepers.je/contact">Contact</a>
+		</div>
+		<div class="nav-footer">
+			<span class="uk-text-small">follow us</span>
+			<div class="tab-row">
+				<a uk-icon="linkedin" href="https://www.linkedin.com/company/finders-keepers-estates-jersey/" target="_blank" class="navy"></a>
+				<a uk-icon="instagram" href="https://www.instagram.com/finderskeepersestatesjersey/" target="_blank" class="navy"></a>
+				<a uk-icon="icon: mail; ratio: 1.1" href="mailto:info@finderkeepers.je" target="_blank" class="navy"></a>
+				<a uk-icon="facebook" href="https://www.facebook.com/finderskeepersestatesjersey/" target="_blank" class="navy"></a>
+			</div>
+		</div><img src="https://www.finderskeepers.je/res/img/logo.svg" class="mob-nav-logo"/></div>
+</nav>
+<transition name="fade">
+	<div v-if="menuOpen" @click.prevent="menuOpen=!menuOpen" v-cloak="v-cloak" class="overlay"></div>
+</transition>
+		<!--a(href="" @click.prevent="showMap=!showMap" v-cloak).map-search @{ showMap ? 'CLOSE MAP' : 'MAP SEARCH' }-->
+	</header>
+	<div class="max-width uk-text-center">
+		<div class="uk-padding-large uk-padding-remove-bottom">
+			<h1 class="quote mob-text-lef">Property search</h1>
+		</div>
+		<div class="uk-padding uk-padding-remove-bottom">
+			<property-filter v-bind:class="{ 'hide' : showMap }" v-if="showFilter"></property-filter>
+			<div class="search-results-details"></div>
+		</div>
+	</div>
+	<div class="large-max-width">
+		<div class="uk-padding">
+			<main class="property-list main-max">
+	<div class="uk-padding-large uk-padding-remove-left uk-padding-remove-right uk-padding-remove-top">
+		<div class="search-details">
+			<div v-cloak="v-cloak" class="uk-text-center results-info">
+								<div v-if="propertyList.meta.pagination.total == 0 &amp;&amp; !loadingProps">
+					<a href="" @click.prevent="resetSearch()" class="uk-button uk-button-default uk-margin-top">Reset search</a>
+				</div>
+			</div>
+			<transition name="fade-quick" mode="out-in">
+				<spinner v-if="loadingProps"></spinner>
+				<div v-if="!loadingProps" class="row flex-row flex-center">
+					<div v-for="(value, index) in propertyList.data" v-cloak="v-cloak" :key="index" class="col col--1-of-3 property-box-wrap">
+						<div class="property-box">
+							<div class="image-hold">
+								<div v-if="value.webStatus == 3" class="flagsCover"><img src="https://www.finderskeepers.je/res/img/key.svg" class="tiny-svg"/><h2 class="white-text flagsCoverText">Under offer</h2>
+								</div>
+								<div v-if="value.webStatus == 2" class="flagsCover"><img src="https://www.finderskeepers.je/res/img/key.svg" class="tiny-svg"/><h2 class="white-text flagsCoverText">Sold
+									</h2>
+								</div>
+								<div v-if="value.openViewing" class="viewing">
+									<strong>Open viewing:</strong>
+									@{ value.viewingTime }</div>
+								<div v-if="value.images.length" v-lazy:background-image="{ loading: (value.images.length ? value.images[0].placeholder : '') , src: (value.images.length ? value.images[0].url : '') }" class="image">
+									<a href="value.url" @click.prevent="addFav(value.title, value.id)" class="uk-button uk-button-default fav-button"><img v-if="favIds.indexOf(value.id) == -1" src="https://www.finderskeepers.je/res/img/heart.svg"/><img v-else="v-else" src="https://www.finderskeepers.je/res/img/rcross.svg"/></a>
+								</div>
+								<div v-else="v-else" v-bind:style="{ backgroundImage: 'url(https://www.finderskeepers.je/res/img/placehold.png)' }" class="image">
+									<a href="" @click.prevent="addFav(value.title, value.id)" class="uk-button uk-button-default fav-button"><img v-if="favIds.indexOf(value.id) == -1" src="https://www.finderskeepers.je/res/img/heart.svg"/><img v-else="v-else" src="https://www.finderskeepers.je/res/img/rcross.svg"/></a>
+								</div>
+							</div>
+							<div class="property-info">
+								<a v-bind:href="value.url"><!--p @{value.title}--><p class="ellipsis">
+										<span class="mr2 bold navy-text" v-if="value.propertyType">@{ value.propertyType.title } /</span>
+										<span class="mr2 bold navy-text">£@{ money(value.price) } /</span>
+										<span class="mr2" v-for="parish in value.parish">@{parish.title | upper} /</span>
+										<span>@{value.bedrooms} BED /
+										</span>
+										<span v-for="type in value.housingType">@{type.title | upper}</span>
+									</p>
+									<p class="property-description">@{value.description | truncate(150)}</p>
+								</a><!--p @{ value.description != null ? value.description.substring(0, 60) + '...' : '' }--><div class="property-cta">
+									<a v-bind:href="value.url" class="uk-button uk-button-primary">view property</a>
+								</div>
+							</div>
+						</div>
+					</div>
+				</div>
+			</transition>
+			<p v-cloak="v-cloak" class="uk-text-center">Showing @{propertyList.data.length} of @{propertyList.meta.pagination.total} properties</p>
+			<div v-cloak="v-cloak" v-if="propertyList.meta.pagination.current_page + 1 &lt;= propertyList.meta.pagination.total_pages" class="uk-text-center">
+				<spinner v-if="paginationLoading"></spinner>
+				<a v-else="v-else" href="" @click.prevent="loadMore()" class="uk-button uk-button-default">Show more</a>
+			</div>
+		</div>
+	</div>
+</main>
+		</div>
+	</div>
+	<div class="light-grey-bg">
+	<div class="large-max-width">
+		<div class="uk-padding-large uk-text-center">
+			<h1>Recent properties
+			</h1>
+		</div>
+		<div class="uk-padding uk-padding-remove-top">
+			<main class="property-list main-max">
+				<div class="uk-padding-large uk-padding-remove-left uk-padding-remove-right uk-padding-remove-top">
+					<div class="search-details row">
+													<div class="col col--1-of-3 property-box-wrap">
+								<div class="property-box">
+									<a href="https://www.finderskeepers.je/property/large-apartment-2-double-bedrooms-panoramic-sea-views-private-entrance-all-inclusive-rent-private-parking-pet-friendly" class="image-hold">
+																																												<div data-bg="url(https://www.finderskeepers.je/res/img/properties/fd675e05-ddeb-4a97-87fc-970e2a976643.jpeg)" class="image lazy">
+													<a href="" @click.prevent="addFav('LARGE APARTMENT | 2 DOUBLE BEDROOMS | PANORAMIC SEA VIEWS | PRIVATE ENTRANCE | ALL-INCLUSIVE RENT | PRIVATE PARKING | PET FRIENDLY', '193872')" class="uk-button uk-button-default fav-button"><img src="https://www.finderskeepers.je/res/img/heart.svg"/></a>
+												</div>
+																														</a>
+									<div class="property-info">
+										<p class="ellipsis">
+																							<span class="mr2 bold navy-text">For Let
+													/</span>
+																																		<span class="mr2 bold navy-text">£2,265
+													/</span>
+																																		<span class="mr2">ST HELIER
+													/</span>
+																						<span>2
+												BED</span>
+											<div class="property-cta">
+												<a href="https://www.finderskeepers.je/property/large-apartment-2-double-bedrooms-panoramic-sea-views-private-entrance-all-inclusive-rent-private-parking-pet-friendly" class="uk-button uk-button-primary">view property</a>
+											</div>
+										</p>
+									</div>
+								</div>
+							</div>
+													<div class="col col--1-of-3 property-box-wrap">
+								<div class="property-box">
+									<a href="https://www.finderskeepers.je/property/exceptional-south-facing-apartment-panoramic-views-2-large-double-bedrooms-2-en-suites-private-balcony-garage-parking-for-2-chain-free" class="image-hold">
+																																												<div data-bg="url(https://www.finderskeepers.je/res/img/properties/IMG_7088.jpeg)" class="image lazy">
+													<a href="" @click.prevent="addFav('EXCEPTIONAL SOUTH-FACING APARTMENT | PANORAMIC VIEWS | 2 LARGE DOUBLE BEDROOMS | 2 EN-SUITES | PRIVATE BALCONY | GARAGE | PARKING FOR 2 | CHAIN FREE', '193847')" class="uk-button uk-button-default fav-button"><img src="https://www.finderskeepers.je/res/img/heart.svg"/></a>
+												</div>
+																														</a>
+									<div class="property-info">
+										<p class="ellipsis">
+																							<span class="mr2 bold navy-text">For Sale
+													/</span>
+																																		<span class="mr2 bold navy-text">£665,000
+													/</span>
+																																	<span>2
+												BED</span>
+											<div class="property-cta">
+												<a href="https://www.finderskeepers.je/property/exceptional-south-facing-apartment-panoramic-views-2-large-double-bedrooms-2-en-suites-private-balcony-garage-parking-for-2-chain-free" class="uk-button uk-button-primary">view property</a>
+											</div>
+										</p>
+									</div>
+								</div>
+							</div>
+													<div class="col col--1-of-3 property-box-wrap">
+								<div class="property-box">
+									<a href="https://www.finderskeepers.je/property/large-unique-home-with-rural-views-complete-privacy" class="image-hold">
+																																												<div data-bg="url(https://www.finderskeepers.je/res/img/properties/IMG_4960.png)" class="image lazy">
+													<a href="" @click.prevent="addFav('LARGE UNIQUE HOME WITH RURAL VIEWS &amp; COMPLETE PRIVACY', '193743')" class="uk-button uk-button-default fav-button"><img src="https://www.finderskeepers.je/res/img/heart.svg"/></a>
+												</div>
+																														</a>
+									<div class="property-info">
+										<p class="ellipsis">
+																							<span class="mr2 bold navy-text">For Let
+													/</span>
+																																		<span class="mr2 bold navy-text">£3,500
+													/</span>
+																																		<span class="mr2">ST HELIER
+													/</span>
+																						<span>3
+												BED</span>
+											<div class="property-cta">
+												<a href="https://www.finderskeepers.je/property/large-unique-home-with-rural-views-complete-privacy" class="uk-button uk-button-primary">view property</a>
+											</div>
+										</p>
+									</div>
+								</div>
+							</div>
+											</div>
+				</div>
+			</main>
+		</div>
+	</div>
+</div>
+		<section class="background-video-outer"><div style="background:#c4994b" class="uk-overflow-hidden uk-position-relative videoOh"><!--.videoOverlay--></div><div class="max-width-small backgroundVideoText"><h2 class="main-header uk-text-center quote uk-margin-remove-bottom">Are you looking to sell?</h2><p class="small-text uk-text-center uk-margin-small-top">WE HAVE CASH BUYERS READY TO PURCHASE.</p><div class="uk-text-center uk-margin-top"><a href="https://www.finderskeepers.je/selling/" class="uk-button navy-btn navy-btn-gold-bg">Find out more</a></div></div></section><div class="blue-grad"><footer class="uk-padding white uk-text-center"><div class="main-max"><p class="uk-text-large">The Island’s premier property matchmakers </p><p>Sign up to our property alerts to be the first to find a property.</p><div class="max-footer-width"><form method="post" action="" id="arrangeViewing" accept-charset="UTF-8" class="sign-up"><input type="hidden" name="CRAFT_CSRF_TOKEN" value="X_6CXo3H_OMRyZpghCRwqJQs6VpYI6qulXVrCsUbubYg0K9xEG1SnmqH1gbphbmFVoXzVsB-H5HMY54CLEjZlsYBM1yMctHfVefVNGoHZNo=">
+<input type="hidden" name="action" value="contact-form/send">
+<input type="hidden" name="redirect" value="ec96221afd8d2f2285eb0b23c3664f075cc686f3586958f2d7959c32b51904cdhttps://www.finderskeepers.je/sales?arrangesuccess"><input type="hidden" name="subject" value="Someone has registered"/><input name="bear" type="text" placeholder="Kittens" tabindex="-1"/><input type="text" placeholder="EMAIL*" name="fromEmail"/><button type="submit" class="uk-button uk-button-primary">SUBMIT</button></form></div><div class="nav-footer"><div class="max-footer-width"><span class="uk-text-small white">Connect with us</span><div class="tab-row"><a uk-icon="linkedin" href="https://www.linkedin.com/company/finders-keepers-estates-jersey/" target="_blank" class="white"></a><a uk-icon="instagram" href="https://www.instagram.com/finderskeepersestatesjersey/" target="_blank" class="white"></a><a uk-icon="mail" href="mailto:info@finderskeepers.je" target="_blank" class="white"></a><a uk-icon="facebook" href="https://www.facebook.com/finderskeepersestatesjersey/" target="_blank" class="white"></a></div></div></div></div></footer><a href="https://www.ipopdigital.com" target="_blank" class="ipop">Website by iPOP Digital</a></div><div id="favourites" uk-modal="uk-modal" class="uk-modal-container"><div class="uk-modal-dialog uk-modal-body"><h2 class="uk-modal-title">Favourites</h2><transition name="fade-quick" mode="out-in"><p v-if="favsLoaded &amp;&amp; favourites.data.length == 0" class="uk-text-center">you have not added any favourites</p><div v-if="!favsLoaded"><spinner></spinner></div><div v-if="favsLoaded" class="row"><div v-for="(value, index) in favourites.data" v-cloak="v-cloak" :key="index" class="col col--1-of-3 property-box-wrap"><div class="property-box"><div class="info-bar"><span class="property-type uk-text-uppercase"><span v-for="type in value.propertyType">@{type.title}</span></span><!--span.property-ref #@{ value.ref }--></div><div v-if="value.images.length" v-lazy:background-image="{ loading: (value.images.length ? value.images[0].placeholder : '') , src: (value.images.length ? value.images[0].url : '') }" class="image"></div><div v-else="v-else" v-bind:style="{ backgroundImage: 'url(https://www.finderskeepers.je/res/img/placehold.png)' }" class="image"></div><div class="property-info"><!--p @{value.title}--><p class="ellipsis"><span class="larger mr2">£@{value.price}</span> <span>@{value.title}</span></p><div class="property-stats"><div class="stat"><span class="stat-head">@{value.bedrooms}</span><br/>beds</div><div class="stat"><span class="stat-head">@{value.bathrooms}</span><br/>bath</div><div class="stat"><span class="stat-head">@{value.receptions}</span><br/>recep</div><div class="stat"><span class="stat-head">3</span><br/>cars</div></div><!--p @{ value.description != null ? value.description.substring(0, 60) + '...' : '' }--><div class="property-cta"><a v-bind:href="value.url" class="uk-button uk-button-primary">view property</a><a href="" @click.prevent="addFav(value.title, value.id)" class="uk-button uk-button-default fav-button"><img v-if="favIds.indexOf(value.id) == -1" src="https://www.finderskeepers.je/res/img/heart.svg"/><img v-else="v-else" src="https://www.finderskeepers.je/res/img/rcross.svg"/></a></div></div></div></div></div></transition><p class="uk-text-right"><button class="uk-button uk-button-default uk-modal-close" type="button">Close</button></p></div></div></div>
+
+
+
+
+<script src="https://www.finderskeepers.je/res/js/vue.min.js"></script>
+<script src="https://www.finderskeepers.je/res/js/lazyload.min.js"></script>
+<!--Main Jquery Library-->
+<script src ="https://www.finderskeepers.je/res/js/jquery.min.js"></script>
+
+
+
+
+<script src="https://www.finderskeepers.je/res/js/lib.min.js"></script>
+
+<script async src="https://www.finderskeepers.je/res/js/photoswipe.min.js"></script>
+<script async src="https://www.finderskeepers.je/res/js/photoswipe-ui-default.min.js"></script>
+
+
+<!-- <script src="https://www.finderskeepers.je/src/js/main.js?v=4"></script> -->
+<script src="https://www.finderskeepers.je/res/js/uikit-icons.min.js"></script>
+
+
+<script src="https://www.finderskeepers.je/res/js/main.js?v=4"></script>
+<script>
+var $buoop = {required:{e:-4,f:-3,o:-3,s:-1,c:-3},insecure:true,api:2018.06 };
+function $buo_f(){
+var e = document.createElement("script");
+e.src = "//browser-update.org/update.min.js";
+document.body.appendChild(e);
+};
+try {document.addEventListener("DOMContentLoaded", $buo_f,false)}
+catch(e){window.attachEvent("onload", $buo_f)}
+</script>
+
+
+<script type="application/ld+json">{"@context":"http://schema.org","@type":"RealEstateAgent","description":"We offer our expertise and personalized techniques for managing your property.","mainEntityOfPage":"https://www.finderskeepers.je/sales","name":"Property for Sale | Buying & Selling Jersey Property","potentialAction":{"@type":"SearchAction","query-input":"required name="},"url":"https://www.finderskeepers.je/sales"}</script>
+<script type="application/ld+json">{"@context":"http://schema.org","@id":"www.finderkeepers.je#identity","@type":"RealEstateAgent","address":{"@type":"PostalAddress","addressCountry":"Jersey"},"alternateName":"Finders Keepers","contactPoint":[{"@type":"ContactPoint","contactType":"sales","telephone":"077978888818"}],"email":"info@finderskeepers.je","image":{"@type":"ImageObject","height":"508","url":"https://finderskeepers.je/res/img/finders-keeper.png","width":"1009"},"logo":{"@type":"ImageObject","height":"60","url":"https://www.finderskeepers.je/res/img/_600x60_fit_center-center_82_none/finders-keeper.png","width":"119"},"name":"Finders Keepers","openingHoursSpecification":[{"@type":"OpeningHoursSpecification","closes":"17:30:00","dayOfWeek":["Monday"],"opens":"08:30:00"},{"@type":"OpeningHoursSpecification","closes":"17:30:00","dayOfWeek":["Tuesday"],"opens":"08:30:00"},{"@type":"OpeningHoursSpecification","closes":"17:30:00","dayOfWeek":["Wednesday"],"opens":"08:30:00"},{"@type":"OpeningHoursSpecification","closes":"17:30:00","dayOfWeek":["Thursday"],"opens":"08:30:00"},{"@type":"OpeningHoursSpecification","closes":"17:30:00","dayOfWeek":["Friday"],"opens":"08:30:00"}],"priceRange":"$","telephone":"07797888880","url":"https://www.finderskeepers.je/www.finderkeepers.je"}</script>
+<script type="application/ld+json">{"@context":"http://schema.org","@id":"https://www.ipopdigital.com#creator","@type":"LocalBusiness","address":{"@type":"PostalAddress","addressCountry":"United Kingdom","postalCode":"JE23ZY","streetAddress":"Ingouville House"},"alternateName":"iPOP","email":"info@ipopdigital.com","foundingLocation":"iPop Digital","image":{"@type":"ImageObject","height":"1080","url":"https://finderskeepers.je/res/img/IPOP-PINK-HEADER.png","width":"1920"},"logo":{"@type":"ImageObject","height":"60","url":"https://www.finderskeepers.je/res/img/_600x60_fit_center-center_82_none/IPOP-PINK-HEADER.png","width":"107"},"name":"iPOP Digital","priceRange":"$$","telephone":"01534734508","url":"https://www.ipopdigital.com"}</script>
+<script type="application/ld+json">{"@context":"http://schema.org","@type":"BreadcrumbList","description":"Breadcrumbs list","itemListElement":[{"@type":"ListItem","item":{"@id":"https://www.finderskeepers.je","name":"Homepage"},"position":1}],"name":"Breadcrumbs"}</script></body>
+</html>

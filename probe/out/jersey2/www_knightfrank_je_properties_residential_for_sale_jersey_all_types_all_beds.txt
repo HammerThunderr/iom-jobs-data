@@ -1,0 +1,2235 @@
+
+<!DOCTYPE html>
+<html lang="en-JE" dir="auto">
+<head prefix="og: http://ogp.me/ns# fb: http://ogp.me/ns/fb#">
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <script>
+        (function () {
+            if (window.__TC_EVENT_TAPPER_PROXY_HC__) return;
+            window.__TC_EVENT_TAPPER_PROXY_HC__ = true;
+
+            if (typeof Proxy === "undefined") return; // graceful fallback
+
+            window.dataLayer = window.dataLayer || [];
+
+            function safeClone(v) {
+                try {
+                    return JSON.parse(JSON.stringify(v));
+                } catch (e) {
+                    return v;
+                }
+            }
+
+            function wrapEventObj(evObj) {
+                if (!evObj || typeof evObj !== "object") return evObj;
+                if (evObj.__tc_proxied__) return evObj;
+
+                function wrapFn(name, fn) {
+                    if (typeof fn !== "function") return fn;
+                    if (fn.__tc_wrapped__) return fn;
+
+                    function wrapped() {
+                        var payload = arguments.length ? arguments[0] : undefined;
+
+                        var evtData = safeClone(payload) || {};
+                        evtData.event = name;
+
+                        window.dataLayer.push(evtData);
+
+                        return fn.apply(this, arguments);
+                    }
+                    wrapped.__tc_wrapped__ = true;
+                    wrapped.__tc_original__ = fn;
+                    return wrapped;
+                }
+
+                var prox = new Proxy(evObj, {
+                    get: function (t, p) {
+                        var v = t[p];
+                        return typeof v === "function" ? wrapFn(String(p), v) : v;
+                    },
+                    set: function (t, p, v) {
+                        t[p] = typeof v === "function" ? wrapFn(String(p), v) : v;
+                        return true;
+                    }
+                });
+
+                try {
+                    Object.defineProperty(prox, "__tc_proxied__", { value: true });
+                } catch (e) {}
+                return prox;
+            }
+
+            function instrument() {
+                if (!window.tC || !window.tC?.event) return false;
+                window.tC.event = wrapEventObj(window.tC.event);
+                return true;
+            }
+
+            function instrumentKF() {
+                if (!window.tC || !window.tC?.event || !window.tC?.kf) return false;
+                window.tC.kf = wrapEventObj(tC.kf);
+                return true;
+            }
+
+            instrument();
+
+            var tries = 0;
+            (function retry() {
+                tries++;
+                if (!instrument() && tries < 150) setTimeout(retry, 100);
+            })();
+
+            instrumentKF();
+
+            var ptries = 0;
+            (function retryprop() {
+                ptries++;
+                if (!instrumentKF() && ptries < 150) setTimeout(retryprop, 100);
+            })();
+        })();
+    </script>
+    <!-- Google Tag Manager -->
+
+    <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+    new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+    j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+    'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+    })(window,document,'script','dataLayer','GTM-5TDD2G49');</script>
+    
+    <!-- End Google Tag Manager -->
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <!-- The above 3 meta tags *must* come first in the head; any other head content must come *after* these tags -->
+    <meta name="author" content="">
+    <meta name="x-kf-pingdom-validator" content="search.knightfrank.com">
+    <meta name="type" property="og:type" content="website">
+    <base href="/properties/">
+    <title>Knight Frank</title>
+    <link rel="canonical" href="">
+    <meta name="title" property="og:title" content="">
+    <meta name="description" property="og:description" content="">
+    <meta name="url" property="og:url" content="">
+
+        <meta name="robots" content="index,follow">
+
+
+
+   <!-- Standard Favicon / Minimum requirement -->
+    <link rel="icon" type="image/png" href="/properties-resources/favicon-16x16.png" sizes="16x16" />
+    <link rel="icon" type="image/png" href="/properties-resources/favicon-32x32.png" sizes="32x32" />
+    <link rel="icon" type="image/x-icon" href="/properties-resources/favicon-16x16.ico" sizes="16x16" />
+    <link rel="icon" type="image/x-icon" href="/properties-resources/favicon-32x32.ico" sizes="32x32" />
+
+    <!-- High-Resolution Icon for Browsers /  Used by most modern browsers -->
+    <link rel="icon" type="image/png" href="/properties-resources/favicon-48x48.png" sizes="48x48" />
+    <link rel="icon" type="image/x-icon" href="/properties-resources/favicon-48x48.ico" sizes="48x48" />
+
+    <!-- SVG Favicon (for modern browsers) -->
+    <link rel="icon" type="image/svg+xml" href="/properties-resources/favicon-general.svg" />
+
+    <!-- Apple Touch Icon / iOS/iPad home screen bookmark -->
+    <link rel="apple-touch-icon" href="/properties-resources/apple-touch-icon-180x180.png" />
+
+    <!-- Android Chrome Icon -->
+    <link rel="icon" type="image/png" href="/properties-resources/android-chrome-192x192.png" sizes="192x192" />
+    <link rel="icon" type="image/png" href="/properties-resources/android-chrome-512x512.png" sizes="512x512" />
+
+    <!-- Microsoft Tile Icon / Windows 8/10 live tiles -->
+    <meta name="msapplication-TileImage" content="/properties-resources/mstile-150x150.png" />
+    <meta name="msapplication-TileColor" content="#ffffff">
+
+    <!-- Safari Pinned Tab  -->
+    <link rel="mask-icon" href="/properties-resources/safari-pinned-bar-16x16.svg" />
+
+    <link rel="manifest" href="/properties-resources/manifest.json" />
+
+    <script>window.tc_vars = window.tc_vars || {}; window.tc_vars.isProperty = "YES";</script>
+        <script src="https://cdn.tagcommander.com/4398/tc_KnightFrank_header_21.js?t=639313442462371062"></script>
+
+
+    <!-- Bootstrap core CSS -->
+
+
+        <link href="/properties-resources/assets/vendor-97d039d5.bundle.css" rel="stylesheet">
+        <link href="/properties-resources/assets/app-97d039d5.bundle.css" rel="stylesheet">
+        <link href="/properties-resources/css/print.css" media="print" rel="stylesheet" >
+    <!-- TODO -->
+    <style>
+
+        [data-hidden="true"] {
+            display: none !important;
+        }
+    </style>
+</head>
+
+<body class="has-optimizely-navigation is-loading-search-app">
+ <!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-5TDD2G49"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+
+
+<header class="kf-o-header hide-none-animation " data-state="idle" style="--globalnav-submenu-height: 0px;">
+    <div class="kf-o-header__top-bar-desktop">
+        <div class="kf-o-top-bar">
+            <div class="kf-container kf-o-top-bar__container">
+                <div class="kf-o-top-bar__content">
+                    <button class="kf-o-top-bar__dropdown kf-o-top-bar__sites" aria-haspopup="dialog" aria-controls="top-bar-sites-dialog">
+                        <span class="fflag fflag-JE kf-o-top-bar__flag-icon" title="Jersey JE"></span>
+                        <span>Jersey</span>
+                        <svg class="kf-a-icon kf-o-top-bar__dropdown-arrow" aria-hidden="true" viewBox="0 0 20 20" width="20" height="20">
+                            <use xlink:href="/properties-resources/images/icons/icons.svg?v=_enZ-FQlst#kf-chevron-down"></use>
+                        </svg>
+                    </button>
+                    <div class="kf-o-top-bar__links">
+                                <a class="kf-a-link"
+                                    href="https://www.knightfrank.je/about-us"
+                                                                        >
+                                    <span>About us</span>
+                                </a>
+                    </div>
+                </div>
+                    <a href="https://www.knightfrank.je/contact" title="Contact us" target="_top" class="kf-a-button kf-a-button--bg-white kf-a-button--small kf-o-top-bar__my-kf-button">Contact us</a>
+            </div>
+        </div>
+    </div>
+    <div class="kf-container kf-o-header__container">
+        <div class="kf-o-header__left-side">
+            <div class="kf-o-header__logo-container">
+                <a href="https://www.knightfrank.je/" class="kf-o-header__logo">
+                    <img src="/properties-resources/images/knightfranklogo.svg"
+                        alt="Knight Frank"
+                        aria-label="Knight Frank" />
+                </a>
+            </div>
+            <div class="kf-o-header__right-side">
+                <button class="kf-o-header__right-side-mobile-button kf-o-header__mobile-burger" type="button" aria-label="Toggle menu">
+                    <svg class="kf-a-icon" aria-hidden="true" viewBox="0 0 24 24" width="24" height="24">
+                        <use xlink:href="/properties-resources/images/icons/icons.svg?v=_enZ-FQlst#kf-burger"></use>
+                    </svg>
+                </button>
+                <button class="kf-o-header__right-side-mobile-button kf-o-header__mobile-close hidden" type="button" aria-label="Close menu">
+                    <svg class="kf-a-icon" aria-hidden="true" viewBox="0 0 24 24" width="24" height="24">
+                        <use xlink:href="/properties-resources/images/icons/icons.svg?v=_enZ-FQlst#kf-header-mobile-close"></use>
+                    </svg>
+                </button>
+            </div>
+        </div>
+        <div class="kf-o-header__navigation">
+        <div class="kf-o-header__navigation__item"
+             style="--mobile-nav-item-number: 1; --total-list-item: 7;">
+
+                <span role="button"
+                      tabindex="0"
+                      class="kf-a-link">
+                    Find a property
+                </span>
+                <svg class="kf-a-icon kf-nav-icon-down"
+                     aria-hidden="true"
+                     viewBox="0 0 20 20"
+                     width="20"
+                     height="20">
+                    <use xlink:href="/properties-resources/images/icons/icons.svg?v=_enZ-FQlst#kf-chevron-down"></use>
+                </svg>
+                <svg class="kf-a-icon kf-nav-icon-right"
+                     aria-hidden="true"
+                     viewBox="0 0 7 12"
+                     width="7"
+                     height="12">
+                    <use xlink:href="/properties-resources/images/icons/icons.svg?v=_enZ-FQlst#kf-arrow-chevron-down"></use>
+                </svg>
+                <div class="kf-o-header__sub-header">
+                    <div class="kf-o-header__sub-header__content">
+
+                        <div class="kf-o-header__navigation__mobile-actions">
+                            <button class="kf-o-header__navigation__back"
+                                    type="button"
+                                    aria-label="Back to previous menu">
+                                <svg class="kf-a-icon"
+                                     aria-hidden="true"
+                                     viewBox="0 0 24 24"
+                                     width="24"
+                                     height="24">
+                                    <use xlink:href="/properties-resources/images/icons/icons.svg?v=_enZ-FQlst#kf-chevron-left"></use>
+                                </svg>
+                            </button>
+
+                            <div class="kf-o-header__navigation__title">
+                                Find a property
+                            </div>
+
+                            <button class="kf-o-header__navigation__close"
+                                    type="button"
+                                    aria-label="Close current menu">
+                                <svg class="kf-a-icon"
+                                     aria-hidden="true"
+                                     viewBox="0 0 24 24"
+                                     width="24"
+                                     height="24">
+                                    <use xlink:href="/properties-resources/images/icons/icons.svg?v=_enZ-FQlst#kf-header-mobile-close"></use>
+                                </svg>
+                            </button>
+                        </div>
+
+                        <div class="kf-o-navigation-content kf-o-navigation-content--child-links-only">
+
+                                <div class="kf-o-navigation-content__text"
+                                     style="--group-number: 1;">
+
+                                        <div class="kf-o-navigation-content__text__title h2"
+                                             style="--nav-item-number: 1;">
+                                            Find a property
+                                        </div>
+
+                                        <p class="kf-o-navigation-content__text__sub-title"
+                                           style="--nav-item-number: 2;">
+                                            From modern apartments to character country houses, start the journey to your dream home.
+                                        </p>
+                                </div>
+
+                            <div class="kf-o-navigation-content__column-space"></div>
+
+                                <div class="kf-o-navigation-content__links-list">
+
+                                        <div class="kf-o-navigation-content__links-list__item"
+                                             style="--group-number: 2; --caption-item-number: 0;">
+
+                                                <div class="kf-o-navigation-content__links-list__caption"
+                                                     style="--nav-item-number: 1;">
+                                                    Find a property
+                                                </div>
+
+                                            <div class="kf-o-navigation-content__links-list__links"
+                                                 role="list">
+
+                                                        <div class="kf-o-navigation-content__links-list__link"
+                                                             role="listitem"
+                                                             style="--nav-item-number: 2;">
+
+                                                            <a class="kf-a-link"
+                                                               href="https://www.knightfrank.je/properties/residential/for-sale/jersey-channel-islands/all-types/all-beds"
+                                                                                                                                                                                              title="For sale">
+                                                                <span>For sale</span>
+                                                            </a>
+                                                        </div>
+                                            </div>
+
+                                        </div>
+                                        <div class="kf-o-navigation-content__links-list__item"
+                                             style="--group-number: 3; --caption-item-number: 1;">
+
+                                                <div class="kf-o-navigation-content__links-list__caption"
+                                                     style="--nav-item-number: 1;">
+                                                    Our locations
+                                                </div>
+
+                                            <div class="kf-o-navigation-content__links-list__links"
+                                                 role="list">
+
+                                                        <div class="kf-o-navigation-content__links-list__link"
+                                                             role="listitem"
+                                                             style="--nav-item-number: 2;">
+
+                                                            <a class="kf-a-link"
+                                                               href="https://www.knightfrank.je/property-for-sale/grouville"
+                                                                                                                                                                                              title="Grouville">
+                                                                <span>Grouville</span>
+                                                            </a>
+                                                        </div>
+                                                        <div class="kf-o-navigation-content__links-list__link"
+                                                             role="listitem"
+                                                             style="--nav-item-number: 3;">
+
+                                                            <a class="kf-a-link"
+                                                               href="https://www.knightfrank.je/property-for-sale/st-brelade"
+                                                                                                                                                                                              title="St. Brelade">
+                                                                <span>St. Brelade</span>
+                                                            </a>
+                                                        </div>
+                                                        <div class="kf-o-navigation-content__links-list__link"
+                                                             role="listitem"
+                                                             style="--nav-item-number: 4;">
+
+                                                            <a class="kf-a-link"
+                                                               href="https://www.knightfrank.je/property-for-sale/st-clement"
+                                                                                                                                                                                              title="St. Clement">
+                                                                <span>St. Clement</span>
+                                                            </a>
+                                                        </div>
+                                                        <div class="kf-o-navigation-content__links-list__link"
+                                                             role="listitem"
+                                                             style="--nav-item-number: 5;">
+
+                                                            <a class="kf-a-link"
+                                                               href="https://www.knightfrank.je/property-for-sale/st-helier"
+                                                                                                                                                                                              title="St. Helier">
+                                                                <span>St. Helier</span>
+                                                            </a>
+                                                        </div>
+                                                        <div class="kf-o-navigation-content__links-list__link"
+                                                             role="listitem"
+                                                             style="--nav-item-number: 6;">
+
+                                                            <a class="kf-a-link"
+                                                               href="https://www.knightfrank.je/property-for-sale/st-john"
+                                                                                                                                                                                              title="St. John">
+                                                                <span>St. John</span>
+                                                            </a>
+                                                        </div>
+                                                        <div class="kf-o-navigation-content__links-list__link"
+                                                             role="listitem"
+                                                             style="--nav-item-number: 7;">
+
+                                                            <a class="kf-a-link"
+                                                               href="https://www.knightfrank.je/property-for-sale/st-lawrence"
+                                                                                                                                                                                              title="St. Lawrence">
+                                                                <span>St. Lawrence</span>
+                                                            </a>
+                                                        </div>
+                                            </div>
+
+                                        </div>
+                                        <div class="kf-o-navigation-content__links-list__item"
+                                             style="--group-number: 4; --caption-item-number: 2;">
+
+
+                                            <div class="kf-o-navigation-content__links-list__links"
+                                                 role="list">
+
+                                                        <div class="kf-o-navigation-content__links-list__link"
+                                                             role="listitem"
+                                                             style="--nav-item-number: 1;">
+
+                                                            <a class="kf-a-link"
+                                                               href="https://www.knightfrank.je/property-for-sale/st-martin"
+                                                                                                                                                                                              title="St. Martin">
+                                                                <span>St. Martin</span>
+                                                            </a>
+                                                        </div>
+                                                        <div class="kf-o-navigation-content__links-list__link"
+                                                             role="listitem"
+                                                             style="--nav-item-number: 2;">
+
+                                                            <a class="kf-a-link"
+                                                               href="https://www.knightfrank.je/property-for-sale/st-mary"
+                                                                                                                                                                                              title="St. Mary">
+                                                                <span>St. Mary</span>
+                                                            </a>
+                                                        </div>
+                                                        <div class="kf-o-navigation-content__links-list__link"
+                                                             role="listitem"
+                                                             style="--nav-item-number: 3;">
+
+                                                            <a class="kf-a-link"
+                                                               href="https://www.knightfrank.je/property-for-sale/st-ouen"
+                                                                                                                                                                                              title="St. Ouen">
+                                                                <span>St. Ouen</span>
+                                                            </a>
+                                                        </div>
+                                                        <div class="kf-o-navigation-content__links-list__link"
+                                                             role="listitem"
+                                                             style="--nav-item-number: 4;">
+
+                                                            <a class="kf-a-link"
+                                                               href="https://www.knightfrank.je/property-for-sale/st-peter"
+                                                                                                                                                                                              title="St. Peter">
+                                                                <span>St. Peter</span>
+                                                            </a>
+                                                        </div>
+                                                        <div class="kf-o-navigation-content__links-list__link"
+                                                             role="listitem"
+                                                             style="--nav-item-number: 5;">
+
+                                                            <a class="kf-a-link"
+                                                               href="https://www.knightfrank.je/property-for-sale/st-saviour"
+                                                                                                                                                                                              title="St. Saviour">
+                                                                <span>St. Saviour</span>
+                                                            </a>
+                                                        </div>
+                                                        <div class="kf-o-navigation-content__links-list__link"
+                                                             role="listitem"
+                                                             style="--nav-item-number: 6;">
+
+                                                            <a class="kf-a-link"
+                                                               href="https://www.knightfrank.je/property-for-sale/trinity"
+                                                                                                                                                                                              title="Trinity">
+                                                                <span>Trinity</span>
+                                                            </a>
+                                                        </div>
+                                            </div>
+
+                                                <a class="kf-a-button kf-a-button--tertiary kf-a-button--small kf-o-navigation-content__links-list__bottom"
+                                                   href="https://www.knightfrank.je/properties/residential/for-sale/jersey/all-types/all-beds/"
+                                                   style="--nav-item-number: 7;"
+                                                                                                                                                          title="View all">
+                                                    <span>View all</span>
+                                                </a>
+                                        </div>
+                                </div>
+
+                        </div>
+                    </div>
+                </div>
+        </div>
+        <div class="kf-o-header__navigation__item"
+             style="--mobile-nav-item-number: 2; --total-list-item: 4;">
+
+                <span role="button"
+                      tabindex="0"
+                      class="kf-a-link">
+                    Buy with us
+                </span>
+                <svg class="kf-a-icon kf-nav-icon-down"
+                     aria-hidden="true"
+                     viewBox="0 0 20 20"
+                     width="20"
+                     height="20">
+                    <use xlink:href="/properties-resources/images/icons/icons.svg?v=_enZ-FQlst#kf-chevron-down"></use>
+                </svg>
+                <svg class="kf-a-icon kf-nav-icon-right"
+                     aria-hidden="true"
+                     viewBox="0 0 7 12"
+                     width="7"
+                     height="12">
+                    <use xlink:href="/properties-resources/images/icons/icons.svg?v=_enZ-FQlst#kf-arrow-chevron-down"></use>
+                </svg>
+                <div class="kf-o-header__sub-header">
+                    <div class="kf-o-header__sub-header__content">
+
+                        <div class="kf-o-header__navigation__mobile-actions">
+                            <button class="kf-o-header__navigation__back"
+                                    type="button"
+                                    aria-label="Back to previous menu">
+                                <svg class="kf-a-icon"
+                                     aria-hidden="true"
+                                     viewBox="0 0 24 24"
+                                     width="24"
+                                     height="24">
+                                    <use xlink:href="/properties-resources/images/icons/icons.svg?v=_enZ-FQlst#kf-chevron-left"></use>
+                                </svg>
+                            </button>
+
+                            <div class="kf-o-header__navigation__title">
+                                Buy with us
+                            </div>
+
+                            <button class="kf-o-header__navigation__close"
+                                    type="button"
+                                    aria-label="Close current menu">
+                                <svg class="kf-a-icon"
+                                     aria-hidden="true"
+                                     viewBox="0 0 24 24"
+                                     width="24"
+                                     height="24">
+                                    <use xlink:href="/properties-resources/images/icons/icons.svg?v=_enZ-FQlst#kf-header-mobile-close"></use>
+                                </svg>
+                            </button>
+                        </div>
+
+                        <div class="kf-o-navigation-content ">
+
+                                <div class="kf-o-navigation-content__text"
+                                     style="--group-number: 1;">
+
+                                        <div class="kf-o-navigation-content__text__title h2"
+                                             style="--nav-item-number: 1;">
+                                            Buy with us
+                                        </div>
+
+                                        <p class="kf-o-navigation-content__text__sub-title"
+                                           style="--nav-item-number: 2;">
+                                            Whether you&#x2019;re buying your first home, moving to Jersey, or looking to downsize, we&#x2019;re here to help.
+                                        </p>
+                                </div>
+
+                            <div class="kf-o-navigation-content__column-space"></div>
+
+                                <div class="kf-o-navigation-content__links-list">
+
+                                        <div class="kf-o-navigation-content__links-list__item"
+                                             style="--group-number: 2; --caption-item-number: 0;">
+
+                                                <div class="kf-o-navigation-content__links-list__caption"
+                                                     style="--nav-item-number: 1;">
+                                                    Services
+                                                </div>
+
+                                            <div class="kf-o-navigation-content__links-list__links"
+                                                 role="list">
+
+                                                        <div class="kf-o-navigation-content__links-list__link"
+                                                             role="listitem"
+                                                             style="--nav-item-number: 2;">
+
+                                                            <a class="kf-a-link"
+                                                               href="https://www.knightfrank.je/buying-property-jersey"
+                                                                                                                                                                                              title="Buying in Jersey">
+                                                                <span>Buying in Jersey</span>
+                                                            </a>
+                                                        </div>
+                                                        <div class="kf-o-navigation-content__links-list__link"
+                                                             role="listitem"
+                                                             style="--nav-item-number: 3;">
+
+                                                            <a class="kf-a-link"
+                                                               href="https://www.knightfrank.je/high-value-residency"
+                                                                                                                                                                                              title="High value residency scheme">
+                                                                <span>High value residency scheme</span>
+                                                            </a>
+                                                        </div>
+                                                        <div class="kf-o-navigation-content__links-list__link"
+                                                             role="listitem"
+                                                             style="--nav-item-number: 4;">
+
+                                                            <a class="kf-a-link"
+                                                               href="https://www.knightfrank.je/about-us"
+                                                                                                                                                                                              title="Meet the team">
+                                                                <span>Meet the team</span>
+                                                            </a>
+                                                        </div>
+                                            </div>
+
+                                        </div>
+                                </div>
+
+                                <div class="kf-o-navigation-content__right-content"
+                                     style="--nav-item-number: 3; --group-number: 3;">
+
+                                    <section>
+                                        <div class="kf-o-featured-content">
+                                            <div class="kf-o-featured-content__promo-content">
+
+                                                    <div class="kf-o-featured-content__promo-content__overline">
+                                                        REGISTER
+                                                    </div>
+
+                                                    <div class="kf-o-featured-content__promo-content__content">
+                                                        Find your <i>dream</i> home
+                                                    </div>
+
+                                                    <a class="kf-a-button"
+                                                       href="https://www.knightfrank.je/register"
+                                                                                                                                                                     >
+                                                        <span>Register with us</span>
+                                                    </a>
+                                            </div>
+                                        </div>
+                                    </section>
+                                </div>
+                        </div>
+                    </div>
+                </div>
+        </div>
+        <div class="kf-o-header__navigation__item"
+             style="--mobile-nav-item-number: 3; --total-list-item: 3;">
+
+                <span role="button"
+                      tabindex="0"
+                      class="kf-a-link">
+                    Sell with us
+                </span>
+                <svg class="kf-a-icon kf-nav-icon-down"
+                     aria-hidden="true"
+                     viewBox="0 0 20 20"
+                     width="20"
+                     height="20">
+                    <use xlink:href="/properties-resources/images/icons/icons.svg?v=_enZ-FQlst#kf-chevron-down"></use>
+                </svg>
+                <svg class="kf-a-icon kf-nav-icon-right"
+                     aria-hidden="true"
+                     viewBox="0 0 7 12"
+                     width="7"
+                     height="12">
+                    <use xlink:href="/properties-resources/images/icons/icons.svg?v=_enZ-FQlst#kf-arrow-chevron-down"></use>
+                </svg>
+                <div class="kf-o-header__sub-header">
+                    <div class="kf-o-header__sub-header__content">
+
+                        <div class="kf-o-header__navigation__mobile-actions">
+                            <button class="kf-o-header__navigation__back"
+                                    type="button"
+                                    aria-label="Back to previous menu">
+                                <svg class="kf-a-icon"
+                                     aria-hidden="true"
+                                     viewBox="0 0 24 24"
+                                     width="24"
+                                     height="24">
+                                    <use xlink:href="/properties-resources/images/icons/icons.svg?v=_enZ-FQlst#kf-chevron-left"></use>
+                                </svg>
+                            </button>
+
+                            <div class="kf-o-header__navigation__title">
+                                Sell with us
+                            </div>
+
+                            <button class="kf-o-header__navigation__close"
+                                    type="button"
+                                    aria-label="Close current menu">
+                                <svg class="kf-a-icon"
+                                     aria-hidden="true"
+                                     viewBox="0 0 24 24"
+                                     width="24"
+                                     height="24">
+                                    <use xlink:href="/properties-resources/images/icons/icons.svg?v=_enZ-FQlst#kf-header-mobile-close"></use>
+                                </svg>
+                            </button>
+                        </div>
+
+                        <div class="kf-o-navigation-content ">
+
+                                <div class="kf-o-navigation-content__text"
+                                     style="--group-number: 1;">
+
+                                        <div class="kf-o-navigation-content__text__title h2"
+                                             style="--nav-item-number: 1;">
+                                            Sell with us
+                                        </div>
+
+                                        <p class="kf-o-navigation-content__text__sub-title"
+                                           style="--nav-item-number: 2;">
+                                            As local experts with global reach, we&#x2019;ll help you find the right buyer for your property.
+                                        </p>
+                                </div>
+
+                            <div class="kf-o-navigation-content__column-space"></div>
+
+                                <div class="kf-o-navigation-content__links-list">
+
+                                        <div class="kf-o-navigation-content__links-list__item"
+                                             style="--group-number: 2; --caption-item-number: 0;">
+
+                                                <div class="kf-o-navigation-content__links-list__caption"
+                                                     style="--nav-item-number: 1;">
+                                                    Sell with us
+                                                </div>
+
+                                            <div class="kf-o-navigation-content__links-list__links"
+                                                 role="list">
+
+                                                        <div class="kf-o-navigation-content__links-list__link"
+                                                             role="listitem"
+                                                             style="--nav-item-number: 2;">
+
+                                                            <a class="kf-a-link"
+                                                               href="https://www.knightfrank.je/selling-your-property"
+                                                                                                                                                                                              title="Selling your property">
+                                                                <span>Selling your property</span>
+                                                            </a>
+                                                        </div>
+                                                        <div class="kf-o-navigation-content__links-list__link"
+                                                             role="listitem"
+                                                             style="--nav-item-number: 3;">
+
+                                                            <a class="kf-a-link"
+                                                               href="https://www.knightfrank.je/properties/residential/for-sale/jersey/all-types/all-beds;availability=sold"
+                                                                                                                                                                                              title="Recently sold">
+                                                                <span>Recently sold</span>
+                                                            </a>
+                                                        </div>
+                                            </div>
+
+                                        </div>
+                                        <div class="kf-o-navigation-content__links-list__item"
+                                             style="--group-number: 3; --caption-item-number: 1;">
+
+                                                <div class="kf-o-navigation-content__links-list__caption"
+                                                     style="--nav-item-number: 1;">
+                                                    Contact us
+                                                </div>
+
+                                            <div class="kf-o-navigation-content__links-list__links"
+                                                 role="list">
+
+                                                        <div class="kf-o-navigation-content__links-list__link"
+                                                             role="listitem"
+                                                             style="--nav-item-number: 2;">
+
+                                                            <a class="kf-a-link"
+                                                               href="https://www.knightfrank.je/about-us"
+                                                                                                                                                                                              title="Meet the team">
+                                                                <span>Meet the team</span>
+                                                            </a>
+                                                        </div>
+                                            </div>
+
+                                        </div>
+                                </div>
+
+                                <div class="kf-o-navigation-content__right-content"
+                                     style="--nav-item-number: 3; --group-number: 4;">
+
+                                    <section>
+                                        <div class="kf-o-featured-content">
+                                            <div class="kf-o-featured-content__promo-content">
+
+                                                    <div class="kf-o-featured-content__promo-content__overline">
+                                                        VALUATION
+                                                    </div>
+
+                                                    <div class="kf-o-featured-content__promo-content__content">
+                                                        Know the <i>value</i> of your property
+                                                    </div>
+
+                                                    <a class="kf-a-button"
+                                                       href="https://www.knightfrank.je/request-a-valuation"
+                                                                                                                                                                     >
+                                                        <span>Request a valuation</span>
+                                                    </a>
+                                            </div>
+                                        </div>
+                                    </section>
+                                </div>
+                        </div>
+                    </div>
+                </div>
+        </div>
+        <div class="kf-o-header__navigation__item"
+             style="--mobile-nav-item-number: 4;">
+
+                <a class="kf-a-link" href="https://www.knightfrank.je/high-value-residency">
+                    <span>High value residency</span>
+                </a>
+        </div>
+        </div>
+    </div>
+    <div class="kf-o-header__top-bar-mobile">
+        <div class="kf-o-top-bar">
+            <div class="kf-container kf-o-top-bar__container">
+                <div class="kf-o-top-bar__content">
+                    <div class="kf-o-top-bar__dropdowns-group">
+                        <button class="kf-o-top-bar__dropdown kf-o-top-bar__sites" aria-haspopup="dialog" aria-controls="top-bar-sites-dialog" style="--mobile-nav-item-number: 6;">
+                            <span class="fflag fflag-JE kf-o-top-bar__flag-icon" title="Jersey JE"></span>
+                            <span>Jersey</span>
+                            <svg class="kf-a-icon kf-o-top-bar__dropdown-arrow" aria-hidden="true" viewBox="0 0 20 20" width="20" height="20">
+                                <use xlink:href="/properties-resources/images/icons/icons.svg?v=_enZ-FQlst#kf-chevron-down"></use>
+                            </svg>
+                        </button>
+                    </div>                  
+                    <div class="kf-o-top-bar__links">
+                                <a class="kf-a-link"
+                                href="https://www.knightfrank.je/about-us"
+                                                                                                style="--mobile-nav-item-number: 7;">
+                                    <span>About us</span>
+                                </a>
+                    </div>
+                </div>
+                    <a href="https://www.knightfrank.je/contact" title="Contact us" target="_top" class="kf-a-button kf-a-button--bg-white kf-a-button--small kf-o-top-bar__my-kf-button" style="--mobile-nav-item-number: 10;">Contact us</a>
+            </div>
+        </div>
+    </div>
+
+    <div class="kf-o-site-preferences hidden">
+        <div class="hidden"
+            data-country-language="[{&quot;countryCode&quot;:&quot;gb&quot;,&quot;countryName&quot;:&quot;United Kingdom&quot;,&quot;languages&quot;:[{&quot;languageCode&quot;:&quot;en-GB&quot;,&quot;languageName&quot;:&quot;English (GB)&quot;,&quot;targetLink&quot;:&quot;https://www.knightfrank.co.uk/&quot;,&quot;primaryLanguage&quot;:true}]},{&quot;countryCode&quot;:&quot;au&quot;,&quot;countryName&quot;:&quot;Australia&quot;,&quot;languages&quot;:[{&quot;languageCode&quot;:&quot;en&quot;,&quot;languageName&quot;:&quot;English&quot;,&quot;targetLink&quot;:&quot;https://www.knightfrank.com.au/&quot;,&quot;primaryLanguage&quot;:true}]},{&quot;countryCode&quot;:&quot;at&quot;,&quot;countryName&quot;:&quot;Austria&quot;,&quot;languages&quot;:[{&quot;languageCode&quot;:&quot;en&quot;,&quot;languageName&quot;:&quot;English&quot;,&quot;targetLink&quot;:&quot;https://www.knightfrank.com/austria&quot;,&quot;primaryLanguage&quot;:false}]},{&quot;countryCode&quot;:&quot;bh&quot;,&quot;countryName&quot;:&quot;Bahrain&quot;,&quot;languages&quot;:[{&quot;languageCode&quot;:&quot;EN&quot;,&quot;languageName&quot;:&quot;English&quot;,&quot;targetLink&quot;:&quot;https://www.knightfrank.bh/&quot;,&quot;primaryLanguage&quot;:true}]},{&quot;countryCode&quot;:&quot;be&quot;,&quot;countryName&quot;:&quot;Belgium&quot;,&quot;languages&quot;:[{&quot;languageCode&quot;:&quot;en-be&quot;,&quot;languageName&quot;:&quot;English&quot;,&quot;targetLink&quot;:&quot;https://www.knightfrank.be/&quot;,&quot;primaryLanguage&quot;:true},{&quot;languageCode&quot;:&quot;fr-be&quot;,&quot;languageName&quot;:&quot;Fran\u00E7ais&quot;,&quot;targetLink&quot;:&quot;https://www.knightfrank.be/fr-be&quot;,&quot;primaryLanguage&quot;:false},{&quot;languageCode&quot;:&quot;nl-be&quot;,&quot;languageName&quot;:&quot;Nederlands&quot;,&quot;targetLink&quot;:&quot;https://www.knightfrank.be/nl-be&quot;,&quot;primaryLanguage&quot;:false}]},{&quot;countryCode&quot;:&quot;bw&quot;,&quot;countryName&quot;:&quot;Botswana&quot;,&quot;languages&quot;:[{&quot;languageCode&quot;:&quot;EN&quot;,&quot;languageName&quot;:&quot;English&quot;,&quot;targetLink&quot;:&quot;https://www.bw.knightfrank.com/&quot;,&quot;primaryLanguage&quot;:false}]},{&quot;countryCode&quot;:&quot;bg&quot;,&quot;countryName&quot;:&quot;Bulgaria&quot;,&quot;languages&quot;:[{&quot;languageCode&quot;:&quot;en&quot;,&quot;languageName&quot;:&quot;English&quot;,&quot;targetLink&quot;:&quot;https://www.knightfrank.bg/&quot;,&quot;primaryLanguage&quot;:false}]},{&quot;countryCode&quot;:&quot;bb&quot;,&quot;countryName&quot;:&quot;Caribbean&quot;,&quot;languages&quot;:[{&quot;languageCode&quot;:&quot;EN&quot;,&quot;languageName&quot;:&quot;English&quot;,&quot;targetLink&quot;:&quot;https://www.knightfrank.com/overseas-property/caribbean-overview&quot;,&quot;primaryLanguage&quot;:false}]},{&quot;countryCode&quot;:&quot;ca&quot;,&quot;countryName&quot;:&quot;Canada&quot;,&quot;languages&quot;:[{&quot;languageCode&quot;:&quot;EN&quot;,&quot;languageName&quot;:&quot;English&quot;,&quot;targetLink&quot;:&quot;https://www.knightfrank.com/property-for-sale/canada&quot;,&quot;primaryLanguage&quot;:true}]},{&quot;countryCode&quot;:&quot;kh&quot;,&quot;countryName&quot;:&quot;Cambodia&quot;,&quot;languages&quot;:[{&quot;languageCode&quot;:&quot;en&quot;,&quot;languageName&quot;:&quot;English&quot;,&quot;targetLink&quot;:&quot;https://www.knightfrank.com.kh/&quot;,&quot;primaryLanguage&quot;:false}]},{&quot;countryCode&quot;:&quot;cn&quot;,&quot;countryName&quot;:&quot;Chinese Mainland&quot;,&quot;languages&quot;:[{&quot;languageCode&quot;:&quot;en&quot;,&quot;languageName&quot;:&quot;English&quot;,&quot;targetLink&quot;:&quot;https://www.knightfrank.com.cn/en&quot;,&quot;primaryLanguage&quot;:true},{&quot;languageCode&quot;:&quot;zh&quot;,&quot;languageName&quot;:&quot;Simplified Chinese&quot;,&quot;targetLink&quot;:&quot;https://www.knightfrank.com.cn/&quot;,&quot;primaryLanguage&quot;:false}]},{&quot;countryCode&quot;:&quot;cz&quot;,&quot;countryName&quot;:&quot;Czech Republic&quot;,&quot;languages&quot;:[{&quot;languageCode&quot;:&quot;en&quot;,&quot;languageName&quot;:&quot;English&quot;,&quot;targetLink&quot;:&quot;https://www.knightfrank.cz/en&quot;,&quot;primaryLanguage&quot;:false},{&quot;languageCode&quot;:&quot;cs&quot;,&quot;languageName&quot;:&quot;Czech&quot;,&quot;targetLink&quot;:&quot;https://www.knightfrank.cz/&quot;,&quot;primaryLanguage&quot;:false}]},{&quot;countryCode&quot;:&quot;eg&quot;,&quot;countryName&quot;:&quot;Egypt&quot;,&quot;languages&quot;:[{&quot;languageCode&quot;:&quot;EN&quot;,&quot;languageName&quot;:&quot;English&quot;,&quot;targetLink&quot;:&quot;https://www.knightfrank.eg/&quot;,&quot;primaryLanguage&quot;:true}]},{&quot;countryCode&quot;:&quot;fr&quot;,&quot;countryName&quot;:&quot;France&quot;,&quot;languages&quot;:[{&quot;languageCode&quot;:&quot;fr&quot;,&quot;languageName&quot;:&quot;France&quot;,&quot;targetLink&quot;:&quot;https://www.knightfrank.fr/&quot;,&quot;primaryLanguage&quot;:true},{&quot;languageCode&quot;:&quot;en&quot;,&quot;languageName&quot;:&quot;English&quot;,&quot;targetLink&quot;:&quot;https://www.knightfrank.fr/en/&quot;,&quot;primaryLanguage&quot;:false}]},{&quot;countryCode&quot;:&quot;de&quot;,&quot;countryName&quot;:&quot;Germany&quot;,&quot;languages&quot;:[{&quot;languageCode&quot;:&quot;DE&quot;,&quot;languageName&quot;:&quot;German&quot;,&quot;targetLink&quot;:&quot;https://www.knightfrank.de/&quot;,&quot;primaryLanguage&quot;:true},{&quot;languageCode&quot;:&quot;en&quot;,&quot;languageName&quot;:&quot;English&quot;,&quot;targetLink&quot;:&quot;https://www.knightfrank.de/en&quot;,&quot;primaryLanguage&quot;:false}]},{&quot;countryCode&quot;:&quot;gr&quot;,&quot;countryName&quot;:&quot;Greece&quot;,&quot;languages&quot;:[{&quot;languageCode&quot;:&quot;en&quot;,&quot;languageName&quot;:&quot;English&quot;,&quot;targetLink&quot;:&quot;https://www.knightfrank.gr/&quot;,&quot;primaryLanguage&quot;:true}]},{&quot;countryCode&quot;:&quot;hk&quot;,&quot;countryName&quot;:&quot;Hong Kong SAR&quot;,&quot;languages&quot;:[{&quot;languageCode&quot;:&quot;zh&quot;,&quot;languageName&quot;:&quot;Traditional Chinese&quot;,&quot;targetLink&quot;:&quot;https://www.knightfrank.com.hk/zh-cht&quot;,&quot;primaryLanguage&quot;:false},{&quot;languageCode&quot;:&quot;en&quot;,&quot;languageName&quot;:&quot;English&quot;,&quot;targetLink&quot;:&quot;https://www.knightfrank.com.hk/&quot;,&quot;primaryLanguage&quot;:true}]},{&quot;countryCode&quot;:&quot;hu&quot;,&quot;countryName&quot;:&quot;Hungary&quot;,&quot;languages&quot;:[{&quot;languageCode&quot;:&quot;en&quot;,&quot;languageName&quot;:&quot;English&quot;,&quot;targetLink&quot;:&quot;https://www.knightfrank.hu/en&quot;,&quot;primaryLanguage&quot;:false},{&quot;languageCode&quot;:&quot;hu-HU&quot;,&quot;languageName&quot;:&quot;Hungarian&quot;,&quot;targetLink&quot;:&quot;https://www.knightfrank.hu/&quot;,&quot;primaryLanguage&quot;:false}]},{&quot;countryCode&quot;:&quot;in&quot;,&quot;countryName&quot;:&quot;India&quot;,&quot;languages&quot;:[{&quot;languageCode&quot;:&quot;en&quot;,&quot;languageName&quot;:&quot;English&quot;,&quot;targetLink&quot;:&quot;https://www.knightfrank.co.in/&quot;,&quot;primaryLanguage&quot;:false}]},{&quot;countryCode&quot;:&quot;id&quot;,&quot;countryName&quot;:&quot;Indonesia&quot;,&quot;languages&quot;:[{&quot;languageCode&quot;:&quot;id-ID&quot;,&quot;languageName&quot;:&quot;Bahasa Indonesia&quot;,&quot;targetLink&quot;:&quot;https://www.knightfrank.co.id/&quot;,&quot;primaryLanguage&quot;:true},{&quot;languageCode&quot;:&quot;en&quot;,&quot;languageName&quot;:&quot;English&quot;,&quot;targetLink&quot;:&quot;https://www.knightfrank.co.id/en&quot;,&quot;primaryLanguage&quot;:false}]},{&quot;countryCode&quot;:&quot;ie&quot;,&quot;countryName&quot;:&quot;Ireland&quot;,&quot;languages&quot;:[{&quot;languageCode&quot;:&quot;en&quot;,&quot;languageName&quot;:&quot;English&quot;,&quot;targetLink&quot;:&quot;https://www.knightfrank.ie/&quot;,&quot;primaryLanguage&quot;:false}]},{&quot;countryCode&quot;:&quot;it&quot;,&quot;countryName&quot;:&quot;Italy&quot;,&quot;languages&quot;:[{&quot;languageCode&quot;:&quot;en&quot;,&quot;languageName&quot;:&quot;English&quot;,&quot;targetLink&quot;:&quot;https://www.knightfrank.com/property-for-sale/italy&quot;,&quot;primaryLanguage&quot;:false}]},{&quot;countryCode&quot;:&quot;jp&quot;,&quot;countryName&quot;:&quot;Japan&quot;,&quot;languages&quot;:[{&quot;languageCode&quot;:&quot;en&quot;,&quot;languageName&quot;:&quot;English&quot;,&quot;targetLink&quot;:&quot;https://www.knightfrank.jp/&quot;,&quot;primaryLanguage&quot;:false}]},{&quot;countryCode&quot;:&quot;je&quot;,&quot;countryName&quot;:&quot;Jersey&quot;,&quot;languages&quot;:[{&quot;languageCode&quot;:&quot;en-je&quot;,&quot;languageName&quot;:&quot;English&quot;,&quot;targetLink&quot;:&quot;https://www.knightfrank.je/&quot;,&quot;primaryLanguage&quot;:true}]},{&quot;countryCode&quot;:&quot;ke&quot;,&quot;countryName&quot;:&quot;Kenya&quot;,&quot;languages&quot;:[{&quot;languageCode&quot;:&quot;EN&quot;,&quot;languageName&quot;:&quot;English&quot;,&quot;targetLink&quot;:&quot;https://www.knightfrank.co.ke/&quot;,&quot;primaryLanguage&quot;:false}]},{&quot;countryCode&quot;:&quot;mw&quot;,&quot;countryName&quot;:&quot;Malawi&quot;,&quot;languages&quot;:[{&quot;languageCode&quot;:&quot;en&quot;,&quot;languageName&quot;:&quot;English&quot;,&quot;targetLink&quot;:&quot;https://www.knightfrank.mw/&quot;,&quot;primaryLanguage&quot;:false}]},{&quot;countryCode&quot;:&quot;my&quot;,&quot;countryName&quot;:&quot;Malaysia&quot;,&quot;languages&quot;:[{&quot;languageCode&quot;:&quot;MY&quot;,&quot;languageName&quot;:&quot;English&quot;,&quot;targetLink&quot;:&quot;https://www.knightfrank.com.my/&quot;,&quot;primaryLanguage&quot;:false}]},{&quot;countryCode&quot;:&quot;mc&quot;,&quot;countryName&quot;:&quot;Monaco&quot;,&quot;languages&quot;:[{&quot;languageCode&quot;:&quot;en&quot;,&quot;languageName&quot;:&quot;English&quot;,&quot;targetLink&quot;:&quot;https://www.knightfrank.com/monaco&quot;,&quot;primaryLanguage&quot;:false}]},{&quot;countryCode&quot;:&quot;nl&quot;,&quot;countryName&quot;:&quot;Netherlands&quot;,&quot;languages&quot;:[{&quot;languageCode&quot;:&quot;en&quot;,&quot;languageName&quot;:&quot;English&quot;,&quot;targetLink&quot;:&quot;https://www.knightfrank.com/netherlands&quot;,&quot;primaryLanguage&quot;:false}]},{&quot;countryCode&quot;:&quot;nz&quot;,&quot;countryName&quot;:&quot;New Zealand&quot;,&quot;languages&quot;:[{&quot;languageCode&quot;:&quot;en&quot;,&quot;languageName&quot;:&quot;English&quot;,&quot;targetLink&quot;:&quot;https://www.knightfrank.com/new-zealand&quot;,&quot;primaryLanguage&quot;:false}]},{&quot;countryCode&quot;:&quot;ng&quot;,&quot;countryName&quot;:&quot;Nigeria&quot;,&quot;languages&quot;:[{&quot;languageCode&quot;:&quot;en&quot;,&quot;languageName&quot;:&quot;English&quot;,&quot;targetLink&quot;:&quot;https://www.knightfrank.com.ng/&quot;,&quot;primaryLanguage&quot;:false}]},{&quot;countryCode&quot;:&quot;ph&quot;,&quot;countryName&quot;:&quot;Philippines&quot;,&quot;languages&quot;:[{&quot;languageCode&quot;:&quot;en&quot;,&quot;languageName&quot;:&quot;English&quot;,&quot;targetLink&quot;:&quot;https://www.santos.knightfrank.ph/&quot;,&quot;primaryLanguage&quot;:false}]},{&quot;countryCode&quot;:&quot;pl&quot;,&quot;countryName&quot;:&quot;Poland&quot;,&quot;languages&quot;:[{&quot;languageCode&quot;:&quot;EN&quot;,&quot;languageName&quot;:&quot;English&quot;,&quot;targetLink&quot;:&quot;https://www.knightfrank.com.pl/en/&quot;,&quot;primaryLanguage&quot;:true},{&quot;languageCode&quot;:&quot;Pl&quot;,&quot;languageName&quot;:&quot;Polish&quot;,&quot;targetLink&quot;:&quot;https://www.knightfrank.com.pl/&quot;,&quot;primaryLanguage&quot;:false}]},{&quot;countryCode&quot;:&quot;pt&quot;,&quot;countryName&quot;:&quot;Portugal&quot;,&quot;languages&quot;:[{&quot;languageCode&quot;:&quot;en&quot;,&quot;languageName&quot;:&quot;English&quot;,&quot;targetLink&quot;:&quot;https://www.knightfrank.com/property-for-sale/portugal&quot;,&quot;primaryLanguage&quot;:false}]},{&quot;countryCode&quot;:&quot;qa&quot;,&quot;countryName&quot;:&quot;Qatar&quot;,&quot;languages&quot;:[{&quot;languageCode&quot;:&quot;EN&quot;,&quot;languageName&quot;:&quot;English&quot;,&quot;targetLink&quot;:&quot;https://www.knightfrank.qa/&quot;,&quot;primaryLanguage&quot;:false}]},{&quot;countryCode&quot;:&quot;ro&quot;,&quot;countryName&quot;:&quot;Romania&quot;,&quot;languages&quot;:[{&quot;languageCode&quot;:&quot;EN&quot;,&quot;languageName&quot;:&quot;English&quot;,&quot;targetLink&quot;:&quot;https://www.knightfrank.com.ro/&quot;,&quot;primaryLanguage&quot;:false}]},{&quot;countryCode&quot;:&quot;rw&quot;,&quot;countryName&quot;:&quot;Rwanda&quot;,&quot;languages&quot;:[{&quot;languageCode&quot;:&quot;en&quot;,&quot;languageName&quot;:&quot;English&quot;,&quot;targetLink&quot;:&quot;https://www.knightfrank.ug/&quot;,&quot;primaryLanguage&quot;:false}]},{&quot;countryCode&quot;:&quot;sa&quot;,&quot;countryName&quot;:&quot;Saudi Arabia&quot;,&quot;languages&quot;:[{&quot;languageCode&quot;:&quot;ar-SA&quot;,&quot;languageName&quot;:&quot;\u0627\u0644\u0639\u0631\u0628\u064A\u0629&quot;,&quot;targetLink&quot;:&quot;https://www.knightfrank.com.sa/&quot;,&quot;primaryLanguage&quot;:true},{&quot;languageCode&quot;:&quot;EN&quot;,&quot;languageName&quot;:&quot;English&quot;,&quot;targetLink&quot;:&quot;https://www.knightfrank.com.sa/en&quot;,&quot;primaryLanguage&quot;:false}]},{&quot;countryCode&quot;:&quot;rs&quot;,&quot;countryName&quot;:&quot;Serbia&quot;,&quot;languages&quot;:[{&quot;languageCode&quot;:&quot;EN&quot;,&quot;languageName&quot;:&quot;English&quot;,&quot;targetLink&quot;:&quot;https://www.knightfrank.rs/&quot;,&quot;primaryLanguage&quot;:false}]},{&quot;countryCode&quot;:&quot;sg&quot;,&quot;countryName&quot;:&quot;Singapore&quot;,&quot;languages&quot;:[{&quot;languageCode&quot;:&quot;en&quot;,&quot;languageName&quot;:&quot;English&quot;,&quot;targetLink&quot;:&quot;https://www.knightfrank.com.sg/&quot;,&quot;primaryLanguage&quot;:false}]},{&quot;countryCode&quot;:&quot;za&quot;,&quot;countryName&quot;:&quot;South Africa&quot;,&quot;languages&quot;:[{&quot;languageCode&quot;:&quot;en&quot;,&quot;languageName&quot;:&quot;English&quot;,&quot;targetLink&quot;:&quot;https://www.knightfrank.co.za/&quot;,&quot;primaryLanguage&quot;:false}]},{&quot;countryCode&quot;:&quot;kr&quot;,&quot;countryName&quot;:&quot;South Korea&quot;,&quot;languages&quot;:[{&quot;languageCode&quot;:&quot;en&quot;,&quot;languageName&quot;:&quot;English&quot;,&quot;targetLink&quot;:&quot;https://www.knightfrank.kr/en&quot;,&quot;primaryLanguage&quot;:false},{&quot;languageCode&quot;:&quot;ko&quot;,&quot;languageName&quot;:&quot;\uD55C\uAD6D\uC5B4&quot;,&quot;targetLink&quot;:&quot;https://www.knightfrank.kr/&quot;,&quot;primaryLanguage&quot;:true}]},{&quot;countryCode&quot;:&quot;es&quot;,&quot;countryName&quot;:&quot;Spain&quot;,&quot;languages&quot;:[{&quot;languageCode&quot;:&quot;EN&quot;,&quot;languageName&quot;:&quot;English&quot;,&quot;targetLink&quot;:&quot;https://www.knightfrank.es/en&quot;,&quot;primaryLanguage&quot;:true},{&quot;languageCode&quot;:&quot;ES&quot;,&quot;languageName&quot;:&quot;Spanish&quot;,&quot;targetLink&quot;:&quot;https://www.knightfrank.es/&quot;,&quot;primaryLanguage&quot;:false}]},{&quot;countryCode&quot;:&quot;ch&quot;,&quot;countryName&quot;:&quot;Switzerland&quot;,&quot;languages&quot;:[{&quot;languageCode&quot;:&quot;EN&quot;,&quot;languageName&quot;:&quot;English&quot;,&quot;targetLink&quot;:&quot;https://www.knightfrank.com/switzerland&quot;,&quot;primaryLanguage&quot;:false}]},{&quot;countryCode&quot;:&quot;tw&quot;,&quot;countryName&quot;:&quot;Taipei&quot;,&quot;languages&quot;:[{&quot;languageCode&quot;:&quot;en&quot;,&quot;languageName&quot;:&quot;English&quot;,&quot;targetLink&quot;:&quot;https://www.repro.knightfrank.com.tw/&quot;,&quot;primaryLanguage&quot;:false}]},{&quot;countryCode&quot;:&quot;tz&quot;,&quot;countryName&quot;:&quot;Tanzania&quot;,&quot;languages&quot;:[{&quot;languageCode&quot;:&quot;en&quot;,&quot;languageName&quot;:&quot;English&quot;,&quot;targetLink&quot;:&quot;https://www.knightfrank.co.tz/&quot;,&quot;primaryLanguage&quot;:false}]},{&quot;countryCode&quot;:&quot;th&quot;,&quot;countryName&quot;:&quot;Thailand&quot;,&quot;languages&quot;:[{&quot;languageCode&quot;:&quot;en&quot;,&quot;languageName&quot;:&quot;English&quot;,&quot;targetLink&quot;:&quot;https://www.knightfrank.co.th/en&quot;,&quot;primaryLanguage&quot;:false},{&quot;languageCode&quot;:&quot;th-TH&quot;,&quot;languageName&quot;:&quot;\u0E44\u0E17\u0E22&quot;,&quot;targetLink&quot;:&quot;https://www.knightfrank.co.th/&quot;,&quot;primaryLanguage&quot;:true}]},{&quot;countryCode&quot;:&quot;ae&quot;,&quot;countryName&quot;:&quot;United Arab Emirates&quot;,&quot;languages&quot;:[{&quot;languageCode&quot;:&quot;en-AE&quot;,&quot;languageName&quot;:&quot;English&quot;,&quot;targetLink&quot;:&quot;https://www.knightfrank.ae/&quot;,&quot;primaryLanguage&quot;:true}]},{&quot;countryCode&quot;:&quot;ug&quot;,&quot;countryName&quot;:&quot;Uganda&quot;,&quot;languages&quot;:[{&quot;languageCode&quot;:&quot;en&quot;,&quot;languageName&quot;:&quot;English&quot;,&quot;targetLink&quot;:&quot;https://www.knightfrank.ug/&quot;,&quot;primaryLanguage&quot;:false}]},{&quot;countryCode&quot;:&quot;us&quot;,&quot;countryName&quot;:&quot;United States&quot;,&quot;languages&quot;:[{&quot;languageCode&quot;:&quot;EN&quot;,&quot;languageName&quot;:&quot;English&quot;,&quot;targetLink&quot;:&quot;https://www.knightfrank.com/usa&quot;,&quot;primaryLanguage&quot;:false}]},{&quot;countryCode&quot;:&quot;vn&quot;,&quot;countryName&quot;:&quot;Vietnam&quot;,&quot;languages&quot;:[{&quot;languageCode&quot;:&quot;en&quot;,&quot;languageName&quot;:&quot;English&quot;,&quot;targetLink&quot;:&quot;https://www.knightfrank.com.vn/en&quot;,&quot;primaryLanguage&quot;:false},{&quot;languageCode&quot;:&quot;vi-VN&quot;,&quot;languageName&quot;:&quot;Ti\u1EBFng Vi\u1EC7t&quot;,&quot;targetLink&quot;:&quot;https://www.knightfrank.com.vn/&quot;,&quot;primaryLanguage&quot;:true}]},{&quot;countryCode&quot;:&quot;zm&quot;,&quot;countryName&quot;:&quot;Zambia&quot;,&quot;languages&quot;:[{&quot;languageCode&quot;:&quot;en&quot;,&quot;languageName&quot;:&quot;English&quot;,&quot;targetLink&quot;:&quot;https://www.zm.knightfrank.com/&quot;,&quot;primaryLanguage&quot;:false}]},{&quot;countryCode&quot;:&quot;zw&quot;,&quot;countryName&quot;:&quot;Zimbabwe&quot;,&quot;languages&quot;:[{&quot;languageCode&quot;:&quot;en&quot;,&quot;languageName&quot;:&quot;English&quot;,&quot;targetLink&quot;:&quot;https://www.knightfrank.co.zw/&quot;,&quot;primaryLanguage&quot;:false}]},{&quot;countryCode&quot;:&quot;global&quot;,&quot;countryName&quot;:&quot;Global&quot;,&quot;languages&quot;:[{&quot;languageCode&quot;:&quot;EN&quot;,&quot;languageName&quot;:&quot;English&quot;,&quot;targetLink&quot;:&quot;https://www.knightfrank.com/&quot;,&quot;primaryLanguage&quot;:true}]}]"
+            data-current-start-page-url="https://www.knightfrank.je/">
+        </div>
+        <div class="kf-o-site-preferences__container" id="top-bar-sites-dialog">
+            <div class="kf-o-site-preferences__heading">
+                <span>Site Preferences</span>
+                <div class="kf-o-site-preferences__close-icon" tabindex="0" role="button" aria-label="Close">
+                    <svg class="kf-a-icon" aria-hidden="true" viewBox="0 0 20 20" width="20" height="20">
+                        <use xlink:href="/properties-resources/images/icons/icons.svg?v=_enZ-FQlst#kf-close2"></use>
+                    </svg>
+                </div>
+            </div>
+            <p class="kf-o-site-preferences__description">We are present in 52 markets and 25 languages</p>
+            <div class="kf-o-site-preferences__form">
+                <div class="kf-m-dropdown-field" data-name="country">
+                    <p class="kf-m-dropdown-field__title">Select market</p>
+                    <div class="kf-m-dropdown-field__error"></div>
+                    <div class="kf-m-dropdown-field__dropdown">
+                        <div class="kf-a-dropdown kf-a-dropdown--flat kf-a-dropdown-group" tabindex="0" role="button" data-event-attached="true" aria-expanded="false">
+                        <div class="kf-a-dropdown__label">
+                            <span class="kf-a-dropdown__label-text" data-filled="true">
+                                Jersey
+                            </span>
+                            <span class="kf-a-dropdown__arrow">
+                                <svg class="kf-a-icon" aria-hidden="true" viewBox="0 0 24 24" width="24" height="24">
+                                    <use xlink:href="/properties-resources/images/icons/icons.svg?v=_enZ-FQlst#kf-arrow-down-solid"></use>
+                                </svg>
+                            </span>
+                        </div>
+                        <div class="kf-a-dropdown__options">
+
+                                <div class="kf-a-dropdown-group__item-group">
+                                    <p class="kf-a-dropdown-group__item-group-label">
+                                        Global site
+                                    </p>
+
+                                    <div class="kf-a-dropdown__option kf-a-dropdown-group__child-option"
+                                        aria-selected="false">
+
+                                        <input id="countryglobal"
+                                            name="country"
+                                            type="radio"
+                                            value="global"
+                                             />
+
+                                        <label for="countryglobal">
+                                            <div class="checkmark"></div>
+
+                                            <svg class="kf-a-icon"
+                                                aria-hidden="true"
+                                                viewBox="0 0 20 20"
+                                                width="20"
+                                                height="20">
+                                                <use xlink:href="/properties-resources/images/icons/icons.svg?v=_enZ-FQlst#kf-globe"></use>
+                                            </svg>
+
+                                            <span>Global</span>
+                                        </label>
+                                    </div>
+                                </div>
+
+                            <div class="kf-a-dropdown-group__item-group">
+                                <p class="kf-a-dropdown-group__item-group-label">
+                                    Local site
+                                </p>
+
+                                        <div class="kf-a-dropdown__option kf-a-dropdown-group__child-option"
+                                            aria-selected="false">
+
+                                            <input id="countrygb"
+                                                name="country"
+                                                type="radio"
+                                                value="gb"
+                                                 />
+
+                                            <label for="countrygb">
+                                                <div class="checkmark"></div>
+
+                                                <span class="fflag fflag-GB kf-o-site-preferences__flag-icon"
+                                                    title="United Kingdom gb">
+                                                </span>
+
+                                                United Kingdom
+                                            </label>
+                                        </div>
+                                        <div class="kf-a-dropdown__option kf-a-dropdown-group__child-option"
+                                            aria-selected="false">
+
+                                            <input id="countryau"
+                                                name="country"
+                                                type="radio"
+                                                value="au"
+                                                 />
+
+                                            <label for="countryau">
+                                                <div class="checkmark"></div>
+
+                                                <span class="fflag fflag-AU kf-o-site-preferences__flag-icon"
+                                                    title="Australia au">
+                                                </span>
+
+                                                Australia
+                                            </label>
+                                        </div>
+                                        <div class="kf-a-dropdown__option kf-a-dropdown-group__child-option"
+                                            aria-selected="false">
+
+                                            <input id="countryat"
+                                                name="country"
+                                                type="radio"
+                                                value="at"
+                                                 />
+
+                                            <label for="countryat">
+                                                <div class="checkmark"></div>
+
+                                                <span class="fflag fflag-AT kf-o-site-preferences__flag-icon"
+                                                    title="Austria at">
+                                                </span>
+
+                                                Austria
+                                            </label>
+                                        </div>
+                                        <div class="kf-a-dropdown__option kf-a-dropdown-group__child-option"
+                                            aria-selected="false">
+
+                                            <input id="countrybh"
+                                                name="country"
+                                                type="radio"
+                                                value="bh"
+                                                 />
+
+                                            <label for="countrybh">
+                                                <div class="checkmark"></div>
+
+                                                <span class="fflag fflag-BH kf-o-site-preferences__flag-icon"
+                                                    title="Bahrain bh">
+                                                </span>
+
+                                                Bahrain
+                                            </label>
+                                        </div>
+                                        <div class="kf-a-dropdown__option kf-a-dropdown-group__child-option"
+                                            aria-selected="false">
+
+                                            <input id="countrybe"
+                                                name="country"
+                                                type="radio"
+                                                value="be"
+                                                 />
+
+                                            <label for="countrybe">
+                                                <div class="checkmark"></div>
+
+                                                <span class="fflag fflag-BE kf-o-site-preferences__flag-icon"
+                                                    title="Belgium be">
+                                                </span>
+
+                                                Belgium
+                                            </label>
+                                        </div>
+                                        <div class="kf-a-dropdown__option kf-a-dropdown-group__child-option"
+                                            aria-selected="false">
+
+                                            <input id="countrybw"
+                                                name="country"
+                                                type="radio"
+                                                value="bw"
+                                                 />
+
+                                            <label for="countrybw">
+                                                <div class="checkmark"></div>
+
+                                                <span class="fflag fflag-BW kf-o-site-preferences__flag-icon"
+                                                    title="Botswana bw">
+                                                </span>
+
+                                                Botswana
+                                            </label>
+                                        </div>
+                                        <div class="kf-a-dropdown__option kf-a-dropdown-group__child-option"
+                                            aria-selected="false">
+
+                                            <input id="countrybg"
+                                                name="country"
+                                                type="radio"
+                                                value="bg"
+                                                 />
+
+                                            <label for="countrybg">
+                                                <div class="checkmark"></div>
+
+                                                <span class="fflag fflag-BG kf-o-site-preferences__flag-icon"
+                                                    title="Bulgaria bg">
+                                                </span>
+
+                                                Bulgaria
+                                            </label>
+                                        </div>
+                                        <div class="kf-a-dropdown__option kf-a-dropdown-group__child-option"
+                                            aria-selected="false">
+
+                                            <input id="countrybb"
+                                                name="country"
+                                                type="radio"
+                                                value="bb"
+                                                 />
+
+                                            <label for="countrybb">
+                                                <div class="checkmark"></div>
+
+                                                <span class="fflag fflag-BB kf-o-site-preferences__flag-icon"
+                                                    title="Caribbean bb">
+                                                </span>
+
+                                                Caribbean
+                                            </label>
+                                        </div>
+                                        <div class="kf-a-dropdown__option kf-a-dropdown-group__child-option"
+                                            aria-selected="false">
+
+                                            <input id="countryca"
+                                                name="country"
+                                                type="radio"
+                                                value="ca"
+                                                 />
+
+                                            <label for="countryca">
+                                                <div class="checkmark"></div>
+
+                                                <span class="fflag fflag-CA kf-o-site-preferences__flag-icon"
+                                                    title="Canada ca">
+                                                </span>
+
+                                                Canada
+                                            </label>
+                                        </div>
+                                        <div class="kf-a-dropdown__option kf-a-dropdown-group__child-option"
+                                            aria-selected="false">
+
+                                            <input id="countrykh"
+                                                name="country"
+                                                type="radio"
+                                                value="kh"
+                                                 />
+
+                                            <label for="countrykh">
+                                                <div class="checkmark"></div>
+
+                                                <span class="fflag fflag-KH kf-o-site-preferences__flag-icon"
+                                                    title="Cambodia kh">
+                                                </span>
+
+                                                Cambodia
+                                            </label>
+                                        </div>
+                                        <div class="kf-a-dropdown__option kf-a-dropdown-group__child-option"
+                                            aria-selected="false">
+
+                                            <input id="countrycn"
+                                                name="country"
+                                                type="radio"
+                                                value="cn"
+                                                 />
+
+                                            <label for="countrycn">
+                                                <div class="checkmark"></div>
+
+                                                <span class="fflag fflag-CN kf-o-site-preferences__flag-icon"
+                                                    title="Chinese Mainland cn">
+                                                </span>
+
+                                                Chinese Mainland
+                                            </label>
+                                        </div>
+                                        <div class="kf-a-dropdown__option kf-a-dropdown-group__child-option"
+                                            aria-selected="false">
+
+                                            <input id="countrycz"
+                                                name="country"
+                                                type="radio"
+                                                value="cz"
+                                                 />
+
+                                            <label for="countrycz">
+                                                <div class="checkmark"></div>
+
+                                                <span class="fflag fflag-CZ kf-o-site-preferences__flag-icon"
+                                                    title="Czech Republic cz">
+                                                </span>
+
+                                                Czech Republic
+                                            </label>
+                                        </div>
+                                        <div class="kf-a-dropdown__option kf-a-dropdown-group__child-option"
+                                            aria-selected="false">
+
+                                            <input id="countryeg"
+                                                name="country"
+                                                type="radio"
+                                                value="eg"
+                                                 />
+
+                                            <label for="countryeg">
+                                                <div class="checkmark"></div>
+
+                                                <span class="fflag fflag-EG kf-o-site-preferences__flag-icon"
+                                                    title="Egypt eg">
+                                                </span>
+
+                                                Egypt
+                                            </label>
+                                        </div>
+                                        <div class="kf-a-dropdown__option kf-a-dropdown-group__child-option"
+                                            aria-selected="false">
+
+                                            <input id="countryfr"
+                                                name="country"
+                                                type="radio"
+                                                value="fr"
+                                                 />
+
+                                            <label for="countryfr">
+                                                <div class="checkmark"></div>
+
+                                                <span class="fflag fflag-FR kf-o-site-preferences__flag-icon"
+                                                    title="France fr">
+                                                </span>
+
+                                                France
+                                            </label>
+                                        </div>
+                                        <div class="kf-a-dropdown__option kf-a-dropdown-group__child-option"
+                                            aria-selected="false">
+
+                                            <input id="countryde"
+                                                name="country"
+                                                type="radio"
+                                                value="de"
+                                                 />
+
+                                            <label for="countryde">
+                                                <div class="checkmark"></div>
+
+                                                <span class="fflag fflag-DE kf-o-site-preferences__flag-icon"
+                                                    title="Germany de">
+                                                </span>
+
+                                                Germany
+                                            </label>
+                                        </div>
+                                        <div class="kf-a-dropdown__option kf-a-dropdown-group__child-option"
+                                            aria-selected="false">
+
+                                            <input id="countrygr"
+                                                name="country"
+                                                type="radio"
+                                                value="gr"
+                                                 />
+
+                                            <label for="countrygr">
+                                                <div class="checkmark"></div>
+
+                                                <span class="fflag fflag-GR kf-o-site-preferences__flag-icon"
+                                                    title="Greece gr">
+                                                </span>
+
+                                                Greece
+                                            </label>
+                                        </div>
+                                        <div class="kf-a-dropdown__option kf-a-dropdown-group__child-option"
+                                            aria-selected="false">
+
+                                            <input id="countryhk"
+                                                name="country"
+                                                type="radio"
+                                                value="hk"
+                                                 />
+
+                                            <label for="countryhk">
+                                                <div class="checkmark"></div>
+
+                                                <span class="fflag fflag-HK kf-o-site-preferences__flag-icon"
+                                                    title="Hong Kong SAR hk">
+                                                </span>
+
+                                                Hong Kong SAR
+                                            </label>
+                                        </div>
+                                        <div class="kf-a-dropdown__option kf-a-dropdown-group__child-option"
+                                            aria-selected="false">
+
+                                            <input id="countryhu"
+                                                name="country"
+                                                type="radio"
+                                                value="hu"
+                                                 />
+
+                                            <label for="countryhu">
+                                                <div class="checkmark"></div>
+
+                                                <span class="fflag fflag-HU kf-o-site-preferences__flag-icon"
+                                                    title="Hungary hu">
+                                                </span>
+
+                                                Hungary
+                                            </label>
+                                        </div>
+                                        <div class="kf-a-dropdown__option kf-a-dropdown-group__child-option"
+                                            aria-selected="false">
+
+                                            <input id="countryin"
+                                                name="country"
+                                                type="radio"
+                                                value="in"
+                                                 />
+
+                                            <label for="countryin">
+                                                <div class="checkmark"></div>
+
+                                                <span class="fflag fflag-IN kf-o-site-preferences__flag-icon"
+                                                    title="India in">
+                                                </span>
+
+                                                India
+                                            </label>
+                                        </div>
+                                        <div class="kf-a-dropdown__option kf-a-dropdown-group__child-option"
+                                            aria-selected="false">
+
+                                            <input id="countryid"
+                                                name="country"
+                                                type="radio"
+                                                value="id"
+                                                 />
+
+                                            <label for="countryid">
+                                                <div class="checkmark"></div>
+
+                                                <span class="fflag fflag-ID kf-o-site-preferences__flag-icon"
+                                                    title="Indonesia id">
+                                                </span>
+
+                                                Indonesia
+                                            </label>
+                                        </div>
+                                        <div class="kf-a-dropdown__option kf-a-dropdown-group__child-option"
+                                            aria-selected="false">
+
+                                            <input id="countryie"
+                                                name="country"
+                                                type="radio"
+                                                value="ie"
+                                                 />
+
+                                            <label for="countryie">
+                                                <div class="checkmark"></div>
+
+                                                <span class="fflag fflag-IE kf-o-site-preferences__flag-icon"
+                                                    title="Ireland ie">
+                                                </span>
+
+                                                Ireland
+                                            </label>
+                                        </div>
+                                        <div class="kf-a-dropdown__option kf-a-dropdown-group__child-option"
+                                            aria-selected="false">
+
+                                            <input id="countryit"
+                                                name="country"
+                                                type="radio"
+                                                value="it"
+                                                 />
+
+                                            <label for="countryit">
+                                                <div class="checkmark"></div>
+
+                                                <span class="fflag fflag-IT kf-o-site-preferences__flag-icon"
+                                                    title="Italy it">
+                                                </span>
+
+                                                Italy
+                                            </label>
+                                        </div>
+                                        <div class="kf-a-dropdown__option kf-a-dropdown-group__child-option"
+                                            aria-selected="false">
+
+                                            <input id="countryjp"
+                                                name="country"
+                                                type="radio"
+                                                value="jp"
+                                                 />
+
+                                            <label for="countryjp">
+                                                <div class="checkmark"></div>
+
+                                                <span class="fflag fflag-JP kf-o-site-preferences__flag-icon"
+                                                    title="Japan jp">
+                                                </span>
+
+                                                Japan
+                                            </label>
+                                        </div>
+                                        <div class="kf-a-dropdown__option kf-a-dropdown-group__child-option"
+                                            aria-selected="true">
+
+                                            <input id="countryje"
+                                                name="country"
+                                                type="radio"
+                                                value="je"
+                                                checked />
+
+                                            <label for="countryje">
+                                                <div class="checkmark"></div>
+
+                                                <span class="fflag fflag-JE kf-o-site-preferences__flag-icon"
+                                                    title="Jersey je">
+                                                </span>
+
+                                                Jersey
+                                            </label>
+                                        </div>
+                                        <div class="kf-a-dropdown__option kf-a-dropdown-group__child-option"
+                                            aria-selected="false">
+
+                                            <input id="countryke"
+                                                name="country"
+                                                type="radio"
+                                                value="ke"
+                                                 />
+
+                                            <label for="countryke">
+                                                <div class="checkmark"></div>
+
+                                                <span class="fflag fflag-KE kf-o-site-preferences__flag-icon"
+                                                    title="Kenya ke">
+                                                </span>
+
+                                                Kenya
+                                            </label>
+                                        </div>
+                                        <div class="kf-a-dropdown__option kf-a-dropdown-group__child-option"
+                                            aria-selected="false">
+
+                                            <input id="countrymw"
+                                                name="country"
+                                                type="radio"
+                                                value="mw"
+                                                 />
+
+                                            <label for="countrymw">
+                                                <div class="checkmark"></div>
+
+                                                <span class="fflag fflag-MW kf-o-site-preferences__flag-icon"
+                                                    title="Malawi mw">
+                                                </span>
+
+                                                Malawi
+                                            </label>
+                                        </div>
+                                        <div class="kf-a-dropdown__option kf-a-dropdown-group__child-option"
+                                            aria-selected="false">
+
+                                            <input id="countrymy"
+                                                name="country"
+                                                type="radio"
+                                                value="my"
+                                                 />
+
+                                            <label for="countrymy">
+                                                <div class="checkmark"></div>
+
+                                                <span class="fflag fflag-MY kf-o-site-preferences__flag-icon"
+                                                    title="Malaysia my">
+                                                </span>
+
+                                                Malaysia
+                                            </label>
+                                        </div>
+                                        <div class="kf-a-dropdown__option kf-a-dropdown-group__child-option"
+                                            aria-selected="false">
+
+                                            <input id="countrymc"
+                                                name="country"
+                                                type="radio"
+                                                value="mc"
+                                                 />
+
+                                            <label for="countrymc">
+                                                <div class="checkmark"></div>
+
+                                                <span class="fflag fflag-MC kf-o-site-preferences__flag-icon"
+                                                    title="Monaco mc">
+                                                </span>
+
+                                                Monaco
+                                            </label>
+                                        </div>
+                                        <div class="kf-a-dropdown__option kf-a-dropdown-group__child-option"
+                                            aria-selected="false">
+
+                                            <input id="countrynl"
+                                                name="country"
+                                                type="radio"
+                                                value="nl"
+                                                 />
+
+                                            <label for="countrynl">
+                                                <div class="checkmark"></div>
+
+                                                <span class="fflag fflag-NL kf-o-site-preferences__flag-icon"
+                                                    title="Netherlands nl">
+                                                </span>
+
+                                                Netherlands
+                                            </label>
+                                        </div>
+                                        <div class="kf-a-dropdown__option kf-a-dropdown-group__child-option"
+                                            aria-selected="false">
+
+                                            <input id="countrynz"
+                                                name="country"
+                                                type="radio"
+                                                value="nz"
+                                                 />
+
+                                            <label for="countrynz">
+                                                <div class="checkmark"></div>
+
+                                                <span class="fflag fflag-NZ kf-o-site-preferences__flag-icon"
+                                                    title="New Zealand nz">
+                                                </span>
+
+                                                New Zealand
+                                            </label>
+                                        </div>
+                                        <div class="kf-a-dropdown__option kf-a-dropdown-group__child-option"
+                                            aria-selected="false">
+
+                                            <input id="countryng"
+                                                name="country"
+                                                type="radio"
+                                                value="ng"
+                                                 />
+
+                                            <label for="countryng">
+                                                <div class="checkmark"></div>
+
+                                                <span class="fflag fflag-NG kf-o-site-preferences__flag-icon"
+                                                    title="Nigeria ng">
+                                                </span>
+
+                                                Nigeria
+                                            </label>
+                                        </div>
+                                        <div class="kf-a-dropdown__option kf-a-dropdown-group__child-option"
+                                            aria-selected="false">
+
+                                            <input id="countryph"
+                                                name="country"
+                                                type="radio"
+                                                value="ph"
+                                                 />
+
+                                            <label for="countryph">
+                                                <div class="checkmark"></div>
+
+                                                <span class="fflag fflag-PH kf-o-site-preferences__flag-icon"
+                                                    title="Philippines ph">
+                                                </span>
+
+                                                Philippines
+                                            </label>
+                                        </div>
+                                        <div class="kf-a-dropdown__option kf-a-dropdown-group__child-option"
+                                            aria-selected="false">
+
+                                            <input id="countrypl"
+                                                name="country"
+                                                type="radio"
+                                                value="pl"
+                                                 />
+
+                                            <label for="countrypl">
+                                                <div class="checkmark"></div>
+
+                                                <span class="fflag fflag-PL kf-o-site-preferences__flag-icon"
+                                                    title="Poland pl">
+                                                </span>
+
+                                                Poland
+                                            </label>
+                                        </div>
+                                        <div class="kf-a-dropdown__option kf-a-dropdown-group__child-option"
+                                            aria-selected="false">
+
+                                            <input id="countrypt"
+                                                name="country"
+                                                type="radio"
+                                                value="pt"
+                                                 />
+
+                                            <label for="countrypt">
+                                                <div class="checkmark"></div>
+
+                                                <span class="fflag fflag-PT kf-o-site-preferences__flag-icon"
+                                                    title="Portugal pt">
+                                                </span>
+
+                                                Portugal
+                                            </label>
+                                        </div>
+                                        <div class="kf-a-dropdown__option kf-a-dropdown-group__child-option"
+                                            aria-selected="false">
+
+                                            <input id="countryqa"
+                                                name="country"
+                                                type="radio"
+                                                value="qa"
+                                                 />
+
+                                            <label for="countryqa">
+                                                <div class="checkmark"></div>
+
+                                                <span class="fflag fflag-QA kf-o-site-preferences__flag-icon"
+                                                    title="Qatar qa">
+                                                </span>
+
+                                                Qatar
+                                            </label>
+                                        </div>
+                                        <div class="kf-a-dropdown__option kf-a-dropdown-group__child-option"
+                                            aria-selected="false">
+
+                                            <input id="countryro"
+                                                name="country"
+                                                type="radio"
+                                                value="ro"
+                                                 />
+
+                                            <label for="countryro">
+                                                <div class="checkmark"></div>
+
+                                                <span class="fflag fflag-RO kf-o-site-preferences__flag-icon"
+                                                    title="Romania ro">
+                                                </span>
+
+                                                Romania
+                                            </label>
+                                        </div>
+                                        <div class="kf-a-dropdown__option kf-a-dropdown-group__child-option"
+                                            aria-selected="false">
+
+                                            <input id="countryrw"
+                                                name="country"
+                                                type="radio"
+                                                value="rw"
+                                                 />
+
+                                            <label for="countryrw">
+                                                <div class="checkmark"></div>
+
+                                                <span class="fflag fflag-RW kf-o-site-preferences__flag-icon"
+                                                    title="Rwanda rw">
+                                                </span>
+
+                                                Rwanda
+                                            </label>
+                                        </div>
+                                        <div class="kf-a-dropdown__option kf-a-dropdown-group__child-option"
+                                            aria-selected="false">
+
+                                            <input id="countrysa"
+                                                name="country"
+                                                type="radio"
+                                                value="sa"
+                                                 />
+
+                                            <label for="countrysa">
+                                                <div class="checkmark"></div>
+
+                                                <span class="fflag fflag-SA kf-o-site-preferences__flag-icon"
+                                                    title="Saudi Arabia sa">
+                                                </span>
+
+                                                Saudi Arabia
+                                            </label>
+                                        </div>
+                                        <div class="kf-a-dropdown__option kf-a-dropdown-group__child-option"
+                                            aria-selected="false">
+
+                                            <input id="countryrs"
+                                                name="country"
+                                                type="radio"
+                                                value="rs"
+                                                 />
+
+                                            <label for="countryrs">
+                                                <div class="checkmark"></div>
+
+                                                <span class="fflag fflag-RS kf-o-site-preferences__flag-icon"
+                                                    title="Serbia rs">
+                                                </span>
+
+                                                Serbia
+                                            </label>
+                                        </div>
+                                        <div class="kf-a-dropdown__option kf-a-dropdown-group__child-option"
+                                            aria-selected="false">
+
+                                            <input id="countrysg"
+                                                name="country"
+                                                type="radio"
+                                                value="sg"
+                                                 />
+
+                                            <label for="countrysg">
+                                                <div class="checkmark"></div>
+
+                                                <span class="fflag fflag-SG kf-o-site-preferences__flag-icon"
+                                                    title="Singapore sg">
+                                                </span>
+
+                                                Singapore
+                                            </label>
+                                        </div>
+                                        <div class="kf-a-dropdown__option kf-a-dropdown-group__child-option"
+                                            aria-selected="false">
+
+                                            <input id="countryza"
+                                                name="country"
+                                                type="radio"
+                                                value="za"
+                                                 />
+
+                                            <label for="countryza">
+                                                <div class="checkmark"></div>
+
+                                                <span class="fflag fflag-ZA kf-o-site-preferences__flag-icon"
+                                                    title="South Africa za">
+                                                </span>
+
+                                                South Africa
+                                            </label>
+                                        </div>
+                                        <div class="kf-a-dropdown__option kf-a-dropdown-group__child-option"
+                                            aria-selected="false">
+
+                                            <input id="countrykr"
+                                                name="country"
+                                                type="radio"
+                                                value="kr"
+                                                 />
+
+                                            <label for="countrykr">
+                                                <div class="checkmark"></div>
+
+                                                <span class="fflag fflag-KR kf-o-site-preferences__flag-icon"
+                                                    title="South Korea kr">
+                                                </span>
+
+                                                South Korea
+                                            </label>
+                                        </div>
+                                        <div class="kf-a-dropdown__option kf-a-dropdown-group__child-option"
+                                            aria-selected="false">
+
+                                            <input id="countryes"
+                                                name="country"
+                                                type="radio"
+                                                value="es"
+                                                 />
+
+                                            <label for="countryes">
+                                                <div class="checkmark"></div>
+
+                                                <span class="fflag fflag-ES kf-o-site-preferences__flag-icon"
+                                                    title="Spain es">
+                                                </span>
+
+                                                Spain
+                                            </label>
+                                        </div>
+                                        <div class="kf-a-dropdown__option kf-a-dropdown-group__child-option"
+                                            aria-selected="false">
+
+                                            <input id="countrych"
+                                                name="country"
+                                                type="radio"
+                                                value="ch"
+                                                 />
+
+                                            <label for="countrych">
+                                                <div class="checkmark"></div>
+
+                                                <span class="fflag fflag-CH kf-o-site-preferences__flag-icon"
+                                                    title="Switzerland ch">
+                                                </span>
+
+                                                Switzerland
+                                            </label>
+                                        </div>
+                                        <div class="kf-a-dropdown__option kf-a-dropdown-group__child-option"
+                                            aria-selected="false">
+
+                                            <input id="countrytw"
+                                                name="country"
+                                                type="radio"
+                                                value="tw"
+                                                 />
+
+                                            <label for="countrytw">
+                                                <div class="checkmark"></div>
+
+                                                <span class="fflag fflag-TW kf-o-site-preferences__flag-icon"
+                                                    title="Taipei tw">
+                                                </span>
+
+                                                Taipei
+                                            </label>
+                                        </div>
+                                        <div class="kf-a-dropdown__option kf-a-dropdown-group__child-option"
+                                            aria-selected="false">
+
+                                            <input id="countrytz"
+                                                name="country"
+                                                type="radio"
+                                                value="tz"
+                                                 />
+
+                                            <label for="countrytz">
+                                                <div class="checkmark"></div>
+
+                                                <span class="fflag fflag-TZ kf-o-site-preferences__flag-icon"
+                                                    title="Tanzania tz">
+                                                </span>
+
+                                                Tanzania
+                                            </label>
+                                        </div>
+                                        <div class="kf-a-dropdown__option kf-a-dropdown-group__child-option"
+                                            aria-selected="false">
+
+                                            <input id="countryth"
+                                                name="country"
+                                                type="radio"
+                                                value="th"
+                                                 />
+
+                                            <label for="countryth">
+                                                <div class="checkmark"></div>
+
+                                                <span class="fflag fflag-TH kf-o-site-preferences__flag-icon"
+                                                    title="Thailand th">
+                                                </span>
+
+                                                Thailand
+                                            </label>
+                                        </div>
+                                        <div class="kf-a-dropdown__option kf-a-dropdown-group__child-option"
+                                            aria-selected="false">
+
+                                            <input id="countryae"
+                                                name="country"
+                                                type="radio"
+                                                value="ae"
+                                                 />
+
+                                            <label for="countryae">
+                                                <div class="checkmark"></div>
+
+                                                <span class="fflag fflag-AE kf-o-site-preferences__flag-icon"
+                                                    title="United Arab Emirates ae">
+                                                </span>
+
+                                                United Arab Emirates
+                                            </label>
+                                        </div>
+                                        <div class="kf-a-dropdown__option kf-a-dropdown-group__child-option"
+                                            aria-selected="false">
+
+                                            <input id="countryug"
+                                                name="country"
+                                                type="radio"
+                                                value="ug"
+                                                 />
+
+                                            <label for="countryug">
+                                                <div class="checkmark"></div>
+
+                                                <span class="fflag fflag-UG kf-o-site-preferences__flag-icon"
+                                                    title="Uganda ug">
+                                                </span>
+
+                                                Uganda
+                                            </label>
+                                        </div>
+                                        <div class="kf-a-dropdown__option kf-a-dropdown-group__child-option"
+                                            aria-selected="false">
+
+                                            <input id="countryus"
+                                                name="country"
+                                                type="radio"
+                                                value="us"
+                                                 />
+
+                                            <label for="countryus">
+                                                <div class="checkmark"></div>
+
+                                                <span class="fflag fflag-US kf-o-site-preferences__flag-icon"
+                                                    title="United States us">
+                                                </span>
+
+                                                United States
+                                            </label>
+                                        </div>
+                                        <div class="kf-a-dropdown__option kf-a-dropdown-group__child-option"
+                                            aria-selected="false">
+
+                                            <input id="countryvn"
+                                                name="country"
+                                                type="radio"
+                                                value="vn"
+                                                 />
+
+                                            <label for="countryvn">
+                                                <div class="checkmark"></div>
+
+                                                <span class="fflag fflag-VN kf-o-site-preferences__flag-icon"
+                                                    title="Vietnam vn">
+                                                </span>
+
+                                                Vietnam
+                                            </label>
+                                        </div>
+                                        <div class="kf-a-dropdown__option kf-a-dropdown-group__child-option"
+                                            aria-selected="false">
+
+                                            <input id="countryzm"
+                                                name="country"
+                                                type="radio"
+                                                value="zm"
+                                                 />
+
+                                            <label for="countryzm">
+                                                <div class="checkmark"></div>
+
+                                                <span class="fflag fflag-ZM kf-o-site-preferences__flag-icon"
+                                                    title="Zambia zm">
+                                                </span>
+
+                                                Zambia
+                                            </label>
+                                        </div>
+                                        <div class="kf-a-dropdown__option kf-a-dropdown-group__child-option"
+                                            aria-selected="false">
+
+                                            <input id="countryzw"
+                                                name="country"
+                                                type="radio"
+                                                value="zw"
+                                                 />
+
+                                            <label for="countryzw">
+                                                <div class="checkmark"></div>
+
+                                                <span class="fflag fflag-ZW kf-o-site-preferences__flag-icon"
+                                                    title="Zimbabwe zw">
+                                                </span>
+
+                                                Zimbabwe
+                                            </label>
+                                        </div>
+                            </div>
+                        </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="kf-o-site-preferences__language" data-language-label="Select language" data-static-language-label="Language">
+                    <div class="kf-o-site-preferences__language--single">No language options</div>
+                </div>
+                <a class="kf-a-button kf-a-button--primary kf-a-button--full-width kf-o-site-preferences__form-button" href="/">Update</a>
+            </div>
+        </div>
+    </div>
+</header>
+<div class="initial-load">
+    <div class="loading-container">
+        <div class="site-loading">
+            <div class="triangle">
+                <div class="blank"></div>
+                <div class="triangle-topleft"></div>
+                <div class="blank"></div>
+                <div class="triangle-topright"></div>
+                <div class="blank"></div>
+                <div class="triangle-bottomleft"></div>
+                <div class="blank"></div>
+                <div class="triangle-bottomright"></div>
+                <div class="blank"></div>
+            </div>
+        </div>
+    </div>
+</div>
+<div class="click-layer"></div>
+<main class="content" data-host-country="Jersey">
+	<kf-search>
+		
+	</kf-search>
+	<app-redirect></app-redirect>
+</main>
+
+
+
+<footer class="kf-o-footer">
+    <div class="kf-container">
+        <div class="kf-o-footer__logo-container">
+                <img src="https://www.knightfrank.je/global-assets/knight-frank-black-logo.svg"
+                     class="kf-a-logo kf-o-footer__logo"
+                     width="105"
+                     height="39.61"
+                     alt="Knight Frank"
+                     aria-label="Knight Frank"
+                     loading="lazy" />
+
+                <div class="kf-o-footer__social">
+                        <div class="kf-o-footer__social-text">Follow us on</div>
+
+                    <ul class="kf-m-link-list-with-icon kf-o-footer__social-links">
+                            <li class="block socialmedialinkblock">
+                                <a class="kf-a-link-with-icon"
+                                   aria-label="Instagram"
+                                   href="https://www.instagram.com/knightfrankjersey/"
+                                                                      >
+                                        <svg class="kf-a-icon kf-a-icon--md" aria-hidden="true" viewBox="0 0 24 24" width="24" height="24">
+                                            <use xlink:href="/properties-resources/images/icons/icons.svg#kf-instagram"></use>
+                                        </svg>
+                                </a>
+                            </li>
+                            <li class="block socialmedialinkblock">
+                                <a class="kf-a-link-with-icon"
+                                   aria-label="LinkedIn"
+                                   href="https://www.linkedin.com/company/knight-frank-jersey/"
+                                                                      >
+                                        <svg class="kf-a-icon kf-a-icon--md" aria-hidden="true" viewBox="0 0 24 24" width="24" height="24">
+                                            <use xlink:href="/properties-resources/images/icons/icons.svg#kf-linkedin"></use>
+                                        </svg>
+                                </a>
+                            </li>
+                            <li class="block socialmedialinkblock">
+                                <a class="kf-a-link-with-icon"
+                                   aria-label="Facebook"
+                                   href="https://www.facebook.com/KnightFrankJersey/"
+                                                                      >
+                                        <svg class="kf-a-icon kf-a-icon--md" aria-hidden="true" viewBox="0 0 24 24" width="24" height="24">
+                                            <use xlink:href="/properties-resources/images/icons/icons.svg#kf-facebook"></use>
+                                        </svg>
+                                </a>
+                            </li>
+                    </ul>
+                </div>
+        </div>
+
+            <div class="kf-o-footer__navigation">
+                    <div class="kf-o-footer__link-column">
+                            <div class="kf-o-footer__link-group">
+                                <input id="ofg-0" type="checkbox" name="ofg-0" value="ofg-0" tabindex="-1" />
+
+                                <label for="ofg-0" id="label-ofg-0">
+                                    <span class="kf-o-footer__group-title-container h6">
+                                        <span>About Knight Frank Jersey</span>
+                                        <svg class="kf-a-icon arrow" aria-hidden="true" viewBox="0 0 24 24" width="24" height="24">
+                                            <use xlink:href="/properties-resources/images/icons/icons.svg#kf-arrow-down-solid"></use>
+                                        </svg>
+                                    </span>
+                                </label>
+
+                                    <div class="kf-o-footer__links">
+                                        <ul>
+                                                <li>
+                                                    <a class="kf-a-link kf-o-footer__link"
+                                                    href="https://www.knightfrank.je/about-us"
+                                                                                                                                                             title="About us">
+                                                        <span>About us</span>
+                                                    </a>
+                                                </li>
+                                        </ul>
+                                    </div>
+                            </div>
+                    </div>
+                    <div class="kf-o-footer__link-column">
+                            <div class="kf-o-footer__link-group">
+                                <input id="ofg-1" type="checkbox" name="ofg-1" value="ofg-1" tabindex="-1" />
+
+                                <label for="ofg-1" id="label-ofg-1">
+                                    <span class="kf-o-footer__group-title-container h6">
+                                        <span>Contact us</span>
+                                        <svg class="kf-a-icon arrow" aria-hidden="true" viewBox="0 0 24 24" width="24" height="24">
+                                            <use xlink:href="/properties-resources/images/icons/icons.svg#kf-arrow-down-solid"></use>
+                                        </svg>
+                                    </span>
+                                </label>
+
+                                    <div class="kf-o-footer__links">
+                                        <ul>
+                                                <li>
+                                                    <a class="kf-a-link kf-o-footer__link"
+                                                    href="https://www.knightfrank.je/contact"
+                                                                                                                                                             title="Contact">
+                                                        <span>Contact</span>
+                                                    </a>
+                                                </li>
+                                                <li>
+                                                    <a class="kf-a-link kf-o-footer__link"
+                                                    href="https://www.knightfrank.je/register"
+                                                                                                                                                             title="Register with us">
+                                                        <span>Register with us</span>
+                                                    </a>
+                                                </li>
+                                                <li>
+                                                    <a class="kf-a-link kf-o-footer__link"
+                                                    href="https://www.knightfrank.je/request-a-valuation"
+                                                                                                                                                             title="Request a valuation">
+                                                        <span>Request a valuation</span>
+                                                    </a>
+                                                </li>
+                                        </ul>
+                                    </div>
+                            </div>
+                    </div>
+                    <div class="kf-o-footer__link-column">
+                            <div class="kf-o-footer__link-group">
+                                <input id="ofg-2" type="checkbox" name="ofg-2" value="ofg-2" tabindex="-1" />
+
+                                <label for="ofg-2" id="label-ofg-2">
+                                    <span class="kf-o-footer__group-title-container h6">
+                                        <span>Guides</span>
+                                        <svg class="kf-a-icon arrow" aria-hidden="true" viewBox="0 0 24 24" width="24" height="24">
+                                            <use xlink:href="/properties-resources/images/icons/icons.svg#kf-arrow-down-solid"></use>
+                                        </svg>
+                                    </span>
+                                </label>
+
+                                    <div class="kf-o-footer__links">
+                                        <ul>
+                                                <li>
+                                                    <a class="kf-a-link kf-o-footer__link"
+                                                    href="https://www.knightfrank.je/buying-property-jersey"
+                                                                                                                                                             title="Buying in Jersey">
+                                                        <span>Buying in Jersey</span>
+                                                    </a>
+                                                </li>
+                                                <li>
+                                                    <a class="kf-a-link kf-o-footer__link"
+                                                    href="https://www.knightfrank.je/selling-your-property"
+                                                                                                                                                             title="Selling your property">
+                                                        <span>Selling your property</span>
+                                                    </a>
+                                                </li>
+                                                <li>
+                                                    <a class="kf-a-link kf-o-footer__link"
+                                                    href="https://www.knightfrank.je/high-value-residency"
+                                                                                                                                                             title="High value residency scheme">
+                                                        <span>High value residency scheme</span>
+                                                    </a>
+                                                </li>
+                                        </ul>
+                                    </div>
+                            </div>
+                    </div>
+                    <div class="kf-o-footer__link-column">
+                            <div class="kf-o-footer__link-group">
+                                <input id="ofg-3" type="checkbox" name="ofg-3" value="ofg-3" tabindex="-1" />
+
+                                <label for="ofg-3" id="label-ofg-3">
+                                    <span class="kf-o-footer__group-title-container h6">
+                                        <span>Properties for sale</span>
+                                        <svg class="kf-a-icon arrow" aria-hidden="true" viewBox="0 0 24 24" width="24" height="24">
+                                            <use xlink:href="/properties-resources/images/icons/icons.svg#kf-arrow-down-solid"></use>
+                                        </svg>
+                                    </span>
+                                </label>
+
+                                    <div class="kf-o-footer__links">
+                                        <ul>
+                                                <li>
+                                                    <a class="kf-a-link kf-o-footer__link"
+                                                    href="https://www.knightfrank.je/properties/residential/for-sale/jersey/all-types/all-beds/"
+                                                                                                                                                             title="Jersey">
+                                                        <span>Jersey</span>
+                                                    </a>
+                                                </li>
+                                                <li>
+                                                    <a class="kf-a-link kf-o-footer__link"
+                                                    href="https://www.knightfrank.je/properties/residential/for-sale/united-kingdom/all-types/all-beds/"
+                                                                                                                                                             title="UK">
+                                                        <span>UK</span>
+                                                    </a>
+                                                </li>
+                                                <li>
+                                                    <a class="kf-a-link kf-o-footer__link"
+                                                    href="https://www.knightfrank.com/residential/"
+                                                                                                                                                             title="International">
+                                                        <span>International</span>
+                                                    </a>
+                                                </li>
+                                        </ul>
+                                    </div>
+                            </div>
+                    </div>
+            </div>
+
+        <div class="kf-o-footer__legal-text">
+        </div>
+
+        <div class="kf-o-footer__bottom">
+                <ul class="kf-o-footer__legal-links">
+                        <li>
+                            <a class="kf-a-link kf-o-footer__legal-link"
+                               href="https://www.knightfrank.je/legals/terms-and-conditions"
+                                                                                              title="Terms and conditions">
+                                <span>Terms and conditions</span>
+                            </a>
+                        </li>
+                        <li>
+                            <a class="kf-a-link kf-o-footer__legal-link"
+                               href="https://www.knightfrank.je/legals/privacy-statement"
+                                                                                              title="Privacy statement">
+                                <span>Privacy statement</span>
+                            </a>
+                        </li>
+                        <li>
+                            <a class="kf-a-link kf-o-footer__legal-link"
+                               href="https://www.knightfrank.je/legals/cookie-policy"
+                                                                                              title="Cookie policy">
+                                <span>Cookie policy</span>
+                            </a>
+                        </li>
+                        <li>
+                            <a class="kf-a-link kf-o-footer__legal-link"
+                               href="https://www.knightfrank.je/legals/cookie-settings"
+                                                                                              title="Cookie settings">
+                                <span>Cookie settings</span>
+                            </a>
+                        </li>
+                        <li>
+                            <a class="kf-a-link kf-o-footer__legal-link"
+                               href="https://www.knightfrank.je/legals/modern-slavery-statement"
+                                                                                              title="Modern slavery statement">
+                                <span>Modern slavery statement</span>
+                            </a>
+                        </li>
+                </ul>
+
+                <div class="kf-o-footer__copyright-wrapper">
+                    <div class="kf-o-footer__copyright">
+                        <p>&#xA9; Copyright 2026. [[COMPANYNAME]]. All rights reserved.</p>
+                    </div>
+                </div>
+        </div>
+    </div>
+</footer>
+<script>
+    var elems = document.querySelectorAll('[data-selected-pillar-url-regex]');
+    for (var i = 0; i < elems.length; i++) {
+        var elem = elems[i];
+        var regexStr = elem.attributes["data-selected-pillar-url-regex"].value;
+        var regex = new RegExp(regexStr);
+        if (regex.test(window.location.pathname)) {
+            elem.classList.add("active");
+        }
+    }
+
+    function setTrialGdpr(val) {
+        document.cookie = "gdpr=" + val + ";path=/";
+    }
+
+    function toggleCheckbox(cb) {
+        if (cb.checked) {
+            setTrialGdpr("true");
+        } else {
+            setTrialGdpr("false");
+        }
+    }
+</script>
+<div id="fb-root"></div>
+<script>
+    var kfsearchconfig = {"ApiBase":"https://api-v2.web.prd-knightfrank.com","ApiSecureBase":"https://api-v2.web.prd-knightfrank.com/secure","ApiBase3":"https://api-v3.web.prd-knightfrank.com","CmsBase":"https://www.knightfrank.com","BasePath":"/properties/","ContactUrl":"https://www.knightfrank.je/contact/offices/atoz","ContactUs":"https://www.knightfrank.je/contact","DebugOutput":false,"Translations":{"ALL_LOCATIONS":"all-locations","ALL_TYPES":"all-types","ALL_BEDS":"all-beds","ALL_FLOOR":"all-floor","RESIDENTIAL_SLUG":"residential","COMMERCIAL_SLUG":"commercial","SALES_SLUG":"for-sale","LETTINGS_SLUG":"to-let","DIVISION":"Division","RESIDENTIAL":"Residential","COMMERCIAL":"Commercial","SALES":"Buy","LETTINGS":"Rent","BEDS_SUFFIX":"beds","LOADING":"Loading","TENNIS_COURT":"Tennis Court","PET_FRIENDLY":"pet friendly","SWIMMING_POOL":"Swimming Pool","PAGER_PREV":"Previous","PAGER_NEXT":"Next","LOCATION_PLACEHOLDER":"Search by town, city or postcode","LOCATION_PLACEHOLDER_UK":"Enter location, e.g. Bristol, SW1 or Cotswolds","NET_INITIAL_YIELD":"Net Initial Yield {yield}%","NO_RESULTS_LOCATION":"Below is a list of the closest properties to {location}","NO_RESULTS_CREATE_ALERT":"Or you can <a>create an alert</a> to receive new properties that match your search.","All":"All","Any":"Any","ABOUT":"About","AMENITIES":"Amenities","APPLY_FILTERS":"Apply Filters","Bedrooms":"Bedrooms","Bathrooms":"Bathrooms","RECEPTION_ROOMS":"Reception Rooms","COMMERCIAL_OPPORTUNITIES":"Commercial Opportunities","CONTACT":"Contact","CONTACT_NAME":"Contact {name}","CONTACT_US":"Contact us","CONTACTS":"Contacts","CURRENCY":"Currency","DEVELOPERS":"Developers","DEVELOPMENT":"Development","DISTANCE":"Distance","DOWNLOAD":"Download","EPC_CHART":"EPC Chart","EMAIL_ALERT":"Create an email alert","FINANCING_OPTIONS":"Financing options","FIND_OUT_MORE":"Find out more","GRID_VIEW":"Grid View","LIST_VIEW":"List View","SKYSCRAPER_VIEW":"Skyscraper View","IMAGES":"Images","INTERIORS":"Interiors","LOCATION":"Location","Map":"Map","MORE_OFFICE_PROPERTIES":"More {name} properties","MORE_PROPERTIES_IN":"More properties in:","MORE_FILTERS":"More filters","OFFICES":"Offices","OVERVIEW":"Overview","PROPERTY":"Property","RELATED_AREAS":"Related areas","SITE_OVERVIEW":"Site Overview","SIZE":"Size","THE_ARCHITECTS":"The Architects","VirtualTour":"Virtual Tour","VIDEO":"Video","Watch video":"Watch video","Close video":"Close video","Video Thumbnail":"Video Thumbnail","VISIT_OFFICE":"Visit {name} office's site","SORT_BY":"Sort","Floor Area (desc)":"Floor Area: high to low","Floor Area (asc)":"Floor Area: low to high","Price":"Price","Monthly":"Monthly","Price (desc)":"Price: high to low","Price (asc)":"Price: low to high","Most recent":"Most recent","Relevance":"Relevance","This area only":"This area only","Property types":"Property types","Accessibility":"Accessibility","Features":"Features","SearchFeatures":"Search features","CLEAR":"Clear Filters","Land Area":"Land Area","Furnishing":"Furnishing","Furnished":"Furnished","Unfurnished":"Unfurnished","Short Let Only":"Short Let Only","Rented":"Rented","Sold":"Sold","Occupied":"Occupied","Managed":"Managed","Investment":"Investment","VIEW_PROFILE":"View profile","VCARD":"vCard","PROPERTY_REF":"Property Ref","sqm":"sqm","sqft":"sqft","ACREAGE":"{acres} acres ({hectares} hectares)","ACREAGE_Label":"{acres} acres","ACREAGE_Sub_Label":"({hectares} hectares)","VIEW_PROPERTIES_CONTAINING":"View any properties that contain the word(s) {term}","More Filters":"More filters","Filters":"Filters","{number} options selected":"{number} options selected","From Email:":"From Email:","To Email:":"To Email:","Language:":"Language:","Floor area information":"Floor area information","Description":"Description","Status":"Status","Back":"Back","More currencies":"More currencies","Related research":"Related Research","Type":"Type","Bedroom":"Bedroom","Studio":"Studio","Bathroom":"Bathroom","Reception room":"Reception room","ac":"ac","NoMapCoords":"Some properties cannot be displayed because we have no exact location information.","NoExactMatch":"No exact match","NearbyProperties":"Below are some nearby properties","Estimated Service Charge":"Estimated Service Charge","Of":"of","privacyRestricted":"By clicking on the \"Submit\" button, you consent to the processing of personal data in accordance with the ","privacyRestrictedLink":"Regulation on the processing of personal data of Knight Frank","NO_HTML_PERMITTED":"No HTML permitted","LEASEEXPIREDATE":"{leaseExpireYears} {yearsLabel}, {leaseExpireMonths} {monthsLabel}","TENURE":"Tenure","PROPERTY_TYPES":"Property type","PROPERTY_FEATURES":"Property features","Rent_Area_Breakdown":"Rent","FPN":"To find out how we use your personal information, please click","LastUpdateDate":"Issued on","VIEWS":"Views","SS_No_Results_Message":"There are no matching properties. Please contact the <a href='{contact}'>local office</a> who may be able to help you.","ss_BackToSearch":"Back to results","SOI":"Property Price Statement","CTA_SAVE":"Save","CTA_SAVED":"SAVED","SAVE_PROPERTY":"Save Property","PROPERTY_SAVED":"Property saved","CTA_SHARE":"Share","CTA_MAKE_AN_ENQUIRY":"MAKE AN ENQUIRY","CTA_GET_IN_TOUCH":"Get in touch","CTA_VIEW_MORE_PROPERTIES":"More properties from this office","CTA_VIEW_MORE_PROPERTIES_PLURAL":"More properties from these offices","BOOK_VIEWING":"Book a viewing","REQUEST_VIEWING":"Request a viewing","CONTACT_AGENT":"Contact agent","CTA_RESET_FIELDS":"Reset Fields","CTA_CALCULATE":"Calculate","CTA_SUBMIT":"Submit","CTA_UPDATE":"Update","CTA_SEARCH_THIS_AREA":"Search this area","CTA_CANCEL":"Cancel","CTA_CLOSE":"Close","CTA_GO_BACK":"Go Back","MORTGAGE_CALCULATOR":"Mortgage Calculator","CTA_CALC_BTLY":"Buy to Let Yield Calculator","GET_A_MORTGAGE":"KF Finance: get a tailored mortgage","RATE_PROPERTY":"Rate Property","REGISTER_YOUR_INTEREST":"Register your interest","REQUEST_A_CALL":"Request a call","CTA_VIEW_MORE_IMAGES":"View more images","CTA_VIEW_VIDEOS":"Videos","CTA_MAP_VIEW":"Map view","CTA_STREET_VIEW":"Street view","CTA_OFFICE":"Office","CTA_MOBILE":"Mobile","FORM_ENQUIRY_TITLE":"Make an enquiry with one of our property experts","FORM_ENQUIRY_T1":"Fill in your details below and a member of our team will be in touch with you as soon as possible to discuss your property needs, or any other enquiries you may have","FORM_BV_T1":"Use this form to let us know roughly when you're free and we'll handle the rest. One of the team will accompany you to the appointment, so you can ask any other questions you may have then.","FORM_YOUR_DETAILS":"Your details","FORM_FIELD_OPTIONAL":"(optional)","FORM_PH_TITLE":"e.g. Mr/Mrs","FORM_TITLE":"Title","FORM_PH_FIRST_NAME":"Please enter your name","FORM_FIRST_NAME":"First name","FORM_PH_LAST_NAME":"Please enter your last name","FORM_LAST_NAME":"Last name","FORM_PH_EMAIL":"e.g. name@mail.com","FORM_EMAIL":"Email address","FORM_PH_PHONE":"e.g. +44 (0) xxx xxx xxxx","FORM_PHONE":"Phone number","FORM_PH_MESSAGE":"Please enter your enquiry here","FORM_MESSAGE":"How can we help you?","FORM_PH_BK_ADD_INFO":"Enter your message","FORM_BV_ADD_INFO":"Anything else we should know?","FORM_BV_ADD_INFO_TITLE":"Additional info","FORM_BV_THE_VIEWING":"The Viewing","FORM_BV_PREFERRED_DATE":"Preferred date","FORM_BV_PREFERRED_TIME":"Preferred time","FORM_BV_MORNING":"Morning","FORM_BV_MORNING_TIME":"9am-12pm","FORM_BV_AFTERNOON":"Afternoon","FORM_BV_AFTERNOON_TIME":"1pm-5pm","FORM_BV_ALLDAY":"All Day","FORM_BV_ALLDAY_TIME":"9am-5pm","FORM_BV_METHOD_TITLE":"Preferred viewing method","FORM_BV_METHOD_PERSON":"Visit the property in person","FORM_BV_METHOD_VIRTUAL":"View the property virtually","FORM_CALC_SD_BTN_TEXT":"Work out how much stamp duty you'll need to pay","FORM_CALC_MORG_BTN_TEXT":"Calculate your mortgage repayments with this quick tool","FORM_CALC_BTLY_BTN_TEXT":"Calculate your potential rental yield with this tool","FORM_ERROR_INVALID_PICKED_DATE":"Your date/time selection is not valid.","FORM_ERROR_EMAIL":"Invalid e-mail address","FORM_ERROR_PHONE":"Invalid phone number","FORM_ERROR_REQUIRED":"Required","FORM_SEND_ERROR":"There was an error sending your message, please try again later","FORM_SEND_SUCCESS":"Your message has been sent successfully","FORM_SENDING":"Sending...","FORM_BV_THANK_YOU_TITLE":"Thank you for requesting a viewing","FORM_BV_THANK_YOU_M1":"We will be in contact with you shortly to confirm the details of the viewing.","FORM_BV_THANK_YOU_M2":"We look forward to seeing you soon.","Select preferred date and time":"Select preferred date and time","FORM_BV_ANY_TIME":"Any time","FORM_BV_LUNCH":"Lunchtime","FORM_BV_EVENING":"Evening","FORM_BV_CONFIRMATION_WARNING":"Please note this is not a firm booking until you receive confirmation","FORM_BV_SELECT_TIMESLOT":"Select a timeslot","FORM_THANK_YOU_OFFICE_P1":"Feel free to call us on","FORM_ME_THANK_YOU_TITLE":"Thank you for getting in touch","FORM_ME_THANK_YOU_M1":"A member of our team will be in touch with you as soon as possible to discuss your enquiry.","FORM_ME_THANK_YOU_M2":"I will be in touch with you as soon as possible to discuss your enquiry.","FORM_ME_THANK_YOU_M3":"We look forward to speaking to you soon.","FORM_ME_THANK_YOU_M4":"I look forward to speaking to you soon.","FORM_ME_THANK_YOU_OFFICE_P2":"if anything changes, or you have any other questions.","FORM_ME_THANK_YOU_OFFICE_P1":"Feel free to call me on","FORM_WHERE_DID_YOU_HEAR_ABOUT_US":"Where did you hear about us?","FORM_PLEASE_SELECT":"Please select","FORM_PRESS":"Press","FORM_SOCIAL_MEDIA":"Social Media","FORM_WORD_OF_MOUTH":"Word of mouth","FORM_ADVERTISEMENT":"Advertisement","FORM_PROPERTY_WEBSITE":"Property website","FORM_SEARCH_ENGINE":"Search engine","FORM_OTHER":"Other","FORM_KNIGHT_FRANK_WEBSITE":"Knight Frank Website","FORM_EMAIL_KNIGHT_FRANK":"Email Knight Frank","FORM_KNIGHT_FRANK_ADVERTISEMENT":"Knight Frank Advertisement","FORM_PERSONAL_RECOMMENDATION":"Personal Recommendation","FORM_MARKETING_BOARDS":"Marketing boards","PRIVACY_KF_TITLE":"Your privacy","PRIVACY_KF_MSG1":"We take the processing and privacy of your information very seriously. Your data is collected and used in accordance with our <a href='https://www.knightfrank.com/legals' target='_blank'>terms and conditions</a> and <a href='https://www.knightfrank.com/legals/privacy-statement' target='_blank'>global privacy policy</a>.","PRIVACY_KF_MSG2":"Find out <a href='https://www.knightfrank.com/legals/fpn' target='_blank'>how we use your personal information</a>.","PRIVACY_GOOGLE_MSG1":"This site is protected by reCAPTCHA and the Google <a href='https://policies.google.com/privacy' target='_blank'>privacy policy</a> and <a href='https://policies.google.com/terms' target='_blank'>terms of service</a> apply.","MORE_ABOUT_PROPERTY":"A little more about the property","APPROXIMATE_DISCLAIMER":"Please note all distances and measurements are approximate and the map location is not the exact location of the property","TITLE_DISCLAIMER":"Disclaimer","TITLE_LOCATION_INFO":"About the area","TITLE_VIEW_MORE_PROPERTIES_IN":"More properties nearby","SOLD_MSG1":"Looking for a property just like this?","SOLD_MSG2":"One of our agents would love to help you find the perfect property.","AMENITIES_LBL_YEAR_BUILT":"Year built","AMENITIES_LBL_FLOOR_AREA":"Floor area","AMENITIES_LBL_LAND":"Land","AMENITIES_LBL_CouncilTaxBand":"Council Tax Band","AMENITIES_LBL_AnnualServiceCharge":"Annual Service Charge","AMENITIES_LBL_EstimatedBusinessRates":"Estimated Business Rates","AMENITIES_LBL_GroundRent":"Ground Rent","AMENITIES_LBL_GroundRentPercentageIncrease":"Ground Rent Percentage Increase","AMENITIES_LBL_DepositPayable":"Deposit Payable","AMENITIES_LBL_MinimumTenancyLength":"Minimum Tenancy Length","AMENITIES_LBL_ReviewPeriod":"Review Period","AMENITIES_LBL_Years":"years","AMENITIES_LBL_Months":"months","AMENITIES_LBL_ReadDisclaimerForMore":"Read disclaimer for more","AMENITIES_LBL_AvailableDate":"Available date","AMENITIES_LBL_ListedGrade":"Listed grade","LBL_READ_MORE":"Read more","LBL_READ_LESS":"Read less","LBL_BACK_TO_RESULTS":"Back to results","LBL_SEARCH_SIMILAR_PROPERTIES":"Similar properties","LBL_LOCAL_AUTHORITY_INFO":"Local authority","LBL_BROCHURES":"Brochures","LBL_BROCHURE":"Brochure","LBL_PROPERTY_BROCHURE_IMAGE":"Property Brochure Image","LBL_FLOORPLAN":"Floorplan","LBL_FLOORPLANS":"Floorplans","LBL_EXTERNALLINKS":"External Links","LBL_VIRTUALTOURS":"Virtual Tours","LBL_GALLERY":"Gallery","LBL_DEVELOPMENT_PHASES":"Development Phases","LBL_THE_BUILDING":"The Building","LBL_EPC_RATING":"EPC Charts","LBL_SOI":"Property Price Statement","LBL_LettingType":"Letting Type","LBL_LettingType_ANY":"Any","LBL_LettingType_SHORT":"Short Let","LBL_LettingType_LONG":"Long Let","LBL_RelatedReport_title":"Related publications/reports","LBL_RelatedReport_desc":"Want the latest, data-driven insights? Like a global perspective? Prefer it in an easy format that you can enjoy over a coffee? Here you go","LBL_FurnishingType":"Furnishing Type","Price per sqft Saleable area":"Price per sqft Saleable area","Price per sqft Gross area":"Price per sqft Gross area","Saleable area":"Saleable area","Gross area":"Gross area","Facebook":"Facebook","LinkedIn":"LinkedIn","Share on X":"Share on X","Copy Link":"Copy Link","SOCIAL_EMAIL":"Email","Please enter a value":"Please enter a value","NO_RESULTS_TITLE":"Sorry about this...","NO_RESULTS_MSG":"We currently don’t have any properties that match your requirements.","Prime Property":"Prime Property","LBL_ANY":"Any","Min":"Min","Max":"Max","LBL_SEARCH":"Search","See more":"See more","See less":"See less","See fewer":"See fewer","View similar properties":"View similar properties","View all":"View all","Filter properties":"Filter Properties","Create alerts":"Create alerts","CAN'T_FIND_WHAT_YOU_ARE_LOOKING_FOR_TITLE":"Can't find what you are looking for?","CAN'T_FIND_WHAT_YOU_ARE_LOOKING_FOR_DESCRIPTION":"Our knowledgeable agents can help you discover the perfect property.","All properties":"All properties","Available":"Available","Let":"Let","Minimum":"Minimum","Maximum":"Maximum","No Minimum":"No Minimum","No Maximum":"No Maximum","acres":"acres","Show Properties":"Show Properties","Search for properties":"Search for properties","Satellite":"Satellite","CTA_SEND":"Send","FORM_ENQUIRY_SUCCESS_TITLE":"Thank you for your enquiry","FORM_ENQUIRY_SUCCESS_MESSAGE":"We have received your request and will be in touch shortly.","SORRY":"Sorry!","next month":"Next month","previous month":"Previous month","New Development":"New Development","Keyword Search":"Keyword Search","CTA_GET_DIRECTIONS":"Get directions","RES_DEV_LOCATION_TITLE":"The location","RES_DEV_DEVELOPMENT_PROMO_TEXT":"Explore the Development","RES_DEV_DEVELOPMENT_PROMO_CTA":"View Development","Prices":"Prices","Reception":"Reception","Receptions":"Receptions","More details":"More details","Load More":"Load More","Contact us for full list":"Contact us for full list","No of Bedrooms":"No of Bedrooms","No of Bathrooms":"No of Bathrooms","No of Receptions":"No of Receptions","Gallery":"Gallery","List":"List","Size":"Size","PROPERTIES_AT":"Properties at {name}","PROPERTIES_PAGINATION":"Showing {from} to {to} of {total} properties","Display price in":"Display price in","Sort by":"Sort by:","MI_Title":"Additional information","MI_Title_Utilities":"Utilities","MI_Title_Property_Details":"Property details","MI_Title_Environment":"Environment","MI_Title_Rights_Restrictions":"Rights and restrictions","Garage":"Garage","MI_Subheading_Property_Info":"Property Information","MI_Subheading_Floor":"Floor and Level","MI_Subheading_Parking":"Parking","MI_Subheading_Property_Status":"Property status","Capacity":"Capacity","Space":"Space","Electricity supply":"Electricity supply","Property floor":"Property floor","No of floors":"No of floors","Holiday home rental":"Holiday home rental","Property subletting":"Property subletting","Business from property":"Business from property","Water supply":"Water supply","Heating supply":"Heating supply","Sewage":"Sewage","Broadband":"Broadband","Mobile coverage":"Mobile coverage","Environmental factors":"Environmental factors","Risk of coastal erosion":"Risk of coastal erosion","Coal field or mining area":"Coal field or mining area","Flooding":"Flooding","Flooded in the past five years":"Flooded in the past five years","Source":"Source","Preservation and Conservation":"Preservation and Conservation","Tree preservation order":"Tree preservation order","Conservation area":"Conservation area","Property restrictions/obligations":"Property restrictions/obligations","Planning permission":"Planning permission","Lease restriction":"Lease restriction","Real burden":"Real burden","Locally listed":"Locally listed","Permitted development":"Permitted development","Restrictive covenant":"Restrictive covenant","Other restriction":"Other restriction","Right of way":"Right of way","Required Access":"Required Access"},"FinanceLink":"http://www.knightfrankfinance.co.uk/financing-options?ref={ref}","Locale":"en","Lang":"en-JE","HtmlLang":"en-JE","MyKfBase":"https://account.knightfrank.com","GoogleMapsKey":"AIzaSyC9EJO5p1qSiJ2lrp6Q9Fe8Ep2aEWnvPpE","GoogleMapsMapId":"880c812e35e418481522c529","ReCaptchaPublicKey":"6LeQvyIUAAAAAJmDHO7iJuq7VPNl_2zl98FYygLX","ReCaptchaPublicKeyV3":"6Ld6T2opAAAAAO3rgFU_JArctMrwkGFpYdNUFRNN","GTMCode":null,"ResourceHost":"https://content.knightfrank.com","Languages":{"Default":"/properties/","Items":[{"Value":"/properties/","Label":"English","Crawlable":true,"HtmlLang":"en-JE","Lang":"en-JE","OptimizelyNavigationLocale":"en-JE","Canonical":"https://www.knightfrank.je/"}]},"Histograms":{"PriceMax":{"ResLet":20000,"ResBuy":10000000,"ComLet":10000,"ComBuy":10000000},"FloorMax":{"ResLet":10000,"ResBuy":10000,"ComLet":10000,"ComBuy":10000},"AcreageMax":{"ResLet":250,"ResBuy":250,"ComLet":250,"ComBuy":250}},"Currencies":{"Default":"GBP","Items":[{"Value":"GBP","Label":null,"Crawlable":null,"HtmlLang":null,"Lang":null,"OptimizelyNavigationLocale":null,"Canonical":null},{"Value":"EUR","Label":null,"Crawlable":null,"HtmlLang":null,"Lang":null,"OptimizelyNavigationLocale":null,"Canonical":null},{"Value":"USD","Label":null,"Crawlable":null,"HtmlLang":null,"Lang":null,"OptimizelyNavigationLocale":null,"Canonical":null}]},"CurrencySuffix":true,"Order":{"Default":"desdate","Items":[{"Value":"desdate","Label":"Most recent","Crawlable":null,"HtmlLang":null,"Lang":null,"OptimizelyNavigationLocale":null,"Canonical":null},{"Value":"dessize","Label":"Floor Area (desc)","Crawlable":null,"HtmlLang":null,"Lang":null,"OptimizelyNavigationLocale":null,"Canonical":null},{"Value":"ascsize","Label":"Floor Area (asc)","Crawlable":null,"HtmlLang":null,"Lang":null,"OptimizelyNavigationLocale":null,"Canonical":null},{"Value":"desprice","Label":"Price (desc)","Crawlable":null,"HtmlLang":null,"Lang":null,"OptimizelyNavigationLocale":null,"Canonical":null},{"Value":"ascprice","Label":"Price (asc)","Crawlable":null,"HtmlLang":null,"Lang":null,"OptimizelyNavigationLocale":null,"Canonical":null},{"Value":"relevance","Label":"Relevance","Crawlable":null,"HtmlLang":null,"Lang":null,"OptimizelyNavigationLocale":null,"Canonical":null},{"Value":"rank","Label":"Relevance","Crawlable":null,"HtmlLang":null,"Lang":null,"OptimizelyNavigationLocale":null,"Canonical":null}]},"Radius":{"Default":"0","Items":[{"Value":"0","Label":"This area only","Crawlable":null,"HtmlLang":null,"Lang":null,"OptimizelyNavigationLocale":null,"Canonical":null},{"Value":"8046","Label":"+ 5 miles","Crawlable":null,"HtmlLang":null,"Lang":null,"OptimizelyNavigationLocale":null,"Canonical":null},{"Value":"16093","Label":"+ 10 miles","Crawlable":null,"HtmlLang":null,"Lang":null,"OptimizelyNavigationLocale":null,"Canonical":null},{"Value":"17702","Label":"+ 11 miles","Crawlable":null,"HtmlLang":null,"Lang":null,"OptimizelyNavigationLocale":null,"Canonical":null},{"Value":"19312","Label":"+ 12 miles","Crawlable":null,"HtmlLang":null,"Lang":null,"OptimizelyNavigationLocale":null,"Canonical":null},{"Value":"20921","Label":"+ 13 miles","Crawlable":null,"HtmlLang":null,"Lang":null,"OptimizelyNavigationLocale":null,"Canonical":null},{"Value":"22530","Label":"+ 14 miles","Crawlable":null,"HtmlLang":null,"Lang":null,"OptimizelyNavigationLocale":null,"Canonical":null},{"Value":"24140","Label":"+ 15 miles","Crawlable":null,"HtmlLang":null,"Lang":null,"OptimizelyNavigationLocale":null,"Canonical":null}]},"FloorAreaUnit":"sqft","TrackingCode":"UA-542400-1","SiteCode":null,"DefaultIsoCode":"JE","Host":"https://www.knightfrank.je","Country":"","PrivacyRestricted":false,"MyKfEnabled":true,"FairProcessingNoticeUrl":"https://www.knightfrank.je/legals/fpn","LandAreaUnit":"acres","ShowSingleSearch":false,"IsDomainCrawlable":true,"IsTcEnabled":true,"CanonicalDomainList":{"en-BW":"https://www.knightfrank.com/","en-CA":"https://www.knightfrank.com/","en":"https://www.knightfrank.com/","en-IT":"https://www.knightfrank.com/","it-IT":"https://www.knightfrank.com/it/","en-AE":"https://www.knightfrank.com/","en-BE":"https://www.knightfrank.be/","fr-BE":"https://www.knightfrank.fr/","nl-BE":"https://www.knightfrank.com/","en-ID":"https://www.knightfrank.com/","id-ID":"https://www.knightfrank.co.id/","en-IN":"https://www.knightfrank.com/","en-KE":"https://www.knightfrank.com/","en-NZ":"https://www.knightfrank.com/","en-TH":"https://www.knightfrank.com/","th-TH":"https://www.knightfrank.co.th/","en-TZ":"https://www.knightfrank.com/","en-GB":"https://www.knightfrank.co.uk/","en-ZA":"https://www.knightfrank.com/","en-ZW":"https://www.knightfrank.com/","en-AU":"https://www.knightfrank.com/","zh-Hans-CN":"https://www.knightfrank.com.cn/","en-CN":"https://www.knightfrank.com/","en-HK":"https://www.knightfrank.com/","zh-Hant-HK":"https://www.knightfrank.com.hk/","en-KH":"https://www.knightfrank.com/","en-MY":"https://www.knightfrank.com/","en-NG":"https://www.knightfrank.com/","pl-PL":"https://www.knightfrank.com.pl/","en-PL":"https://www.knightfrank.com/","en-RO":"https://www.knightfrank.com/","ar-SA":"https://www.knightfrank.com.sa/","en-SA":"https://www.knightfrank.com/","en-SG":"https://www.knightfrank.com/","zh-Hant-TW":"https://www.knightfrank.com.tw/","en-TW":"https://www.knightfrank.com/","en-VN":"https://www.knightfrank.com.vn/","cs-CZ":"https://www.knightfrank.cz/","en-CZ":"https://www.knightfrank.com/","de-DE":"https://www.knightfrank.de/","en-DE":"https://www.knightfrank.com/","es-ES":"https://www.knightfrank.es/","en-ES":"https://www.knightfrank.com/","fr-FR":"https://www.knightfrank.fr/","en-FR":"https://www.knightfrank.com/","en-GR":"https://knightfrank.gr/","hu-HU":"https://www.knightfrank.hu/","en-HU":"https://www.knightfrank.com/","en-IE":"https://www.knightfrank.com/","en-JE":"https://www.knightfrank.je/","en-JP":"https://www.knightfrank.com/","en-KR":"https://www.knightfrank.com/","ko-KR":"https://www.knightfrank.kr/","en-MW":"https://www.knightfrank.com/","en-PH":"https://www.knightfrank.com/","en-RW":"https://www.knightfrank.com/","en-UG":"https://www.knightfrank.com/","en-US":"https://www.knightfrank.com/","en-ZM":"https://www.knightfrank.com/"},"ExcludedCountriesRelatedReports":[""],"CountrySettings":{"Items":[{"Isocode":"ES","PriceFilterRanges":{"ResBuy":null,"ResLet":null,"ComBuy":null,"ComLet":[5,10,15,20,25,30,35,40,45,50,55,60,65,70,75,80,85,90,95,100]}},{"Isocode":"HK","PriceFilterRanges":{"ResBuy":[10000000,20000000,30000000,40000000,50000000,60000000,70000000,80000000,90000000,100000000],"ResLet":[20000,30000,40000,50000,60000,70000,80000,90000,100000,200000],"ComBuy":null,"ComLet":null}},{"Isocode":"AE","PriceFilterRanges":{"ResBuy":[750000,1000000,2000000,3000000,4000000,5000000,6000000,7000000,8000000,9000000,10000000,15000000,20000000,25000000,30000000,35000000,40000000,45000000,50000000,60000000,70000000,80000000,90000000,100000000,300000000],"ResLet":[5000,10000,20000,30000,40000,50000,60000,70000,80000,90000,100000,125000,150000,175000,200000,225000,250000,275000,300000,350000,500000],"ComBuy":null,"ComLet":null}}]},"Azureb2c":{"Authorities":{"SignInSignUp":"https://login.prd-knightfrank.com/ea15e386-0dbc-4a5b-ac74-08f50f444486/B2C_1A_MYKFSIGNIN","KnownAuthorities":"login.prd-knightfrank.com"},"Scope":"https://KnightFrankB2Cprod.onmicrosoft.com/6e6a9034-3e20-4ec6-993f-61c89c0a2e2a/MyKf.ReadWrite","ClientId":"8482b8b8-8bcf-4fb9-b39d-d07346818e2a","RedirectUri":"/properties/login-redirect","PostLogoutRedirectUri":"/"},"KfTrackingUrlTemplate":"https://tracking.web.prd-knightfrank.com/tracking.aspx?{pidorpids}&ttid={ttid}"};
+    var cmsFooterHtml = '';
+</script>
+
+<script src="/properties-resources/js/polyfills-97d039d5.bundle.js"></script>
+<script src="/properties-resources/js/vendor-97d039d5.bundle.js"></script>
+<script src="/properties-resources/js/app-97d039d5.bundle.js"></script>
+
+
+<script>
+    var MTIProjectId = '31ae3a6b-8559-4b55-b582-08c72c6d8fc5';
+    (function() {
+        var mtiTracking = document.createElement('script');
+        mtiTracking.type = 'text/javascript';
+        mtiTracking.async = 'true';
+        mtiTracking.src = '/properties-resources/vendor/js/fonts.com/knightfrank.com/mtiFontTrackingCode.js';
+        (document.getElementsByTagName('head')[0] || document.getElementsByTagName('body')[0]).appendChild(
+            mtiTracking);
+    })();
+</script>
+    <script async src="https://cdn.tagcommander.com/4398/tc_KnightFrank_footer_20.js?t=639313442462376657"></script>
+
+<script src="https://maps.googleapis.com/maps/api/js?key=AIzaSyC9EJO5p1qSiJ2lrp6Q9Fe8Ep2aEWnvPpE&language=en-JE&libraries=geometry,marker"></script>
+
+</body>
+</html>
