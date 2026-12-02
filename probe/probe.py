@@ -1,7 +1,7 @@
 import os, sys, json
 sys.path.insert(0, 'probe/jersey/scripts'); sys.path.insert(0, 'probe/jersey/scripts/property')
 out = 'probe/out/generic'; os.makedirs(out, exist_ok=True)
-os.environ['AGENT_LIMIT'] = '4'; os.environ['SAVE_PAGES'] = out + '/pages'
+os.environ['AGENT_LIMIT'] = '4'; pass
 import io, contextlib
 import generic
 res = {}
