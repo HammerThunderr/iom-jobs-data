@@ -1,0 +1,115 @@
+{
+ "airportArrivals48h": {
+  "code": 200,
+  "cors": "*",
+  "len": 16067,
+  "head": "{\"Updated\":\"02 Dec 2026 15:06\",\"FlightDepartureDetails\":[{\"Flightnumber\":\"EZY878\",\"From\":null,\"To\":\"London Gatwick\",\"Scheduled\":\"07:00\",\"Status\":\"Airborne at 07:01\",\"Airline\":\"easyJet\",\"display\":false,\"Date\":\"2026-12-02 07:00\"},{\"Flightnumber\":\"LM551\",\"From\":null,\"To\":\"Southampton\",\"Scheduled\":\"07:05\",\"Status\":\"Airborne at 07:08\",\"Airline\":\"Loganair\",\"display\":false,\"Date\":\"2026-12-02 07:05\"},{\"Flightnumber\":\"KL3178\",\"From\":null,\"To\":\"Southampton\",\"Scheduled\":\"07:05\",\"Status\":\"Airborne at 07:08\",\"Airline\":\"Loganair\",\"display\":false,\"Date\":\"2026-12-02 07:05\"},{\"Flightnumber\":\"BA1357\",\"From\":null,\"To\":\"London Heathrow\",\"Scheduled\":\"07:15\",\"Status\":\"Airborne at 07:15\",\"Airline\":\"British Airways\",\"display\":false,\"Date\":\"2026-12-02 07:15\"},{\"Flightnumber\":\"QR5866\",\"From\":null,\"To\":\"London Heathrow\",\"Scheduled\":\"07:15\",\"Status\":\"Airborne at 07:15\",\"Airline\":\"British Airways\",\"display\":false,\"Date\":\"2026-12-02 07:15\"},{\"Flightnumber\":\"GR301\",\"From\":null,\"To\":\"Guernsey\",\"Scheduled\":\"08:15\",\"Status\":\"Airborne at 08:18\",\"Airline\":\"Aurigny\",\"display\":false,\"Date\":\"2026-12-02 08:15\"},{\"Flightnumber\":\"EZY528\",\"From\":null,\"To\":\"Liverpool\",\"Scheduled\":\"08:50\",\"Status\":\"Airborne at 08:49\",\"Airline\":\"easyJet\",\"display\":false,\"Date\":\"2026-12-02 08:50\"},{\"Flightnumber\":\"EZY874\",\"From\":null,\"To\":\"London Gatwick\",\"Scheduled\":\"08:50\",\"Status\":\"Airborne at 08:51\",\"Airline\":\"easyJet\",\"display\":false,\"Date\":\"2026-12-02 08:50\"},{\"Flightnumber\":\"BA2527\",\"From\":null,\"To\":\"London Gatwick\",\"Scheduled\":\"09"
+ },
+ "airportDepartures48h": {
+  "code": 404,
+  "cors": "*",
+  "len": 212,
+  "head": "<?xml version=\"1.0\" encoding=\"utf-8\"?><Error><Code>BlobNotFound</Code><Message>The specified blob does not exist.\nRequestId:2b1150b2-101e-002a-6c6e-828ddd000000\nTime:2026-12-02T15:08:29.9161045Z</Message></Error>"
+ },
+ "airportArrivals": {
+  "code": 200,
+  "cors": "*",
+  "len": 7409,
+  "head": "{\"Updated\":\"02 Dec 2026 15:06\",\"FlightDepartureDetails\":[{\"Flightnumber\":\"EZY878\",\"From\":null,\"To\":\"London Gatwick\",\"Scheduled\":\"07:00\",\"Status\":\"Airborne at 07:01\",\"Airline\":\"easyJet\",\"display\":false,\"Date\":\"2026-12-02 07:00\"},{\"Flightnumber\":\"LM551\",\"From\":null,\"To\":\"Southampton\",\"Scheduled\":\"07:05\",\"Status\":\"Airborne at 07:08\",\"Airline\":\"Loganair\",\"display\":false,\"Date\":\"2026-12-02 07:05\"},{\"Flightnumber\":\"KL3178\",\"From\":null,\"To\":\"Southampton\",\"Scheduled\":\"07:05\",\"Status\":\"Airborne at 07:08\",\"Airline\":\"Loganair\",\"display\":false,\"Date\":\"2026-12-02 07:05\"},{\"Flightnumber\":\"BA1357\",\"From\":null,\"To\":\"London Heathrow\",\"Scheduled\":\"07:15\",\"Status\":\"Airborne at 07:15\",\"Airline\":\"British Airways\",\"display\":false,\"Date\":\"2026-12-02 07:15\"},{\"Flightnumber\":\"QR5866\",\"From\":null,\"To\":\"London Heathrow\",\"Scheduled\":\"07:15\",\"Status\":\"Airborne at 07:15\",\"Airline\":\"British Airways\",\"display\":false,\"Date\":\"2026-12-02 07:15\"},{\"Flightnumber\":\"GR301\",\"From\":null,\"To\":\"Guernsey\",\"Scheduled\":\"08:15\",\"Status\":\"Airborne at 08:18\",\"Airline\":\"Aurigny\",\"display\":false,\"Date\":\"2026-12-02 08:15\"},{\"Flightnumber\":\"EZY528\",\"From\":null,\"To\":\"Liverpool\",\"Scheduled\":\"08:50\",\"Status\":\"Airborne at 08:49\",\"Airline\":\"easyJet\",\"display\":false,\"Date\":\"2026-12-02 08:50\"},{\"Flightnumber\":\"EZY874\",\"From\":null,\"To\":\"London Gatwick\",\"Scheduled\":\"08:50\",\"Status\":\"Airborne at 08:51\",\"Airline\":\"easyJet\",\"display\":false,\"Date\":\"2026-12-02 08:50\"},{\"Flightnumber\":\"BA2527\",\"From\":null,\"To\":\"London Gatwick\",\"Scheduled\":\"09"
+ },
+ "airportDepartures": {
+  "code": 404,
+  "cors": "*",
+  "len": 212,
+  "head": "<?xml version=\"1.0\" encoding=\"utf-8\"?><Error><Code>BlobNotFound</Code><Message>The specified blob does not exist.\nRequestId:f8900250-901e-0046-1a6e-82664a000000\nTime:2026-12-02T15:08:29.9569666Z</Message></Error>"
+ },
+ "harbourArrivals48h": {
+  "code": 404,
+  "cors": "*",
+  "len": 212,
+  "head": "<?xml version=\"1.0\" encoding=\"utf-8\"?><Error><Code>BlobNotFound</Code><Message>The specified blob does not exist.\nRequestId:7c9b27de-b01e-000c-596e-82c5c5000000\nTime:2026-12-02T15:08:29.9196293Z</Message></Error>"
+ },
+ "harbourDepartures48h": {
+  "code": 404,
+  "cors": "*",
+  "len": 212,
+  "head": "<?xml version=\"1.0\" encoding=\"utf-8\"?><Error><Code>BlobNotFound</Code><Message>The specified blob does not exist.\nRequestId:1ed6c655-801e-005a-5e6e-82342a000000\nTime:2026-12-02T15:08:29.9056272Z</Message></Error>"
+ },
+ "harbourArrivals": {
+  "code": 404,
+  "cors": "*",
+  "len": 212,
+  "head": "<?xml version=\"1.0\" encoding=\"utf-8\"?><Error><Code>BlobNotFound</Code><Message>The specified blob does not exist.\nRequestId:e3cfa7bb-e01e-0063-446e-82cf36000000\nTime:2026-12-02T15:08:29.9654732Z</Message></Error>"
+ },
+ "harbourDepartures": {
+  "code": 404,
+  "cors": "*",
+  "len": 212,
+  "head": "<?xml version=\"1.0\" encoding=\"utf-8\"?><Error><Code>BlobNotFound</Code><Message>The specified blob does not exist.\nRequestId:acb23b0a-601e-0030-076e-82ec02000000\nTime:2026-12-02T15:08:29.9580526Z</Message></Error>"
+ },
+ "seaArrivals48h": {
+  "code": 404,
+  "cors": "*",
+  "len": 212,
+  "head": "<?xml version=\"1.0\" encoding=\"utf-8\"?><Error><Code>BlobNotFound</Code><Message>The specified blob does not exist.\nRequestId:045724be-401e-0018-6d6e-828daa000000\nTime:2026-12-02T15:08:30.5030172Z</Message></Error>"
+ },
+ "seaDepartures48h": {
+  "code": 404,
+  "cors": "*",
+  "len": 212,
+  "head": "<?xml version=\"1.0\" encoding=\"utf-8\"?><Error><Code>BlobNotFound</Code><Message>The specified blob does not exist.\nRequestId:0d076756-301e-0070-656e-82eb3a000000\nTime:2026-12-02T15:08:30.5517439Z</Message></Error>"
+ },
+ "ferryArrivals48h": {
+  "code": 404,
+  "cors": "*",
+  "len": 212,
+  "head": "<?xml version=\"1.0\" encoding=\"utf-8\"?><Error><Code>BlobNotFound</Code><Message>The specified blob does not exist.\nRequestId:d984e68d-a01e-0000-456e-8252cd000000\nTime:2026-12-02T15:08:30.5206840Z</Message></Error>"
+ },
+ "ferryDepartures48h": {
+  "code": 404,
+  "cors": "*",
+  "len": 212,
+  "head": "<?xml version=\"1.0\" encoding=\"utf-8\"?><Error><Code>BlobNotFound</Code><Message>The specified blob does not exist.\nRequestId:dfd3113f-c01e-005b-7b6e-826bf6000000\nTime:2026-12-02T15:08:30.5462012Z</Message></Error>"
+ },
+ "harbourArrivals72h": {
+  "code": 404,
+  "cors": "*",
+  "len": 212,
+  "head": "<?xml version=\"1.0\" encoding=\"utf-8\"?><Error><Code>BlobNotFound</Code><Message>The specified blob does not exist.\nRequestId:7e9f36e3-701e-004e-4b6e-827c45000000\nTime:2026-12-02T15:08:30.5635690Z</Message></Error>"
+ },
+ "harbourDepartures72h": {
+  "code": 404,
+  "cors": "*",
+  "len": 212,
+  "head": "<?xml version=\"1.0\" encoding=\"utf-8\"?><Error><Code>BlobNotFound</Code><Message>The specified blob does not exist.\nRequestId:38e80669-701e-0013-296e-8276c1000000\nTime:2026-12-02T15:08:30.5636348Z</Message></Error>"
+ },
+ "shippingArrivals": {
+  "code": 404,
+  "cors": "*",
+  "len": 212,
+  "head": "<?xml version=\"1.0\" encoding=\"utf-8\"?><Error><Code>BlobNotFound</Code><Message>The specified blob does not exist.\nRequestId:cee39604-101e-0077-026e-828759000000\nTime:2026-12-02T15:08:30.5863806Z</Message></Error>"
+ },
+ "shippingDepartures": {
+  "code": 404,
+  "cors": "*",
+  "len": 212,
+  "head": "<?xml version=\"1.0\" encoding=\"utf-8\"?><Error><Code>BlobNotFound</Code><Message>The specified blob does not exist.\nRequestId:8c2143cb-501e-003b-7d6e-821769000000\nTime:2026-12-02T15:08:30.8550067Z</Message></Error>"
+ },
+ "vesselArrivals48h": {
+  "code": 404,
+  "cors": "*",
+  "len": 212,
+  "head": "<?xml version=\"1.0\" encoding=\"utf-8\"?><Error><Code>BlobNotFound</Code><Message>The specified blob does not exist.\nRequestId:1ca8d1c1-901e-0069-7e6e-826b81000000\nTime:2026-12-02T15:08:31.1052860Z</Message></Error>"
+ },
+ "vesselDepartures48h": {
+  "code": 404,
+  "cors": "*",
+  "len": 212,
+  "head": "<?xml version=\"1.0\" encoding=\"utf-8\"?><Error><Code>BlobNotFound</Code><Message>The specified blob does not exist.\nRequestId:b31ec768-f01e-001d-4f6e-825f71000000\nTime:2026-12-02T15:08:31.1254784Z</Message></Error>"
+ },
+ "_found": [
+  "/data/GetHarbourLive.json",
+  "/data/HarbourData.json",
+  "cdn.ports.je/data/GetHarbourLive.json"
+ ]
+}
