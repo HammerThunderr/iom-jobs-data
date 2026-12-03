@@ -1,0 +1,48 @@
+{
+ "https://portal.hdontap.com/s/embed?stream=watersplash_visitjersey-CUST&ratio=16:9": {
+  "status": 200,
+  "ctype": "text/html; charset=utf-8",
+  "len": 5444,
+  "xfo": null,
+  "csp": "frame-ancestors 'self' https://hdontap.com https://www.hdontap.com https://dev.hdontap.com https://jersey.com https://www.jersey.com https://www.watersplashjersey.com https://watersplashjersey.com https://www.webcamtaxi.com https://webcamtaxi.com https://www.madhatter.je https://madhatter.je https://visitjersey.staging.wpengine.com https://visitjersey.wpengine.com https://watersplash.staging1.wrvc.co.uk https://*.hdontap.com",
+  "hints": [
+   "    #error {",
+   "    #error img.blocked-img { width: 100%; }",
+   "    #error h2 { font-size: 7vmin; padding: 0 10vw; line-height: 1.5 }",
+   "ss=\"video-js vjs-fluid vjs-hdot\" playsinline controls> </video> </div> <div id=\"error\"></div> <div id=\"ie-warning\" class=\"ie-warning\"> <h3 class=\"ie-warning__heading"
+  ],
+  "head": "<!doctype html> <html class=\"no-js\"> <head> <meta charset=\"utf-8\"> <meta http-equiv=\"CACHE-CONTROL\" content=\"NO-CACHE\"> <meta http-equiv=\"PRAGMA\" content=\"NO-CACHE\"> <meta http-equiv=\"X-UA-Compatible\" content=\"ie=edge\"> <title>HDOnTap Live Stream</title> <meta name=\"viewport\" content=\"width=device-width,initial-scale=1\"> <link rel=\"shortcut icon\" href=\"favicon.ico\" type=\"image/x-icon\"> <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start': new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0], j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src= 'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f); })(window,document,'script','dataLayer','GTM-TDLSCG76');</script> <link rel=\"stylesheet\" href=\"assets/js/hdot-player/hdot-player.min.css\"> <style> html, body { height: 100%; width: 100%; margin: 0; padding: 0; } body { color: #fff; overflow: hidden; display: flex; background-color: #1e242b; font-family: Helvetica, Arial, sans-serif; font-size: 16px; align-items: center; justify-content: center; } #error { display: none; text-align: center; align-items: center; justify-content: center; position: absolute; top: 0; bottom: 0; left: 0; right: 0; } #wrap { height: 100%; width: 100%; background: #1B1F28; position: relative; m"
+ },
+ "https://g2.ipcamlive.com/player/player.php?alias=5cd3eb0ba2d30": {
+  "status": 200,
+  "ctype": "text/html; charset=UTF-8",
+  "len": 4737,
+  "xfo": null,
+  "csp": null,
+  "hints": [
+   "\t\t\tvar domainlockenabled  = 0;\r",
+   "\t\t\t\tif (domainlockenabled) {\r"
+  ],
+  "head": "<!DOCTYPE html PUBLIC \"-//W3C//DTD XHTML 1.0 Strict//EN\" \"http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd\"> <html xmlns=\"http://www.w3.org/1999/xhtml\" lang=\"en\"> <head> <title>Live video stream</title> <meta charset=\"utf-8\"> <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\"> <link rel=\"shortcut icon\" href=\"../tpls2/img/ipcamlive_favicon_128.png\"> <script type=\"text/javascript\" src=\"jquery-3.min.js\"> </script> <script type=\"text/javascript\" src=\"ipcamliveplayer.min.js?version=12\"> </script> <script type=\"text/javascript\"> function inIframe () { try { return window.self !== window.top; } catch (e) { return true; } } var groupaddress = 'http://g2.ipcamlive.com/'; var timelapseaddress = 'http://t0.ipcamlive.com/'; var exportaddress = 'http://e0.ipcamlive.com/'; var alias = '5cd3eb0ba2d30'; var servicetype = 'S'; var available = 1; var address = 'http://s27.ipcamlive.com/'; var streamid = '1bodmcvkmxg2fa10t'; var token = 'dvOhYBccgoQVdLfGthNl5oFxE5bdGnU+rHyG7rTNA+k='; var logoenabled = 1; var logofilename = 'ipcamlive.png'; var logopos = 'BL'; var domainlockenabled = 0; var websocketenabled = 0; var websocketport = '6015'; var forceautostop = 0; var autostopaftersec = 0; var customskinurl = ''; var videofitmode = ''; ipcamliveHostManager.setHostURL(group"
+ },
+ "https://g2.ipcamlive.com/player/snapshot.php?alias=5cd3eb0ba2d30": {
+  "status": 200,
+  "ctype": "image/jpeg",
+  "len": 40910,
+  "xfo": null,
+  "csp": null,
+  "hints": [],
+  "head": ""
+ },
+ "https://ipcamlive.com/player/getcamerastreamstate.php?alias=5cd3eb0ba2d30": {
+  "status": 200,
+  "ctype": "text/html; charset=UTF-8",
+  "len": 558,
+  "xfo": null,
+  "csp": null,
+  "hints": [
+   "bled\":\"1\",\"logofilename\":\"ipcamlive.png\",\"logopos\":\"BL\",\"timelapseenabled\":\"0\",\"domainlockenabled\":\"0\",\"domainlockurl\":\"\",\"timezone\":\"0\",\"operationtimewindowenabled\":"
+  ],
+  "head": "{\"details\":{\"id\":\"138663\",\"alias\":\"5cd3eb0ba2d30\",\"enabled\":\"1\",\"streamavailable\":\"1\",\"servicetype\":\"S\",\"streamid\":\"1bodmcvkmxg2fa10t\",\"streamcount\":\"1\",\"websocketport\":\"6015\",\"address\":\"http:\\/\\/s27.ipcamlive.com\\/\",\"audioenabled\":\"0\",\"logoenabled\":\"1\",\"logofilename\":\"ipcamlive.png\",\"logopos\":\"BL\",\"timelapseenabled\":\"0\",\"domainlockenabled\":\"0\",\"domainlockurl\":\"\",\"timezone\":\"0\",\"operationtimewindowenabled\":\"0\",\"operationtimewindowdata\":\"W00000000\",\"forceautostop\":\"0\",\"blockautoplay\":\"0\",\"timeshiftenabled\":\"0\",\"storageenabled\":\"0\",\"pinlockenabled\":\"0\"}}"
+ }
+}
