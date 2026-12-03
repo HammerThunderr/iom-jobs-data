@@ -1,9 +1,15 @@
-import json, os, requests
-out = 'probe/out/je-cam4'; os.makedirs(out, exist_ok=True)
-res = {}
-for i in range(1, 11):
-    u = f'https://sojpublicdata.blob.core.windows.net/jerseymet/Webcam/Airport_{i:05d}.jpg'
-    r = requests.get(u, timeout=30)
-    res[i] = {'status': r.status_code, 'len': len(r.content), 'mod': r.headers.get('Last-Modified'), 'cors': r.headers.get('Access-Control-Allow-Origin')}
-    if i in (1, 5, 10): open(f'{out}/a{i}.jpg', 'wb').write(r.content)
-json.dump(res, open(out + '/r.json', 'w'), indent=1)
+import json, os, subprocess, time
+out = 'probe/out/je-cam5'; os.makedirs(out, exist_ok=True)
+time.sleep(240)
+subprocess.run(['pip', 'install', '-q', 'playwright'], check=True)
+subprocess.run(['python', '-m', 'playwright', 'install', '--with-deps', 'chromium'], check=True, capture_output=True)
+from playwright.sync_api import sync_playwright
+with sync_playwright() as p:
+    b = p.chromium.launch()
+    pg = b.new_page(viewport={'width': 1100, 'height': 1700})
+    pg.goto('https://jersey-now.pages.dev/webcams/')
+    pg.wait_for_timeout(6000)
+    info = pg.evaluate("() => ({h2: [...document.querySelectorAll('h2')].map(x => x.textContent), ap: document.getElementById('ap')?.naturalWidth, st: document.getElementById('still')?.naturalWidth})")
+    json.dump(info, open(out + '/r.json', 'w'))
+    pg.screenshot(path=out + '/shot.png', full_page=True)
+    b.close()
