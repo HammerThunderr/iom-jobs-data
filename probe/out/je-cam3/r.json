@@ -1,0 +1,45 @@
+{
+ "https://sojpublicdata.blob.core.windows.net/jerseymet?restype=container&comp=list&prefix=Webcam": {
+  "status": 404,
+  "n": 0,
+  "items": [],
+  "head": "<?xml version=\"1.0\" encoding=\"utf-8\"?><Error><Code>ResourceNotFound</Code><Message>The specified resource does not exist.\nRequestId:6bf91afe-401e-002b-1f04-83a2fb000000\nTime:2026-12-03T08:59:04.6052864Z</Message></Error>"
+ },
+ "https://sojpublicdata.blob.core.windows.net/jerseymet?restype=container&comp=list": {
+  "status": 404,
+  "n": 0,
+  "items": [],
+  "head": "<?xml version=\"1.0\" encoding=\"utf-8\"?><Error><Code>ResourceNotFound</Code><Message>The specified resource does not exist.\nRequestId:3a6f071c-301e-002f-4404-835779000000\nTime:2026-12-03T08:59:05.0165330Z</Message></Error>"
+ },
+ "https://prodgojweatherstorage.blob.core.windows.net/data?restype=container&comp=list": {
+  "status": 404,
+  "n": 0,
+  "items": [],
+  "head": "<?xml version=\"1.0\" encoding=\"utf-8\"?><Error><Code>ResourceNotFound</Code><Message>The specified resource does not exist.\nRequestId:9c8c7033-301e-00f2-7204-83134b000000\nTime:2026-12-03T08:59:05.4564767Z</Message></Error>"
+ },
+ "https://www.gov.je/weather/": {
+  "status": 200,
+  "cams": []
+ },
+ "https://www.gov.je/weather/services": {
+  "status": 200,
+  "cams": []
+ },
+ "https://www.ports.je/": {
+  "status": 200,
+  "cams": [
+   "https://cdn.ports.je/web/600-Boats-in-Marina.jpg",
+   "https://cdn.ports.je/web/600-Colleagues-in-Marina.jpg",
+   "https://cdn.ports.je/web/600-Harbour-Master-Plan-Elizabeth-Terminal-visual-2.jpg",
+   "https://cdn.ports.je/web/600-Sustainability.jpg"
+  ]
+ },
+ "https://www.ports.je/jerseyharbours/": {
+  "status": 200,
+  "cams": [
+   "https://cdn.ports.je/web/600-Gorey-Pier-and-Castle.jpg",
+   "https://cdn.ports.je/web/600-x-400-Ensign.jpg",
+   "https://cdn.ports.je/web/Elizabeth-Terminal-website-landing-image.jpg"
+  ]
+ }
+}
