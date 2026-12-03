@@ -1,7 +1,7 @@
 {
   "success": true,
-  "fetchedAt": "2026-12-03T11:48:30.826538+00:00",
-  "lastUpdated": "11:47 UTC",
+  "fetchedAt": "2026-12-03T11:52:33.203425+00:00",
+  "lastUpdated": "11:51 UTC",
   "departures": [
     {
       "flightNo": "LM681",
@@ -47,9 +47,9 @@
       "flightNo": "LM637",
       "airline": "Loganair",
       "scheduled": "11:50",
-      "status": "Departed 11:44",
+      "status": "Airborne 11:51",
       "destination": "Birmingham",
-      "statusType": "departed"
+      "statusType": "scheduled"
     },
     {
       "flightNo": "EZY716",
@@ -153,9 +153,9 @@
       "flightNo": "LM694",
       "airline": "Loganair",
       "scheduled": "11:50",
-      "status": "On-time",
+      "status": "Final approach",
       "origin": "Manchester",
-      "statusType": "ontime"
+      "statusType": "scheduled"
     },
     {
       "flightNo": "LM638",
