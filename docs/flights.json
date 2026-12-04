@@ -1,21 +1,13 @@
 {
   "success": true,
-  "fetchedAt": "2026-12-03T12:08:41.054568+00:00",
-  "lastUpdated": "12:07 UTC",
+  "fetchedAt": "2026-12-04T07:26:13.209851+00:00",
+  "lastUpdated": "07:25 UTC",
   "departures": [
     {
       "flightNo": "LM681",
       "airline": "Loganair",
       "scheduled": "07:00",
-      "status": "Airborne 07:15",
-      "destination": "Liverpool",
-      "statusType": "scheduled"
-    },
-    {
-      "flightNo": "EZY516",
-      "airline": "easyJet",
-      "scheduled": "07:25",
-      "status": "Airborne 07:47",
+      "status": "Airborne 07:00",
       "destination": "Liverpool",
       "statusType": "scheduled"
     },
@@ -23,48 +15,48 @@
       "flightNo": "LM673",
       "airline": "Loganair",
       "scheduled": "07:25",
-      "status": "Airborne 07:37",
+      "status": "Gate closed",
       "destination": "London Heathrow",
-      "statusType": "scheduled"
+      "statusType": "boarding"
     },
     {
       "flightNo": "LM693",
       "airline": "Loganair",
       "scheduled": "09:30",
-      "status": "Airborne 09:48",
+      "status": "On-time",
       "destination": "Manchester",
-      "statusType": "scheduled"
+      "statusType": "ontime"
+    },
+    {
+      "flightNo": "EZY516",
+      "airline": "easyJet",
+      "scheduled": "10:40",
+      "status": "On-time",
+      "destination": "Liverpool",
+      "statusType": "ontime"
     },
     {
       "flightNo": "EZY840",
       "airline": "easyJet",
-      "scheduled": "11:15",
-      "status": "Airborne 11:26",
+      "scheduled": "10:40",
+      "status": "On-time",
       "destination": "London Gatwick",
-      "statusType": "scheduled"
+      "statusType": "ontime"
     },
     {
       "flightNo": "LM637",
       "airline": "Loganair",
       "scheduled": "11:50",
-      "status": "Airborne 11:51",
-      "destination": "Birmingham",
-      "statusType": "scheduled"
-    },
-    {
-      "flightNo": "EZY716",
-      "airline": "easyJet",
-      "scheduled": "12:15",
-      "status": "Departed 12:01",
-      "destination": "Manchester",
-      "statusType": "departed"
-    },
-    {
-      "flightNo": "EZY518",
-      "airline": "easyJet",
-      "scheduled": "15:05",
       "status": "On-time",
-      "destination": "Liverpool",
+      "destination": "Birmingham",
+      "statusType": "ontime"
+    },
+    {
+      "flightNo": "LM314",
+      "airline": "Loganair",
+      "scheduled": "12:45",
+      "status": "On-time",
+      "destination": "Edinburgh",
       "statusType": "ontime"
     },
     {
@@ -76,11 +68,35 @@
       "statusType": "ontime"
     },
     {
+      "flightNo": "EZY518",
+      "airline": "easyJet",
+      "scheduled": "15:40",
+      "status": "On-time",
+      "destination": "Liverpool",
+      "statusType": "ontime"
+    },
+    {
+      "flightNo": "EZY836",
+      "airline": "easyJet",
+      "scheduled": "15:55",
+      "status": "On-time",
+      "destination": "London Gatwick",
+      "statusType": "ontime"
+    },
+    {
       "flightNo": "LM675",
       "airline": "Loganair",
       "scheduled": "16:10",
       "status": "On-time",
       "destination": "London Heathrow",
+      "statusType": "ontime"
+    },
+    {
+      "flightNo": "EZY716",
+      "airline": "easyJet",
+      "scheduled": "17:10",
+      "status": "On-time",
+      "destination": "Manchester",
       "statusType": "ontime"
     },
     {
@@ -102,7 +118,7 @@
     {
       "flightNo": "EZY842",
       "airline": "easyJet",
-      "scheduled": "19:25",
+      "scheduled": "19:20",
       "status": "On-time",
       "destination": "London Gatwick",
       "statusType": "ontime"
@@ -110,52 +126,44 @@
   ],
   "arrivals": [
     {
-      "flightNo": "EZY515",
-      "airline": "easyJet",
-      "scheduled": "06:55",
-      "status": "Arrived 07:04",
-      "origin": "Liverpool",
-      "statusType": "arrived"
-    },
-    {
       "flightNo": "LM682",
       "airline": "Loganair",
       "scheduled": "09:00",
-      "status": "Arrived 09:10",
+      "status": "On-time",
       "origin": "Liverpool",
-      "statusType": "arrived"
+      "statusType": "ontime"
     },
     {
       "flightNo": "EZY839",
       "airline": "easyJet",
-      "scheduled": "10:35",
-      "status": "Arrived 10:25",
+      "scheduled": "10:05",
+      "status": "On-time",
       "origin": "London Gatwick",
-      "statusType": "arrived"
+      "statusType": "ontime"
+    },
+    {
+      "flightNo": "EZY515",
+      "airline": "easyJet",
+      "scheduled": "10:10",
+      "status": "On-time",
+      "origin": "Liverpool",
+      "statusType": "ontime"
     },
     {
       "flightNo": "LM674",
       "airline": "Loganair",
       "scheduled": "11:15",
-      "status": "Arrived 11:06",
+      "status": "On-time",
       "origin": "London Heathrow",
-      "statusType": "arrived"
-    },
-    {
-      "flightNo": "EZY715",
-      "airline": "easyJet",
-      "scheduled": "11:35",
-      "status": "Arrived 11:24",
-      "origin": "Manchester",
-      "statusType": "arrived"
+      "statusType": "ontime"
     },
     {
       "flightNo": "LM694",
       "airline": "Loganair",
       "scheduled": "11:50",
-      "status": "Arrived 12:01",
+      "status": "On-time",
       "origin": "Manchester",
-      "statusType": "arrived"
+      "statusType": "ontime"
     },
     {
       "flightNo": "LM638",
@@ -168,9 +176,33 @@
     {
       "flightNo": "EZY517",
       "airline": "easyJet",
-      "scheduled": "14:25",
+      "scheduled": "15:10",
       "status": "On-time",
       "origin": "Liverpool",
+      "statusType": "ontime"
+    },
+    {
+      "flightNo": "EZY835",
+      "airline": "easyJet",
+      "scheduled": "15:20",
+      "status": "On-time",
+      "origin": "London Gatwick",
+      "statusType": "ontime"
+    },
+    {
+      "flightNo": "LM313",
+      "airline": "Loganair",
+      "scheduled": "15:35",
+      "status": "On-time",
+      "origin": "Edinburgh",
+      "statusType": "ontime"
+    },
+    {
+      "flightNo": "EZY715",
+      "airline": "easyJet",
+      "scheduled": "16:40",
+      "status": "On-time",
+      "origin": "Manchester",
       "statusType": "ontime"
     },
     {
@@ -198,22 +230,22 @@
       "statusType": "ontime"
     },
     {
-      "flightNo": "LM676",
-      "airline": "Loganair",
-      "scheduled": "19:50",
-      "status": "On-time",
-      "origin": "London Heathrow",
-      "statusType": "ontime"
-    },
-    {
       "flightNo": "LM688",
       "airline": "Loganair",
       "scheduled": "19:55",
       "status": "On-time",
       "origin": "Liverpool",
       "statusType": "ontime"
+    },
+    {
+      "flightNo": "LM676",
+      "airline": "Loganair",
+      "scheduled": "20:20",
+      "status": "On-time",
+      "origin": "London Heathrow",
+      "statusType": "ontime"
     }
   ],
-  "totalCount": 26,
+  "totalCount": 30,
   "source": "airport.im"
 }
