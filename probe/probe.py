@@ -1,29 +1,29 @@
-import json, os, subprocess, time
-out = 'probe/out/im-cam3'; os.makedirs(out, exist_ok=True)
-time.sleep(5)
+import json, os, subprocess
+out = 'probe/out/im-cam4'; os.makedirs(out, exist_ok=True)
 subprocess.run(['pip', 'install', '-q', 'playwright'], check=True)
 subprocess.run(['python', '-m', 'playwright', 'install', '--with-deps', 'chrome'], check=True, capture_output=True)
 from playwright.sync_api import sync_playwright
 res = {}
 with sync_playwright() as p:
     b = p.chromium.launch(channel='chrome', args=['--autoplay-policy=no-user-gesture-required'])
-    pg = b.new_page(viewport={'width': 1200, 'height': 900})
-    pg.goto('https://manxone-web.pages.dev/webcams/')
-    pg.wait_for_timeout(4000)
-    btn = pg.locator('button[aria-label="Play Port Erin Bay (Live)"]')
-    res['found'] = btn.count()
-    if btn.count():
-        btn.scroll_into_view_if_needed(); btn.click()
+    for name, url in [('own', 'https://www.islandescapes.im/webcams/port-erin-webcam'), ('ours', 'https://manxone-web.pages.dev/webcams/')]:
+        pg = b.new_page(viewport={'width': 1200, 'height': 900})
+        log = []
+        pg.on('response', lambda r, log=log: ('ozolio' in r.url) and log.append(f"{r.status} {r.url[:160]}"))
+        pg.on('console', lambda m, log=log: log.append('console: ' + m.text[:200]))
+        pg.goto(url)
+        pg.wait_for_timeout(5000)
+        if name == 'ours':
+            btn = pg.locator('button[aria-label="Play Port Erin Bay (Live)"]')
+            btn.scroll_into_view_if_needed(); btn.click()
         pg.wait_for_timeout(30000)
-        fig = btn if False else pg.locator('figure', has_text='Port Erin Bay (Live)')
-        fig.screenshot(path=out + '/cam.png')
-        fr = [f for f in pg.frames if 'manxone' not in f.url]
-        res['frames'] = [f.url[:150] for f in fr]
-        for f in fr:
+        vids = []
+        for f in pg.frames:
             try:
-                res.setdefault('videos', []).append(f.evaluate("() => [...document.querySelectorAll('video')].map(v => ({t: v.currentTime, ready: v.readyState, w: v.videoWidth}))"))
-                res.setdefault('text', []).append(f.evaluate("() => document.body.innerText.slice(0, 300)"))
+                vids.append([f.url[:120], f.evaluate("() => [...document.querySelectorAll('video')].map(v => ({t: v.currentTime, ready: v.readyState, w: v.videoWidth, src: (v.currentSrc||'').slice(0,100)}))")])
             except Exception as e:
-                res.setdefault('err', []).append(repr(e)[:200])
+                vids.append([f.url[:120], repr(e)[:100]])
+        res[name] = {'log': log[:80], 'videos': vids}
+        pg.screenshot(path=f'{out}/{name}.png')
     b.close()
 json.dump(res, open(out + '/r.json', 'w'), indent=1)
