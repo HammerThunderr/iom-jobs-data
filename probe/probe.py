@@ -1,6 +1,6 @@
 import json, os, subprocess, time
-out = 'probe/out/im-cam1'; os.makedirs(out, exist_ok=True)
-time.sleep(200)
+out = 'probe/out/im-cam2'; os.makedirs(out, exist_ok=True)
+time.sleep(240)
 subprocess.run(['pip', 'install', '-q', 'playwright'], check=True)
 subprocess.run(['python', '-m', 'playwright', 'install', '--with-deps', 'chromium'], check=True, capture_output=True)
 from playwright.sync_api import sync_playwright
