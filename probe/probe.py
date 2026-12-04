@@ -1,12 +1,12 @@
 import json, os, subprocess, time
-out = 'probe/out/im-cam2'; os.makedirs(out, exist_ok=True)
-time.sleep(240)
+out = 'probe/out/im-cam3'; os.makedirs(out, exist_ok=True)
+time.sleep(5)
 subprocess.run(['pip', 'install', '-q', 'playwright'], check=True)
-subprocess.run(['python', '-m', 'playwright', 'install', '--with-deps', 'chromium'], check=True, capture_output=True)
+subprocess.run(['python', '-m', 'playwright', 'install', '--with-deps', 'chrome'], check=True, capture_output=True)
 from playwright.sync_api import sync_playwright
 res = {}
 with sync_playwright() as p:
-    b = p.chromium.launch(args=['--autoplay-policy=no-user-gesture-required'])
+    b = p.chromium.launch(channel='chrome', args=['--autoplay-policy=no-user-gesture-required'])
     pg = b.new_page(viewport={'width': 1200, 'height': 900})
     pg.goto('https://manxone-web.pages.dev/webcams/')
     pg.wait_for_timeout(4000)
@@ -14,10 +14,10 @@ with sync_playwright() as p:
     res['found'] = btn.count()
     if btn.count():
         btn.scroll_into_view_if_needed(); btn.click()
-        pg.wait_for_timeout(20000)
+        pg.wait_for_timeout(30000)
         fig = btn if False else pg.locator('figure', has_text='Port Erin Bay (Live)')
         fig.screenshot(path=out + '/cam.png')
-        fr = [f for f in pg.frames if 'ozolio' in f.url]
+        fr = [f for f in pg.frames if 'manxone' not in f.url]
         res['frames'] = [f.url[:150] for f in fr]
         for f in fr:
             try:
