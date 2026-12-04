@@ -1,7 +1,7 @@
 {
   "success": true,
-  "fetchedAt": "2026-12-04T16:18:04.033283+00:00",
-  "lastUpdated": "16:17 UTC",
+  "fetchedAt": "2026-12-04T16:22:06.171516+00:00",
+  "lastUpdated": "16:21 UTC",
   "departures": [
     {
       "flightNo": "EZY516",
@@ -63,9 +63,9 @@
       "flightNo": "LM675",
       "airline": "Loganair",
       "scheduled": "16:10",
-      "status": "Gate closed",
+      "status": "Airborne 16:18",
       "destination": "London Heathrow",
-      "statusType": "boarding"
+      "statusType": "scheduled"
     },
     {
       "flightNo": "EZY716",
@@ -161,7 +161,7 @@
       "flightNo": "EI3216",
       "airline": "Aer Lingus",
       "scheduled": "16:50",
-      "status": "Expected 16:39",
+      "status": "Expected 16:29",
       "origin": "Dublin",
       "statusType": "expected"
     },
