@@ -1,15 +1,29 @@
 import json, os, subprocess, time
-out = 'probe/out/je-cam5'; os.makedirs(out, exist_ok=True)
-time.sleep(240)
+out = 'probe/out/im-cam1'; os.makedirs(out, exist_ok=True)
+time.sleep(200)
 subprocess.run(['pip', 'install', '-q', 'playwright'], check=True)
 subprocess.run(['python', '-m', 'playwright', 'install', '--with-deps', 'chromium'], check=True, capture_output=True)
 from playwright.sync_api import sync_playwright
+res = {}
 with sync_playwright() as p:
-    b = p.chromium.launch()
-    pg = b.new_page(viewport={'width': 1100, 'height': 1700})
-    pg.goto('https://jersey-now.pages.dev/webcams/')
-    pg.wait_for_timeout(6000)
-    info = pg.evaluate("() => ({h2: [...document.querySelectorAll('h2')].map(x => x.textContent), ap: document.getElementById('ap')?.naturalWidth, st: document.getElementById('still')?.naturalWidth})")
-    json.dump(info, open(out + '/r.json', 'w'))
-    pg.screenshot(path=out + '/shot.png', full_page=True)
+    b = p.chromium.launch(args=['--autoplay-policy=no-user-gesture-required'])
+    pg = b.new_page(viewport={'width': 1200, 'height': 900})
+    pg.goto('https://manxone-web.pages.dev/webcams/')
+    pg.wait_for_timeout(4000)
+    btn = pg.locator('button[aria-label="Play Port Erin Bay (Live)"]')
+    res['found'] = btn.count()
+    if btn.count():
+        btn.scroll_into_view_if_needed(); btn.click()
+        pg.wait_for_timeout(20000)
+        fig = btn if False else pg.locator('figure', has_text='Port Erin Bay (Live)')
+        fig.screenshot(path=out + '/cam.png')
+        fr = [f for f in pg.frames if 'ozolio' in f.url]
+        res['frames'] = [f.url[:150] for f in fr]
+        for f in fr:
+            try:
+                res.setdefault('videos', []).append(f.evaluate("() => [...document.querySelectorAll('video')].map(v => ({t: v.currentTime, ready: v.readyState, w: v.videoWidth}))"))
+                res.setdefault('text', []).append(f.evaluate("() => document.body.innerText.slice(0, 300)"))
+            except Exception as e:
+                res.setdefault('err', []).append(repr(e)[:200])
     b.close()
+json.dump(res, open(out + '/r.json', 'w'), indent=1)
