@@ -43,7 +43,11 @@ jobs:
             api "$CF/zones/$ZONE/dns_records?name=$DOMAIN" | jq -c '.success, (.errors), (.result[]? | {id,type,name,content,proxied})'
           fi
 
-          if [ "$APPLY" != "true" ]; then echo "Report only. Run again with apply=true to move it."; exit 0; fi
+          echo "== Domain status on $TARGET"
+          api "$CF/accounts/$ACCT/pages/projects/$TARGET/domains/$DOMAIN" | jq -c '.result | {name,status,verification_data,validation_data}'
+          echo "== Live check"
+          curl -s -A 'Mozilla/5.0' "https://$DOMAIN/" | grep -o -m3 -E 'Getting about|Switch to app style|flutter_bootstrap|main.dart.js' | sort -u || true
+          if [ "$APPLY" != "true" ]; then echo "Report only."; exit 0; fi
 
           if [ -n "$OLD" ]; then
             echo "== Removing $DOMAIN from $OLD"
