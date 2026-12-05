@@ -1,0 +1,71 @@
+name: Move manxone.hammerlabs.app to the website
+
+# One-off: moves the custom domain from the Flutter web Pages project to
+# "manxone-web" (the Astro website). Run with apply=false first to see what
+# it would do. The Flutter project is left in place, so moving back is the
+# same steps the other way round.
+
+on:
+  workflow_dispatch:
+    inputs:
+      apply:
+        description: 'Make the change (false = just report)'
+        type: boolean
+        default: false
+
+jobs:
+  move:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    env:
+      CF: https://api.cloudflare.com/client/v4
+      TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+      ACCT: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+      DOMAIN: manxone.hammerlabs.app
+      TARGET: manxone-web
+      APPLY: ${{ inputs.apply }}
+    steps:
+      - name: Move the domain
+        run: |
+          set -u
+          api() { curl -s -H "Authorization: Bearer $TOKEN" -H 'Content-Type: application/json' "$@"; }
+          echo "== Pages projects and their domains"
+          api "$CF/accounts/$ACCT/pages/projects?per_page=50" | jq -r '.result[] | "\(.name)  subdomain=\(.subdomain)  domains=\(.domains|join(","))"'
+          OLD=$(api "$CF/accounts/$ACCT/pages/projects?per_page=50" | jq -r --arg d "$DOMAIN" '.result[] | select(.domains|index($d)) | .name' | grep -v "^$TARGET$" | head -1)
+          echo "Domain is on project: ${OLD:-none}"
+
+          echo "== DNS"
+          ZONE=$(api "$CF/zones?name=hammerlabs.app" | jq -r '.result[0].id // empty')
+          echo "Zone id: ${ZONE:-not visible to this token}"
+          if [ -n "$ZONE" ]; then
+            api "$CF/zones/$ZONE/dns_records?name=$DOMAIN" | jq -c '.success, (.errors), (.result[]? | {id,type,name,content,proxied})'
+          fi
+
+          if [ "$APPLY" != "true" ]; then echo "Report only. Run again with apply=true to move it."; exit 0; fi
+
+          if [ -n "$OLD" ]; then
+            echo "== Removing $DOMAIN from $OLD"
+            api -X DELETE "$CF/accounts/$ACCT/pages/projects/$OLD/domains/$DOMAIN" | jq -c '.success, .errors'
+          fi
+          echo "== Adding $DOMAIN to $TARGET"
+          R=$(api -X POST "$CF/accounts/$ACCT/pages/projects/$TARGET/domains" -d "{\"name\":\"$DOMAIN\"}")
+          echo "$R" | jq -c '.success, .errors, .result.status?'
+          if [ "$(echo "$R" | jq -r .success)" != "true" ] && [ -n "$OLD" ]; then
+            echo "::error::Could not add to $TARGET - putting it back on $OLD"
+            api -X POST "$CF/accounts/$ACCT/pages/projects/$OLD/domains" -d "{\"name\":\"$DOMAIN\"}" | jq -c '.success, .errors'
+            exit 1
+          fi
+
+          if [ -n "$ZONE" ]; then
+            REC=$(api "$CF/zones/$ZONE/dns_records?name=$DOMAIN&type=CNAME" | jq -r '.result[0].id // empty')
+            if [ -n "$REC" ]; then
+              echo "== Pointing the CNAME at $TARGET.pages.dev"
+              api -X PATCH "$CF/zones/$ZONE/dns_records/$REC" -d "{\"content\":\"$TARGET.pages.dev\",\"proxied\":true}" | jq -c '.success, .errors'
+            else
+              echo "== Creating the CNAME"
+              api -X POST "$CF/zones/$ZONE/dns_records" -d "{\"type\":\"CNAME\",\"name\":\"manxone\",\"content\":\"$TARGET.pages.dev\",\"proxied\":true}" | jq -c '.success, .errors'
+            fi
+          fi
+          sleep 20
+          echo "== Domain status"
+          api "$CF/accounts/$ACCT/pages/projects/$TARGET/domains/$DOMAIN" | jq -c '.result | {name,status,verification_data,validation_data}'
