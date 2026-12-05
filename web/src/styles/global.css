@@ -1,4 +1,11 @@
 /* Manx One — website design system */
+@font-face {
+  font-family: 'Figtree';
+  src: url('/fonts/figtree.woff2') format('woff2');
+  font-weight: 300 900;
+  font-style: normal;
+  font-display: swap;
+}
 :root {
   --red: #cf1020;
   --red-deep: #8b0000;
@@ -84,7 +91,7 @@ body {
   margin: 0;
   background: var(--bg);
   color: var(--text);
-  font: 16px/1.55 'Plus Jakarta Sans', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  font: 16px/1.55 'Figtree', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
   -webkit-font-smoothing: antialiased;
   overflow-x: hidden;
 }
@@ -1217,4 +1224,236 @@ table.table {
 }
 .notice.ok-notice > .ms {
   color: var(--ok);
+}
+
+
+/* ───────────── Looks ─────────────
+   Two ways to see the site, picked from the palette button and remembered:
+   "paper" (default) reads like a local paper in colour; "app" copies the
+   Manx One app (red bar, tiles). <html data-look> is set before paint. */
+html:not([data-look='app']) .only-app,
+html[data-look='app'] .only-paper {
+  display: none !important;
+}
+.site-head .bar {
+  position: relative;
+}
+.brand .tri {
+  width: 26px;
+  height: 26px;
+  fill: currentColor;
+}
+.brand i {
+  font-style: normal;
+  color: #c8102e;
+}
+
+/* Newspaper look */
+html:not([data-look='app']) .site-head {
+  background: color-mix(in srgb, var(--bg) 94%, transparent);
+}
+html:not([data-look='app']) .is-home {
+  --bg: #ffffff;
+}
+@media (prefers-color-scheme: dark) {
+  html:not([data-theme='light']):not([data-look='app']) .is-home {
+    --bg: #14191f;
+  }
+}
+html[data-theme='dark']:not([data-look='app']) .is-home {
+  --bg: #14191f;
+}
+html:not([data-look='app']) .site-head .brand {
+  font-size: 1.75rem;
+  font-weight: 850;
+  letter-spacing: -0.035em;
+  line-height: 1;
+}
+.today {
+  color: var(--text-2);
+  font-weight: 500;
+  margin-left: 18px;
+  white-space: nowrap;
+}
+@media (max-width: 760px) {
+  .today {
+    display: none;
+  }
+}
+.inside {
+  display: flex;
+  gap: 6px 20px;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--border);
+  font-weight: 600;
+  font-size: 0.95rem;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.inside::-webkit-scrollbar {
+  display: none;
+}
+.inside a {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  white-space: nowrap;
+  color: var(--text);
+}
+.inside a::before {
+  content: '';
+  width: 10px;
+  height: 10px;
+  border-radius: 3px;
+  background: var(--c);
+  flex: none;
+}
+.inside a[aria-current='page'] {
+  text-decoration: underline;
+  text-decoration-color: var(--c);
+  text-decoration-thickness: 3px;
+  text-underline-offset: 6px;
+}
+@media (min-width: 900px) {
+  .inside {
+    flex-wrap: wrap;
+  }
+}
+
+/* App look: the red bar from the app */
+html[data-look='app'] body {
+  font-family: Roboto, system-ui, -apple-system, 'Segoe UI', sans-serif;
+}
+html[data-look='app'] .site-head {
+  background: linear-gradient(135deg, #cf1020, #8b0000);
+  border-bottom: 0;
+  color: #fff;
+  backdrop-filter: none;
+}
+html[data-look='app'][data-theme='dark'] .site-head {
+  background: linear-gradient(135deg, #1a2332, #243447);
+}
+@media (prefers-color-scheme: dark) {
+  html[data-look='app']:not([data-theme='light']) .site-head {
+    background: linear-gradient(135deg, #1a2332, #243447);
+  }
+}
+html[data-look='app'] .site-head .bar {
+  height: 56px;
+}
+html[data-look='app'] .site-head .brand {
+  color: #fff;
+  font-size: 1.35rem;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+}
+html[data-look='app'] .quick a {
+  color: rgba(255, 255, 255, 0.92);
+  font-weight: 500;
+}
+html[data-look='app'] .quick a:hover,
+html[data-look='app'] .quick a[aria-current='page'] {
+  background: rgba(255, 255, 255, 0.15);
+  color: #fff;
+}
+html[data-look='app'] .site-head .icon-btn {
+  background: transparent;
+  border-color: rgba(255, 255, 255, 0.35);
+  color: #fff;
+}
+html[data-look='app'] .site-head .icon-btn:hover {
+  background: rgba(255, 255, 255, 0.15);
+}
+html[data-look='app'] .site-head .icon-btn.sos {
+  background: #fff;
+  border-color: #fff;
+  color: #c62828;
+}
+
+/* Look chooser */
+.look-pop {
+  position: absolute;
+  top: calc(100% + 6px);
+  right: 16px;
+  z-index: 60;
+  width: min(320px, calc(100vw - 24px));
+  background: var(--surface);
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  box-shadow: var(--shadow-lg);
+  padding: 12px;
+}
+.look-pop p {
+  margin: 2px 4px 8px;
+  font-weight: 700;
+}
+.look-pop p.tiny {
+  font-weight: 400;
+  color: var(--text-2);
+  margin: 8px 4px 0;
+}
+.look-pop button {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  text-align: left;
+  padding: 10px;
+  border-radius: 9px;
+  border: 2px solid transparent;
+  background: none;
+  color: inherit;
+  cursor: pointer;
+}
+.look-pop button:hover {
+  background: var(--surface-2);
+}
+.look-pop button[aria-pressed='true'] {
+  border-color: var(--red);
+}
+.look-pop b {
+  display: block;
+}
+.look-pop small {
+  color: var(--text-2);
+}
+.look-pop .sw {
+  flex: none;
+  width: 54px;
+  height: 40px;
+  border-radius: 6px;
+  border: 1px solid var(--border);
+  overflow: hidden;
+  display: grid;
+  gap: 3px;
+  padding: 4px;
+  background: #fff;
+}
+.sw-paper {
+  grid-template-columns: 1.4fr 1fr;
+  grid-template-rows: 1fr 0.6fr;
+}
+.sw-paper i:nth-child(1) {
+  background: #0f4c81;
+  border-radius: 2px;
+}
+.sw-paper i:nth-child(2) {
+  background: #fff6d6;
+  border-radius: 2px;
+}
+.sw-paper i:nth-child(3) {
+  grid-column: span 2;
+  background: #c8102e;
+  border-radius: 2px;
+}
+.look-pop .sw-app {
+  grid-template-columns: 1fr 1fr;
+  background: linear-gradient(#cf1020 0 30%, #f4f7fa 30%);
+  padding-top: 16px;
+}
+.sw-app i {
+  background: #fff;
+  border: 1px solid #e2e8f0;
+  border-radius: 2px;
 }

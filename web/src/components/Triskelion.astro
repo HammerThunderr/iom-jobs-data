@@ -1,0 +1,9 @@
+---
+// The three legs of Mann, drawn the same way as the app's TriskelionPainter.
+const { class: cls = '' } = Astro.props;
+const leg = 'M-5.76,0 L-5.76,18.00 Q-10.08,27.00 -2.88,33.75 Q7.20,38.25 9.36,42.75 L7.92,45.00 Q0,31.50 5.76,18.00 L5.76,0 Z';
+---
+<svg class={`tri ${cls}`} viewBox="0 0 100 100" aria-hidden="true" focusable="false">
+  {[-90, 30, 150].map((r) => <path transform={`translate(50 50) rotate(${r})`} d={leg} />)}
+  <circle cx="50" cy="50" r="8.1" />
+</svg>

@@ -1,30 +1,82 @@
 ---
+// Home page in two looks. "Newspaper" is the default; "App style" copies the
+// Manx One app's home screen. Both are in the page and <html data-look>
+// (remembered in the browser) decides which one shows, so switching is instant.
 import Layout from '../layouts/Layout.astro';
 import Icon from '../components/Icon.astro';
-import { sections, GROUPS } from '../lib/nav';
+import Triskelion from '../components/Triskelion.astro';
+import { sections } from '../lib/nav';
 import { features, load } from '../lib/data';
-import { news } from '../lib/news';
 import { jobs } from '../lib/jobs';
-import { upcoming, dateLabel, styleFor, isLongRun } from '../lib/events';
+import { upcoming, isLongRun, days } from '../lib/events';
 import { govSections } from '../lib/weather';
-import { excerpt, fmtTime } from '../lib/format';
-import { priceText, typeLabel, place, statusLabel, type Listing } from '../lib/property';
+import { statusLabel, type Listing } from '../lib/property';
+import {
+  islandNow, ferryLine, flightsLine, tideLine, roadLine, roadsCount, pharmacyLine, schoolLine,
+  homeTitle, homePrice, tidySalary, eventTag,
+} from '../lib/home';
 
 const all = sections(features());
-const groups = Object.entries(GROUPS).map(([g, label]) => ({ key: g, label, items: all.filter((s) => s.group === g) }));
+const now = islandNow();
+const H = load<any>('home.json') ?? {};
+const addDays = (iso: string, n: number) => new Date(Date.parse(iso + 'T12:00:00Z') + n * 86400000).toISOString().slice(0, 10);
+const weekEnd = addDays(now.iso, 6);
 
-const { items: newsItems } = await news();
-const topNews = newsItems.slice(0, 6);
-const latestJobs = [...jobs()].sort((a, b) => Number(b.id) - Number(a.id)).slice(0, 6);
-const soon = upcoming().filter((e) => !isLongRun(e)).slice(0, 6);
-const props: Listing[] = (load<any>('property/properties.json')?.listings ?? [])
-  .filter((l: Listing) => !statusLabel(l.status) && l.category === 'residential')
-  .sort((a: Listing, b: Listing) => String(b.firstSeen).localeCompare(String(a.firstSeen)))
-  .slice(0, 6);
-
+// ── Weather, in the Met Office's own words ──
 const wx = load<any>('weather_current.json')?.items?.[0];
-const wxSecs = govSections(wx?.description ?? '');
-const wxDetail = wxSecs.find((s) => /detailed/i.test(s.heading))?.text.split('\n\n')[0] ?? '';
+const secs = govSections(wx?.description ?? '');
+const sec = (re: RegExp) => secs.find((s) => re.test(s.heading))?.text ?? '';
+const paras = sec(/detailed/i).split(/\n\s*\n/).map((p) => p.trim()).filter((p) => p && !/^comments?:/i.test(p));
+const firstSentence = (p = '') => (p.match(/^.*?[.!?](?=\s|$)/)?.[0] ?? p).trim().replace(/\.$/, '');
+const wxHead = firstSentence(paras[0]) || 'Isle of Man weather';
+const wxMore = paras[1] || paras[0]?.slice(firstSentence(paras[0]).length + 1).trim() || '';
+const issued = sec(/^weather$/i).match(/at\s+(\d{1,2}:\d\d\s*[ap]m)/i)?.[1]?.replace(':', '.').replace(/\s+/g, '') ?? '';
+const sunTime = (re: RegExp) => sec(re).match(/\d{1,2}:\d\d\s*[ap]m/i)?.[0].replace(':', '.').replace(/\s+/g, '') ?? '';
+const sunrise = sunTime(/sunrise/i);
+const sunset = sunTime(/sunset/i);
+
+// ── Getting about (refreshed in the browser) ──
+const ferry = load<any>('ferry.json');
+const flights = load<any>('flights.json');
+
+// ── Columns ──
+const allJobs = jobs();
+// The job board cuts titles at 50 characters, often mid-word.
+const jobTitle = (t: string) => (t.length >= 50 ? t.replace(/[\s-]+\S*$/, '') + '…' : t);
+const latestJobs = [...allJobs].sort((a, b) => Number(b.id) - Number(a.id)).slice(0, 5);
+const runDays = (e: any): string[] => {
+  if (e.occurrences.length) return days(e);
+  const out: string[] = [];
+  for (let d = e.start; d && d <= (e.end || e.start) && out.length < 7; d = addDays(d, 1)) out.push(d);
+  return out;
+};
+const thisWeek = upcoming(now.iso)
+  .filter((e) => !isLongRun(e) && !e.soldOut)
+  .map((e) => ({ e, ds: runDays(e).filter((d) => d >= now.iso && d <= weekEnd) }))
+  .filter((x) => x.ds.length)
+  .slice(0, 5);
+const weekendNow = [5, 6, 0].includes(now.dow);
+const homes: Listing[] = (load<any>('property/properties.json')?.listings ?? [])
+  .filter((l: Listing) => !statusLabel(l.status) && l.category === 'residential' && l.propertyType !== 'land' && l.firstSeen)
+  .sort((a: Listing, b: Listing) => String(b.firstSeen).localeCompare(String(a.firstSeen)))
+  .slice(0, 5);
+
+// ── App look: the service tiles, in the app's order and colours ──
+const APP: [string, string][] = [
+  ['christmas', '#B71C1C'], ['news', '#673AB7'], ['jobs', '#2196F3'], ['govJobs', '#3F51B5'], ['weather', '#03A9F4'],
+  ['ferry', '#3F51B5'], ['flights', '#00BCD4'], ['webcams', '#4CAF50'], ['radio', '#9C27B0'], ['events', '#673AB7'],
+  ['property', '#795548'], ['railways', '#FF8F00'], ['cruise', '#1976D2'], ['places', '#F44336'], ['bins', '#AFB42B'],
+  ['driving', '#546E7A'], ['tides', '#00BCD4'], ['bus_times', '#00695C'], ['road_signs', '#EF6C00'], ['road_closures', '#C62828'],
+  ['farming', '#558B2F'], ['toilets', '#00695C'], ['astronomy', '#2E3A87'], ['visitor', '#FF5722'], ['volunteer', '#4CAF50'],
+  ['bookmarks', '#009688'],
+];
+const appOrder = APP.map(([k]) => k);
+const appColour = Object.fromEntries(APP);
+const tiles = all
+  .filter((s) => s.key !== 'emergency')
+  .sort((a, b) => (appOrder.indexOf(a.key) + 1 || 99) - (appOrder.indexOf(b.key) + 1 || 99))
+  .map((s) => ({ ...s, color: appColour[s.key] ?? s.color }));
+
 const jsonld = {
   '@context': 'https://schema.org',
   '@type': 'WebSite',
@@ -33,242 +85,542 @@ const jsonld = {
   description: 'Isle of Man jobs, property, news, travel and local services in one place.',
 };
 ---
-<Layout title="Manx One" jsonld={jsonld}>
-  <section class="hero">
-    <div class="wrap hero-grid">
-      <div>
-        <p class="eyebrow" id="greet">Isle of Man</p>
-        <h1>The whole island,<br /><span>in one place.</span></h1>
-        <p class="lead">Jobs, property, news, buses, ferries, flights, weather, what's on and local services — gathered from official and local sources, updated through the day.</p>
-        <div class="search hero-search">
-          <Icon name="search" />
-          <input id="tile-search" type="search" placeholder="Find a section: bins, ferry, pharmacy…" aria-label="Find a section" autocomplete="off" />
-        </div>
-        <p style="margin-top:12px" class="small"><a href="/my/"><span class="ms" aria-hidden="true">tune</span> Customise your home page &amp; get email alerts</a></p>
+<Layout title="Manx One" jsonld={jsonld} home>
+  <!-- ═════════ Newspaper look: the lead ═════════ -->
+  <div class="wrap only-paper">
+    <section class="pp-lead" aria-label="Today on the Island">
+      <div class="pp-weather">
+        <h1>{wxHead}</h1>
+        {wxMore && <p>{wxMore}</p>}
+        <small>
+          {issued ? `Ronaldsway Met Office, ${issued}.` : 'Ronaldsway Met Office.'}
+          <span id="wx-now"></span>
+          {sunrise && sunset && ` Sunrise ${sunrise}, sunset ${sunset}.`}
+          <a href="/weather/">Full forecast</a>
+        </small>
       </div>
-      <a class="card wx-card" href="/weather/">
-        <div class="flex between">
-          <span class="muted small strong">Weather now · Douglas</span>
-          <Icon name="arrow_forward" />
-        </div>
-        <div class="wx-now">
-          <span class="ms wx-icon" id="wx-icon" aria-hidden="true">cloud</span>
-          <div>
-            <div class="wx-temp" id="wx-temp">–°</div>
-            <div class="muted small" id="wx-label">Loading…</div>
-          </div>
-        </div>
-        {wxDetail && <p class="small clamp-3 mb0">{wxDetail}</p>}
-        {wx && <p class="tiny muted mb0" style="margin-top:6px">Ronaldsway Met Office · {wx.pubDate}</p>}
+      <aside class="pp-facts">
+        <h2>Getting about</h2>
+        <p><strong><a href="/ferry/">Ferry.</a></strong> <span id="ga-ferry" set:html={ferryLine(ferry, now)} /></p>
+        <p><strong><a href="/flights/">Flights.</a></strong> <span id="ga-flights" set:html={flightsLine(flights, now)} /></p>
+        <p><strong><a href="/tides/">Tide.</a></strong> <span id="ga-tide" set:html={tideLine(H, now)} /></p>
+        <p><strong><a href="/road-closures/">Roads.</a></strong> <span id="ga-roads" set:html={roadLine(H)} /></p>
+      </aside>
+      <nav class="pp-quick" aria-label="Useful now">
+        <a class="wide sos" href="/emergency/" style="--c:#C8102E"><b>999</b><span>Emergency. Out of hours doctor, hospital and other numbers</span></a>
+        <a class="wide" href="/pharmacy/" style="--c:#2E7D4F"><b>Pharmacies</b><span id="q-pharm" set:html={pharmacyLine(H, now)} /></a>
+        <a class="wide" href="/bins/" style="--c:#0F4C81"><b>Bin day</b><span id="q-bins">Choose your street once and we'll remember it</span></a>
+        <a href="/bus/" style="--c:#D9661F"><b>Buses</b><span>Live map and next departures</span></a>
+        <a href="/road-closures/" style="--c:var(--pp-roads)"><b>Roads</b><span id="q-roads">{roadsCount(H)}</span></a>
+        <a href="/webcams/" style="--c:#1C7F8E"><b>Webcams</b><span>{H.webcams?.count ? `${H.webcams.count} around the island` : 'Live cameras around the island'}</span></a>
+        <a href="/school-terms/" style="--c:#6A3A8F"><b>Schools</b><span set:html={schoolLine(H)} /></a>
+      </nav>
+    </section>
+  </div>
+
+  <!-- ═════════ App look: welcome band and top cards ═════════ -->
+  <div class="only-app">
+    <section class="ap-welcome">
+      <Triskelion class="ap-bigtri" />
+      <div class="wrap"><i>Failt erriu</i><b>Welcome to the Isle</b></div>
+    </section>
+    <div class="wrap ap-top">
+      <a class="ap-sos" href="/emergency/">
+        <span class="ap-sos-ic"><Icon name="emergency" /></span>
+        <span class="grow"><b>Emergency &amp; Helplines</b><small>999, police, doctors and hospitals</small></span>
+        <Icon name="chevron_right" />
       </a>
+      <div class="ap-foryou">
+        <Icon name="tune" />
+        <span class="grow"><b>For you</b><small id="ap-fy-text">Pick the jobs, homes and events you care about</small></span>
+        <a class="ap-btn" href="/my/" id="ap-fy-btn">Choose</a>
+      </div>
     </div>
-  </section>
+  </div>
 
+  <!-- ═════════ Both looks: your shortcuts and "for you" ═════════ -->
   <div class="wrap">
-    <div class="live-strip" aria-label="Right now">
-      <a class="card live" href="/ferry/"><Icon name="directions_boat" /><div><div class="tiny muted">Next ferry</div><div class="strong" id="live-ferry">—</div></div></a>
-      <a class="card live" href="/flights/"><Icon name="flight_takeoff" /><div><div class="tiny muted">Next departure</div><div class="strong" id="live-flight">—</div></div></a>
-      <a class="card live" href="/events/"><Icon name="event" /><div><div class="tiny muted">On today</div><div class="strong" id="live-events">—</div></div></a>
-      <a class="card live" href="/bins/"><Icon name="delete" /><div><div class="tiny muted">Bin day</div><div class="strong" id="live-bins">Check your street</div></div></a>
-    </div>
-
-    <section class="section" id="shortcuts" hidden>
-      <div class="section-title"><h2 class="group-title mb0">Your shortcuts</h2><a href="/my/#fav" class="small">Edit</a></div>
-      <div class="tiles" id="shortcut-tiles" style="margin-top:10px"></div>
+    <section class="hm-block" id="shortcuts" hidden>
+      <div class="hm-head"><h2>Your shortcuts</h2><a href="/my/#fav">Edit</a></div>
+      <div class="hm-shortcuts" id="shortcut-tiles"></div>
     </section>
-
-    <section class="section" id="for-you" hidden>
-      <div class="section-title"><h2>For you</h2><a href="/my/">Customise</a></div>
-      <div class="grid two" id="for-you-grid"></div>
+    <section class="hm-block" id="for-you" hidden>
+      <div class="hm-head"><h2>For you</h2><a href="/my/">Change what you see</a></div>
+      <div class="hm-fy" id="for-you-grid"></div>
     </section>
+  </div>
 
-    <section class="section card pad-lg cta-my" id="my-cta" hidden>
-      <div class="flex between">
-        <div class="grow">
-          <h2 class="mb0">Make Manx One yours</h2>
-          <p class="muted mb0">Pick the jobs, homes and events you care about. They'll show here first — and we can email you when something new turns up.</p>
-        </div>
-        <a class="btn" href="/my/"><span class="ms" aria-hidden="true">tune</span> Choose my interests</a>
-      </div>
-    </section>
-
-    {groups.map((g) => (
-      <section class="section tiles-group" data-group={g.key}>
-        <h2 class="group-title">{g.label}</h2>
-        <div class="tiles">
-          {g.items.map((s) => (
-            <a class="tile" href={s.href} data-key={s.key} style={`--c:${s.color}`} data-search={`${s.title} ${s.subtitle} ${s.key}`.toLowerCase()}>
-              <span class="tile-ic"><Icon name={s.icon} /></span>
-              <span class="tile-t">{s.title}</span>
-              <span class="tile-s">{s.subtitle}</span>
-            </a>
-          ))}
-        </div>
-      </section>
-    ))}
-    <p class="empty" id="tiles-empty" hidden>No section matches that. Try another word, or open <a href="#" id="open-menu">all sections</a>.</p>
-
-    <div class="grid two section">
-      <section>
-        <div class="section-title"><h2>Latest news</h2><a href="/news/">All news →</a></div>
-        <div class="rows">
-          {topNews.map((n) => (
-            <a href={n.link} target="_blank" rel="noopener">
-              {n.image ? <img class="news-thumb" src={n.image} alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()" /> : null}
-              <div class="grow">
-                <div class="strong clamp-2">{n.title}</div>
-                <div class="tiny muted">{n.source} · <time datetime={n.published} data-ago>{fmtTime(n.published)}</time></div>
-              </div>
-            </a>
-          ))}
-        </div>
-      </section>
-      <section>
-        <div class="section-title"><h2>New jobs</h2><a href="/jobs/">All {jobs().length} jobs →</a></div>
-        <div class="rows">
-          {latestJobs.map((j) => (
-            <a href={`/jobs/${j.slug}/`}>
-              <span class="dot-ic" style="--c:#1E88E5"><Icon name="work" /></span>
-              <div class="grow">
-                <div class="strong clamp-2">{j.title}</div>
-                <div class="tiny muted">{j.employer}{j.hours && ` · ${j.hours}`}</div>
-              </div>
-            </a>
-          ))}
-        </div>
-      </section>
-    </div>
-
-    <section class="section">
-      <div class="section-title"><h2>Coming up</h2><a href="/events/">What's on →</a></div>
-      <div class="grid">
-        {soon.map((e) => (
-          <a class="card ev" href={`/events/${e.slug}/`} style={`--accent:${styleFor(e.category).color}`}>
-            {e.image ? <img class="thumb" src={e.image} alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()" /> : null}
-            <span class="tag" style={`background:color-mix(in srgb, ${styleFor(e.category).color} 14%, transparent);color:${styleFor(e.category).color}`}>{e.category}</span>
-            <h3 class="clamp-2" style="margin-top:8px">{e.title}</h3>
-            <div class="meta-line"><span><Icon name="calendar_month" />{dateLabel(e)}</span><span><Icon name="location_on" />{e.venue}</span></div>
-          </a>
-        ))}
-      </div>
-    </section>
-
-    {props.length > 0 && (
-      <section class="section">
-        <div class="section-title"><h2>Just listed</h2><a href="/property/">All property →</a></div>
-        <div class="grid">
-          {props.map((l) => {
-            const p = priceText(l);
-            return (
-              <a class="card" href={l.url} target="_blank" rel="noopener">
-                <div class="strong" style="font-size:1.2rem">{p.prefix && <span class="tiny muted">{p.prefix} </span>}{p.main}</div>
-                <div class="small" style="text-transform:capitalize">{typeLabel(l)}{place(l) && ` · ${place(l)}`}</div>
-                <div class="tiny muted clamp-2">{l.address}</div>
-                <div class="tiny muted" style="margin-top:6px">{l.agent}</div>
-              </a>
-            );
+  <!-- ═════════ Newspaper look: the three columns ═════════ -->
+  <div class="wrap only-paper">
+    <section class="pp-cols">
+      <div class="pp-col" style="--c:var(--pp-sea)">
+        <h2><a href="/jobs/">New jobs</a></h2>
+        <ol>
+          {latestJobs.map((j) => {
+            const pay = tidySalary(j.salary);
+            return <li><a href={`/jobs/${j.slug}/`}><b>{jobTitle(j.title)}</b></a><small>{[j.employer, pay].filter(Boolean).join(', ')}</small></li>;
           })}
-        </div>
-      </section>
-    )}
-
-    <section class="section card pad-lg app-cta">
-      <div>
-        <h2>Take Manx One with you</h2>
-        <p class="muted mb0">The Android app adds bin-day reminders, saved jobs and live bus tracking on the go.</p>
+        </ol>
+        <a class="more" href="/jobs/">All {allJobs.length} jobs</a>
       </div>
-      <a class="btn" href="https://play.google.com/store/apps/details?id=com.manxone.app" target="_blank" rel="noopener"><Icon name="android" /> Get it on Google Play</a>
+      <div class="pp-col" style="--c:var(--pp-heather)">
+        <h2><a href="/events/">{weekendNow ? 'On this weekend' : 'On this week'}</a></h2>
+        <ol>
+          {thisWeek.map(({ e, ds }) => {
+            const where = [e.venue, e.area && !e.venue.includes(e.area) ? e.area : ''].filter(Boolean).join(', ');
+            return <li><a href={`/events/${e.slug}/`}><b>{e.title}</b></a><small>{where}</small><span class="tag" data-dates={ds.join(',')}>{eventTag(ds, now)}</span></li>;
+          })}
+        </ol>
+        <a class="more" href="/events/">Everything on this week</a>
+      </div>
+      <div class="pp-col" style="--c:var(--pp-fern)">
+        <h2><a href="/property/">Just listed</a></h2>
+        <ol>
+          {homes.map((l) => (
+            <li><a href={l.url} target="_blank" rel="noopener"><b>{homeTitle(l)}</b></a><small>{homePrice(l)}, {l.agent}</small><span class="tag" data-seen={l.firstSeen} hidden={l.firstSeen !== now.iso}>New</span></li>
+          ))}
+        </ol>
+        <a class="more" href="/property/">Every home for sale and to rent</a>
+      </div>
     </section>
+    <p class="look-note">
+      Prefer the layout from the Manx One app? <button type="button" data-look-set="app">Switch to app style</button>.
+      You can also <a href="/my/">pick the jobs, homes and events you want here</a> and get them by email.
+    </p>
+  </div>
+
+  <!-- ═════════ App look: services grid ═════════ -->
+  <div class="wrap only-app">
+    <div class="ap-sect"><h2>SERVICES</h2><small>Pin your favourites from <a href="/my/#fav">For you</a></small></div>
+    <div class="ap-grid">
+      {tiles.map((s) => (
+        <a class="ap-tile" href={s.href} data-key={s.key} style={`--c:${s.color}`}>
+          <span class="ap-ic"><Icon name={s.icon} /></span>
+          <span class="ap-tx"><b>{s.title}</b><small>{s.subtitle}</small></span>
+        </a>
+      ))}
+    </div>
+    <footer class="ap-foot"><Triskelion /><i>Ellan Vannin, Isle of Man</i></footer>
+    <p class="look-note">Want today's news and times on the front page? <button type="button" data-look-set="paper">Switch to newspaper style</button>.</p>
   </div>
 </Layout>
 
-<style>
-  .hero {
-    background:
-      radial-gradient(1200px 400px at 85% -10%, color-mix(in srgb, var(--gold) 28%, transparent), transparent 60%),
-      linear-gradient(160deg, color-mix(in srgb, var(--red) 12%, var(--bg)), var(--bg) 65%);
-    border-bottom: 1px solid var(--border);
-    padding: 40px 0 34px;
+<style is:global>
+  /* ── Newspaper look ── */
+  .is-home {
+    --pp-sea: #0f4c81;
+    --pp-heather: #7b3fa0;
+    --pp-fern: #2e7d4f;
+    --pp-flag: #c8102e;
+    --pp-gorse: #f6c343;
+    --pp-card: #fff6d6;
+    --pp-roads: #1f2933;
+    --pp-mix: 0%;
   }
-  .hero-grid {
+  @media (prefers-color-scheme: dark) {
+    html:not([data-theme='light']) .is-home {
+      --pp-sea: #5aa9e6;
+      --pp-heather: #c08ae6;
+      --pp-fern: #5fc48a;
+      --pp-card: #2a2614;
+      --pp-roads: #8a97a6;
+      --pp-mix: 60%;
+    }
+  }
+  html[data-theme='dark'] .is-home {
+    --pp-sea: #5aa9e6;
+    --pp-heather: #c08ae6;
+    --pp-fern: #5fc48a;
+    --pp-card: #2a2614;
+    --pp-roads: #8a97a6;
+    --pp-mix: 60%;
+  }
+  html:not([data-look='app']) .is-home main {
+    font-size: 18px;
+    line-height: 1.6;
+  }
+
+  .pp-lead {
     display: grid;
-    grid-template-columns: minmax(0, 1fr) 360px;
-    gap: 28px;
+    grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+    grid-template-areas: 'w f' 'q q';
+    gap: 18px;
+    margin: 22px 0 40px;
+  }
+  .pp-weather { grid-area: w; }
+  .pp-facts { grid-area: f; }
+  .pp-quick { grid-area: q; }
+
+  .pp-weather {
+    background: #0f4c81;
+    color: #fff;
+    border-radius: 16px;
+    padding: 22px 26px;
+    position: relative;
+    overflow: hidden;
+  }
+  .pp-weather::after {
+    content: '';
+    position: absolute;
+    right: -44px;
+    top: -44px;
+    width: 120px;
+    height: 120px;
+    border-radius: 50%;
+    background: var(--pp-gorse);
+    opacity: 0.9;
+  }
+  .pp-weather > * { position: relative; z-index: 1; }
+  .pp-weather h1 {
+    font-size: clamp(24px, 2.6vw, 32px);
+    line-height: 1.12;
+    font-weight: 800;
+    letter-spacing: -0.025em;
+    margin: 0 0 8px;
+    padding-right: 70px;
+  }
+  .pp-weather p { font-size: 16px; line-height: 1.5; margin: 0 0 8px; max-width: 36em; color: #dce8f5; }
+  .pp-weather small { font-size: 13.5px; color: #b7cde4; display: block; }
+  .pp-weather small a { color: #fff; text-decoration: underline; text-underline-offset: 3px; margin-left: 4px; }
+
+  .pp-facts { background: var(--pp-card); border-radius: 16px; padding: 18px 22px; }
+  .pp-facts h2 { font-size: 18px; font-weight: 800; letter-spacing: -0.015em; margin: 0 0 8px; }
+  .pp-facts p { margin: 0 0 6px; font-size: 15px; line-height: 1.45; }
+  .pp-facts p:last-child { margin: 0; }
+  .pp-facts strong { font-weight: 750; }
+  .pp-facts strong a { color: inherit; }
+  .closed { background: var(--pp-flag); color: #fff; font-weight: 700; padding: 1px 8px; border-radius: 6px; }
+
+  /* Buttons that tell you something: a colour, a live fact, no icons */
+  .pp-quick { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 8px; }
+  .pp-quick a {
+    grid-column: span 3;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 6px;
+    min-height: 92px;
+    padding: 12px 16px 14px;
+    border-radius: 0 0 6px 6px;
+    border-top: 5px solid var(--c);
+    background: color-mix(in srgb, var(--c) 7%, var(--bg));
+    color: var(--text);
+  }
+  .pp-quick a.wide { grid-column: span 4; }
+  .pp-quick a b {
+    font-size: 20px;
+    font-weight: 800;
+    letter-spacing: -0.015em;
+    line-height: 1.1;
+    color: color-mix(in srgb, var(--c), #fff var(--pp-mix));
+  }
+  .pp-quick a span { font-size: 15px; line-height: 1.35; color: var(--text); }
+  .pp-quick a:hover { text-decoration: none; background: color-mix(in srgb, var(--c) 13%, var(--bg)); }
+  .pp-quick a:hover b { text-decoration: underline; text-underline-offset: 3px; }
+  .pp-quick a.sos { background: var(--c); border-radius: 6px; border-top: 0; padding-top: 14px; }
+  .pp-quick a.sos b,
+  .pp-quick a.sos span { color: #fff; }
+  .pp-quick a.sos b { font-size: 34px; letter-spacing: -0.02em; }
+  .pp-quick a.sos:hover { filter: brightness(1.08); }
+
+  .pp-cols { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 36px; padding-bottom: 28px; }
+  .pp-col h2 {
+    font-size: 28px;
+    font-weight: 800;
+    letter-spacing: -0.025em;
+    margin: 0 0 6px;
+    padding-top: 14px;
+    border-top: 6px solid var(--c);
+  }
+  .pp-col h2 a { color: var(--c); }
+  .pp-col ol { list-style: none; margin: 0; padding: 0; }
+  .pp-col li { padding: 14px 0; border-bottom: 1px solid var(--border); }
+  .pp-col li > a { color: var(--text); }
+  .pp-col li b { display: block; font-weight: 700; font-size: 19px; line-height: 1.3; letter-spacing: -0.01em; }
+  .pp-col li small { display: block; font-size: 15px; line-height: 1.45; color: var(--text-2); }
+  .pp-col li small + .tag { margin: 6px 0 0; }
+  .pp-col li b + small { margin-top: 2px; }
+  .pp-col .tag {
+    display: inline-block;
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--c);
+    background: color-mix(in srgb, var(--c) 14%, transparent);
+    padding: 1px 8px;
+    border-radius: 6px;
+    margin-left: 6px;
+    line-height: 1.5;
+  }
+  .pp-col .tag:empty { display: none; }
+  .pp-col .more { display: inline-block; margin-top: 14px; font-weight: 700; color: var(--c); }
+
+  .look-note { color: var(--text-2); font-size: 15px; padding: 18px 0 8px; border-top: 1px solid var(--border); margin: 0; }
+  .look-note button {
+    font: inherit;
+    font-weight: 700;
+    color: var(--link);
+    background: none;
+    border: 0;
+    padding: 0;
+    cursor: pointer;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+
+  /* Shortcuts and "For you" (shared) */
+  .hm-block { margin: 0 0 32px; }
+  .hm-head { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; margin-bottom: 10px; }
+  .hm-head h2 { margin: 0; font-size: 24px; font-weight: 800; letter-spacing: -0.02em; }
+  .hm-head a { font-weight: 600; font-size: 15px; }
+  .hm-shortcuts { display: flex; flex-wrap: wrap; gap: 8px; }
+  html:not([data-look='app']) .hm-shortcuts .ap-tile {
+    display: inline-flex;
     align-items: center;
+    gap: 8px;
+    padding: 8px 14px 8px 10px;
+    border-radius: 6px;
+    background: color-mix(in srgb, var(--c) 9%, var(--bg));
+    border-left: 4px solid var(--c);
+    color: var(--text);
+    font-weight: 700;
   }
-  @media (max-width: 860px) {
-    .hero-grid { grid-template-columns: minmax(0, 1fr); }
-  }
-  .eyebrow { font-weight: 700; color: var(--red); text-transform: uppercase; letter-spacing: 0.08em; font-size: 0.8rem; margin-bottom: 8px; }
-  .hero h1 { font-size: clamp(2rem, 5vw, 3.2rem); font-weight: 800; letter-spacing: -0.03em; margin-bottom: 14px; }
-  .hero h1 span { color: var(--red); }
-  .lead { font-size: 1.08rem; color: var(--text-2); max-width: 600px; }
-  .hero-search { max-width: 560px; margin-top: 18px; }
-  .hero-search input { height: 52px; font-size: 1rem; border-radius: 14px; box-shadow: var(--shadow); }
-  .wx-card { display: block; }
-  .wx-now { display: flex; align-items: center; gap: 14px; margin: 10px 0; }
-  .wx-icon { font-size: 3.2rem; width: auto; color: var(--blue); }
-  .wx-temp { font-size: 2.4rem; font-weight: 800; line-height: 1; }
-  .live-strip { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; margin: 20px 0 8px; }
-  @media (max-width: 860px) { .live-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-  .live { display: flex !important; gap: 12px; align-items: center; padding: 12px 14px; }
-  .live > .ms { font-size: 1.6rem; color: var(--red); }
-  .live .strong { font-size: 0.95rem; line-height: 1.3; }
-  .group-title { font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--text-2); margin-bottom: 10px; }
-  .tiles { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 168px), 1fr)); gap: 10px; }
-  .tile {
-    display: grid; grid-template-columns: 40px 1fr; grid-template-rows: auto auto; column-gap: 10px; align-items: center;
-    background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 12px; color: var(--text);
-    transition: transform .15s, box-shadow .15s, border-color .15s;
-  }
-  .tile:hover { text-decoration: none; transform: translateY(-2px); box-shadow: var(--shadow-lg); border-color: color-mix(in srgb, var(--c) 45%, var(--border)); }
-  .tile-ic { grid-row: 1 / 3; width: 40px; height: 40px; border-radius: 12px; display: grid; place-items: center; color: #fff; background: var(--c); font-size: 1.1rem; }
-  .tile-t { font-weight: 700; font-size: 0.95rem; line-height: 1.2; }
-  .tile-s { font-size: 0.76rem; color: var(--text-2); line-height: 1.25; }
-  .news-thumb { width: 64px; height: 48px; object-fit: cover; border-radius: 8px; flex-shrink: 0; background: var(--surface-2); }
-  .dot-ic { width: 36px; height: 36px; border-radius: 10px; display: grid; place-items: center; background: color-mix(in srgb, var(--c) 14%, transparent); color: var(--c); flex-shrink: 0; }
-  .ev .thumb { aspect-ratio: 2 / 1; }
-  .cta-my { border-color: color-mix(in srgb, var(--red) 30%, var(--border)); background: linear-gradient(120deg, color-mix(in srgb, var(--gold) 14%, var(--surface)), var(--surface) 60%); }
-  .fy h3 { display: flex; align-items: center; gap: 8px; }
-  .fy h3 .ms { color: var(--c); }
+  html:not([data-look='app']) .hm-shortcuts .ap-ic { color: var(--c); }
+  html:not([data-look='app']) .hm-shortcuts small { display: none; }
+  .hm-fy { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 20px 36px; }
+  .fy h3 { display: flex; align-items: center; gap: 8px; color: var(--c); }
   .fy .rows { border: none; border-radius: 0; background: none; }
   .fy .rows > * { padding: 9px 0; }
-  .app-cta { display: flex; gap: 16px; align-items: center; justify-content: space-between; flex-wrap: wrap; }
+  html:not([data-look='app']) .fy { background: none; border: 0; border-top: 6px solid var(--c); border-radius: 0; padding: 12px 0 0; box-shadow: none; }
+
+  @media (max-width: 860px) {
+    .pp-lead { grid-template-columns: 1fr; grid-template-areas: 'w' 'q' 'f'; margin-top: 16px; }
+    .pp-cols { grid-template-columns: 1fr; }
+    .pp-weather p { display: none; }
+    .pp-weather h1 { font-size: 24px; }
+    .pp-weather { padding: 20px; }
+    .pp-quick { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .pp-quick a,
+    .pp-quick a.wide { grid-column: span 1; min-height: 84px; padding: 12px 14px; }
+    .pp-quick a.sos { grid-column: span 2; }
+    .pp-quick a b { font-size: 18px; }
+    .pp-quick a span { font-size: 14px; }
+    html:not([data-look='app']) .is-home main { font-size: 17px; }
+  }
+
+  /* ── App look ── */
+  .ap-welcome {
+    position: relative;
+    overflow: hidden;
+    color: #fff;
+    background: linear-gradient(135deg, #cf1020, #8b0000);
+  }
+  html[data-theme='dark'] .ap-welcome { background: linear-gradient(135deg, #1a2332, #243447); }
+  @media (prefers-color-scheme: dark) {
+    html:not([data-theme='light']) .ap-welcome { background: linear-gradient(135deg, #1a2332, #243447); }
+  }
+  .ap-welcome .wrap { position: relative; padding-top: 22px; padding-bottom: 20px; }
+  .ap-welcome i { display: block; font-size: 13px; color: rgba(255, 255, 255, 0.72); }
+  .ap-welcome b { display: block; font-size: 22px; font-weight: 700; margin-top: 2px; }
+  .ap-bigtri { position: absolute; right: -30px; bottom: -36px; width: 160px; height: 160px; fill: #fff; opacity: 0.12; }
+
+  .ap-top { display: grid; gap: 12px; margin: 16px auto 0; }
+  .ap-sos {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px;
+    border-radius: 12px;
+    color: #fff;
+    background: linear-gradient(135deg, #e53935, #c62828);
+    box-shadow: 0 3px 8px rgba(244, 67, 54, 0.25);
+  }
+  .ap-sos:hover { text-decoration: none; filter: brightness(1.05); }
+  .ap-sos-ic { width: 38px; height: 38px; border-radius: 50%; display: grid; place-items: center; background: rgba(255, 255, 255, 0.25); flex: none; }
+  .ap-sos b, .ap-foryou b { display: block; font-size: 15px; }
+  .ap-sos small { font-size: 12px; }
+  .ap-sos > .ms:last-child { font-size: 1.6rem; width: auto; }
+  .ap-foryou {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 14px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+  }
+  .ap-foryou > .ms { color: var(--red); font-size: 1.5rem; width: auto; }
+  .ap-foryou small { color: var(--text-2); font-size: 12.5px; display: block; }
+  .ap-btn { padding: 8px 16px; border-radius: 20px; background: var(--red); color: #fff; font-weight: 500; font-size: 14px; white-space: nowrap; }
+  .ap-btn:hover { text-decoration: none; filter: brightness(1.08); }
+
+  html[data-look='app'] .hm-block { margin-top: 22px; margin-bottom: 0; }
+  html[data-look='app'] .hm-head h2,
+  .ap-sect h2 { font-size: 14px; font-weight: 700; letter-spacing: 1.5px; color: var(--text-2); text-transform: uppercase; }
+  html[data-look='app'] .hm-head h2,
+  .ap-sect { display: flex; align-items: center; gap: 8px; }
+  html[data-look='app'] .hm-head h2::before,
+  .ap-sect::before { content: ''; width: 4px; height: 16px; border-radius: 2px; background: var(--red); }
+  html[data-look='app'] .hm-head a { font-size: 13px; }
+  html[data-look='app'] .hm-shortcuts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  .ap-sect { margin: 22px 4px 10px; }
+  .ap-sect h2 { margin: 0; }
+  .ap-sect small { margin-left: auto; font-size: 12px; color: var(--text-2); }
+
+  .ap-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  .ap-tile {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 12px;
+    min-height: 72px;
+    background: var(--surface);
+    border: 0.5px solid var(--border);
+    border-radius: 12px;
+    box-shadow: 0 0.5px 1px rgba(0, 0, 0, 0.06);
+    color: var(--text);
+    transition: transform 0.12s;
+  }
+  .ap-tile:hover { text-decoration: none; transform: translateY(-1px); box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08); }
+  .ap-ic {
+    flex: none;
+    width: 36px;
+    height: 36px;
+    border-radius: 8px;
+    display: grid;
+    place-items: center;
+    font-size: 15px;
+    color: var(--c);
+    background: color-mix(in srgb, var(--c) 13%, transparent);
+  }
+  html[data-theme='dark'] .ap-ic { color: color-mix(in srgb, var(--c), #fff 35%); background: color-mix(in srgb, var(--c) 22%, transparent); }
+  @media (prefers-color-scheme: dark) {
+    html:not([data-theme='light']) .ap-ic { color: color-mix(in srgb, var(--c), #fff 35%); background: color-mix(in srgb, var(--c) 22%, transparent); }
+  }
+  .ap-tx { min-width: 0; }
+  .ap-top .grow { flex: 1; min-width: 0; }
+  .ap-tile b { display: block; font-size: 14px; font-weight: 700; line-height: 1.15; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .ap-tile small { display: block; margin-top: 2px; font-size: 11.5px; color: var(--text-2); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  html[data-look='app'] .hm-fy { grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); gap: 12px; }
+
+  .ap-foot { text-align: center; padding: 28px 0 12px; color: var(--text-2); }
+  .ap-foot .tri { width: 28px; height: 28px; display: block; margin: 0 auto 6px; fill: var(--red); }
+  .ap-foot i { font-size: 13px; }
+  .only-app .look-note { text-align: center; border-top: 0; padding-top: 0; }
+
+  @media (min-width: 520px) {
+    .ap-grid, html[data-look='app'] .hm-shortcuts { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  }
+  @media (min-width: 750px) {
+    .ap-grid, html[data-look='app'] .hm-shortcuts { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    .ap-top { grid-template-columns: 1fr 1fr; }
+  }
+  @media (min-width: 1000px) {
+    .ap-grid, html[data-look='app'] .hm-shortcuts { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+    .ap-tile { min-height: 76px; }
+    .ap-tile b { font-size: 15px; }
+    .ap-tile small { font-size: 12px; }
+    .ap-ic { width: 42px; height: 42px; font-size: 17px; }
+    .ap-welcome .wrap { padding-top: 34px; padding-bottom: 30px; }
+    .ap-welcome b { font-size: 30px; }
+    .ap-welcome i { font-size: 15px; }
+    .ap-bigtri { width: 260px; height: 260px; right: 4%; bottom: -60px; }
+  }
+  @media (min-width: 1300px) {
+    .ap-grid, html[data-look='app'] .hm-shortcuts { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .ap-tile { transition: none; }
+  }
 </style>
 
 <script>
-  import { getData, getJson, isoDay, ago, store, esc, ic } from '../lib/client';
+  import { getData, getJson, isoDay, store, esc, ic } from '../lib/client';
   import { loadMy, hasInterests, matchJob, matchProperty, matchEvent, type LiteJob, type LiteEvent } from '../lib/my';
   import { priceText, typeLabel, statusLabel } from '../lib/property';
   import { wmo } from '../lib/weather';
+  import { islandNow, ferryLine, flightsLine, tideLine, roadLine, roadsCount, pharmacyLine, eventTag } from '../lib/home';
 
-  const h = new Date().toLocaleString('en-GB', { timeZone: 'Europe/London', hour: 'numeric', hour12: false });
-  const hr = Number(h);
-  const greet = hr < 12 ? 'Good morning' : hr < 18 ? 'Good afternoon' : 'Good evening';
-  document.getElementById('greet')!.textContent = `${greet} · ${new Date().toLocaleDateString('en-GB', { timeZone: 'Europe/London', weekday: 'long', day: 'numeric', month: 'long' })}`;
-  document.querySelectorAll<HTMLTimeElement>('time[data-ago]').forEach((t) => (t.textContent = ago(t.dateTime)));
+  const $ = (id: string) => document.getElementById(id);
+  const put = (id: string, html: string) => {
+    const el = $(id);
+    if (el) el.innerHTML = html;
+  };
 
-  // ── Personal home: shortcuts and "For you" ──
+  // ── Keep the newspaper's facts current between site builds ──
+  const refresh = () => {
+    const now = islandNow();
+    document.querySelectorAll<HTMLElement>('[data-dates]').forEach((t) => (t.textContent = eventTag(t.dataset.dates!.split(','), now)));
+    document.querySelectorAll<HTMLElement>('[data-seen]').forEach((t) => (t.hidden = t.dataset.seen !== now.iso));
+    getData<any>('ferry.json').then((f) => put('ga-ferry', ferryLine(f, now))).catch(() => {});
+    getData<any>('flights.json').then((f) => put('ga-flights', flightsLine(f, now))).catch(() => {});
+    getData<any>('home.json')
+      .then((h) => {
+        put('ga-tide', tideLine(h, now));
+        put('ga-roads', roadLine(h));
+        put('q-roads', esc(roadsCount(h)));
+        put('q-pharm', pharmacyLine(h, now));
+      })
+      .catch(() => {});
+  };
+  refresh();
+  // Coming back to an open tab later: bring the times up to date.
+  let last = Date.now();
+  document.addEventListener('visibilitychange', () => {
+    if (document.visibilityState === 'visible' && Date.now() - last > 5 * 60000) {
+      last = Date.now();
+      refresh();
+    }
+  });
+
+  // Weather right now, added to the Met Office line
+  getJson<any>('https://api.open-meteo.com/v1/forecast?latitude=54.152&longitude=-4.486&current=temperature_2m,weather_code,is_day&timezone=Europe%2FLondon')
+    .then((d) => {
+      const c = d.current;
+      put('wx-now', ` Now ${Math.round(c.temperature_2m)}°C, ${esc(wmo(c.weather_code, c.is_day === 1).label.toLowerCase())}.`);
+    })
+    .catch(() => {});
+
+  // Bin day, if a street was saved on the Bin Day page
+  const binZone = store.get<{ zoneId: string; street: string } | null>('bins:zone', null);
+  if (binZone) {
+    getData<any>('bins.json')
+      .then((b) => {
+        const z = (b.zones || []).find((x: any) => x.id === binZone.zoneId);
+        if (!z) return;
+        const step = z.intervalDays || 7;
+        const t = new Date(isoDay() + 'T12:00:00Z');
+        let d = new Date(z.anchorDate + 'T12:00:00Z');
+        if (d < t) d = new Date(d.getTime() + Math.ceil((t.getTime() - d.getTime()) / 86400000 / step) * step * 86400000);
+        const n = Math.round((d.getTime() - t.getTime()) / 86400000);
+        const when = n === 0 ? 'today' : n === 1 ? 'tomorrow' : d.toLocaleDateString('en-GB', { timeZone: 'UTC', weekday: 'long', day: 'numeric', month: 'long' });
+        put('q-bins', `Next collection ${esc(when)}${binZone.street ? `, ${esc(binZone.street)}` : ''}`);
+      })
+      .catch(() => {});
+  }
+
+  // ── Your shortcuts and "For you" ──
   const my = loadMy();
   if (my.favourites.length) {
-    const box = document.getElementById('shortcut-tiles')!;
+    const box = $('shortcut-tiles')!;
     for (const k of my.favourites) {
-      const t = document.querySelector<HTMLElement>(`.tiles-group .tile[data-key="${CSS.escape(k)}"]`);
+      const t = document.querySelector<HTMLElement>(`.ap-grid .ap-tile[data-key="${CSS.escape(k)}"]`);
       if (t) box.appendChild(t.cloneNode(true));
     }
-    document.getElementById('shortcuts')!.hidden = !box.children.length;
+    $('shortcuts')!.hidden = !box.children.length;
   }
-  const anyOn = my.jobs.on || my.property.on || my.events.on;
-  document.getElementById('my-cta')!.hidden = hasInterests(my);
-  if (anyOn) {
-    const grid = document.getElementById('for-you-grid')!;
-    document.getElementById('for-you')!.hidden = false;
+  if (hasInterests(my)) {
+    $('ap-fy-text')!.textContent = 'Showing the jobs, homes and events you picked';
+    $('ap-fy-btn')!.textContent = 'Edit';
+  }
+  if (my.jobs.on || my.property.on || my.events.on) {
+    const grid = $('for-you-grid')!;
+    $('for-you')!.hidden = false;
     const block = (key: string, icon: string, colour: string, title: string, href: string, rows: string, empty: string) => {
       const el = document.createElement('div');
       el.className = 'card fy';
       el.dataset.key = key;
       el.style.setProperty('--c', colour);
-      el.innerHTML = `<div class="flex between"><h3 class="mb0">${ic(icon)} ${esc(title)}</h3><a class="small" href="${href}">See all →</a></div><div class="rows">${rows || `<div class="muted small">${esc(empty)}</div>`}</div>`;
+      el.innerHTML = `<div class="flex between"><h3 class="mb0">${ic(icon)} ${esc(title)}</h3><a class="small" href="${href}">See all</a></div><div class="rows">${rows || `<div class="muted small">${esc(empty)}</div>`}</div>`;
       grid.appendChild(el);
       const order = ['jobs', 'property', 'events'];
       [...grid.children].sort((a, b) => order.indexOf((a as HTMLElement).dataset.key!) - order.indexOf((b as HTMLElement).dataset.key!)).forEach((c) => grid.appendChild(c));
@@ -277,8 +629,8 @@ const jsonld = {
       fetch('/data/lite/jobs.json').then((r) => r.json()).then((list: LiteJob[]) => {
         const hits = list.filter((j) => matchJob(my.jobs, j));
         block('jobs', 'work', '#1E88E5', `Jobs for you (${hits.length})`, my.jobs.categories.length === 1 ? `/jobs/?cat=${encodeURIComponent(my.jobs.categories[0])}` : '/jobs/',
-          hits.slice(0, 6).map((j) => `<a href="${j.slug}"><span class="grow"><strong>${esc(j.t)}</strong><br><span class="tiny muted">${esc(j.e)}${j.h ? ' · ' + esc(j.h) : ''}</span></span></a>`).join(''),
-          'Nothing matches right now — new jobs are added every morning.');
+          hits.slice(0, 5).map((j) => `<a href="${j.slug}"><span class="grow"><strong>${esc(j.t)}</strong><br><span class="tiny muted">${esc(j.e)}${j.h ? ', ' + esc(j.h) : ''}</span></span></a>`).join(''),
+          'Nothing matches right now. New jobs are added every morning.');
       }).catch(() => {});
     if (my.property.on)
       getData<any>('property/properties.json').then((d) => {
@@ -290,118 +642,16 @@ const jsonld = {
         if (my.property.minPrice) qs.set('min', String(my.property.minPrice));
         if (my.property.minBeds) qs.set('beds', String(my.property.minBeds));
         block('property', 'home_work', '#6D4C41', `Homes for you (${hits.length})`, `/property/${qs.toString() ? '?' + qs : ''}`,
-          hits.slice(0, 6).map((l: any) => { const p = priceText(l); return `<a href="${esc(l.url)}" target="_blank" rel="noopener"><span class="grow"><strong>${esc(p.main)}</strong> <span class="small" style="text-transform:capitalize">${esc(typeLabel(l))}</span><br><span class="tiny muted">${esc(l.address)} · ${esc(l.agent)}</span></span></a>`; }).join(''),
-          'Nothing matches right now — try widening your areas or price.');
+          hits.slice(0, 5).map((l: any) => { const p = priceText(l); return `<a href="${esc(l.url)}" target="_blank" rel="noopener"><span class="grow"><strong>${esc(p.main)}</strong> <span class="small" style="text-transform:capitalize">${esc(typeLabel(l))}</span><br><span class="tiny muted">${esc(l.address)}, ${esc(l.agent)}</span></span></a>`; }).join(''),
+          'Nothing matches right now. Try widening your areas or price.');
       }).catch(() => {});
     if (my.events.on)
       fetch('/data/lite/events.json').then((r) => r.json()).then((list: (LiteEvent & { l: string })[]) => {
         const today = isoDay();
         const hits = list.filter((e) => matchEvent(my.events, e) && (e.dates.length ? e.dates.some((d) => d >= today) : e.e >= today));
         block('events', 'event', '#5E35B1', `Events for you (${hits.length})`, '/events/',
-          hits.slice(0, 6).map((e) => `<a href="${e.slug}"><span class="grow"><strong>${esc(e.t)}</strong><br><span class="tiny muted">${esc(e.l)}${e.v ? ' · ' + esc(e.v) : ''}</span></span></a>`).join(''),
+          hits.slice(0, 5).map((e) => `<a href="${e.slug}"><span class="grow"><strong>${esc(e.t)}</strong><br><span class="tiny muted">${esc(e.l)}${e.v ? ', ' + esc(e.v) : ''}</span></span></a>`).join(''),
           'Nothing coming up in your categories yet.');
       }).catch(() => {});
   }
-
-  // Section search
-  const input = document.getElementById('tile-search') as HTMLInputElement;
-  input.addEventListener('input', () => {
-    const q = input.value.trim().toLowerCase();
-    let any = false;
-    document.querySelectorAll<HTMLElement>('.tiles-group').forEach((g) => {
-      let n = 0;
-      g.querySelectorAll<HTMLElement>('.tile').forEach((t) => {
-        const ok = !q || t.dataset.search!.includes(q);
-        t.hidden = !ok;
-        if (ok) n++;
-      });
-      g.hidden = n === 0;
-      if (n) any = true;
-    });
-    document.getElementById('tiles-empty')!.hidden = any;
-  });
-  input.addEventListener('keydown', (e) => {
-    if (e.key === 'Enter') {
-      const t = document.querySelector<HTMLAnchorElement>('.tile:not([hidden])');
-      if (t && input.value.trim()) location.href = t.href;
-    }
-  });
-  document.getElementById('open-menu')?.addEventListener('click', (e) => {
-    e.preventDefault();
-    document.getElementById('menu-btn')!.click();
-  });
-
-  // Weather now
-  getJson<any>('https://api.open-meteo.com/v1/forecast?latitude=54.152&longitude=-4.486&current=temperature_2m,apparent_temperature,weather_code,is_day,wind_speed_10m&wind_speed_unit=mph&timezone=Europe%2FLondon')
-    .then((d) => {
-      const c = d.current;
-      const w = wmo(c.weather_code, c.is_day === 1);
-      document.getElementById('wx-temp')!.textContent = `${Math.round(c.temperature_2m)}°C`;
-      document.getElementById('wx-label')!.textContent = `${w.label} · feels ${Math.round(c.apparent_temperature)}° · wind ${Math.round(c.wind_speed_10m)} mph`;
-      document.getElementById('wx-icon')!.textContent = w.icon;
-    })
-    .catch(() => (document.getElementById('wx-label')!.textContent = 'See the full forecast'));
-
-  // Next ferry
-  getData<any>('ferry.json')
-    .then((f) => {
-      const now = Date.now();
-      for (const day of f.days || []) {
-        const date = new Date(day.date.replace(/^\w+,\s*/, '') + ' 12:00');
-        for (const s of day.sailings || []) {
-          const [hh, mm] = String(s.departTime).split(':').map(Number);
-          const when = new Date(date);
-          when.setHours(hh, mm, 0, 0);
-          if (when.getTime() > now && !/cancel/i.test(s.status)) {
-            const sameDay = isoDay(when) === isoDay();
-            document.getElementById('live-ferry')!.textContent = `${s.departPort} → ${s.arrivePort}, ${sameDay ? '' : when.toLocaleDateString('en-GB', { weekday: 'short' }) + ' '}${s.departTime}`;
-            return;
-          }
-        }
-      }
-      document.getElementById('live-ferry')!.textContent = 'See sailings';
-    })
-    .catch(() => {});
-
-  // Next flight departure
-  getData<any>('flights.json')
-    .then((f) => {
-      const nowHM = new Date().toLocaleTimeString('en-GB', { timeZone: 'Europe/London', hour: '2-digit', minute: '2-digit' });
-      const next = (f.departures || []).find((d: any) => d.scheduled >= nowHM && !/departed|cancel/i.test(d.status));
-      document.getElementById('live-flight')!.textContent = next ? `${next.scheduled} to ${next.destination}` : 'See arrivals & departures';
-    })
-    .catch(() => {});
-
-  // Bin day, if a street has been saved on the Bin Day page
-  const binZone = store.get<{ zoneId: string; street: string } | null>('bins:zone', null);
-  if (binZone) {
-    getData<any>('bins.json')
-      .then((b) => {
-        const z = (b.zones || []).find((x: any) => x.id === binZone.zoneId);
-        if (!z) return;
-        const today = isoDay();
-        const step = z.intervalDays || 7;
-        let d = new Date(z.anchorDate + 'T12:00:00Z');
-        const t = new Date(today + 'T12:00:00Z');
-        if (d < t) d = new Date(d.getTime() + Math.ceil((t.getTime() - d.getTime()) / 86400000 / step) * step * 86400000);
-        const iso = d.toISOString().slice(0, 10);
-        const n = Math.round((d.getTime() - t.getTime()) / 86400000);
-        document.getElementById('live-bins')!.textContent = n === 0 ? 'Today' : n === 1 ? 'Tomorrow' : d.toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'short' });
-        void iso;
-      })
-      .catch(() => {});
-  }
-
-  // Events today
-  getData<any>('events.json')
-    .then((d) => {
-      const today = isoDay();
-      const n = (d.events || []).filter((e: any) => {
-        const occ = Array.isArray(e.occurrences) ? e.occurrences : [];
-        if (occ.length) return occ.some((o: any) => o.date === today);
-        return e.startDate && e.startDate <= today && (e.endDate || e.startDate) >= today;
-      }).length;
-      document.getElementById('live-events')!.textContent = n ? `${n} event${n === 1 ? '' : 's'}` : 'See what’s coming up';
-    })
-    .catch(() => {});
 </script>

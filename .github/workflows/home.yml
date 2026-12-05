@@ -1,0 +1,61 @@
+# ─────────────────────────────────────────────────────────────
+# Home summary — builds docs/home.json, the one small file the app and
+# website home pages load (latest jobs, events this week, newest homes,
+# road closures, next school date, tides, pharmacy hours).
+#
+# Runs hourly and straight after the scrapers it reads from. It only reads
+# files already in docs/, so it never touches outside websites.
+# ─────────────────────────────────────────────────────────────
+
+name: Home summary
+
+on:
+  schedule:
+    - cron: '12 * * * *'   # every hour at :12 UTC
+  workflow_run:
+    workflows: [Scrape Jobs, Scrape Events, Scrape Property Listings, Road closures, Scrape Tides, Update pharmacies]
+    types: [completed]
+  push:
+    branches: [main]
+    paths:
+      - 'scripts/home/**'
+      - '.github/workflows/home.yml'
+  workflow_dispatch:
+
+concurrency:
+  group: home-summary
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: write
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Build home.json
+        run: python scripts/home/build_home.py
+
+      - name: Commit and push (with retry)
+        run: |
+          git config user.name  "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          mkdir -p /tmp/out && cp docs/home.json /tmp/out/
+          for i in 1 2 3 4 5; do
+            git fetch origin main && git reset --hard origin/main
+            python scripts/home/build_home.py
+            git add docs/home.json
+            if git diff --staged --quiet; then echo "No changes"; exit 0; fi
+            git commit -m "chore: update home summary $(date -u '+%Y-%m-%d %H:%M UTC')"
+            git push origin HEAD:main && exit 0
+            sleep $((i * 5))
+          done
+          exit 1
