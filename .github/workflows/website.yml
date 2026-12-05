@@ -10,7 +10,7 @@ name: Website (build & publish)
 # Without them the site is still built and checked, just not published.
 #
 # Optional repository variable SITE_URL sets the public address used for
-# canonical links and the sitemap (default https://manxone-web.pages.dev).
+# canonical links and the sitemap (default https://manxone.hammerlabs.app).
 
 on:
   push:
@@ -35,7 +35,7 @@ jobs:
       run:
         working-directory: web
     env:
-      SITE_URL: ${{ vars.SITE_URL || 'https://manxone-web.pages.dev' }}
+      SITE_URL: ${{ vars.SITE_URL || 'https://manxone.hammerlabs.app' }}
       CF_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
     steps:
       - name: Checkout
