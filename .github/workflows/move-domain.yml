@@ -30,8 +30,10 @@ jobs:
           set -u
           api() { curl -s -H "Authorization: Bearer $TOKEN" -H 'Content-Type: application/json' "$@"; }
           echo "== Pages projects and their domains"
-          api "$CF/accounts/$ACCT/pages/projects?per_page=50" | jq -r '.result[] | "\(.name)  subdomain=\(.subdomain)  domains=\(.domains|join(","))"'
-          OLD=$(api "$CF/accounts/$ACCT/pages/projects?per_page=50" | jq -r --arg d "$DOMAIN" '.result[] | select(.domains|index($d)) | .name' | grep -v "^$TARGET$" | head -1)
+          P=$(api "$CF/accounts/$ACCT/pages/projects")
+          echo "$P" | jq -c '{success, errors}'
+          echo "$P" | jq -r '.result[]? | "\(.name)  subdomain=\(.subdomain)  domains=\(.domains|join(","))"'
+          OLD=$(echo "$P" | jq -r --arg d "$DOMAIN" '.result[]? | select(.domains|index($d)) | .name' | grep -v "^$TARGET$" | head -1)
           echo "Domain is on project: ${OLD:-none}"
 
           echo "== DNS"
