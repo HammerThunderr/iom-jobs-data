@@ -58,6 +58,19 @@ def main():
     out = {"generated": datetime.now(timezone.utc).isoformat()}
 
     j = load("jobs.json") or {}
+
+    # The job boards don't give a posting date, so remember the day each job
+    # first appeared. The website uses it for Google's datePosted and sitemap.
+    seen = load("seen.json") or {}
+    for key, src in (("jobs", j), ("govJobs", load("gov_jobs.json") or {})):
+        ids = {str(x.get("jobId")) for x in src.get("jobs") or [] if x.get("jobId")}
+        if not ids:
+            continue
+        old = seen.get(key) or {}
+        seen[key] = {i: old.get(i, t) for i in sorted(ids)}
+    with open(os.path.join(DOCS, "seen.json"), "w", encoding="utf-8") as f:
+        json.dump(seen, f, separators=(",", ":"))
+
     jobs = sorted(j.get("jobs") or [], key=lambda x: int(x.get("jobId") or 0), reverse=True)
     out["jobs"] = {
         "total": len(j.get("jobs") or []),

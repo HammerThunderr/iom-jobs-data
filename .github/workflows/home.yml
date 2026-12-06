@@ -52,7 +52,7 @@ jobs:
           for i in 1 2 3 4 5; do
             git fetch origin main && git reset --hard origin/main
             python scripts/home/build_home.py
-            git add docs/home.json
+            git add docs/home.json docs/seen.json
             if git diff --staged --quiet; then echo "No changes"; exit 0; fi
             git commit -m "chore: update home summary $(date -u '+%Y-%m-%d %H:%M UTC')"
             git push origin HEAD:main && exit 0

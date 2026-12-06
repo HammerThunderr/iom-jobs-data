@@ -1,4 +1,5 @@
 ---
+import { load } from '../../lib/data';
 import Layout from '../../layouts/Layout.astro';
 import PageHead from '../../components/PageHead.astro';
 import Icon from '../../components/Icon.astro';
@@ -19,7 +20,7 @@ const jsonld = {
   '@type': 'JobPosting',
   title: job.title,
   description: `<p>${job.notes.replace(/\n+/g, '</p><p>')}</p>`,
-  datePosted: isoDay(),
+  datePosted: load<any>('seen.json')?.jobs?.[job.id] ?? isoDay(),
   ...(job.closingIso ? { validThrough: `${job.closingIso}T23:59:59+00:00` } : {}),
   employmentType: /part/i.test(job.hours) ? 'PART_TIME' : /full/i.test(job.hours) ? 'FULL_TIME' : /temp|fixed/i.test(job.duration) ? 'TEMPORARY' : 'OTHER',
   hiringOrganization: { '@type': 'Organization', name: job.employer || 'Confidential' },

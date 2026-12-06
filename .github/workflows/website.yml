@@ -77,6 +77,22 @@ jobs:
           npx --yes wrangler@3.114.17 pages project create manxone-web --production-branch=main 2>/dev/null || true
           npx --yes wrangler@3.114.17 pages deploy dist --project-name=manxone-web --branch=main --commit-dirty=true
 
+      # IndexNow tells Bing, DuckDuckGo, Yahoo, Ecosia, Seznam and Yandex about
+      # new pages straight away. Once a day, it sends the jobs added today plus
+      # the main lists. The key is public by design (web/public/ec31c921252134727f6d0fee4c5d2453.txt).
+      - name: Tell search engines about new pages (IndexNow)
+        if: env.CF_TOKEN != '' && (github.event_name == 'workflow_dispatch' || (github.event_name == 'schedule' && startsWith(github.event.schedule, '23 ')))
+        continue-on-error: true
+        run: |
+          H=$(date -u +%H)
+          if [ "${{ github.event_name }}" = schedule ] && [ "$H" != "06" ]; then echo "Only at 06 UTC"; exit 0; fi
+          HOST=$(echo "$SITE_URL" | sed -E 's#https?://##; s#/.*##')
+          TODAY=$(date -u +%F)
+          URLS=$( (grep -o "<loc>[^<]*</loc><lastmod>$TODAY" dist/sitemap.xml | sed -E 's#<loc>([^<]*)</loc>.*#\1#'; for p in / /jobs/ /gov-jobs/ /events/ /property/ /news/; do echo "$SITE_URL$p"; done) | sort -u | head -9000 | jq -R . | jq -s -c .)
+          echo "Sending $(echo "$URLS" | jq length) URLs for $HOST"
+          curl -s -o /dev/null -w 'IndexNow: %{http_code}\n' -X POST https://api.indexnow.org/indexnow -H 'Content-Type: application/json; charset=utf-8' \
+            -d "{\"host\":\"$HOST\",\"key\":\"ec31c921252134727f6d0fee4c5d2453\",\"keyLocation\":\"$SITE_URL/ec31c921252134727f6d0fee4c5d2453.txt\",\"urlList\":$URLS}"
+
       - name: Not published
         if: env.CF_TOKEN == ''
         run: echo "::notice::Website built but not published - add CLOUDFLARE_API_TOKEN and CLOUDFLARE_ACCOUNT_ID secrets to publish."
