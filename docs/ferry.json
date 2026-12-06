@@ -1,41 +1,9 @@
 {
   "success": true,
-  "fetchedAt": "2026-12-05T21:22:28.821549+00:00",
-  "lastUpdated": "19:00 05/12/26",
+  "fetchedAt": "2026-12-06T02:30:14.604225+00:00",
+  "lastUpdated": "05:00 17/11/26",
   "totalCount": 18,
   "days": [
-    {
-      "date": "Saturday, 5 December 2026",
-      "sailings": [
-        {
-          "departTime": "01:30",
-          "departPort": "Heysham",
-          "arriveTime": "06:53",
-          "arrivePort": "Douglas",
-          "ferry": "Ben-My-Chree",
-          "status": "Arrived",
-          "statusType": "arrived"
-        },
-        {
-          "departTime": "07:54",
-          "departPort": "Douglas",
-          "arriveTime": "11:45",
-          "arrivePort": "Liverpool",
-          "ferry": "Ben-My-Chree",
-          "status": "Arrived",
-          "statusType": "arrived"
-        },
-        {
-          "departTime": "19:00",
-          "departPort": "Liverpool",
-          "arriveTime": "23:15",
-          "arrivePort": "Douglas",
-          "ferry": "Ben-My-Chree",
-          "status": "Scheduled",
-          "statusType": "scheduled"
-        }
-      ]
-    },
     {
       "date": "Sunday, 6 December 2026",
       "sailings": [
@@ -185,6 +153,38 @@
           "departPort": "Douglas",
           "arriveTime": "23:00",
           "arrivePort": "Heysham",
+          "ferry": "Ben-My-Chree",
+          "status": "Scheduled",
+          "statusType": "scheduled"
+        }
+      ]
+    },
+    {
+      "date": "Thursday, 10 December 2026",
+      "sailings": [
+        {
+          "departTime": "02:15",
+          "departPort": "Heysham",
+          "arriveTime": "06:00",
+          "arrivePort": "Douglas",
+          "ferry": "Ben-My-Chree",
+          "status": "Scheduled",
+          "statusType": "scheduled"
+        },
+        {
+          "departTime": "08:00",
+          "departPort": "Douglas",
+          "arriveTime": "11:45",
+          "arrivePort": "Heysham",
+          "ferry": "Ben-My-Chree",
+          "status": "Scheduled",
+          "statusType": "scheduled"
+        },
+        {
+          "departTime": "13:45",
+          "departPort": "Heysham",
+          "arriveTime": "17:30",
+          "arrivePort": "Douglas",
           "ferry": "Ben-My-Chree",
           "status": "Scheduled",
           "statusType": "scheduled"
