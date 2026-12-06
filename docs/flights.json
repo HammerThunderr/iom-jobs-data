@@ -1,7 +1,7 @@
 {
   "success": true,
-  "fetchedAt": "2026-12-06T02:54:09.243910+00:00",
-  "lastUpdated": "02:53 UTC",
+  "fetchedAt": "2026-12-06T02:58:11.663156+00:00",
+  "lastUpdated": "02:57 UTC",
   "departures": [
     {
       "flightNo": "LM693",
@@ -156,8 +156,16 @@
       "status": "On-time",
       "origin": "Dublin",
       "statusType": "ontime"
+    },
+    {
+      "flightNo": "LM698",
+      "airline": "Loganair",
+      "scheduled": "16:55",
+      "status": "On-time",
+      "origin": "Manchester",
+      "statusType": "ontime"
     }
   ],
-  "totalCount": 19,
+  "totalCount": 20,
   "source": "airport.im"
 }
