@@ -1,7 +1,7 @@
 {
   "success": true,
-  "fetchedAt": "2026-12-06T19:32:56.241110+00:00",
-  "lastUpdated": "19:32 UTC",
+  "fetchedAt": "2026-12-06T19:36:58.542794+00:00",
+  "lastUpdated": "19:36 UTC",
   "departures": [
     {
       "flightNo": "LM697",
@@ -102,14 +102,6 @@
   ],
   "arrivals": [
     {
-      "flightNo": "LM638",
-      "airline": "Loganair",
-      "scheduled": "13:30",
-      "status": "Arrived 13:35",
-      "origin": "Birmingham",
-      "statusType": "arrived"
-    },
-    {
       "flightNo": "EZY715",
       "airline": "easyJet",
       "scheduled": "14:30",
@@ -169,15 +161,15 @@
       "flightNo": "LM688",
       "airline": "Loganair",
       "scheduled": "19:40",
-      "status": "Expected 19:51",
+      "status": "On-time",
       "origin": "Liverpool",
-      "statusType": "expected"
+      "statusType": "ontime"
     },
     {
       "flightNo": "LM676",
       "airline": "Loganair",
       "scheduled": "19:50",
-      "status": "Expected 20:07",
+      "status": "Expected 20:13",
       "origin": "London Heathrow",
       "statusType": "expected"
     },
@@ -198,6 +190,6 @@
       "statusType": "ontime"
     }
   ],
-  "totalCount": 24,
+  "totalCount": 23,
   "source": "airport.im"
 }
