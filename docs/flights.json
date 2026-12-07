@@ -1,7 +1,7 @@
 {
   "success": true,
-  "fetchedAt": "2026-12-07T10:16:34.701387+00:00",
-  "lastUpdated": "10:15 UTC",
+  "fetchedAt": "2026-12-07T10:20:37.169063+00:00",
+  "lastUpdated": "10:19 UTC",
   "departures": [
     {
       "flightNo": "LM681",
@@ -39,17 +39,17 @@
       "flightNo": "EZY516",
       "airline": "easyJet",
       "scheduled": "10:20",
-      "status": "Departed 10:07",
+      "status": "Airborne 10:18",
       "destination": "Liverpool",
-      "statusType": "departed"
+      "statusType": "scheduled"
     },
     {
       "flightNo": "EZY840",
       "airline": "easyJet",
       "scheduled": "11:10",
-      "status": "On-time",
+      "status": "Boarding shortly",
       "destination": "London Gatwick",
-      "statusType": "ontime"
+      "statusType": "boarding"
     },
     {
       "flightNo": "LM637",
@@ -145,9 +145,9 @@
       "flightNo": "EZY839",
       "airline": "easyJet",
       "scheduled": "10:35",
-      "status": "Expected 10:50",
+      "status": "On-time",
       "origin": "London Gatwick",
-      "statusType": "expected"
+      "statusType": "ontime"
     },
     {
       "flightNo": "LM674",
