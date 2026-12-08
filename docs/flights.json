@@ -1,7 +1,7 @@
 {
   "success": true,
-  "fetchedAt": "2026-12-08T21:14:57.231494+00:00",
-  "lastUpdated": "21:14 UTC",
+  "fetchedAt": "2026-12-08T21:18:59.304597+00:00",
+  "lastUpdated": "21:18 UTC",
   "departures": [
     {
       "flightNo": "LM675",
@@ -148,8 +148,16 @@
       "status": "On-time",
       "origin": "Liverpool",
       "statusType": "ontime"
+    },
+    {
+      "flightNo": "LM674",
+      "airline": "Loganair",
+      "scheduled": "11:15",
+      "status": "On-time",
+      "origin": "London Heathrow",
+      "statusType": "ontime"
     }
   ],
-  "totalCount": 18,
+  "totalCount": 19,
   "source": "airport.im"
 }
