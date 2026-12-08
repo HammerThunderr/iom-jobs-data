@@ -1,7 +1,7 @@
 {
   "success": true,
-  "fetchedAt": "2026-12-08T08:53:10.562558+00:00",
-  "lastUpdated": "08:52 UTC",
+  "fetchedAt": "2026-12-08T08:57:13.462507+00:00",
+  "lastUpdated": "08:56 UTC",
   "departures": [
     {
       "flightNo": "LM681",
@@ -31,9 +31,9 @@
       "flightNo": "LM693",
       "airline": "Loganair",
       "scheduled": "09:30",
-      "status": "On-time",
+      "status": "Expected 09:50",
       "destination": "Manchester",
-      "statusType": "ontime"
+      "statusType": "expected"
     },
     {
       "flightNo": "EZY840",
@@ -66,14 +66,6 @@
       "status": "On-time",
       "destination": "Manchester",
       "statusType": "ontime"
-    },
-    {
-      "flightNo": "EI71P",
-      "airline": "Aer Lingus",
-      "scheduled": "15:30",
-      "status": "Expected 16:51",
-      "destination": "Belfast City",
-      "statusType": "expected"
     },
     {
       "flightNo": "LM675",
@@ -129,7 +121,7 @@
       "flightNo": "LM682",
       "airline": "Loganair",
       "scheduled": "09:00",
-      "status": "Expected 09:36",
+      "status": "Expected 09:16",
       "origin": "Liverpool",
       "statusType": "expected"
     },
@@ -171,14 +163,6 @@
       "scheduled": "14:20",
       "status": "On-time",
       "origin": "Birmingham",
-      "statusType": "ontime"
-    },
-    {
-      "flightNo": "EI71P",
-      "airline": "Aer Lingus",
-      "scheduled": "15:30",
-      "status": "On-time",
-      "origin": "Newquay",
       "statusType": "ontime"
     },
     {
@@ -230,6 +214,6 @@
       "statusType": "ontime"
     }
   ],
-  "totalCount": 28,
+  "totalCount": 26,
   "source": "airport.im"
 }
