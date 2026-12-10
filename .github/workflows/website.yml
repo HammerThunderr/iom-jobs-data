@@ -18,9 +18,15 @@ on:
     paths:
       - 'web/**'
       - '.github/workflows/website.yml'
+  # Rebuild when fresh data lands. GitHub often skips or delays scheduled
+  # runs in this busy repo, so the schedule alone left pages a day stale.
+  workflow_run:
+    workflows: [Scrape Events, Scrape Jobs, Scrape Gov Jobs, Scrape Property Listings]
+    types: [completed]
   schedule:
-    # Every 2 hours, so jobs, events and property pages stay current.
-    - cron: '23 */2 * * *'
+    # Every 4 hours as a backstop, including just after midnight for the new day.
+    # (Cloudflare Pages allows 500 publishes a month; this keeps us well under.)
+    - cron: '23 0,4,8,12,16,20 * * *'
   workflow_dispatch:
 
 concurrency:
@@ -78,14 +84,12 @@ jobs:
           npx --yes wrangler@3.114.17 pages deploy dist --project-name=manxone-web --branch=main --commit-dirty=true
 
       # IndexNow tells Bing, DuckDuckGo, Yahoo, Ecosia, Seznam and Yandex about
-      # new pages straight away. Once a day, it sends the jobs added today plus
+      # new pages straight away. After the morning jobs update, it sends the jobs added today plus
       # the main lists. The key is public by design (web/public/ec31c921252134727f6d0fee4c5d2453.txt).
       - name: Tell search engines about new pages (IndexNow)
-        if: env.CF_TOKEN != '' && (github.event_name == 'workflow_dispatch' || (github.event_name == 'schedule' && startsWith(github.event.schedule, '23 ')))
+        if: env.CF_TOKEN != '' && (github.event_name == 'workflow_dispatch' || (github.event_name == 'workflow_run' && github.event.workflow_run.name == 'Scrape Jobs'))
         continue-on-error: true
         run: |
-          H=$(date -u +%H)
-          if [ "${{ github.event_name }}" = schedule ] && [ "$H" != "06" ]; then echo "Only at 06 UTC"; exit 0; fi
           HOST=$(echo "$SITE_URL" | sed -E 's#https?://##; s#/.*##')
           TODAY=$(date -u +%F)
           URLS=$( (grep -o "<loc>[^<]*</loc><lastmod>$TODAY" dist/sitemap.xml | sed -E 's#<loc>([^<]*)</loc>.*#\1#'; for p in / /jobs/ /gov-jobs/ /events/ /property/ /news/; do echo "$SITE_URL$p"; done) | sort -u | head -9000 | jq -R . | jq -s -c .)

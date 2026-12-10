@@ -28,7 +28,7 @@ const rec = b?.recycling;
 
         <section class="card pad-lg" id="find">
           <h2>Find your collection day</h2>
-          <div class="search picker"><Icon name="search" /><input id="street" type="search" placeholder="Type your street, e.g. Ballaquayle Road" aria-label="Your street" autocomplete="off" />
+          <div class="search picker"><Icon name="search" /><input id="street" type="search" placeholder="Type your street, e.g. Woodbourne Road" aria-label="Your street" autocomplete="off" />
             <div class="picker-list" id="street-list" hidden></div></div>
           <div id="pick-day" hidden style="margin-top:14px"></div>
           <p class="small muted" style="margin-top:12px">Covers Douglas, Onchan, Braddan, Ramsey and Castletown streets we have lists for. Elsewhere, check with your commissioners below.</p>
@@ -145,7 +145,7 @@ const rec = b?.recycling;
       const hits = index.filter((h) => h.street.toLowerCase().includes(q)).sort((a, b) => a.street.length - b.street.length).slice(0, 12);
       list.innerHTML = hits.length
         ? hits.map((h, i) => { const z = h.zoneId && B.zones.find((x: any) => x.id === h.zoneId); return `<button type="button" data-i="${i}">${ic('home')}<span>${esc(h.street)}<br><span class="tiny muted">${esc(z ? z.label : `Douglas — ${h.group.label}`)}</span></span></button>`; }).join('')
-        : '<div class="small muted" style="padding:12px">No match. Try part of the name, or check with your local authority below.</div>';
+        : '<div class="small muted" style="padding:12px">No match. We only have the streets your council publishes, so yours may not be listed. Try part of the name, or check with your council below.</div>';
       list.hidden = false;
       list.querySelectorAll('button').forEach((btn: HTMLButtonElement) =>
         btn.addEventListener('click', () => {

@@ -549,7 +549,12 @@ const jsonld = {
   // ── Keep the newspaper's facts current between site builds ──
   const refresh = () => {
     const now = islandNow();
-    document.querySelectorAll<HTMLElement>('[data-dates]').forEach((t) => (t.textContent = eventTag(t.dataset.dates!.split(','), now)));
+    document.querySelectorAll<HTMLElement>('[data-dates]').forEach((t) => {
+      const ds = t.dataset.dates!.split(',');
+      // Finished since the page was built: take it off the list.
+      if (ds.every((d) => d < now.iso)) t.closest('li')?.remove();
+      else t.textContent = eventTag(ds, now);
+    });
     document.querySelectorAll<HTMLElement>('[data-seen]').forEach((t) => (t.hidden = t.dataset.seen !== now.iso));
     getData<any>('ferry.json').then((f) => put('ga-ferry', ferryLine(f, now))).catch(() => {});
     getData<any>('flights.json').then((f) => put('ga-flights', flightsLine(f, now))).catch(() => {});

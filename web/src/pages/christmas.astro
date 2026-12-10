@@ -4,7 +4,7 @@ import PageHead from '../components/PageHead.astro';
 import Icon from '../components/Icon.astro';
 import EventCard from '../components/EventCard.astro';
 import { load } from '../lib/data';
-import { upcoming } from '../lib/events';
+import { upcoming, days } from '../lib/events';
 import { rotaHtml } from '../lib/pharmacy';
 import { isoDay, fmtDate, telHref } from '../lib/format';
 
@@ -13,6 +13,9 @@ const y = Number(today.slice(0, 4)) - (today.slice(5, 7) === '01' ? 1 : 0);
 const from = `${y}-12-20`, to = `${y + 1}-01-04`;
 const festiveWords = /christmas|xmas|santa|festive|panto|grotto|nativity|carol|hogmanay|new year|tinsel|elf\b|reindeer|mince pie|yule|winter wonderland|lights switch/i;
 const kidsWords = /santa|grotto|kids|children|family|elf|panto/i;
+// Last day each event runs. The page is built every few hours, so the browser
+// also hides anything that has finished since the last build.
+const lastDay = (e: any) => (e.occurrences.length ? days(e).at(-1) : e.end || e.start) ?? '';
 const events = upcoming().filter((e) => e.category === 'Festive' || festiveWords.test(e.title));
 const pharmacy = load<any>('pharmacy.json');
 const bins = load<any>('bins.json');
@@ -39,7 +42,7 @@ const d = (s: string) => fmtDate(s + 'T12:00:00Z', { weekday: 'short', day: 'num
       </div>
       <div class="grid" id="elist">
         {events.map((e) => (
-          <div data-tags={[kidsWords.test(`${e.title} ${e.tags.join(' ')} ${e.category}`) || e.category === 'Family & Kids' ? 'kids' : '', /free/i.test(e.price) ? 'free' : ''].filter(Boolean).join('|')}><EventCard e={e} /></div>
+          <div data-last={lastDay(e)} data-tags={[kidsWords.test(`${e.title} ${e.tags.join(' ')} ${e.category}`) || e.category === 'Family & Kids' ? 'kids' : '', /free/i.test(e.price) ? 'free' : ''].filter(Boolean).join('|')}><EventCard e={e} /></div>
         ))}
       </div>
       <p class="empty" id="eempty" hidden>No festive events match — try another filter.</p>
@@ -68,7 +71,7 @@ const d = (s: string) => fmtDate(s + 'T12:00:00Z', { weekday: 'short', day: 'num
     <section class="section" id="trains">
       <h2>Santa & Hogmanay trains</h2>
       {trains.length
-        ? <div class="rows">{trains.map((t: any) => <div><span class="grow"><strong>{t.title}</strong><br /><span class="small muted">{t.detail}</span></span><span class="small nowrap">{d(t.date)}{t.endDate && t.endDate !== t.date && ` – ${d(t.endDate)}`}</span></div>)}</div>
+        ? <div class="rows">{trains.map((t: any) => <div data-last={t.endDate || t.date}><span class="grow"><strong>{t.title}</strong><br /><span class="small muted">{t.detail}</span></span><span class="small nowrap">{d(t.date)}{t.endDate && t.endDate !== t.date && ` – ${d(t.endDate)}`}</span></div>)}</div>
         : <p class="muted">No more Christmas trains listed this season.</p>}
       <div class="btn-row"><a class="btn ghost sm" href="https://www.rail.im" target="_blank" rel="noopener"><Icon name="open_in_new" /> Book at rail.im</a><a class="btn ghost sm" href="/railways/">Timetables</a></div>
     </section>
@@ -90,8 +93,13 @@ const d = (s: string) => fmtDate(s + 'T12:00:00Z', { weekday: 'short', day: 'num
   document.getElementById('countdown')!.textContent =
     md === '12-25' ? 'Happy Christmas!' : md === '12-31' ? 'Happy Hogmanay!' : md === '01-01' ? 'Happy New Year!' : days === 1 ? 'Christmas Eve — 1 day to go!' : days > 0 ? `${days} days to Christmas` : '';
   $$('section[data-date]').forEach((s) => (s.hidden = s.dataset.date! < today));
+  // Drop anything that finished since the page was built.
+  $$('[data-last]').forEach((el) => {
+    if (el.dataset.last && el.dataset.last < today) el.remove();
+  });
   const chips = $$('#ef .chip');
   const items = $$('#elist > div');
+  document.getElementById('eempty')!.hidden = items.length > 0;
   chips.forEach((c) => c.addEventListener('click', () => {
     chips.forEach((o) => o.setAttribute('aria-pressed', String(o === c)));
     let n = 0;
