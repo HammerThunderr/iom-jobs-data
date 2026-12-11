@@ -1,0 +1,44 @@
+    <!DOCTYPE html>
+    <html lang="en">
+    <head>
+      <meta charset="UTF-8" />
+      <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+      <title>Access Blocked</title>
+      <style>
+        body {
+          font-family: Arial, sans-serif;
+          background-color: #f8f8f8;
+          color: #333;
+          text-align: center;
+          padding: 50px;
+        }
+        .container {
+          background: white;
+          padding: 40px;
+          border-radius: 10px;
+          display: inline-block;
+          box-shadow: 0 0 10px rgba(0,0,0,0.1);
+        }
+        h1 {
+          color: #d33;
+        }
+        .domain {
+          font-weight: bold;
+          color: #555;
+        }
+      </style>
+    </head>
+    <body>
+      <div class="container">
+        <h1>Access Blocked</h1>
+        <p>Your request has been blocked by a Web Application Firewall (WAF) rule.</p>
+        <p>If you believe this is an error, please contact the site administrator.</p>
+        <p>Domain: <span class="domain" id="blocked-domain">Loading...</span></p>
+      </div>
+
+      <script>
+        // Automatically populate the domain from the current location
+        document.getElementById('blocked-domain').textContent = window.location.hostname;
+      </script>
+    </body>
+    </html>
