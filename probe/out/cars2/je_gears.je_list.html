@@ -1,0 +1,1666 @@
+<!DOCTYPE html>
+<html lang="en-JE">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="google-site-verification" content="4G_FHpBuGVovlwJe6Lwo9wCOtjRQ-IezcApRVvojIW0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Gears | Jersey used cars</title>
+  <meta name="description" content="Gears.je  -  carefully sourced, fully serviced used cars in Jersey. Finance available. Local Channel Islands dealership." />
+  <link rel="icon" type="image/png" sizes="96x96" href="/assets/brand/favicon-96-v1.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="/assets/brand/apple-touch-icon-v1.png" />
+  <!-- gears-seo:start -->
+  <link rel="canonical" href="https://www.gears.je/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Gears Jersey" />
+  <meta property="og:title" content="Gears | Jersey used cars" />
+  <meta property="og:description" content="Gears.je  -  carefully sourced, fully serviced used cars in Jersey. Finance available. Local Channel Islands dealership." />
+  <meta property="og:url" content="https://www.gears.je/" />
+  <meta property="og:image" content="https://www.gears.je/assets/site/og.jpg" />
+  <meta property="og:locale" content="en_GB" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@context": "https://schema.org", "@type": "AutoDealer", "@id": "https://www.gears.je/#dealer", "name": "Gears.je", "url": "https://www.gears.je", "logo": {"@type": "ImageObject", "url": "https://www.gears.je/assets/brand/gears-logo-512-v1.png", "width": 512, "height": 512}, "image": "https://www.gears.je/assets/brand/gears-logo-512-v1.png", "telephone": "+447797919063", "priceRange": "££", "areaServed": "Jersey, Channel Islands", "address": {"@type": "PostalAddress", "streetAddress": "TambaBowl, St. Peter", "addressLocality": "St. Peter", "addressRegion": "Jersey", "postalCode": "JE3 7BP", "addressCountry": "JE"}, "sameAs": ["https://www.facebook.com/profile.php?id=100089996738253"], "openingHoursSpecification": [{"@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"], "opens": "09:00", "closes": "17:00"}, {"@type": "OpeningHoursSpecification", "dayOfWeek": "Sunday", "opens": "09:00", "closes": "13:00"}]}, {"@type": "WebSite", "@id": "https://www.gears.je/#website", "url": "https://www.gears.je/", "name": "Gears.je", "alternateName": "Gears Jersey"}]}</script>
+  <!-- gears-seo:end -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Albert+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --marine: #1f1f1f;
+      --marine-deep: #141414;
+      --marine-darker: #000000;
+      --marine-ink: #0d0d0d;
+      --marine-mid: #3a3a3a;
+      --marine-soft: rgba(0,0,0,0.08);
+      --ink: #1c1c1c;
+      --muted: #5c6662;
+      --line: #dddddd;
+      --grey: #f5f4f4;
+      --cream: #fdfcfc;
+      --white: #ffffff;
+      --ease: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: "Albert Sans", system-ui, sans-serif;
+      background: var(--white);
+      color: var(--ink);
+      -webkit-font-smoothing: antialiased;
+    }
+    img { max-width: 100%; display: block; }
+    button, input, select, textarea { font: inherit; }
+    a { color: inherit; }
+
+    /* Toast */
+    .toast {
+      position: fixed; left: 50%; bottom: 1.5rem; transform: translateX(-50%) translateY(12px);
+      background: #111; color: #fff; padding: 0.7rem 1.1rem; border-radius: 999px;
+      font-size: 0.85rem; opacity: 0; pointer-events: none; z-index: 11000;
+      transition: 0.3s var(--ease); border: 1px solid rgba(255,255,255,0.1);
+      max-width: min(92vw, 420px); text-align: center;
+    }
+    .toast.is-on { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+    /* Modal */
+    .modal-backdrop {
+      position: fixed; inset: 0; z-index: 10500;
+      background: rgba(0,0,0,0.55); display: none; align-items: center; justify-content: center;
+      padding: 1rem;
+    }
+    .modal-backdrop.is-open { display: flex; }
+    .modal {
+      width: min(720px, 100%); max-height: min(90vh, 860px);
+      background: #fff; border-radius: 16px; overflow: hidden;
+      display: flex; flex-direction: column;
+      box-shadow: 0 30px 80px rgba(0,0,0,0.35);
+    }
+    .modal__head {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 1rem 1.15rem; border-bottom: 1px solid var(--line);
+      background: var(--marine-deep); color: #fff;
+    }
+    .modal__head h2 { margin: 0; font-size: 1rem; font-weight: 600; }
+    .modal__close {
+      appearance: none; border: 0; background: transparent; color: #fff;
+      font-size: 1.4rem; cursor: pointer; line-height: 1; padding: 0.2rem 0.4rem;
+    }
+    .modal__body { overflow: auto; padding: 1rem 1.15rem 1.25rem; }
+    .admin-note {
+      font-size: 0.8rem; color: var(--muted); margin: 0 0 1rem; line-height: 1.45;
+    }
+    .login-form, .car-form { display: grid; gap: 0.65rem; }
+    .login-form label, .car-form label {
+      display: grid; gap: 0.3rem; font-size: 0.78rem; font-weight: 600;
+      letter-spacing: 0.04em; text-transform: uppercase; color: var(--muted);
+    }
+    .login-form input, .car-form input, .car-form select, .car-form textarea {
+      appearance: none; border: 1px solid var(--line); border-radius: 10px;
+      padding: 0.7rem 0.85rem; color: var(--ink); background: #fff;
+    }
+    .car-form[hidden] { display: none; }
+    .car-form { grid-template-columns: 1fr 1fr; }
+    .car-form .full { grid-column: 1 / -1; }
+    .upl-title { display: block; font-size: 0.78rem; font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase; color: var(--muted); margin-bottom: 0.4rem; }
+    .upl-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(84px, 1fr)); gap: 0.5rem; }
+    .upl-empty { grid-column: 1 / -1; margin: 0; padding: 0.9rem; text-align: center; font-size: 0.8rem; color: var(--muted); border: 1px dashed var(--line); border-radius: 10px; }
+    .upl-thumb { position: relative; aspect-ratio: 4/3; border-radius: 10px; overflow: hidden; border: 1px solid var(--line); background: #eee; }
+    .upl-thumb.is-primary { border: 2px solid var(--marine); }
+    .upl-thumb img { width: 100%; height: 100%; object-fit: cover; }
+    .upl-flag { position: absolute; left: 4px; bottom: 4px; font-size: 0.6rem; font-weight: 700; background: var(--marine); color: #fff; padding: 0.12rem 0.35rem; border-radius: 5px; }
+    .upl-star, .upl-x { position: absolute; border: 0; cursor: pointer; width: 22px; height: 22px; border-radius: 50%; font-size: 0.85rem; line-height: 1; display: flex; align-items: center; justify-content: center; }
+    .upl-x { top: 4px; right: 4px; background: rgba(0,0,0,0.6); color: #fff; }
+    .upl-x:hover { background: #991b1b; }
+    .upl-star { top: 4px; left: 4px; background: rgba(255,255,255,0.85); color: var(--marine-ink); }
+    .upl-star:hover { background: #fff; }
+    .upl-actions { display: flex; gap: 0.5rem; flex-wrap: wrap; margin-top: 0.6rem; }
+    .upl-btn { cursor: pointer; }
+    .upl-hint { margin: 0.5rem 0 0; font-size: 0.72rem; color: var(--muted); line-height: 1.4; }
+    .btn {
+      appearance: none; border: 0; border-radius: 10px; cursor: pointer;
+      padding: 0.75rem 1rem; font-weight: 600; transition: 0.2s;
+    }
+    .btn-primary { background: var(--marine-deep); color: #fff; }
+    .btn-primary:hover { background: var(--marine); }
+    .btn-marine { background: var(--marine); color: #fff; }
+    .btn-danger { background: #fee2e2; color: #991b1b; }
+    .btn-ghost { background: var(--grey); color: var(--ink); }
+    .admin-list { display: grid; gap: 0.55rem; margin: 1rem 0; }
+    .admin-row {
+      display: grid; grid-template-columns: 56px 1fr auto; gap: 0.65rem; align-items: center;
+      border: 1px solid var(--line); border-radius: 12px; padding: 0.5rem;
+    }
+    .admin-row img {
+      width: 56px; height: 44px; object-fit: cover; border-radius: 8px; background: #eee;
+    }
+    .admin-row strong { display: block; font-size: 0.9rem; }
+    .admin-row span { font-size: 0.78rem; color: var(--muted); }
+    .admin-row__actions { display: flex; gap: 0.35rem; flex-wrap: wrap; }
+    .admin-row__actions button { padding: 0.4rem 0.55rem; font-size: 0.75rem; border-radius: 8px; }
+
+    /* Nav */
+    .nav {
+      position: sticky; top: 0; z-index: 100;
+      background: var(--marine-deep); color: #fff;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 0.85rem clamp(1rem, 4vw, 2.5rem);
+      gap: 1rem;
+    }
+    .nav img { height: 28px; filter: brightness(0) invert(1); }
+    .nav-burger {
+      display: none; appearance: none; border: 0; background: transparent; color: #fff;
+      cursor: pointer; width: 44px; height: 44px; padding: 0; align-items: center;
+      justify-content: center; border-radius: 8px;
+    }
+    .nav-burger svg { width: 26px; height: 26px; }
+    .nav-burger:hover { background: rgba(255,255,255,0.1); }
+    .nav__links { display: flex; gap: 1.25rem; align-items: center; font-size: 0.9rem; font-weight: 500; }
+    .nav__links a { color: rgba(255,255,255,0.82); text-decoration: none; }
+    .nav__links a:hover { color: #fff; }
+    .nav__cta { display: flex; gap: 0.5rem; align-items: center; }
+    .nav__cta a {
+      text-decoration: none; font-size: 0.82rem; font-weight: 600;
+      padding: 0.55rem 0.9rem; border-radius: 8px;
+    }
+    .nav__cta a.nav-wa {
+      display: inline-flex; align-items: center; justify-content: center;
+      width: 38px; height: 38px; padding: 0; border-radius: 50%;
+      background: #25D366; color: #fff;
+      transition: background 0.2s, transform 0.2s var(--ease);
+    }
+    .nav__cta a.nav-wa:hover { background: #1eb455; transform: translateY(-1px); }
+    .nav__cta a.nav-wa svg { width: 20px; height: 20px; }
+    .nav__cta a.nav-fb {
+      display: inline-flex; align-items: center; justify-content: center;
+      width: 38px; height: 38px; padding: 0; border-radius: 50%;
+      background: #1877F2; color: #fff;
+      transition: background 0.2s, transform 0.2s var(--ease);
+    }
+    .nav__cta a.nav-fb:hover { background: #0e5fce; transform: translateY(-1px); }
+    .nav__cta a.nav-fb svg { width: 20px; height: 20px; }
+
+    /* Hero */
+    .hero {
+      position: relative;
+      min-height: min(58vh, 520px);
+      display: grid;
+      place-items: center;
+      padding: 4rem 1.25rem 5.5rem;
+      background:
+        linear-gradient(180deg, rgba(8,13,13,0.25), rgba(8,13,13,0.55) 55%, rgba(8,13,13,0.35)),
+        url("/assets/site/hero.webp") center 55% / cover no-repeat;
+      color: #fff;
+      text-align: center;
+    }
+    .hero h1 {
+      margin: 0 0 0.45rem; font-size: clamp(1.85rem, 4.2vw, 2.9rem); font-weight: 800;
+      letter-spacing: -0.02em; line-height: 1.1; max-width: 18ch; margin-inline: auto;
+    }
+    .hero p { margin: 0 auto; max-width: 38ch; color: rgba(255,255,255,0.88); font-size: 1.05rem; }
+    .jersey {
+      display: inline-flex; align-items: center; gap: 0.4rem;
+      font-size: 0.72rem; letter-spacing: 0.1em; text-transform: uppercase;
+      font-weight: 700; color: #cfcfcf; margin-bottom: 0.65rem;
+    }
+    .jersey::before {
+      content: ""; width: 7px; height: 7px; border-radius: 50%;
+      background: #cfcfcf; box-shadow: 0 0 0 3px rgba(200,200,200, 0.25);
+    }
+
+    /* Filter card on hero edge */
+    .filter-wrap {
+      position: relative;
+      z-index: 20;
+      margin-top: -52px;
+      padding: 0 clamp(0.85rem, 3vw, 2rem) 0;
+    }
+    .filters {
+      max-width: 1000px;
+      margin: 0 auto;
+      background: #fff;
+      border-radius: 10px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.12);
+      padding: 1.35rem clamp(1rem, 3vw, 2.5rem) 1.5rem;
+      display: grid;
+      gap: 0.85rem;
+      justify-items: center;
+    }
+    .filters__title {
+      margin: 0;
+      text-align: center;
+      font-size: clamp(1.05rem, 2.2vw, 1.35rem);
+      font-weight: 700;
+      color: var(--marine-deep);
+      letter-spacing: -0.01em;
+    }
+    .filters__row {
+      width: 100%;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 0.75rem 1rem;
+    }
+    .filters select {
+      width: 100%;
+      appearance: none;
+      -webkit-appearance: none;
+      cursor: pointer;
+      text-align: center;
+      font-weight: 500;
+      color: var(--marine-ink);
+      border: 1.5px solid var(--marine);
+      border-radius: 8px;
+      padding: 0.85rem 1rem;
+      background: #fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5L6 6.5L11 1.5' fill='none' stroke='%230d0d0d' stroke-width='1.6' stroke-linecap='round'/%3E%3C/svg%3E") no-repeat right 0.9rem center;
+      background-size: 12px;
+      transition: background-color 0.2s, border-color 0.2s;
+    }
+    .filters select:hover {
+      background-color: var(--marine-soft);
+    }
+    .filters select:focus {
+      outline: 2px solid rgba(0,0,0,0.35);
+      outline-offset: 2px;
+    }
+    .count {
+      font-size: 0.82rem;
+      color: var(--muted);
+      font-weight: 500;
+      text-align: center;
+    }
+
+    /* Stock grid */
+    .stock {
+      padding: 1.75rem clamp(1rem, 4vw, 2.5rem) 3.5rem;
+      display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 1.15rem;
+      max-width: 1400px;
+      margin: 0 auto;
+    }
+    .card {
+      border: 1px solid var(--line); border-radius: 16px; overflow: hidden;
+      background: #fff; display: flex; flex-direction: column;
+      transition: transform 0.25s var(--ease), box-shadow 0.25s;
+    }
+    .card:hover { transform: translateY(-3px); box-shadow: 0 16px 40px -24px rgba(0,0,0,0.3); }
+    .card__img { aspect-ratio: 16/10; background: #eee; overflow: hidden; }
+    .card__img img { width: 100%; height: 100%; object-fit: cover; }
+    .card__body { padding: 1rem 1.05rem 1.15rem; display: flex; flex-direction: column; gap: 0.55rem; flex: 1; }
+    .card__make { font-size: 0.72rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+    .card h3 { margin: 0; font-size: 1.05rem; line-height: 1.25; }
+    .badge {
+      display: inline-block; width: fit-content;
+      font-size: 0.68rem; font-weight: 700; letter-spacing: 0.04em;
+      text-transform: uppercase; background: var(--marine-soft); color: var(--marine-ink);
+      padding: 0.25rem 0.5rem; border-radius: 6px;
+    }
+    .price { font-size: 1.35rem; font-weight: 800; letter-spacing: -0.02em; }
+    .price small { font-size: 0.75rem; font-weight: 500; color: var(--muted); margin-left: 0.35rem; }
+    .specs {
+      display: grid; grid-template-columns: repeat(4, 1fr); gap: 0.35rem;
+      margin-top: 0.25rem; padding-top: 0.65rem; border-top: 1px solid var(--line);
+    }
+    .specs span {
+      text-align: center; font-size: 0.72rem; color: var(--muted); text-transform: capitalize;
+      background: var(--grey); border-radius: 8px; padding: 0.4rem 0.2rem;
+    }
+    .card__actions { display: grid; grid-template-columns: 1fr 1fr; gap: 0.45rem; margin-top: auto; padding-top: 0.5rem; }
+    .card__actions a {
+      text-align: center; text-decoration: none; font-size: 0.82rem; font-weight: 600;
+      padding: 0.7rem 0.5rem; border-radius: 12px; background: var(--grey);
+    }
+    .card__actions a:hover { background: var(--marine-soft); color: var(--marine-ink); }
+    /* Stock actions */
+    .card__actions a:first-child { background: var(--marine-ink); color: #fff; }
+    .card__actions a:first-child:hover { background: var(--marine); color: #fff; }
+    .card__actions a:last-child { background: #25D366; color: #fff; }
+    .card__actions a:last-child:hover { background: #1eb455; color: #fff; }
+
+    /* Trust */
+    .trust {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 3.5rem clamp(1rem, 4vw, 2.5rem) 2rem;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: clamp(1.5rem, 4vw, 3rem);
+      align-items: center;
+      color: var(--marine-deep);
+    }
+    .trust h2 {
+      margin: 0 0 1rem;
+      font-size: clamp(1.45rem, 2.6vw, 1.75rem);
+      font-weight: 600;
+      line-height: 1.25;
+      color: var(--marine-ink);
+    }
+    .trust p {
+      margin: 0;
+      color: #1c1c1c;
+      font-size: 1rem;
+      font-weight: 600;
+      line-height: 1.7;
+      max-width: 48ch;
+    }
+    .trust img {
+      border-radius: 15px;
+      width: 100%;
+      height: min(420px, 52vw);
+      object-fit: cover;
+    }
+
+    /* Buying */
+    .buying-wrap { padding: 2.5rem clamp(0.85rem, 3vw, 1.5rem) 1rem; }
+    .buying {
+      max-width: 1180px;
+      margin: 0 auto;
+      text-align: center;
+      background: var(--cream);
+      border: 1px solid var(--line);
+      border-radius: 15px;
+      padding: clamp(2rem, 5vw, 4.5rem) clamp(1.25rem, 5vw, 5rem);
+    }
+    .buying h2 {
+      margin: 0 0 2rem;
+      font-size: clamp(1.35rem, 2.4vw, 1.55rem);
+      font-weight: 600;
+      color: var(--marine-ink);
+    }
+    .usps {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.5rem 1rem;
+      max-width: 980px;
+      margin: 0 auto;
+    }
+    .usp {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.85rem;
+    }
+    .usp__icon {
+      width: 200px;
+      max-width: 100%;
+      height: 140px;
+      display: grid;
+      place-items: center;
+      border-radius: 15px;
+      border: 1px solid var(--marine);
+      background: var(--marine-soft);
+      color: var(--marine-ink);
+    }
+    .usp__icon svg { width: 72px; height: auto; }
+    .usp strong {
+      display: block;
+      margin: 0;
+      font-size: 1.1rem;
+      font-weight: 600;
+      color: var(--marine-ink);
+    }
+    .usp p {
+      margin: 0;
+      font-size: 0.95rem;
+      font-weight: 400;
+      color: #111;
+      line-height: 1.5;
+      max-width: 24ch;
+    }
+
+    /* Can't find */
+    .find {
+      margin: 2.5rem clamp(0.85rem, 3vw, 1.5rem) 0;
+      background: var(--marine-deep);
+      border-radius: 15px;
+      max-width: 1180px;
+      margin-inline: auto;
+      padding: clamp(1.5rem, 4vw, 2.75rem);
+      display: grid;
+      grid-template-columns: 1fr 1.1fr;
+      gap: 1.5rem;
+      align-items: center;
+      color: #fff;
+    }
+    .find h2 {
+      margin: 0 0 0.75rem;
+      font-size: clamp(1.25rem, 2.4vw, 1.55rem);
+      font-weight: 600;
+      color: #d9d9d9;
+    }
+    .find p {
+      margin: 0 0 1.25rem;
+      color: rgba(255,255,255,0.9);
+      line-height: 1.7;
+      font-size: 1rem;
+      max-width: 42ch;
+    }
+    .find__btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      text-decoration: none;
+      background: var(--marine);
+      color: #fff;
+      font-weight: 600;
+      padding: 0.85rem 1.15rem;
+      border-radius: 12px;
+      border: 1px solid var(--marine);
+      transition: background 0.2s, color 0.2s, border-color 0.2s;
+    }
+    .find__btn:hover {
+      background: transparent;
+      color: #d9d9d9;
+      border-color: #d9d9d9;
+    }
+    .find img {
+      width: 100%;
+      height: min(280px, 40vw);
+      object-fit: cover;
+      border-radius: 15px;
+    }
+
+    .footer {
+      background: var(--marine-darker); color: rgba(255,255,255,0.7);
+      padding: 1.25rem clamp(1rem, 4vw, 2.5rem);
+      font-size: 0.82rem; display: flex; flex-wrap: wrap; gap: 0.75rem;
+      justify-content: space-between; margin-top: 2.5rem;
+    }
+    .footer a { color: #d9d9d9; text-decoration: none; }
+
+    .empty {
+      grid-column: 1 / -1; text-align: center; padding: 2.5rem 1rem; color: var(--muted);
+    }
+
+    /* Nav TambaBowl promo pill */
+    .nav-tamba {
+      margin-right: auto;
+      display: inline-flex; align-items: center; gap: 0.45rem;
+      background: var(--marine); color: #fff !important; text-decoration: none;
+      padding: 0.42rem 0.85rem; border-radius: 999px;
+      font-size: 0.82rem; font-weight: 600; letter-spacing: 0.01em;
+      transition: background 0.2s, transform 0.2s var(--ease);
+    }
+    .nav-tamba::before {
+      content: ""; width: 7px; height: 7px; border-radius: 50%;
+      background: #bdbdbd; box-shadow: 0 0 0 3px rgba(170,170,170,0.25);
+      animation: tambaBlink 2.2s ease-in-out infinite;
+    }
+    .nav-tamba:hover { background: var(--marine-mid); transform: translateY(-1px); }
+    @keyframes tambaBlink { 0%,100% { opacity: 1; } 50% { opacity: 0.35; } }
+
+    /* TambaBowl location */
+    .tamba { scroll-margin-top: 90px; max-width: 1200px; margin: 3.25rem auto 0; padding: 0 clamp(1rem, 4vw, 2.5rem); }
+    .tamba__head { text-align: center; margin-bottom: 1.6rem; }
+    .tamba__eyebrow { margin: 0 0 0.3rem; font-size: 0.72rem; letter-spacing: 0.14em; text-transform: uppercase; font-weight: 700; color: var(--marine); }
+    .tamba__head h2 { margin: 0; font-size: clamp(1.5rem, 3vw, 2rem); font-weight: 800; letter-spacing: -0.02em; color: var(--marine-ink); }
+    .tamba__head p { margin: 0.55rem auto 0; max-width: 54ch; color: var(--muted); line-height: 1.6; }
+    .tamba__grid { display: grid; grid-template-columns: 1.3fr 1fr; gap: 1.25rem; align-items: stretch; }
+    .tamba__map { border-radius: 16px; overflow: hidden; min-height: 360px; border: 1px solid var(--line); box-shadow: 0 16px 40px -28px rgba(0,0,0,0.4); }
+    .tamba__map iframe { width: 100%; height: 100%; min-height: 360px; border: 0; display: block; }
+    .tamba__info { background: var(--marine-deep); color: #fff; border-radius: 16px; padding: clamp(1.4rem, 3vw, 2rem); display: flex; flex-direction: column; gap: 1.25rem; }
+    .tamba__block h3 { margin: 0 0 0.5rem; font-size: 0.72rem; letter-spacing: 0.1em; text-transform: uppercase; color: #bdbdbd; font-weight: 700; }
+    .tamba__block p { margin: 0; line-height: 1.65; color: rgba(255,255,255,0.9); }
+    .tamba__block a { color: #fff; text-decoration: none; font-weight: 600; border-bottom: 1px solid rgba(255,255,255,0.3); }
+    .tamba__block a:hover { border-color: #fff; }
+    .tamba__hours { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.4rem; }
+    .tamba__hours li { display: flex; justify-content: space-between; gap: 1rem; font-size: 0.9rem; color: rgba(255,255,255,0.9); border-bottom: 1px dashed rgba(255,255,255,0.12); padding-bottom: 0.4rem; }
+    .tamba__hours li span:last-child { color: #fff; font-weight: 600; font-variant-numeric: tabular-nums; }
+    .tamba__actions { display: flex; gap: 0.6rem; flex-wrap: wrap; margin-top: auto; }
+    .tamba__actions a { flex: 1; min-width: 110px; text-align: center; text-decoration: none; font-weight: 700; font-size: 0.85rem; padding: 0.8rem 1rem; border-radius: 12px; border: 0; }
+    .tamba__call { background: #fff; color: var(--marine-ink); }
+    .tamba__dir { background: var(--marine); color: #fff; }
+    .tamba__wa { background: #25D366; color: #fff; }
+
+    /* WhatsApp floating button */
+    .wa-fab {
+      position: fixed; right: 1.25rem; bottom: 1.25rem; z-index: 9000;
+      width: 56px; height: 56px; border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      background: #25D366; color: #fff; text-decoration: none;
+      box-shadow: 0 8px 24px rgba(37,211,102,0.45);
+      transition: transform 0.2s var(--ease), box-shadow 0.2s;
+    }
+    .wa-fab:hover { transform: scale(1.06); box-shadow: 0 10px 28px rgba(37,211,102,0.55); }
+    .wa-fab:active { transform: scale(0.95); }
+    .wa-fab svg { width: 30px; height: 30px; }
+    .wa-fab__pulse {
+      position: absolute; inset: 0; border-radius: 50%; background: #25D366;
+      opacity: 0.5; z-index: -1; animation: waPulse 2.4s var(--ease) infinite;
+    }
+    @keyframes waPulse { 0% { transform: scale(1); opacity: 0.5; } 70% { transform: scale(1.7); opacity: 0; } 100% { opacity: 0; } }
+
+    @media (max-width: 800px) {
+      .nav { flex-wrap: nowrap; gap: 0.5rem; }
+      .nav img { height: 24px; }
+      .nav-burger { display: inline-flex; }
+      .nav__links {
+        display: none; position: absolute; top: 100%; left: 0; right: 0;
+        flex-direction: column; align-items: stretch; gap: 0; padding: 0.35rem 0;
+        background: var(--marine-deep); box-shadow: 0 14px 34px rgba(0,0,0,0.35);
+        border-top: 1px solid rgba(255,255,255,0.08); z-index: 130;
+      }
+      .nav.is-open .nav__links { display: flex; }
+      .nav__links a { padding: 0.95rem clamp(1rem, 4vw, 2.5rem); font-size: 1rem; color: #fff; }
+      .nav__links a:hover { background: var(--marine); color: #fff; }
+      .nav__cta a.nav-wa, .nav__cta a.nav-fb { width: 44px; height: 44px; }
+      .nav-tamba { font-size: 0.74rem; padding: 0.4rem 0.7rem; }
+      .filters__row { grid-template-columns: 1fr; }
+      .hero { min-height: 380px; padding: 3.25rem 1.25rem 4.5rem; }
+      .hero h1 { font-size: clamp(1.6rem, 7vw, 2.2rem); }
+      .filter-wrap { margin-top: -36px; }
+      .trust, .usps, .find, .tamba__grid { grid-template-columns: 1fr; }
+      .trust { text-align: center; }
+      .trust p { margin-inline: auto; }
+      .find { text-align: center; }
+      .find p { margin-inline: auto; }
+      .find__btn { margin-inline: auto; }
+      .wa-fab { right: 1rem; bottom: 1rem; }
+      .card__actions a { padding: 0.85rem 0.5rem; }
+      .stock { grid-template-columns: 1fr; }
+    }    .card h3 a{color:inherit;text-decoration:none;}
+    .card h3 a:hover{color:var(--marine);}
+    .card__img a{display:block;height:100%;}
+    .card__img { position: relative; }
+    .card__imglink { display: block; height: 100%; }
+    .media-nav {
+      position: absolute; top: 50%; transform: translateY(-50%);
+      width: 34px; height: 34px; border: 0; border-radius: 50%;
+      background: rgba(0,0,0,0.45); color: #fff; font-size: 1.5rem; line-height: 1;
+      display: flex; align-items: center; justify-content: center; cursor: pointer;
+      opacity: 0; transition: opacity 0.2s, background 0.2s; z-index: 4; padding: 0 0 3px;
+    }
+    .card__img:hover .media-nav { opacity: 1; }
+    .media-nav:hover { background: rgba(0,0,0,0.72); }
+    .media-nav:focus-visible { opacity: 1; outline: 2px solid #fff; }
+    .media-nav--prev { left: 8px; }
+    .media-nav--next { right: 8px; }
+    .media-count {
+      position: absolute; bottom: 8px; right: 8px; z-index: 4;
+      background: rgba(0,0,0,0.55); color: #fff; font-size: 0.7rem; font-weight: 600;
+      padding: 0.15rem 0.45rem; border-radius: 999px; pointer-events: none;
+    }
+    @media (hover: none) {
+      .media-nav { opacity: 1; background: rgba(0,0,0,0.42); }
+    }
+    /* Touch / small screens: arrows always visible + larger tap target (after base rules so this wins) */
+    @media (max-width: 800px) {
+      .media-nav { opacity: 1; width: 42px; height: 42px; font-size: 1.75rem; background: rgba(0,0,0,0.5); }
+      .media-count { font-size: 0.74rem; padding: 0.22rem 0.55rem; }
+    }
+
+    .nt-short { display: none; }
+    @media (max-width: 520px) {
+      .nt-pre { display: none; }
+      .nt-short { display: inline; }
+    }
+
+    /* ---- Staff editor on mobile -------------------------------------------
+       The editor is used standing in the forecourt on a phone, so below 720px
+       it goes full-screen, single column, with 44px tap targets and 16px
+       inputs (anything smaller makes iOS Safari zoom the page on focus). */
+    .modal-backdrop { overscroll-behavior: contain; }
+    body.modal-open { overflow: hidden; }
+
+    @media (max-width: 720px) {
+      .modal-backdrop { padding: 0; align-items: stretch; }
+      .modal {
+        width: 100%; max-width: none; border-radius: 0;
+        max-height: none; height: 100dvh;
+      }
+      .modal__head {
+        position: sticky; top: 0; z-index: 2;
+        padding-top: max(1rem, env(safe-area-inset-top));
+      }
+      .modal__head h2 { font-size: 1.05rem; }
+      .modal__close { min-width: 44px; min-height: 44px; font-size: 1.6rem; }
+      .modal__body {
+        padding: 1rem 1rem calc(1.5rem + env(safe-area-inset-bottom));
+        -webkit-overflow-scrolling: touch;
+      }
+
+      /* Single column: two 150px-wide fields is not a usable form. */
+      .car-form { grid-template-columns: 1fr; }
+
+      .login-form input, .car-form input,
+      .car-form select, .car-form textarea {
+        font-size: 16px; padding: 0.8rem 0.9rem; min-height: 48px;
+      }
+      .car-form textarea { min-height: 140px; }
+
+      /* Title had been squeezed to nothing by the three action buttons. */
+      .admin-row { grid-template-columns: 64px 1fr; gap: 0.6rem 0.7rem; padding: 0.6rem; }
+      .admin-row img { width: 64px; height: 52px; }
+      .admin-row__actions {
+        grid-column: 1 / -1; display: grid;
+        grid-template-columns: repeat(2, 1fr); gap: 0.4rem;
+      }
+      .admin-row__actions button {
+        min-height: 44px; font-size: 0.8rem; padding: 0.5rem 0.4rem;
+      }
+
+      .upl-grid { grid-template-columns: repeat(auto-fill, minmax(96px, 1fr)); }
+      .upl-thumb .upl-x, .upl-thumb .upl-star { min-width: 32px; min-height: 32px; }
+      .upl-actions { display: grid; grid-template-columns: 1fr; }
+      .upl-btn { min-height: 48px; display: flex; align-items: center; justify-content: center; }
+
+      /* Save/Cancel stay reachable without scrolling a long form. */
+      .car-form .form-actions {
+        position: sticky; bottom: 0; z-index: 2;
+        background: #fff; padding: 0.75rem 0 calc(0.5rem + env(safe-area-inset-bottom));
+        border-top: 1px solid var(--line); margin-top: 0.25rem;
+      }
+      .car-form .form-actions .btn { flex: 1; min-height: 48px; }
+
+      #editor-view > div:first-of-type .btn { min-height: 44px; flex: 1 1 auto; }
+    }
+  </style>
+  <link rel="stylesheet" href="/assets/promotion-v1.css" />
+  <script src="/assets/promotion-model-v1.js" defer></script>
+  <script src="/assets/promotion-v1.js" defer></script>
+  <link rel="stylesheet" href="/assets/stock-editor-v2.css">
+  <script src="/assets/stock-display-v2.js"></script>
+  <link rel="stylesheet" href="/assets/enquiry-feedback-v1.css">
+  <script src="/assets/enquiry-v3.js" defer></script>
+  <link rel="stylesheet" href="/assets/contact-buttons-v1.css">
+</head>
+<body>
+  <div id="preview-notice" hidden>Preview only — sample stock. Changes stay in memory; email is not sent.</div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <div class="modal-backdrop" id="admin-modal" aria-hidden="true">
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="admin-title">
+      <div class="modal__head">
+        <h2 id="admin-title">Staff · website editor</h2>
+        <button type="button" class="modal__close" id="admin-close" aria-label="Close">&times;</button>
+      </div>
+      <div class="modal__body">
+        <div id="login-view">
+          <p class="admin-note">Staff sign in to manage vehicle stock and the promotional banner.</p>
+          <form class="login-form" id="login-form">
+            <label>Password<input type="password" id="login-pass" required autocomplete="current-password" /></label>
+            <button class="btn btn-primary" type="submit">Log in</button>
+          </form>
+        </div>
+        <div id="editor-view" hidden>
+          <p class="admin-note">Signed in. Manage cars and the promotional banner. Published changes appear across the website.</p>
+          <div style="display:flex; gap:0.5rem; flex-wrap:wrap; margin-bottom:0.75rem;">
+            <button type="button" class="btn btn-marine" id="btn-new-car">Add car</button>
+            <button type="button" class="btn btn-ghost" id="btn-reset-seed">Reset to seed stock</button>
+            <button type="button" class="btn btn-ghost" id="btn-refresh-stock">Reload latest stock</button>
+            <button type="button" class="btn btn-danger" id="btn-logout">Log out</button>
+          </div>
+          <details class="promo-editor" id="promotion-editor">
+            <summary>Promotional banner</summary>
+            <div class="promo-editor__body">
+              <p class="admin-note">Promote a seasonal offer, new arrivals or finance across the website. Vehicle prices are unchanged.</p>
+              <form id="promotion-form" class="promo-form">
+                <label class="promo-toggle"><input type="checkbox" name="enabled" checked> Show promotional banner</label>
+                <fieldset class="promo-themes"><legend>Colour design</legend><div class="promo-theme-grid"><label class="promo-theme"><input type="radio" name="theme" value="ember" checked><span class="promo-swatch" style="--swatch:#a35323" aria-hidden="true"></span>Halloween orange</label><label class="promo-theme"><input type="radio" name="theme" value="emerald"><span class="promo-swatch" style="--swatch:#187b55" aria-hidden="true"></span>Gears green</label><label class="promo-theme"><input type="radio" name="theme" value="ocean"><span class="promo-swatch" style="--swatch:#3069a0" aria-hidden="true"></span>Ocean blue</label><label class="promo-theme"><input type="radio" name="theme" value="berry"><span class="promo-swatch" style="--swatch:#a53e6a" aria-hidden="true"></span>Festive berry</label><label class="promo-theme"><input type="radio" name="theme" value="gold"><span class="promo-swatch" style="--swatch:#967427" aria-hidden="true"></span>Champagne gold</label><label class="promo-theme"><input type="radio" name="theme" value="charcoal"><span class="promo-swatch" style="--swatch:#3d444a" aria-hidden="true"></span>Classic charcoal</label></div></fieldset>
+                <div class="promo-fields">
+                  <label>Promotion label<input name="label" maxlength="50" required placeholder="Christmas offer"></label>
+                  <label>Headline<input name="headline" maxlength="100" required placeholder="£1,000 off"></label>
+                  <label class="full">Promotion details<input name="message" maxlength="180" placeholder="any vehicle in stock"></label>
+                  <label>Extra note (optional)<input name="note" maxlength="120" placeholder="Selected vehicles only"></label>
+                  <label>End date (optional)<input name="endDate" type="date" aria-describedby="promotion-date-help"></label>
+                </div>
+                <p class="promo-status" id="promotion-date-help">Leave the end date empty to run until you turn it off. Dated banners hide after that day in Jersey time.</p>
+                <div><span class="upl-title">Live preview</span>
+                  <aside id="promotion-preview" class="seasonal-offer promo-preview" aria-label="Promotion preview"><div class="seasonal-offer__inner"><span class="seasonal-offer__eyebrow"></span><p class="seasonal-offer__message"></p><span class="seasonal-offer__end"></span></div></aside>
+                </div>
+                <p class="promo-status" id="promotion-preview-status"></p>
+                <div class="promo-actions"><button class="btn btn-primary" id="promotion-save" type="submit" disabled>Publish banner</button><button class="btn btn-ghost" id="promotion-reload" type="button">Reload current banner</button></div>
+                <p class="promo-status" id="promotion-status" role="status" aria-live="polite">Loading the current banner…</p>
+              </form>
+            </div>
+          </details>
+          <div class="stock-order-head"><h3>Vehicle display order</h3><div class="stock-order-actions"><button type="button" class="btn btn-primary" id="save-order" disabled>Save order</button><button type="button" class="btn btn-ghost" id="discard-order" disabled>Discard order</button></div></div>
+          <p class="admin-note">Drag the handle or use the arrows to arrange cars, then save the order. Weekly deals always stay at the top here and on the website. Reorder cars within the weekly-deal or regular-stock group.</p>
+          <p class="admin-note" id="order-status" role="status" aria-live="polite">Order is up to date.</p>
+          <div class="admin-list" id="admin-list"></div>
+          <form class="car-form" id="car-form" hidden>
+            <input type="hidden" id="car-id" />
+            <label class="full">Title<input id="f-title" required placeholder="BMW 320d M-Sport" /></label>
+            <label>Make<input id="f-make" required placeholder="BMW" /></label>
+            <label>Asking price (£)<input id="f-price" type="number" min="0" step="1" required /></label>
+            <fieldset class="deal-fields"><legend>Weekly deal</legend>
+              <label class="deal-toggle"><input type="checkbox" id="f-deal"> Feature this car as a weekly deal</label>
+              <div class="deal-fields__grid" id="deal-inputs" hidden><label>Deal price (£)<input id="f-deal-price" type="number" min="1" step="1"></label></div>
+              <p class="upl-hint">Set a lower price to feature this car first in stock. The deal stays active until you untick this box and save the car.</p>
+            </fieldset>
+            <label>Engine / battery<input id="f-engine" placeholder="2.0L" /></label>
+            <label>Year<input id="f-year" placeholder="2019" /></label>
+            <label>Mileage (k)<input id="f-miles" placeholder="51" /></label>
+            <label>Fuel
+              <select id="f-fuel">
+                <option>petrol</option><option>diesel</option><option>electric</option><option>hybrid</option>
+              </select>
+            </label>
+            <label>Gearbox
+              <select id="f-gear"><option>manual</option><option>auto</option></select>
+            </label>
+            <label>Body<input id="f-body" placeholder="hatch / suv / estate" /></label>
+            <div class="full">
+              <span class="upl-title">Photos</span>
+              <div class="upl-grid" id="f-photos"></div>
+              <p class="upl-hint" id="compression-status" role="status" aria-live="polite"></p>
+              <div class="upl-actions">
+                <label class="btn btn-marine upl-btn">Set primary photo<input type="file" id="f-primary" accept="image/*" hidden /></label>
+                <label class="btn btn-ghost upl-btn">Add more photos<input type="file" id="f-gallery" accept="image/*" multiple hidden /></label>
+              </div>
+              <p class="upl-hint">Drag photos into order or use the arrows. The first photo is the cover. New uploads are automatically resized and compressed before uploading. Save car to publish the photo order.</p>
+            </div>
+            <label class="full">Location badge<input id="f-badge" value="NOW AT TAMBABOWL" /></label>
+            <label class="full">Full specification (one item per line)<textarea id="f-features" rows="7" placeholder="2024&#10;1.3L Petrol&#10;Sat/Nav&#10;Heated Seats&#10;Finance Available"></textarea></label>
+            <div class="full form-actions" style="display:flex; gap:0.5rem;">
+              <button class="btn btn-primary" type="submit">Save car</button>
+              <button class="btn btn-ghost" type="button" id="btn-cancel-form">Cancel</button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <header class="nav">
+    <a href="#stock" aria-label="Gears home"><img src="logo.svg" alt="Gears" width="120" height="30" /></a>
+    <div class="nav__links" id="navmenu">
+      <a href="#stock">Used cars</a>
+      <a href="/finance">Finance</a>
+      <a href="/#email-enquiry">Contact</a>
+    </div>
+    <div class="nav__cta">
+      <a class="nav-fb" href="https://www.facebook.com/profile.php?id=100089996738253" target="_blank" rel="noopener" aria-label="Gears on Facebook" title="Facebook">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13.5 21v-8h2.7l.4-3.1h-3.1V7.9c0-.9.25-1.5 1.55-1.5h1.65V3.7c-.3-.04-1.3-.13-2.47-.13-2.44 0-4.12 1.49-4.12 4.23v2.36H7.4V13h2.71v8z"/></svg>
+      </a>
+      <a class="nav-email" href="/#email-enquiry" aria-label="Email enquiry" title="Email enquiry"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m4 7 8 6 8-6"/></svg></a>
+      <a class="nav-wa" href="https://wa.me/447797919063?text=Hi%20Gears%2C%20I'd%20like%20to%20enquire%20about%20a%20car." target="_blank" rel="noopener" aria-label="Chat on WhatsApp" title="WhatsApp">
+        <svg viewBox="0 0 32 32" fill="currentColor" aria-hidden="true"><path d="M16.003 3.2c-7.07 0-12.8 5.73-12.8 12.8 0 2.26.59 4.46 1.71 6.4L3.2 28.8l6.59-1.73a12.78 12.78 0 0 0 6.213 1.586h.005c7.07 0 12.8-5.73 12.8-12.8s-5.73-12.656-12.806-12.656zm0 23.36h-.004a10.6 10.6 0 0 1-5.4-1.48l-.387-.23-3.91 1.027 1.045-3.807-.252-.39a10.59 10.59 0 0 1-1.62-5.61c0-5.857 4.766-10.623 10.628-10.623 2.838 0 5.504 1.105 7.51 3.113a10.55 10.55 0 0 1 3.113 7.516c-.002 5.857-4.768 10.625-10.722 10.625zm5.83-7.953c-.32-.16-1.89-.93-2.182-1.037-.293-.107-.506-.16-.72.16-.213.32-.826 1.037-1.012 1.25-.187.213-.373.24-.693.08-.32-.16-1.35-.498-2.572-1.587-.95-.847-1.59-1.89-1.777-2.21-.187-.32-.02-.493.14-.652.143-.143.32-.373.48-.56.16-.187.213-.32.32-.534.107-.213.053-.4-.027-.56-.08-.16-.72-1.733-.987-2.373-.26-.62-.524-.534-.72-.544l-.612-.012c-.213 0-.56.08-.852.4-.293.32-1.116 1.09-1.116 2.654s1.143 3.08 1.303 3.293c.16.213 2.25 3.434 5.45 4.815.762.33 1.355.526 1.82.673.764.242 1.46.208 2.01.126.613-.092 1.89-.773 2.156-1.52.266-.747.266-1.387.187-1.52-.08-.133-.293-.213-.613-.373z"/></svg>
+      </a>
+      <button type="button" class="nav-burger" aria-label="Menu" aria-expanded="false" aria-controls="navmenu">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+      </button>
+    </div>
+  </header>
+  <aside class="seasonal-offer" data-gears-offer data-expires="2026-11-01T00:00:00Z" hidden aria-label="Halloween offer">
+    <div class="seasonal-offer__inner">
+        <span class="seasonal-offer__eyebrow">Halloween offer</span>
+        <p class="seasonal-offer__message"><strong>£1,000 off</strong> any vehicle in stock</p>
+        <span class="seasonal-offer__end">Offer ends 31 October 2026</span>
+    </div>
+  </aside>
+
+  <section class="hero">
+    <div>
+      <div class="jersey">Local Jersey dealership</div>
+      <h1>Driven by Quality. Backed by Trust.</h1>
+      <p>Carefully sourced, fully serviced cars for island drivers. Finance available.</p>
+    </div>
+  </section>
+
+  <div class="filter-wrap" id="carform">
+    <form class="filters" id="filters" onsubmit="return false;">
+      <p class="filters__title">Our cars are carefully sourced, and fully serviced</p>
+      <div class="filters__row">
+        <select data-filter="make" id="filter-make" aria-label="Make">
+          <option value="">- Make -</option>
+        </select>
+        <select data-filter="min" aria-label="Min price">
+          <option value="">Min Price</option>
+          <option value="5000">£5,000</option>
+          <option value="7500">£7,500</option>
+          <option value="10000">£10,000</option>
+          <option value="15000">£15,000</option>
+          <option value="20000">£20,000</option>
+          <option value="30000">£30,000</option>
+          <option value="40000">£40,000</option>
+          <option value="50000">£50,000</option>
+          <option value="60000">£60,000</option>
+          <option value="70000">£70,000</option>
+          <option value="80000">£80,000</option>
+          <option value="90000">£90,000</option>
+          <option value="100000">£100,000</option>
+        </select>
+        <select data-filter="max" aria-label="Max price">
+          <option value="">Max Price</option>
+          <option value="5000">£5,000</option>
+          <option value="7500">£7,500</option>
+          <option value="10000">£10,000</option>
+          <option value="15000">£15,000</option>
+          <option value="20000">£20,000</option>
+          <option value="30000">£30,000</option>
+          <option value="40000">£40,000</option>
+          <option value="50000">£50,000</option>
+          <option value="60000">£60,000</option>
+          <option value="70000">£70,000</option>
+          <option value="80000">£80,000</option>
+          <option value="90000">£90,000</option>
+          <option value="100000">£100,000</option>
+        </select>
+      </div>
+      <div class="count" id="count"></div>
+    </form>
+  </div>
+
+
+  <section class="stock" id="stock"></section>
+
+  <section class="trust" id="trust">
+    <div>
+      <h2>Our company is built on trust</h2>
+      <p>We are trusted to provide authoritative, expert and intelligent advice with integrity and heart. We are an experienced, dependable and straight talking, aspiring to always exceed expectations in the relationships we establish and nurture.</p>
+    </div>
+    <img src="/assets/site/about.webp" alt="Gears about us" width="800" height="500" />
+  </section>
+
+  <div class="buying-wrap" id="buying-with-gears">
+    <section class="buying">
+      <h2>Buying with Gears.je</h2>
+      <div class="usps">
+        <article class="usp">
+          <div class="usp__icon" aria-hidden="true">
+            <svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg"><rect x="10" y="14" width="44" height="36" rx="4" stroke="#0d0d0d" stroke-width="2.2"/><path d="M10 26h44" stroke="#0d0d0d" stroke-width="2.2"/><path d="M18 36h12M18 42h18" stroke="#0d0d0d" stroke-width="2.2" stroke-linecap="round"/><circle cx="44" cy="40" r="5" stroke="#0d0d0d" stroke-width="2.2"/></svg>
+          </div>
+          <strong>Finance available</strong>
+          <p>Flexible finance options to suit your budget, with quick approval and clear terms.</p>
+        </article>
+        <article class="usp">
+          <div class="usp__icon" aria-hidden="true">
+            <svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M12 40l8-18h24l8 18" stroke="#0d0d0d" stroke-width="2.2" stroke-linejoin="round"/><path d="M10 40h44v6a4 4 0 01-4 4H14a4 4 0 01-4-4v-6z" stroke="#0d0d0d" stroke-width="2.2"/><circle cx="20" cy="48" r="3.5" fill="#0d0d0d"/><circle cx="44" cy="48" r="3.5" fill="#0d0d0d"/><path d="M28 28h8" stroke="#0d0d0d" stroke-width="2.2" stroke-linecap="round"/></svg>
+          </div>
+          <strong>Part-ex your vehicle</strong>
+          <p>Put your current car towards your next one. Fast, fair valuations every time.</p>
+        </article>
+        <article class="usp">
+          <div class="usp__icon" aria-hidden="true">
+            <svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M32 10l18 8v14c0 12-8 20-18 24-10-4-18-12-18-24V18l18-8z" stroke="#0d0d0d" stroke-width="2.2" stroke-linejoin="round"/><path d="M24 32l6 6 10-12" stroke="#0d0d0d" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </div>
+          <strong>No hidden fees or charges</strong>
+          <p>The price you see is the price you pay. No surprises, no sneaky extras.</p>
+        </article>
+      </div>
+    </section>
+  </div>
+
+  <section class="find">
+    <div>
+      <h2>Can't find what you're looking for?</h2>
+      <p>We get new stock all the time. If there's something specific you need, let us know. We'll help track it down.</p>
+      <a class="find__btn" href="/#tambabowl">Tell us what you need →</a>
+    </div>
+    <img src="/assets/site/car-group.webp" alt="Grey-black Mercedes-Benz and silver Land Rover" width="713" height="400" />
+  </section>
+
+  <section class="tamba" id="tambabowl">
+    <div class="tamba__head">
+      <p class="tamba__eyebrow">Come see us</p>
+      <h2>New Location at TambaBowl</h2>
+      <p>Our full range of carefully sourced, fully serviced cars is on display at TambaBowl in St. Peter. Pop in, take a look, and have a chat  -  no appointment needed.</p>
+    </div>
+    <div class="tamba__grid">
+      <div class="tamba__map">
+        <iframe
+          src="https://www.google.com/maps?q=Tamba%20Bowl%2C%20St%20Peter%2C%20Jersey%20JE3%207BP&z=16&output=embed"
+          loading="lazy" referrerpolicy="no-referrer-when-downgrade"
+          title="Map to TambaBowl, St. Peter, Jersey JE3 7BP"></iframe>
+      </div>
+      <div class="tamba__info">
+        <div class="tamba__block">
+          <h3>Where to find us</h3>
+          <p>TambaBowl<br />St. Peter<br />Jersey JE3 7BP</p>
+        </div>
+        <div class="tamba__block">
+          <h3>Opening hours</h3>
+          <ul class="tamba__hours">
+            <li><span>Mon &ndash; Sat</span><span>9:00am &ndash; 5:00pm</span></li>
+            <li><span>Sunday</span><span>9:00am &ndash; 1:00pm</span></li>
+          </ul>
+        </div>
+        <div class="tamba__block">
+          <h3>Contact</h3>
+          <p>Gears sales: <a href="tel:+447797919063">07797 919063</a></p>
+        </div>
+        <div class="tamba__actions">
+          <a class="tamba__call" href="tel:+447797919063">Call Gears</a>
+          <a class="tamba__wa" href="https://wa.me/447797919063?text=Hi%20Gears%2C%20I'd%20like%20to%20enquire%20about%20a%20car." target="_blank" rel="noopener">WhatsApp</a>
+          <a class="tamba__email" href="#email-enquiry"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m4 7 8 6 8-6"/></svg><span>Email enquiry</span></a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <section class="enquiry-panel" id="email-enquiry" aria-labelledby="enquiry-heading">
+    <div class="enquiry-panel__head"><div><p class="enquiry-panel__tag">Let's talk cars</p><h2 id="enquiry-heading">Send us an enquiry</h2><p>Ask about a car, arrange a viewing or tell us what you're looking for.</p></div><p>Prefer a chat?<br><a href="tel:+447797919063">Call 07797 919063</a></p></div>
+    <form class="enquiry-form" method="post" action="/api/enquiry">
+      <label>Your name<input name="name" autocomplete="name" maxlength="100" required></label>
+      <label>Email address<input name="email" type="email" autocomplete="email" maxlength="254" required></label>
+      <label>Phone number (optional)<input name="phone" type="tel" autocomplete="tel" maxlength="40"></label>
+      <label>Vehicle (optional)<input name="vehicle" maxlength="180" placeholder="e.g. VW Caravelle"></label>
+      <label class="full">Your message<textarea name="message" rows="4" minlength="10" maxlength="4000" required placeholder="I'd like to arrange a viewing…"></textarea></label>
+      <label class="enquiry-trap" aria-hidden="true">Leave this empty<input name="website" tabindex="-1" autocomplete="off"></label>
+      <label class="full enquiry-consent"><input name="consent" type="checkbox" required><span>I agree that Gears can use these details to respond to my enquiry. <a href="/privacy">Privacy policy</a>.</span></label>
+      <div class="full enquiry-submit"><button type="submit">Send enquiry</button><p class="enquiry-status" role="status" aria-live="polite"></p></div>
+    </form>
+  </section>
+
+  <footer class="footer">
+    <span>Gears &middot; At TambaBowl, St. Peter, Jersey JE3 7BP</span>
+    <span class="footer__links"><a href="/finance">Finance</a> &middot; <a href="/#email-enquiry">Contact</a> &middot; <a href="/privacy">Privacy</a> &middot; <a href="tel:+447797919063">07797 919063</a> &middot; <a href="https://wa.me/447797919063">WhatsApp</a> &middot; <a href="https://www.facebook.com/profile.php?id=100089996738253" target="_blank" rel="noopener">Facebook</a></span>
+  </footer>
+
+  <a class="wa-fab" href="https://wa.me/447797919063?text=Hi%20Gears%2C%20I'd%20like%20to%20enquire%20about%20a%20car."
+     target="_blank" rel="noopener noreferrer" aria-label="Chat on WhatsApp" title="Chat on WhatsApp">
+    <span class="wa-fab__pulse" aria-hidden="true"></span>
+    <svg viewBox="0 0 32 32" width="30" height="30" fill="currentColor" aria-hidden="true"><path d="M16.003 3.2c-7.07 0-12.8 5.73-12.8 12.8 0 2.26.59 4.46 1.71 6.4L3.2 28.8l6.59-1.73a12.78 12.78 0 0 0 6.213 1.586h.005c7.07 0 12.8-5.73 12.8-12.8s-5.73-12.656-12.806-12.656zm0 23.36h-.004a10.6 10.6 0 0 1-5.4-1.48l-.387-.23-3.91 1.027 1.045-3.807-.252-.39a10.59 10.59 0 0 1-1.62-5.61c0-5.857 4.766-10.623 10.628-10.623 2.838 0 5.504 1.105 7.51 3.113a10.55 10.55 0 0 1 3.113 7.516c-.002 5.857-4.768 10.625-10.722 10.625zm5.83-7.953c-.32-.16-1.89-.93-2.182-1.037-.293-.107-.506-.16-.72.16-.213.32-.826 1.037-1.012 1.25-.187.213-.373.24-.693.08-.32-.16-1.35-.498-2.572-1.587-.95-.847-1.59-1.89-1.777-2.21-.187-.32-.02-.493.14-.652.143-.143.32-.373.48-.56.16-.187.213-.32.32-.534.107-.213.053-.4-.027-.56-.08-.16-.72-1.733-.987-2.373-.26-.62-.524-.534-.72-.544l-.612-.012c-.213 0-.56.08-.852.4-.293.32-1.116 1.09-1.116 2.654s1.143 3.08 1.303 3.293c.16.213 2.25 3.434 5.45 4.815.762.33 1.355.526 1.82.673.764.242 1.46.208 2.01.126.613-.092 1.89-.773 2.156-1.52.266-.747.266-1.387.187-1.52-.08-.133-.293-.213-.613-.373z"/></svg>
+  </a>
+
+  <script>
+    (function () {
+      const STORAGE_KEY = "gears_je_inventory_v1";
+      const AUTH_KEY = "gears_je_staff_v1";
+
+      const SEED = [
+        {"id": "vw-caravelle-executive-tdi-4motion", "slug": "vw-caravelle-executive-tdi-4motion", "title": "VW Caravelle Executive TDI 4Motion", "make": "Volkswagen", "price": 19995, "year": "2013", "miles": "74", "fuel": "diesel", "gear": "auto", "body": "mpv", "badge": "NOW AT TAMBABOWL", "image": "/assets/cars/vw-caravelle-executive-tdi-4motion/01-5e6159d8f526.jpg", "images": ["/assets/cars/vw-caravelle-executive-tdi-4motion/01-5e6159d8f526.jpg", "/assets/cars/vw-caravelle-executive-tdi-4motion/02-c3f1bd9e1d4c.jpg", "/assets/cars/vw-caravelle-executive-tdi-4motion/03-cf7bf3d0b460.jpg", "/assets/cars/vw-caravelle-executive-tdi-4motion/04-df1162cfa85e.jpg", "/assets/cars/vw-caravelle-executive-tdi-4motion/05-12421568a6ab.jpg", "/assets/cars/vw-caravelle-executive-tdi-4motion/06-8e24d9b7c3c0.jpg", "/assets/cars/vw-caravelle-executive-tdi-4motion/07-2e87eca419a8.jpg", "/assets/cars/vw-caravelle-executive-tdi-4motion/08-cf6816efdda2.jpg", "/assets/cars/vw-caravelle-executive-tdi-4motion/09-ca55a892d05c.jpg", "/assets/cars/vw-caravelle-executive-tdi-4motion/10-1493d8161ebe.jpg", "/assets/cars/vw-caravelle-executive-tdi-4motion/11-982fcc486f96.jpg"], "features": ["2013", "2.0L Diesel", "Automatic DSG", "74000 miles", "Alcantara leather interior", "Automatic sliding doors", "Double side doors", "Rear adjustable seats", "Automatic air conditioning", "Heated front seats", "Radio CD/DAB", "USB connection", "Electric folding mirrors", "Front and rear parking sensors", "Roof bars", "Electric windows", "Service history", "New engine 7,000 miles ago", "Finance available", "Part exchange welcome"], "engine": "2.0L"},
+        {"id": "toyota-proace-verso-shuttle-l2-d", "slug": "toyota-proace-verso-shuttle-l2-d", "title": "Toyota Proace Verso Shuttle L2 D", "make": "Toyota", "price": 25995, "year": "2022", "miles": "39", "fuel": "diesel", "gear": "manual", "body": "van", "badge": "NOW AT TAMBABOWL", "image": "/assets/cars/toyota-proace-verso-shuttle-l2-d/01-0abefb15f306.jpg", "images": ["/assets/cars/toyota-proace-verso-shuttle-l2-d/01-0abefb15f306.jpg", "/assets/cars/toyota-proace-verso-shuttle-l2-d/02-aced623fdb39.jpg", "/assets/cars/toyota-proace-verso-shuttle-l2-d/03-1347ee676d83.jpg", "/assets/cars/toyota-proace-verso-shuttle-l2-d/04-7b667ec42671.jpg", "/assets/cars/toyota-proace-verso-shuttle-l2-d/05-772339066106.jpg", "/assets/cars/toyota-proace-verso-shuttle-l2-d/06-ff98251c5b26.jpg", "/assets/cars/toyota-proace-verso-shuttle-l2-d/07-870c21d40c97.jpg", "/assets/cars/toyota-proace-verso-shuttle-l2-d/08-3bb828a5e7c3.jpg", "/assets/cars/toyota-proace-verso-shuttle-l2-d/09-9ca2a2272031.jpg", "/assets/cars/toyota-proace-verso-shuttle-l2-d/10-1fff9dc95e2a.jpg"], "features": ["2022", "2.0L Diesel", "Manual", "39000 miles", "9 Seater", "Double side doors", "Multifunction steering wheel", "Radio DAB", "Sat/Nav", "A/C Automatic", "USB Connection", "Electric Windows", "Electric Folding mirrors", "Rear parking sensors", "Automatic daylights", "Service History", "Part Ex Welcome", "Finance Available"], "engine": "2.0L"},
+        {"id": "l-rover-defender-d240-se-7-seats", "slug": "l-rover-defender-d240-se-7-seats", "title": "L.Rover Defender D240 SE (7 seats)", "make": "Land Rover", "price": 45995, "year": "2020", "miles": "27", "fuel": "diesel", "gear": "auto", "body": "4x4", "badge": "NOW AT TAMBABOWL", "image": "/assets/cars/l-rover-defender-d240-se-7-seats/01-eeb639d1b197.jpg", "images": ["/assets/cars/l-rover-defender-d240-se-7-seats/01-eeb639d1b197.jpg", "/assets/cars/l-rover-defender-d240-se-7-seats/02-6f57239ad736.jpg", "/assets/cars/l-rover-defender-d240-se-7-seats/03-75be565fe9c6.jpg", "/assets/cars/l-rover-defender-d240-se-7-seats/04-cf552e53d73d.jpg", "/assets/cars/l-rover-defender-d240-se-7-seats/05-2d5576bd22f3.jpg", "/assets/cars/l-rover-defender-d240-se-7-seats/06-7ff5d7f9347e.jpg", "/assets/cars/l-rover-defender-d240-se-7-seats/07-d3c5647600e6.jpg", "/assets/cars/l-rover-defender-d240-se-7-seats/08-09fba38bd10b.jpg", "/assets/cars/l-rover-defender-d240-se-7-seats/09-17db29e765a3.jpg", "/assets/cars/l-rover-defender-d240-se-7-seats/10-7747d8caa0fb.jpg"], "features": ["2020", "2.0L Diesel", "27000 miles", "Automatic", "Black Leather interior", "Electric seats", "Heated seats", "Heated Steering Wheel", "Multifunction steering wheel", "A/C Automatic", "Radio DAB", "USBC connection", "USB Connection", "Bluetooth connection", "Sat/Nav", "Electric Folding mirrors", "Pannoramic sunroof", "Parking sensors Front & Rear", "Reversing Camera 360", "Electric deployed Tow-Bar", "LED daylight", "LED front & Rear lights", "Service History", "Part Ex Welcome", "Finance Available"], "engine": "2.0L"},
+        {"id": "mercedes-gla-45amg-4-matic", "slug": "mercedes-gla-45amg-4-matic", "title": "Mercedes GLA 45AMG 4 Matic", "make": "Mercedes", "price": 22995, "year": "2015", "miles": "37", "fuel": "petrol", "gear": "auto", "body": "hatchback", "badge": "NOW AT TAMBABOWL", "image": "/assets/cars/mercedes-gla-45amg-4-matic/01-ab0c3733daa1.jpg", "images": ["/assets/cars/mercedes-gla-45amg-4-matic/01-ab0c3733daa1.jpg", "/assets/cars/mercedes-gla-45amg-4-matic/02-7b89709f8b24.jpg", "/assets/cars/mercedes-gla-45amg-4-matic/03-407827b5561e.jpg", "/assets/cars/mercedes-gla-45amg-4-matic/04-7d530cdfad15.jpg", "/assets/cars/mercedes-gla-45amg-4-matic/05-43d6ba07e858.jpg", "/assets/cars/mercedes-gla-45amg-4-matic/06-96b01c7d8864.jpg", "/assets/cars/mercedes-gla-45amg-4-matic/07-841c5233a2e1.jpg", "/assets/cars/mercedes-gla-45amg-4-matic/08-0ff39865ab2c.jpg", "/assets/cars/mercedes-gla-45amg-4-matic/09-ed1cbbbadbab.jpg"], "features": ["2015", "2.0L Petrol", "Automatic", "37000 miles", "AMG interior", "AMG Black Alcantara interior", "Electric Seats", "Memory Seats", "Heated Seats", "Ambient lighting", "Radio CD/DAB", "SAT/NAV", "Bluetooth Connection", "A/C automatic", "Electric Tailgate", "Parking sensors Front & Rear", "Reverse Camera", "Glass Electric Sunroof", "LED daylight", "Electric Folding mirrors", "2 remote control keys", "Service History", "Finance Available", "Part Ex Welcome"], "engine": "2.0L"},
+        {"id": "audi-q7-3-0-tdi-quattro", "slug": "audi-q7-3-0-tdi-quattro", "title": "Audi Q7 3.0 TDi Quattro", "make": "Audi", "price": 21995, "year": "2016", "miles": "27", "fuel": "diesel", "gear": "auto", "body": "suv", "badge": "NOW AT TAMBABOWL", "image": "/assets/cars/audi-q7-3-0-tdi-quattro/01-7db71008bd7c.jpg", "images": ["/assets/cars/audi-q7-3-0-tdi-quattro/01-7db71008bd7c.jpg", "/assets/cars/audi-q7-3-0-tdi-quattro/02-773128865252.jpg", "/assets/cars/audi-q7-3-0-tdi-quattro/03-58a7b2becbce.jpg", "/assets/cars/audi-q7-3-0-tdi-quattro/04-c464ce7cd761.jpg", "/assets/cars/audi-q7-3-0-tdi-quattro/05-11b11775c194.jpg", "/assets/cars/audi-q7-3-0-tdi-quattro/06-01105755b74e.jpg", "/assets/cars/audi-q7-3-0-tdi-quattro/07-7898ecc46133.jpg", "/assets/cars/audi-q7-3-0-tdi-quattro/08-172d6684fd59.jpg", "/assets/cars/audi-q7-3-0-tdi-quattro/09-ba777b921c94.jpg", "/assets/cars/audi-q7-3-0-tdi-quattro/10-3d16fe608bb1.jpg", "/assets/cars/audi-q7-3-0-tdi-quattro/11-052ee09f60ce.jpg", "/assets/cars/audi-q7-3-0-tdi-quattro/12-c17cf97949e0.jpg"], "features": ["2016", "3.0L Diesel", "Automatic", "7 Seater", "27000 miles", "All Black Leather interior", "Electric Seats", "Memory Seats", "Heated Seats", "Multifunction Steering Wheel", "Radio DAB", "Sat/Nav", "USB connection", "A/C automatic Front & Rear", "Front & Rear parking sensors", "Reverse Camera", "Ambient lighting", "Electric Rear seats", "Heated Rear Seats", "Electric Deployed tow bar", "LED daylights", "LED Front & Rear Lights", "Electric tailgate", "Roof bars", "1 Owner from new", "2 Remote control keys", "Service History", "Part Ex Welcome", "Finance Available"], "engine": "3.0L"},
+        {"id": "mini-cooper-s-jcw", "slug": "mini-cooper-s-jcw", "title": "Mini Cooper S JCW", "make": "Mini", "price": 19995, "year": "2019", "miles": "23", "fuel": "petrol", "gear": "auto", "body": "hatchback", "badge": "NOW AT TAMBABOWL", "image": "/assets/cars/mini-cooper-s-jcw/01-f8f8d9543037.jpg", "images": ["/assets/cars/mini-cooper-s-jcw/01-f8f8d9543037.jpg", "/assets/cars/mini-cooper-s-jcw/02-e437347a0153.jpg", "/assets/cars/mini-cooper-s-jcw/03-e97a109c4d45.jpg", "/assets/cars/mini-cooper-s-jcw/04-b86d70958d85.jpg", "/assets/cars/mini-cooper-s-jcw/05-74d317ef676d.jpg", "/assets/cars/mini-cooper-s-jcw/06-1717fac5e691.jpg", "/assets/cars/mini-cooper-s-jcw/07-2a89b6582fcd.jpg", "/assets/cars/mini-cooper-s-jcw/08-917807f9874b.jpg"], "features": ["2019", "2.0L Petrol", "Automatic", "23000 miles", "Alcantara JCW interior", "Electric Windows", "Electric Folding mirrors", "Multifunction Steering wheel", "Radio DAB", "Bluetooth connectivity", "USB connector", "Sat/Nav", "A/C Automatic", "Ambient lighting", "LED Daylight", "LED rear Lights", "Rear parking sensors", "2 remote control keys", "Service History", "Part Ex Welcome", "Finance available"], "engine": "2.0L"},
+        {"id": "porsche-macan-turbo", "slug": "porsche-macan-turbo", "title": "Porsche Macan Turbo", "make": "Porsche", "price": 24995, "year": "2015", "miles": "57", "fuel": "petrol", "gear": "auto", "body": "suv", "badge": "NOW AT TAMBABOWL", "image": "/assets/cars/porsche-macan-turbo/01-101fc0c11eb0.jpg", "images": ["/assets/cars/porsche-macan-turbo/01-101fc0c11eb0.jpg", "/assets/cars/porsche-macan-turbo/02-9e45808732fa.jpg", "/assets/cars/porsche-macan-turbo/03-c1f262de394b.jpg", "/assets/cars/porsche-macan-turbo/04-1074ed12db98.jpg", "/assets/cars/porsche-macan-turbo/05-1277f9dedbf5.jpg", "/assets/cars/porsche-macan-turbo/06-ddd709d6e495.jpg", "/assets/cars/porsche-macan-turbo/07-b018ab117f90.jpg", "/assets/cars/porsche-macan-turbo/08-f19ca8887e58.jpg", "/assets/cars/porsche-macan-turbo/09-738e4342507d.jpg"], "features": ["3.6L V6 Twin-Turbo", "400 BHP", "Petrol", "2015", "57000 miles", "Automatic", "PDK gearbox", "A/C automatic", "Heated seat", "All back leather interior", "Glass Panoramic sunroof", "Electric ajustable steering wheel", "Multifunction Steering wheel", "Reverse camera", "Sat/ Nav", "Isofix", "Bose sound system", "Electric tow-bar", "Aux/USB connector", "LED day lights", "Mermory seats", "2 set of control keys", "Service History", "Part ex welcome", "Finance available"], "engine": "3.6L"},
+        {"id": "isuzu-crafter-n35-125-te", "slug": "isuzu-crafter-n35-125-te", "title": "Isuzu Grafter N35.125 (TE)", "make": "ISUZU", "price": 20995, "year": "2021", "miles": "55", "fuel": "diesel", "gear": "auto", "body": "van", "badge": "NOW AT TAMBABOWL", "image": "/assets/cars/isuzu-crafter-n35-125-te/01-dd38516c50ed.jpg", "images": ["/assets/cars/isuzu-crafter-n35-125-te/01-dd38516c50ed.jpg", "/assets/cars/isuzu-crafter-n35-125-te/02-d3f4fa083be6.jpg", "/assets/cars/isuzu-crafter-n35-125-te/03-3504aae20a52.jpg", "/assets/cars/isuzu-crafter-n35-125-te/04-2020182451d6.jpg", "/assets/cars/isuzu-crafter-n35-125-te/05-10c88d6196f8.jpg", "/assets/cars/isuzu-crafter-n35-125-te/06-b7772cc27643.jpg", "/assets/cars/isuzu-crafter-n35-125-te/07-6f7dede68e48.jpg", "/assets/cars/isuzu-crafter-n35-125-te/08-b199a5fd264d.jpg", "/assets/cars/isuzu-crafter-n35-125-te/09-98aba3b4e5a9.jpg", "/assets/cars/isuzu-crafter-n35-125-te/10-3f09849608ea.jpg", "/assets/cars/isuzu-crafter-n35-125-te/11-34adf314d7ea.jpg", "/assets/cars/isuzu-crafter-n35-125-te/12-9f4302b3fc5c.jpg"], "features": ["2021", "1.9L Diesel", "Automatic", "3 Seater", "Automatic", "Small goods", "55000 miles", "Radio DAB", "USB connector", "Bluetooth connectivity", "Remote control Tilt", "Electric Windows", "Automatic daylight", "2 remote control keys", "1 owner from new", "Service History", "Part Ex Welcome", "Finance available"], "engine": "1.9L"},
+        {"id": "skoda-superb-se-tech-tsi-mhev", "slug": "skoda-superb-se-tech-tsi-mhev", "title": "Skoda Superb SE Tech TSI MHEV", "make": "Skoda", "price": 24995, "year": "2024", "miles": "8", "fuel": "hybrid", "gear": "auto", "body": "estate", "badge": "NOW AT TAMBABOWL", "image": "/assets/cars/skoda-superb-se-tech-tsi-mhev/01-5d15c28b3492.jpg", "images": ["/assets/cars/skoda-superb-se-tech-tsi-mhev/01-5d15c28b3492.jpg", "/assets/cars/skoda-superb-se-tech-tsi-mhev/02-21620dd7d20b.jpg", "/assets/cars/skoda-superb-se-tech-tsi-mhev/03-025f652fd2f1.jpg", "/assets/cars/skoda-superb-se-tech-tsi-mhev/04-b3b44bc51dad.jpg", "/assets/cars/skoda-superb-se-tech-tsi-mhev/05-4a67ff526490.jpg", "/assets/cars/skoda-superb-se-tech-tsi-mhev/06-44496c772af6.jpg", "/assets/cars/skoda-superb-se-tech-tsi-mhev/07-a0d21d8866c1.jpg", "/assets/cars/skoda-superb-se-tech-tsi-mhev/08-e57f6d165834.jpg", "/assets/cars/skoda-superb-se-tech-tsi-mhev/09-5751ea6d100f.jpg"], "features": ["2024", "1.5L Petrol/Hybrid", "Automatic", "only 8000 miles", "Sport Fabric interior", "Automatic Seats", "Heated seats", "Multifunction steering wheel", "A/C Automatic", "Sat/Nav", "Radio DAB", "Apple CarPlay", "Bluetooth connection", "USBc connection", "Wireless phone Charger", "LED daylights", "LED front & Rear lights", "Parking sensors Front & Rear", "Reverse Camera", "Isofix child chair", "3 Remote control keys", "Still on Manufacturer warranty", "Part Ex Welcome", "Finance available"], "engine": "1.5L"},
+        {"id": "jaguar-e-pace-p200-r-dynamic", "slug": "jaguar-e-pace-p200-r-dynamic", "title": "Jaguar E-Pace P200 R-Dynamic", "make": "Jaguar", "price": 17995, "year": "2018", "miles": "57", "fuel": "petrol", "gear": "auto", "body": "suv", "badge": "NOW AT TAMBABOWL", "image": "/assets/cars/jaguar-e-pace-p200-r-dynamic/01-39ddc16beb42.jpg", "images": ["/assets/cars/jaguar-e-pace-p200-r-dynamic/01-39ddc16beb42.jpg", "/assets/cars/jaguar-e-pace-p200-r-dynamic/02-32426c8dbd92.jpg", "/assets/cars/jaguar-e-pace-p200-r-dynamic/03-3d9f0fd2f15f.jpg", "/assets/cars/jaguar-e-pace-p200-r-dynamic/04-3423c6e75385.jpg", "/assets/cars/jaguar-e-pace-p200-r-dynamic/05-7018f9795be4.jpg", "/assets/cars/jaguar-e-pace-p200-r-dynamic/06-1716ddd05e2f.jpg", "/assets/cars/jaguar-e-pace-p200-r-dynamic/07-80524d00513d.jpg", "/assets/cars/jaguar-e-pace-p200-r-dynamic/08-058fdd843169.jpg", "/assets/cars/jaguar-e-pace-p200-r-dynamic/09-f616b2752201.jpg"], "features": ["2018", "2.0L Petrol", "Automatic", "57000 miles", "All Black Letaher interior", "Muitifunction steering wheel", "Electric seats", "Heated seats", "A/C automatic", "Radio DAB", "Bluetooth connection", "USB connector", "Electric folding mirrors", "Glass pannoramic sunroof", "Electric Tailgate", "Parking sensors front & Rear", "Reverse Camera", "LED daylights", "Finance Available", "Part Ex welcome", "Service History"], "engine": "2.0L"},
+        {"id": "l-rover-discovery-sport-hse", "slug": "l-rover-discovery-sport-hse", "title": "L. Rover Discovery Sport HSE", "make": "Land Rover", "price": 15995, "year": "2017", "miles": "55", "fuel": "diesel", "gear": "auto", "body": "4x4", "badge": "NOW AT TAMBABOWL", "image": "/assets/cars/l-rover-discovery-sport-hse/01-4db42a7fe006.jpg", "images": ["/assets/cars/l-rover-discovery-sport-hse/01-4db42a7fe006.jpg", "/assets/cars/l-rover-discovery-sport-hse/02-69a9f228a53a.jpg", "/assets/cars/l-rover-discovery-sport-hse/03-af6f96930570.jpg", "/assets/cars/l-rover-discovery-sport-hse/04-4e10d41c7306.jpg", "/assets/cars/l-rover-discovery-sport-hse/05-1e93a40b663e.jpg", "/assets/cars/l-rover-discovery-sport-hse/06-95a0108416ad.jpg", "/assets/cars/l-rover-discovery-sport-hse/07-7b00d8f7f50f.jpg", "/assets/cars/l-rover-discovery-sport-hse/08-5accaad2f7fa.jpg", "/assets/cars/l-rover-discovery-sport-hse/09-f7039fc35c66.jpg", "/assets/cars/l-rover-discovery-sport-hse/10-ea37c1bdce49.jpg"], "features": ["2017", "2.0L Diesel", "55000 miles", "Automatic", "7 Seater", "Black Leather Interior", "Electric Seats", "Heated Seats Front & Rear", "Heated steering wheel", "Muitifunction steering wheel", "Electric Folding mirrors", "A/C automatic", "Sat/Nav", "Bluetooth Connection", "4 USB connection", "Electric Tailgate", "Tow Bar", "Glass pannoramic sunroof", "Ambient lighting", "LED daylight", "Front & Rear Parking sensors", "Reverse camera", "TIMING BELT/WATER PUM DONE", "Service History", "Part Ex Welcome", "Finance Available"], "engine": "2.0L"},
+        {"id": "land-rover-discovery-hse-td6", "slug": "land-rover-discovery-hse-td6", "title": "Land Rover Discovery HSE TD6", "make": "Land Rover", "price": 26995, "year": "2017", "miles": "49", "fuel": "diesel", "gear": "auto", "body": "4x4", "badge": "NOW AT TAMBABOWL", "image": "/assets/cars/land-rover-discovery-hse-td6/01-acaed475aa34.jpg", "images": ["/assets/cars/land-rover-discovery-hse-td6/01-acaed475aa34.jpg", "/assets/cars/land-rover-discovery-hse-td6/01.jpg", "/assets/cars/land-rover-discovery-hse-td6/02.jpg", "/assets/cars/land-rover-discovery-hse-td6/03.jpg", "/assets/cars/land-rover-discovery-hse-td6/04.jpg", "/assets/cars/land-rover-discovery-hse-td6/05.jpg", "/assets/cars/land-rover-discovery-hse-td6/06.jpg", "/assets/cars/land-rover-discovery-hse-td6/07.jpg", "/assets/cars/land-rover-discovery-hse-td6/08.jpg", "/assets/cars/land-rover-discovery-hse-td6/09.jpg", "/assets/cars/land-rover-discovery-hse-td6/10.jpg"], "features": ["2017", "3.0L Diesel", "Automatic", "49000 miles", "7 Seater", "Black Leather interior", "Electric Seats", "Memory Seats", "Front & Rear Heated Seats", "Multifuncional steering wheel", "Heated Steering Wheel", "A/C Automatic", "Sat/Nav", "Radio CD/DAB", "USB connection", "Electric folding mirrors", "Electric tailgate", "Electric deployed tow-Bar", "Electric Rear seats", "Electric Sunroof", "Front & Rear parking sensors", "Reverse Camera", "LED Daylights", "LED front & Rear lights", "2 remote control keys", "Service History", "Part Ex Welcome", "Finance Available"], "engine": "3.0L"},
+        {"id": "bmw-330e-m-sport", "slug": "bmw-330e-m-sport", "title": "BMW 330e M-Sport", "make": "BMW", "price": 12995, "year": "2016", "miles": "68", "fuel": "hybrid", "gear": "auto", "body": "saloon", "badge": "NOW AT TAMBABOWL", "image": "/assets/cars/bmw-330e-m-sport/01-e8310a650924.jpg", "images": ["/assets/cars/bmw-330e-m-sport/01-e8310a650924.jpg", "/assets/cars/bmw-330e-m-sport/01.jpg", "/assets/cars/bmw-330e-m-sport/02.jpg", "/assets/cars/bmw-330e-m-sport/03.jpg", "/assets/cars/bmw-330e-m-sport/04.jpg", "/assets/cars/bmw-330e-m-sport/05.jpg", "/assets/cars/bmw-330e-m-sport/06.jpg", "/assets/cars/bmw-330e-m-sport/07.jpg", "/assets/cars/bmw-330e-m-sport/08.jpg"], "features": ["2016", "2.0L Petrol/plug in Hybrid", "Range 23 miles", "Automatic", "68000 miles", "Black Leather interior", "Electric seats", "Memory Seats", "Heated Seats", "Electric Folding Mirrors", "Radio CD/DAB", "Bluetooth connection", "Sat/Nav", "Multifunction steering wheel", "Front & Rear parking sensors", "LED daylights", "LED front & Rear lights", "Charger Cables", "2 Remote cobtrol keys", "Service History", "Part Ex Welcome", "Finance Acailable"], "engine": "2.0L"},
+        {"id": "bmw-x5-xdrive-45e-m-sport", "slug": "bmw-x5-xdrive-45e-m-sport", "title": "BMW X5 Xdrive 45e M-Sport", "make": "BMW", "price": 31995, "year": "2021", "miles": "67", "fuel": "hybrid", "gear": "auto", "body": "suv", "badge": "NOW AT TAMBABOWL", "image": "/assets/cars/bmw-x5-xdrive-45e-m-sport/01-3673d73faf78.jpg", "images": ["/assets/cars/bmw-x5-xdrive-45e-m-sport/01-3673d73faf78.jpg", "/assets/cars/bmw-x5-xdrive-45e-m-sport/01.jpg", "/assets/cars/bmw-x5-xdrive-45e-m-sport/02.jpg", "/assets/cars/bmw-x5-xdrive-45e-m-sport/03.jpg", "/assets/cars/bmw-x5-xdrive-45e-m-sport/04.jpg", "/assets/cars/bmw-x5-xdrive-45e-m-sport/05.jpg", "/assets/cars/bmw-x5-xdrive-45e-m-sport/06.jpg", "/assets/cars/bmw-x5-xdrive-45e-m-sport/07.jpg"], "features": ["2021", "3.0L Petrol plug-in", "24kwh Plug-in Hybrid", "54miles range", "Automatic", "67000 miles", "Cream Leather interior", "Electric seats", "Heated seats", "Memory seats", "Electric ajustable steering wheel", "Multifunctional steering wheel", "Heated steering wheel", "Electric Folding mirrors", "Electric tailgate", "Radio DAB", "Apple car play", "Harman/Kardon sound system", "Sat/Nav", "Bluetooth connectivity", "USB connection", "Wireless phone Charger", "LED Lights", "LED Front & Rear Lights", "Electric Pannoramic Sunroof", "Front & Rear Parking sensors", "360 Reverse Camera", "Heads up display", "Ambient lighting", "Service History", "Finance Available", "Part Ex Welcome"], "engine": "3.0L"},
+        {"id": "mercedes-gla220d-amg-line", "slug": "mercedes-gla220d-amg-line", "title": "Mercedes GLA220d AMG Line", "make": "Mercedes", "price": 13995, "year": "2015", "miles": "68", "fuel": "diesel", "gear": "auto", "body": "hatchback", "badge": "NOW AT TAMBABOWL", "image": "/assets/cars/mercedes-gla220d-amg-line/01-19b46cc6277f.jpg", "images": ["/assets/cars/mercedes-gla220d-amg-line/01-19b46cc6277f.jpg", "/assets/cars/mercedes-gla220d-amg-line/01.jpg", "/assets/cars/mercedes-gla220d-amg-line/02.jpg", "/assets/cars/mercedes-gla220d-amg-line/03.jpg", "/assets/cars/mercedes-gla220d-amg-line/04.jpg", "/assets/cars/mercedes-gla220d-amg-line/05.jpg", "/assets/cars/mercedes-gla220d-amg-line/06.jpg", "/assets/cars/mercedes-gla220d-amg-line/07.jpg", "/assets/cars/mercedes-gla220d-amg-line/08.jpg"], "features": ["2015", "2.2L Diesel", "Automatic", "68000 miles", "Black Leather AMG Interior", "Electric Seats", "Memory seats", "Heated Seats", "Multifunction Steering Wheel", "Radio CD/DAB", "Sat/Nav", "USB Connection", "SD card Reader", "Bluetooth Connectivity", "Electric Folding mirrors", "A/C Automatic", "Electric Glass pannoramic sunroof", "Electric tailgate", "LED Daylight", "Front & Rear parking sensors", "Reverse Camera", "2 remote control keys", "Setvice History", "Part Ex Welcome", "Finance Available"], "engine": "2.2L"},
+        {"id": "mercedes-c300-amg-line", "slug": "mercedes-c300-amg-line", "title": "Mercedes C300 AMG Line", "make": "Mercedes", "price": 19995, "year": "2018", "miles": "40", "fuel": "petrol", "gear": "auto", "body": "sports", "badge": "NOW AT TAMBABOWL", "image": "/assets/cars/mercedes-c300-amg-line/01-1fec0bfc8d78.jpg", "images": ["/assets/cars/mercedes-c300-amg-line/01-1fec0bfc8d78.jpg", "/assets/cars/mercedes-c300-amg-line/01.jpg", "/assets/cars/mercedes-c300-amg-line/02.jpg", "/assets/cars/mercedes-c300-amg-line/03.jpg", "/assets/cars/mercedes-c300-amg-line/04.jpg", "/assets/cars/mercedes-c300-amg-line/05.jpg", "/assets/cars/mercedes-c300-amg-line/06.jpg", "/assets/cars/mercedes-c300-amg-line/07.jpg", "/assets/cars/mercedes-c300-amg-line/08.jpg"], "features": ["2018", "2.0L Petrol", "Automatic", "40000 miles", "Black leather alcantara interior", "Electric seats", "Memory seats", "Heated seats", "Multifunction steering wheel", "A/C Automatic", "Radio DAB", "Bluetooth connection", "Wirelless charger", "USB Connector", "Apple carplay", "Electric Folding Mirrors", "Electric tailgate", "Front & Rear parking sensors", "Reverse Camera", "2 remote control keys", "Service History", "Finance Available", "Part Ex Welcome"], "engine": "2.0L"},
+        {"id": "jaguar-f-pace-portfolio-awd", "slug": "jaguar-f-pace-portfolio-awd", "title": "Jaguar F-Pace Portfolio AWD", "make": "Jaguar", "price": 15995, "year": "2017", "miles": "63", "fuel": "diesel", "gear": "auto", "body": "suv", "badge": "NOW AT TAMBABOWL", "image": "/assets/cars/jaguar-f-pace-portfolio-awd/01-500705e8c6bb.jpg", "images": ["/assets/cars/jaguar-f-pace-portfolio-awd/01-500705e8c6bb.jpg", "/assets/cars/jaguar-f-pace-portfolio-awd/01.jpg", "/assets/cars/jaguar-f-pace-portfolio-awd/02.jpg", "/assets/cars/jaguar-f-pace-portfolio-awd/03.jpg", "/assets/cars/jaguar-f-pace-portfolio-awd/04.jpg", "/assets/cars/jaguar-f-pace-portfolio-awd/05.jpg", "/assets/cars/jaguar-f-pace-portfolio-awd/06.jpg", "/assets/cars/jaguar-f-pace-portfolio-awd/07.jpg", "/assets/cars/jaguar-f-pace-portfolio-awd/08.jpg"], "features": ["2017", "Automatic", "2.0L Diesel", "63000 miles", "Cream Leather interior", "Electric seats", "Heated seats", "Heated steering wheel", "Multifunction steering wheel", "Sat/Nav", "Radio DAB", "Meridian sound system", "Bluetooth connectivity", "USB connector", "A/C Automatic", "Electric folding mirrors", "Electric tailgate", "Front & Rear Parking sensors", "Reverse Camera", "2 remote control keys", "Finance Available", "Part Ex Welcome", "Service History"], "engine": "2.0L"},
+        {"id": "maserati-levante-dv6", "slug": "maserati-levante-dv6", "title": "Maserati Levante DV6", "make": "Maserati", "price": 31995, "year": "2017", "miles": "28", "fuel": "diesel", "gear": "auto", "body": "suv", "badge": "NOW AT TAMBABOWL", "image": "/assets/cars/maserati-levante-dv6/01-07a81af0468c.jpg", "images": ["/assets/cars/maserati-levante-dv6/01-07a81af0468c.jpg", "/assets/cars/maserati-levante-dv6/01.jpg", "/assets/cars/maserati-levante-dv6/02.jpg", "/assets/cars/maserati-levante-dv6/03.jpg", "/assets/cars/maserati-levante-dv6/04.jpg", "/assets/cars/maserati-levante-dv6/05.jpg", "/assets/cars/maserati-levante-dv6/06.jpg", "/assets/cars/maserati-levante-dv6/07.jpg", "/assets/cars/maserati-levante-dv6/08.jpg"], "features": ["2017", "3.0L Diesel", "Automatic", "28000 miles", "Black Leather interior", "Sport design interior", "Electric seats", "Heated seats", "Memory seats", "Multifunction steering wheel", "Electric tailgate", "Glass Electric pannoramic sunroof", "Heads-up display", "Electric Folding mirrors", "Radio CD/DAB", "Bluetooth Connection", "Sat/Nav", "USB connector", "A/C Automatic", "Front & Rear parking sensors", "Reverse Camera", "LED daylights", "2 remote control keys", "Service History", "Finance Available", "Part Ex Welcome"], "engine": "3.0L"},
+        {"id": "audi-q3-tdi-quattro-s-line", "slug": "audi-q3-tdi-quattro-s-line", "title": "Audi Q3 TDI Quattro S-Line", "make": "Audi", "price": 13995, "year": "2016", "miles": "78", "fuel": "diesel", "gear": "auto", "body": "suv", "badge": "NOW AT TAMBABOWL", "image": "/assets/cars/audi-q3-tdi-quattro-s-line/01-13d2409214dc.jpg", "images": ["/assets/cars/audi-q3-tdi-quattro-s-line/01-13d2409214dc.jpg", "/assets/cars/audi-q3-tdi-quattro-s-line/01.jpg", "/assets/cars/audi-q3-tdi-quattro-s-line/02.jpg", "/assets/cars/audi-q3-tdi-quattro-s-line/03.jpg", "/assets/cars/audi-q3-tdi-quattro-s-line/04.jpg", "/assets/cars/audi-q3-tdi-quattro-s-line/05.jpg", "/assets/cars/audi-q3-tdi-quattro-s-line/06.jpg", "/assets/cars/audi-q3-tdi-quattro-s-line/07.jpg", "/assets/cars/audi-q3-tdi-quattro-s-line/08.jpg"], "features": ["2016", "2.0L Diesel", "Automatic", "78000 miles", "Cam-belt water pump replaced", "Black Leather interior", "Heated seats", "Muitifuction steering wheel", "Radio CD/DAB", "SD card reader", "Sat/Nav", "Bluetooth connectivity", "A/C Automatic", "Front & Rear Parking sensors", "LED daylights", "Electric Tailgate", "2 remote control keys", "Service History", "Part Ex Welcome", "Finance Available"], "engine": "2.0L"},
+        {"id": "lhd-porsche-macan-s", "slug": "lhd-porsche-macan-s", "title": "LHD PORSCHE MACAN S", "make": "Porsche", "price": 30995, "year": "2017", "miles": "48", "fuel": "diesel", "gear": "auto", "body": "suv", "badge": "NOW AT TAMBABOWL", "image": "/assets/cars/lhd-porsche-macan-s/01-69668a7f7256.jpg", "images": ["/assets/cars/lhd-porsche-macan-s/01-69668a7f7256.jpg", "/assets/cars/lhd-porsche-macan-s/01.jpg", "/assets/cars/lhd-porsche-macan-s/02.jpg", "/assets/cars/lhd-porsche-macan-s/03.jpg", "/assets/cars/lhd-porsche-macan-s/04.jpg", "/assets/cars/lhd-porsche-macan-s/05.jpg", "/assets/cars/lhd-porsche-macan-s/06.jpg", "/assets/cars/lhd-porsche-macan-s/07.jpg", "/assets/cars/lhd-porsche-macan-s/08.jpg"], "features": ["2017", "Left Hand Drive", "3.0L Diesel", "Automatic", "48000 miles", "Camel Leather Interior", "Electric Seats", "Memory seats", "Heated seats", "Multifunction steering wheel", "Radio CD/DAB", "Bluetooth Connectivity", "Sat/Nav", "SD card reader", "A/C Automatic", "Electric Folding mirrors", "Electric Pannoramic sunroof", "Electric Tailgate", "Heated back seats", "Infividual Back Tv screen", "Front/Rear parking sensors", "Reverse Camera", "Porsche Turbo wheels", "2 remote control keys", "Service History", "Part Ex Welcome", "Finance Availabel"], "engine": "3.0L"},
+        {"id": "audi-a1-s-line-black-edition", "slug": "audi-a1-s-line-black-edition", "title": "Audi A1 S-Line Black Edition", "make": "Audi", "price": 9995, "year": "2013", "miles": "56", "fuel": "diesel", "gear": "manual", "body": "hatchback", "badge": "NOW AT TAMBABOWL", "image": "/assets/cars/audi-a1-s-line-black-edition/01-b71d5050d5f9.jpg", "images": ["/assets/cars/audi-a1-s-line-black-edition/01-b71d5050d5f9.jpg", "/assets/cars/audi-a1-s-line-black-edition/01.jpg", "/assets/cars/audi-a1-s-line-black-edition/02.jpg", "/assets/cars/audi-a1-s-line-black-edition/03.jpg", "/assets/cars/audi-a1-s-line-black-edition/04.jpg", "/assets/cars/audi-a1-s-line-black-edition/05.jpg", "/assets/cars/audi-a1-s-line-black-edition/06.jpg", "/assets/cars/audi-a1-s-line-black-edition/07.jpg", "/assets/cars/audi-a1-s-line-black-edition/08.jpg"], "features": ["2013", "2.0L TDI", "Manual", "56000 miles", "Half Leather black interior", "S-Line Steering wheel", "Multifunction steering wheel", "Radio CD/DAB", "Sat/Nav", "Bluetooth connection", "A/C Automatic", "Automatic Daylight", "LED daylight", "Service History", "Finance Available", "Part ex Welcome"], "engine": "2.0L"},
+        {"id": "jaguar-xe-300-sport", "slug": "jaguar-xe-300-sport", "title": "Jaguar XE 300 Sport", "make": "Jaguar", "price": 19995, "year": "2019", "miles": "25", "fuel": "petrol", "gear": "auto", "body": "saloon", "badge": "NOW AT TAMBABOWL", "image": "/assets/cars/jaguar-xe-300-sport/01-ebdae3de29c1.jpg", "images": ["/assets/cars/jaguar-xe-300-sport/01-ebdae3de29c1.jpg", "/assets/cars/jaguar-xe-300-sport/01.jpg", "/assets/cars/jaguar-xe-300-sport/02.jpg", "/assets/cars/jaguar-xe-300-sport/03.jpg", "/assets/cars/jaguar-xe-300-sport/04.jpg", "/assets/cars/jaguar-xe-300-sport/05.jpg", "/assets/cars/jaguar-xe-300-sport/06.jpg", "/assets/cars/jaguar-xe-300-sport/07.jpg", "/assets/cars/jaguar-xe-300-sport/08.jpg"], "features": ["2019", "2.0L Petrol", "Automatic", "25000 miles", "Sport Veraion 285hp", "Black Leather interior 300 sport Ed", "Electric Seats", "Heated seats", "Heated steering wheel", "Multifunction Steering wheel", "A/C Automatic", "Electric Folding Mirrors", "Sat/Nav", "Bluetooth connection", "AUX Connection", "USB Connection", "Radio CD/DAB", "LED daylights", "2 remote control keys", "Finance available", "Service History", "Part Ex welcome"], "engine": "2.0L"},
+        {"id": "mercedes-gla220-cdi-amg-line", "slug": "mercedes-gla220-cdi-amg-line", "title": "Mercedes GLA220 CDI AMG Line", "make": "Mercedes", "price": 15995, "year": "2015", "miles": "27", "fuel": "diesel", "gear": "auto", "body": "hatchback", "badge": "NOW AT TAMBABOWL", "image": "/assets/cars/mercedes-gla220-cdi-amg-line/01-67b109a160c6.jpg", "images": ["/assets/cars/mercedes-gla220-cdi-amg-line/01-67b109a160c6.jpg", "/assets/cars/mercedes-gla220-cdi-amg-line/01.jpg", "/assets/cars/mercedes-gla220-cdi-amg-line/02.jpg", "/assets/cars/mercedes-gla220-cdi-amg-line/03.jpg", "/assets/cars/mercedes-gla220-cdi-amg-line/04.jpg", "/assets/cars/mercedes-gla220-cdi-amg-line/05.jpg", "/assets/cars/mercedes-gla220-cdi-amg-line/06.jpg", "/assets/cars/mercedes-gla220-cdi-amg-line/07.jpg", "/assets/cars/mercedes-gla220-cdi-amg-line/08.jpg"], "features": ["2015", "2.2L Diesel", "Automatic", "27000 miles", "Black Leather AMG interior", "Electric Seats", "Memory Seats", "Heated Seats", "Electric Folden mirrors", "Multifuction steering wheel", "Electric Tailgate", "Glass pannoramic sunroof", "Sat/Nav", "A/C Automatic", "Radio CD/DAB", "Bluetooth Connection", "Front & Rear Parking sensors", "Reverse Camera", "LED daylight", "1 Owner from new", "Service History", "Part Ex Welcome", "Finance Available"], "engine": "2.2L"},
+        {"id": "bmw-320d-m-sport-x-drive-touring", "slug": "bmw-320d-m-sport-x-drive-touring", "title": "BMW 320d M-Sport X-Drive Touring", "make": "BMW", "price": 25995, "year": "2019", "miles": "51", "fuel": "diesel", "gear": "auto", "body": "estate", "badge": "NOW AT TAMBABOWL", "image": "/assets/cars/bmw-320d-m-sport-x-drive-touring/01-1fb8bbb7051b.jpg", "images": ["/assets/cars/bmw-320d-m-sport-x-drive-touring/01-1fb8bbb7051b.jpg", "/assets/cars/bmw-320d-m-sport-x-drive-touring/01.jpg", "/assets/cars/bmw-320d-m-sport-x-drive-touring/02.jpg", "/assets/cars/bmw-320d-m-sport-x-drive-touring/03.jpg", "/assets/cars/bmw-320d-m-sport-x-drive-touring/04.jpg", "/assets/cars/bmw-320d-m-sport-x-drive-touring/05.jpg", "/assets/cars/bmw-320d-m-sport-x-drive-touring/06.jpg", "/assets/cars/bmw-320d-m-sport-x-drive-touring/07.jpg", "/assets/cars/bmw-320d-m-sport-x-drive-touring/08.jpg", "/assets/cars/bmw-320d-m-sport-x-drive-touring/09.jpg"], "features": ["2019", "2.0L Diesel", "Automatic", "51000 miles", "M-Sport package", "Black Leather interior", "Heated seats", "Heated Steering wheel", "Multifunction Steering Wheel", "Electric Folding mirrors", "Radio DAB", "Bluetooth Connection", "Apple car play", "USB Connection", "Wireless charger", "Sat/Nav", "Electric tailgate", "LED daylight", "LED Front & Rear Lights", "Interior Ambient lighting", "Front & Rear Sensors", "Flip-up rear Glass", "Reverse Camera", "Service History", "Finance Available", "Part Ex Welcome"], "engine": "2.0L"},
+        {"id": "mercedes-glc43-amg-4matic", "slug": "mercedes-glc43-amg-4matic", "title": "Mercedes GLC43 AMG 4Matic", "make": "Mercedes", "price": 28995, "year": "2018", "miles": "43", "fuel": "petrol", "gear": "auto", "body": "suv", "badge": "NOW AT TAMBABOWL", "image": "/assets/cars/mercedes-glc43-amg-4matic/01-f9b33b167da7.jpg", "images": ["/assets/cars/mercedes-glc43-amg-4matic/01-f9b33b167da7.jpg", "/assets/cars/mercedes-glc43-amg-4matic/01.jpg", "/assets/cars/mercedes-glc43-amg-4matic/02.jpg", "/assets/cars/mercedes-glc43-amg-4matic/03.jpg", "/assets/cars/mercedes-glc43-amg-4matic/04.jpg", "/assets/cars/mercedes-glc43-amg-4matic/05.jpg", "/assets/cars/mercedes-glc43-amg-4matic/06.jpg", "/assets/cars/mercedes-glc43-amg-4matic/07.jpg", "/assets/cars/mercedes-glc43-amg-4matic/08.jpg"], "features": ["2018", "3.0L Petrol", "Automatic", "43000 miles", "Black Leather & Alcantara interior", "Multifunctional steering wheel", "Electric Seats", "Memory Seats", "Heated Seats", "A/C automatic", "Sat/Nav", "Radio CD/DAB", "USB Connection", "Bluetooth connection", "Electric Tailgate", "LED daylights", "LED Front & Rear Lights", "Electric Folding mirrors", "Electric Sunroof", "Parking sensors Front & Rear", "Reverse Camera", "Service History", "Finance available", "Part Ex Welcome"], "engine": "3.0L"}
+      ];
+
+      let cars = loadCars();
+      let filterState = { make: "", min: "", max: "" };
+
+      function loadCars() {
+        // Seed renders instantly; hydrateStock() swaps in published stock.
+        return JSON.parse(JSON.stringify(SEED));
+      }
+      /* Stock lives in Vercel Blob behind /api/stock. SEED is the fallback so
+         the forecourt still renders if the API is unreachable. */
+      const display = window.GearsStockDisplay;
+      let orderDraft = null;
+      let publishing = false;
+      window.GearsStockEditor = { isSaving: () => publishing };
+      let stockRevision = null;
+      let stockConflict = false;
+      async function saveCars(nextCars) {
+        if (window.GearsPromotionEditor && window.GearsPromotionEditor.isSaving()) { toast("Wait for the banner save to finish."); return false; }
+        if (publishing) { toast("Wait for the current save to finish."); return false; }
+        if (pendingUploads) { toast("Wait for photo uploads to finish before saving."); return false; }
+        if (!stockRevision || stockConflict) { toast("Reload the latest stock before saving. Your changes have not been published."); return false; }
+        publishing = true;
+        markLocalChange();
+        const controls = document.querySelectorAll('#editor-view button, #editor-view input, #editor-view select, #editor-view textarea');
+        controls.forEach((control) => { control.disabled = true; });
+        toast("Publishing stock…");
+        try {
+          const res = await fetch("/api/stock", {
+            method: "PUT",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ cars: nextCars, baseRevision: stockRevision === "unpublished" ? null : stockRevision }),
+          });
+          const data = await res.json().catch(() => ({}));
+          if (!res.ok || data.dropped || data.saved !== nextCars.length || !data.revision) {
+            toast(data.error || "Could not publish. Changes have not been confirmed.");
+            if (res.status === 409 || res.status === 428) stockConflict = true;
+            if (res.status === 401) setAuth(false);
+            return false;
+          }
+          cars = nextCars;
+          stockRevision = data.revision;
+          renderStock();
+          renderAdminList();
+          toast("Published. Live for everyone.");
+          return true;
+        } catch (err) {
+          toast("Save could not be confirmed. Check the stock before trying again.");
+          return false;
+        } finally {
+          publishing = false;
+          controls.forEach((control) => { control.disabled = false; });
+          syncDealFields();
+          syncUploadState();
+          renderAdminList();
+        }
+      }
+      /* Bumped by every local edit. A hydrate that started before an edit must
+         not apply its older snapshot on top, or it silently reverts the change
+         and the next publish writes the reverted list back to the store. */
+      let localRevision = 0;
+      function markLocalChange() {
+        localRevision += 1;
+      }
+
+      async function hydrateStock(fresh) {
+        const startedAt = localRevision;
+        try {
+          // Visitors read the CDN-cached copy; staff force a fresh read so they
+          // always see the edit they just published.
+          const url = fresh ? "/api/stock?fresh=1" : "/api/stock";
+          const res = await fetch(url, fresh ? { cache: "no-store" } : undefined);
+          const data = await res.json();
+          if (localRevision !== startedAt) return;
+          if (!res.ok || data.error) throw new Error("Stock unavailable");
+          if (fresh && !(data.source === 'seed' && data.cars === null && data.revision === null) && (!Array.isArray(data.cars) || !data.revision || data.source !== 'blob')) throw new Error("Live stock not confirmed");
+          document.getElementById("preview-notice").hidden = !data.preview;
+          if (Array.isArray(data.cars)) {
+            orderDraft = null;
+            cars = data.cars;
+            stockRevision = data.revision;
+            stockConflict = false;
+          }
+          if (data.source === "seed" && data.revision === null) stockRevision = "unpublished";
+          renderStock();
+          if (isAuthed()) renderAdminList();
+          return true;
+        } catch (err) {
+          if (fresh) toast("Could not load live stock. Refresh before editing.");
+          return false;
+        }
+      }
+
+      window.addEventListener("beforeunload", (event) => {
+        if (publishing || orderDraft) { event.preventDefault(); event.returnValue = ""; }
+      });
+
+      let authed = false;
+      function isAuthed() {
+        return authed;
+      }
+      function setAuth(on) {
+        authed = !!on;
+        syncAdminChrome();
+        document.dispatchEvent(new CustomEvent("gears:auth", { detail: { signedIn: authed } }));
+      }
+      document.addEventListener("gears:session-expired", () => setAuth(false));
+      async function refreshAuth() {
+        try {
+          const res = await fetch("/api/login", { cache: "no-store" });
+          const data = await res.json();
+          if (data.signedIn && !await hydrateStock(true)) { setAuth(false); return; }
+          setAuth(!!data.signedIn);
+        } catch (err) {
+          setAuth(false);
+        }
+      }
+
+      const toastEl = document.getElementById("toast");
+      let toastTimer;
+      function toast(msg) {
+        toastEl.textContent = msg;
+        toastEl.classList.add("is-on");
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => toastEl.classList.remove("is-on"), 2600);
+      }
+
+      /* Scraped photos are 1280px JPEGs; tools/images.py writes 400/800/1600
+         WebP alongside them. Staff uploads live on Blob and have no
+         derivatives, so those pass through untouched. */
+      const IMG_WIDTHS = [400, 800, 1600];
+      function isLocalPhoto(src) {
+        return typeof src === "string" && /^\/assets\/cars\/.+\.(jpe?g|png)$/i.test(src);
+      }
+      function webpAt(src, width) {
+        return src.replace(/\.(jpe?g|png)$/i, "-" + width + ".webp");
+      }
+      function srcsetFor(src, widths) {
+        if (!isLocalPhoto(src)) return "";
+        return (widths || IMG_WIDTHS).map((w) => webpAt(src, w) + " " + w + "w").join(", ");
+      }
+      function bestSrc(src, width) {
+        return isLocalPhoto(src) ? webpAt(src, width) : src;
+      }
+      /* If a WebP derivative is ever missing, drop back to the original JPEG. */
+      function attachPhotoFallback(img, original) {
+        img.addEventListener("error", function onError() {
+          img.removeEventListener("error", onError);
+          img.removeAttribute("srcset");
+          img.src = original;
+        });
+      }
+
+      function money(n) {
+        return "£" + Number(n).toLocaleString("en-GB");
+      }
+      function esc(s) {
+        return String(s ?? "")
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/'/g, "&#39;")
+          .replace(/"/g, "&quot;");
+      }
+
+      function filtered() {
+        const f = filterState;
+        return display.ordered(cars).filter((c) => {
+          if (f.make && c.make.toLowerCase() !== f.make.toLowerCase()) return false;
+          if (f.min && display.price(c) < Number(f.min)) return false;
+          if (f.max && display.price(c) > Number(f.max)) return false;
+          return true;
+        });
+      }
+
+      function populateMakes() {
+        const sel = document.getElementById("filter-make");
+        const cur = sel.value;
+        const makes = [...new Set(cars.map((c) => c.make))].sort();
+        sel.innerHTML = '<option value="">- Make -</option>' + makes.map((m) => `<option value="${esc(m)}">${esc(m)}</option>`).join("");
+        if (cur) sel.value = cur;
+      }
+
+      function renderStock() {
+        populateMakes();
+        const list = filtered();
+        document.getElementById("count").textContent = list.length + " car" + (list.length === 1 ? "" : "s");
+        const grid = document.getElementById("stock");
+        if (!list.length) {
+          grid.innerHTML = '<p class="empty">No cars match these filters.</p>';
+          return;
+        }
+        grid.innerHTML = list.map((c) => {
+          const deal = display.activeDeal(c);
+          const href = c.slug ? `/cars/${esc(c.slug)}` : "";
+          const imgs = (c.images && c.images.length) ? c.images : [c.image];
+          const cardSrcset = srcsetFor(imgs[0], [400, 800]);
+          const photo = `<img class="card__photo" src="${esc(bestSrc(imgs[0], 800))}"${cardSrcset ? ` srcset="${esc(cardSrcset)}" sizes="(max-width: 700px) 100vw, 380px"` : ""} data-original="${esc(imgs[0])}" alt="${esc(c.title)}" loading="lazy" decoding="async" width="600" height="375" />`;
+          const inner = href ? `<a href="${href}" class="card__imglink">${photo}</a>` : photo;
+          const carousel = imgs.length > 1 ? `
+              <button type="button" class="media-nav media-nav--prev" data-dir="-1" aria-label="Previous photo">\u2039</button>
+              <button type="button" class="media-nav media-nav--next" data-dir="1" aria-label="Next photo">\u203a</button>
+              <span class="media-count">1/${imgs.length}</span>` : "";
+          return `
+          <article class="card">
+            <div class="card__img" data-images='${esc(JSON.stringify(imgs))}' data-idx="0"${href ? ` data-href="${href}"` : ""}>${inner}${carousel}</div>
+            <div class="card__body">
+              <div class="card__make">${esc(c.make)}</div>
+              <h3>${href ? `<a href="${href}">${esc(c.title)}</a>` : esc(c.title)}</h3>
+              <span class="badge">${esc(c.badge || "JERSEY")}</span>
+              ${deal ? '<span class="weekly-deal">Weekly deal</span>' : ''}
+              <div class="price">${deal ? `<span class="deal-was">Was <s>${money(c.price)}</s> · Save ${money(c.price - deal.price)}</span>` : ''}${money(display.price(c))}<small>Finance available</small></div>
+              <div class="specs">
+                <span>${esc(c.year || c.engine || "-")}</span>
+                <span>${esc(c.miles)}k mi</span>
+                <span>${esc(c.fuel)}</span>
+                <span>${esc(c.gear)}</span>
+              </div>
+              <div class="card__actions">
+                ${href ? `<a href="${href}">View details</a>` : `<a href="tel:+447797919063">Call</a>`}
+                <a href="https://wa.me/447797919063?text=${encodeURIComponent("Hi, I'm interested in the " + c.title)}" target="_blank" rel="noopener">WhatsApp</a>
+              </div>
+            </div>
+          </article>`;
+        }).join("");
+      }
+
+      document.querySelectorAll("#filters [data-filter]").forEach((el) => {
+        el.addEventListener("change", () => {
+          filterState[el.dataset.filter] = el.value.trim();
+          renderStock();
+        });
+      });
+
+      /* Admin */
+      const modal = document.getElementById("admin-modal");
+      const loginView = document.getElementById("login-view");
+      const editorView = document.getElementById("editor-view");
+      function syncAdminChrome() {
+        loginView.hidden = isAuthed();
+        editorView.hidden = !isAuthed();
+        if (isAuthed()) renderAdminList();
+      }
+      function openModal() {
+        modal.classList.add("is-open");
+        modal.setAttribute("aria-hidden", "false");
+        document.body.classList.add("modal-open");
+        syncAdminChrome();
+        refreshAuth();
+      }
+      function closeModal() {
+        if (publishing || (window.GearsPromotionEditor && window.GearsPromotionEditor.isSaving())) { toast("Wait for the current save to finish."); return; }
+        modal.classList.remove("is-open");
+        modal.setAttribute("aria-hidden", "true");
+        document.body.classList.remove("modal-open");
+        document.getElementById("car-form").hidden = true;
+        // Leave the /staff (or #staff) route so the modal doesn't reopen on refresh.
+        if (isStaffRoute()) {
+          try { history.replaceState(null, "", "/"); } catch (_) { location.hash = ""; }
+        }
+      }
+      function isStaffRoute() {
+        const p = location.pathname.replace(/\/+$/, "").toLowerCase();
+        return p === "/staff" || location.hash.toLowerCase() === "#staff";
+      }
+      document.getElementById("admin-close").addEventListener("click", closeModal);
+      modal.addEventListener("click", (e) => { if (e.target === modal) closeModal(); });
+      // Staff access via the /staff URL (or #staff): auto-open the login/editor.
+      if (isStaffRoute()) openModal();
+      window.addEventListener("hashchange", () => { if (isStaffRoute()) openModal(); });
+
+      document.getElementById("login-form").addEventListener("submit", async (e) => {
+        e.preventDefault();
+        const field = document.getElementById("login-pass");
+        const btn = e.target.querySelector('button[type="submit"]');
+        btn.disabled = true;
+        try {
+          const res = await fetch("/api/login", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ password: field.value }),
+          });
+          const data = await res.json().catch(() => ({}));
+          if (res.ok && data.signedIn) {
+            setAuth(true);
+            field.value = "";
+            if (!await hydrateStock(true)) { setAuth(false); return; }
+            renderAdminList();
+            toast("Signed in. You can edit stock.");
+          } else {
+            toast(res.status === 429 ? "Too many sign-in attempts. Please wait a minute and try again." : data.error || "Incorrect password.");
+          }
+        } catch (err) {
+          toast("Could not reach the server.");
+        } finally {
+          btn.disabled = false;
+        }
+      });
+      document.getElementById("btn-logout").addEventListener("click", async () => {
+        if (window.GearsPromotionEditor && window.GearsPromotionEditor.isSaving()) { toast("Wait for the banner save to finish."); return; }
+        try { await fetch("/api/login", { method: "DELETE" }); } catch (err) {}
+        setAuth(false);
+        toast("Signed out.");
+      });
+      document.getElementById("btn-reset-seed").addEventListener("click", async () => {
+        if (!confirm("Replace all stock with the original seed list?")) return;
+        await saveCars(JSON.parse(JSON.stringify(SEED)));
+      });
+      document.getElementById("btn-refresh-stock").addEventListener("click", async () => {
+        if (publishing || pendingUploads) { toast("Wait for the current save or upload to finish."); return; }
+        if ((orderDraft || !document.getElementById("car-form").hidden) && !confirm("Reload current stock? Unsaved form changes will be discarded.")) return;
+        if (await hydrateStock(true)) {
+          formRevision += 1;
+          document.getElementById("car-form").hidden = true;
+          toast("Latest stock loaded. You can now edit it.");
+        }
+      });
+
+      function renderAdminList() {
+        const box = document.getElementById("admin-list");
+        const list = display.ordered(orderDraft || cars);
+        document.getElementById('save-order').disabled = !orderDraft;
+        document.getElementById('discard-order').disabled = !orderDraft;
+        document.getElementById('order-status').textContent = orderDraft ? 'Order changed. Save order to publish.' : 'Order is up to date.';
+        box.innerHTML = (list.map((c, index) => {
+          return `
+          <div class="admin-row" data-order-id="${esc(c.id)}">
+            <button type="button" class="order-handle" draggable="true" aria-label="Drag ${esc(c.title)} to reorder" title="Drag to reorder"><svg width="14" height="16" viewBox="0 0 14 16" aria-hidden="true" fill="currentColor"><circle cx="4" cy="3" r="1.3"/><circle cx="10" cy="3" r="1.3"/><circle cx="4" cy="8" r="1.3"/><circle cx="10" cy="8" r="1.3"/><circle cx="4" cy="13" r="1.3"/><circle cx="10" cy="13" r="1.3"/></svg></button>
+            <img src="${esc(bestSrc(c.image, 400))}" alt="" width="56" height="44" loading="lazy" decoding="async" />
+            <div>
+              <strong><span class="order-position">${index + 1}.</span> ${esc(c.title)}</strong>
+              ${display.activeDeal(c) ? '<span class="weekly-deal">Weekly deal</span>' : ''}
+              <span>${esc(c.make)} · ${money(c.price)} · ${esc(c.fuel)}</span>
+            </div>
+            <div class="admin-row__actions">
+              <button type="button" class="btn btn-ghost" data-move="-1" aria-label="Move ${esc(c.title)} up" ${index === 0 || !!display.activeDeal(c) !== !!display.activeDeal(list[index - 1]) ? 'disabled' : ''}>&uarr;</button>
+              <button type="button" class="btn btn-ghost" data-move="1" aria-label="Move ${esc(c.title)} down" ${index === list.length - 1 || !!display.activeDeal(c) !== !!display.activeDeal(list[index + 1]) ? 'disabled' : ''}>&darr;</button>
+              <button type="button" class="btn btn-ghost" data-edit="${esc(c.id)}">Edit</button>
+              <button type="button" class="btn btn-danger" data-del="${esc(c.id)}">Delete</button>
+            </div>
+          </div>`;
+        }).join("") || "<p class='admin-note'>No cars yet. Add one.</p>");
+
+        box.querySelectorAll("[data-edit]").forEach((btn) => {
+          btn.addEventListener("click", () => openForm(btn.getAttribute("data-edit")));
+        });
+        box.querySelectorAll("[data-del]").forEach((btn) => {
+          btn.addEventListener("click", async () => {
+            const id = btn.getAttribute("data-del");
+            if (!confirm("Delete this car?")) return;
+            if (await saveCars((orderDraft || cars).filter((c) => c.id !== id))) { orderDraft = null; renderAdminList(); }
+          });
+        });
+      }
+
+      function moveCar(id, toIndex) {
+        if (publishing || pendingUploads) return;
+        const list = display.ordered(orderDraft || cars);
+        const from = list.findIndex(c => c.id === id);
+        if (from < 0 || toIndex < 0 || toIndex >= list.length || from === toIndex) return;
+        if (!!display.activeDeal(list[from]) !== !!display.activeDeal(list[toIndex])) {
+          toast('Weekly deals stay at the top. Reorder cars within their group.'); return;
+        }
+        const [car] = list.splice(from, 1); list.splice(toIndex, 0, car);
+        orderDraft = list; markLocalChange(); renderAdminList();
+      }
+      const orderList = document.getElementById('admin-list');
+      orderList.addEventListener('click', event => {
+        const button = event.target.closest('[data-move]');
+        if (!button) return;
+        const id = button.closest('[data-order-id]').dataset.orderId;
+        const index = display.ordered(orderDraft || cars).findIndex(c => c.id === id);
+        moveCar(id, index + Number(button.dataset.move));
+        orderList.querySelectorAll('[data-order-id]').forEach(row => { if (row.dataset.orderId === id) row.querySelector('[data-move="' + button.dataset.move + '"]').focus(); });
+      });
+      let draggedCar = null;
+      orderList.addEventListener('dragstart', event => {
+        if (!event.target.closest('.order-handle') || publishing || pendingUploads) { event.preventDefault(); return; }
+        const row = event.target.closest('[data-order-id]');
+        draggedCar = row.dataset.orderId;
+        event.dataTransfer.setData('text/plain', draggedCar); event.dataTransfer.effectAllowed = 'move';
+        row.classList.add('is-dragging');
+      });
+      orderList.addEventListener('dragover', event => { if (draggedCar) { event.preventDefault(); event.dataTransfer.dropEffect = 'move'; } });
+      orderList.addEventListener('drop', event => {
+        event.preventDefault(); const row = event.target.closest('[data-order-id]');
+        if (draggedCar && row) moveCar(draggedCar, display.ordered(orderDraft || cars).findIndex(c => c.id === row.dataset.orderId));
+        draggedCar = null;
+      });
+      orderList.addEventListener('dragend', () => { draggedCar = null; orderList.querySelectorAll('.is-dragging').forEach(row => row.classList.remove('is-dragging')); });
+      document.getElementById('save-order').addEventListener('click', async () => {
+        if (!orderDraft) return;
+        if (await saveCars(orderDraft)) { orderDraft = null; renderAdminList(); }
+      });
+      document.getElementById('discard-order').addEventListener('click', () => { if (!publishing) { orderDraft = null; renderAdminList(); } });
+      function syncDealFields() {
+        const enabled = document.getElementById('f-deal').checked;
+        document.getElementById('deal-inputs').hidden = !enabled;
+        ['f-deal-price'].forEach(id => { document.getElementById(id).required = enabled; document.getElementById(id).disabled = !enabled; });
+      }
+      document.getElementById('f-deal').addEventListener('change', syncDealFields);
+      let formImages = [];
+      let formRevision = 0;
+      let pendingUploads = 0;
+
+      function syncUploadState() {
+        const save = document.querySelector('#car-form button[type="submit"]');
+        save.disabled = publishing || pendingUploads > 0;
+        save.textContent = pendingUploads ? "Uploading photos…" : "Save car";
+      }
+
+      function openForm(id) {
+        formRevision += 1;
+        const form = document.getElementById("car-form");
+        form.hidden = false;
+        const car = id ? cars.find((c) => c.id === id) : null;
+        document.getElementById("car-id").value = car ? car.id : "";
+        document.getElementById("f-title").value = car ? car.title : "";
+        document.getElementById("f-make").value = car ? car.make : "";
+        document.getElementById("f-price").value = car ? car.price : "";
+        document.getElementById("f-engine").value = car ? car.engine : "";
+        document.getElementById("f-year").value = car ? (car.year || "") : "";
+        document.getElementById("f-miles").value = car ? car.miles : "";
+        document.getElementById("f-fuel").value = car ? car.fuel : "petrol";
+        document.getElementById("f-gear").value = car ? car.gear : "manual";
+        document.getElementById("f-body").value = car ? car.body : "hatch";
+        document.getElementById("f-badge").value = car ? (car.badge || "NOW AT TAMBABOWL") : "NOW AT TAMBABOWL";
+        document.getElementById("f-features").value = (car && Array.isArray(car.features)) ? car.features.join("\n") : "";
+        formImages = car ? ((car.images && car.images.length) ? car.images.slice() : (car.image ? [car.image] : [])) : [];
+        document.getElementById('f-deal').checked = !!(car && display.activeDeal(car));
+        document.getElementById('f-deal-price').value = car && car.weeklyDeal ? car.weeklyDeal.price : '';
+        document.getElementById('compression-status').textContent = '';
+        syncDealFields();
+        renderPhotos();
+        syncUploadState();
+        document.getElementById("f-primary").value = "";
+        document.getElementById("f-gallery").value = "";
+        form.scrollIntoView({ behavior: "smooth", block: "nearest" });
+      }
+
+      /* ---- Photo upload: compress in the browser, then store in Blob ---- */
+      function compressImage(file) {
+        return new Promise((resolve, reject) => {
+          const url = URL.createObjectURL(file);
+          const image = new Image();
+          image.onload = () => {
+            try {
+              const scale = Math.min(1, 1600 / Math.max(image.naturalWidth, image.naturalHeight));
+              const canvas = document.createElement('canvas');
+              canvas.width = Math.max(1, Math.round(image.naturalWidth * scale));
+              canvas.height = Math.max(1, Math.round(image.naturalHeight * scale));
+              const context = canvas.getContext('2d');
+              context.fillStyle = '#fff'; context.fillRect(0, 0, canvas.width, canvas.height);
+              context.drawImage(image, 0, 0, canvas.width, canvas.height);
+              let quality = .8, data;
+              do { data = canvas.toDataURL('image/webp', quality); quality -= .1; } while (data.length * .75 > 400 * 1024 && quality >= .4);
+              if (!data.startsWith('data:image/webp')) data = canvas.toDataURL('image/jpeg', .72);
+              resolve(data);
+            } catch (_) { reject(new Error('This photo could not be processed. Try a JPEG, PNG or WebP image.')); }
+            finally { URL.revokeObjectURL(url); }
+          };
+          image.onerror = () => { URL.revokeObjectURL(url); reject(new Error('This photo could not be opened. Try a JPEG, PNG or WebP image.')); };
+          image.src = url;
+        });
+      }
+      function renderPhotos() {
+        const box = document.getElementById("f-photos");
+        if (!formImages.length) {
+          box.innerHTML = '<p class="upl-empty">No photos yet. Add a primary photo to start.</p>';
+          return;
+        }
+        box.innerHTML = formImages.map((src, i) => `
+          <div class="upl-thumb${i === 0 ? " is-primary" : ""}" draggable="true" data-photo-index="${i}">
+            <img draggable="false" src="${esc(bestSrc(src, 400))}" alt="Photo ${i + 1}" loading="lazy" decoding="async" />
+            ${i === 0 ? '<span class="upl-flag">Primary</span>' : `<button type="button" class="upl-star" data-star="${i}" title="Make primary" aria-label="Make photo ${i + 1} primary">Cover</button>`}
+            <div class="photo-moves"><button type="button" data-photo-move="${i}" data-direction="-1" aria-label="Move photo ${i + 1} earlier" ${i === 0 ? 'disabled' : ''}>&larr;</button><span>${i + 1}</span><button type="button" data-photo-move="${i}" data-direction="1" aria-label="Move photo ${i + 1} later" ${i === formImages.length - 1 ? 'disabled' : ''}>&rarr;</button></div>
+            <button type="button" class="upl-x" data-del="${i}" aria-label="Remove photo">×</button>
+          </div>`).join("");
+      }
+      async function uploadPhoto(dataUrl, title) {
+        const slug = (title || "misc")
+          .toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+        const res = await fetch("/api/upload", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ slug: slug, dataUrl: dataUrl }),
+        });
+        const data = await res.json().catch(() => ({}));
+        if (!res.ok || !data.url) throw new Error(data.error || "Upload failed");
+        return data.url;
+      }
+      async function addFiles(files, asPrimary) {
+        if (pendingUploads || publishing) { toast("Wait for the current upload or save to finish."); return; }
+        const list = Array.from(files || []);
+        if (formImages.length + list.length > 40) { toast('Each car can have up to 40 photos.'); return; }
+        if (!list.length) return;
+        const startedFor = formRevision;
+        const title = document.getElementById("f-title").value;
+        pendingUploads += 1;
+        syncUploadState();
+        toast("Uploading photo" + (list.length > 1 ? "s" : "") + "…");
+        let done = 0;
+        for (const f of list) {
+          if (startedFor !== formRevision) break;
+          if (!f.type.startsWith("image/")) continue;
+          try {
+            const data = await compressImage(f);
+            if (startedFor !== formRevision) break;
+            const url = await uploadPhoto(data, title);
+            if (startedFor !== formRevision) break;
+            if (asPrimary) formImages.unshift(url);
+            else formImages.push(url);
+            const bytes = Math.floor((data.length - data.indexOf(',') - 1) * .75);
+            const saving = Math.max(0, Math.round((1 - bytes / f.size) * 100));
+            document.getElementById('compression-status').textContent = `Last upload: ${(f.size / 1024).toFixed(0)} KB → ${(bytes / 1024).toFixed(0)} KB${saving ? ` (${saving}% smaller)` : ''}. Optimised automatically.`;
+            done += 1;
+            renderPhotos();
+          } catch (err) {
+            toast(err.message || "Couldn't upload that image.");
+          }
+        }
+        pendingUploads -= 1;
+        syncUploadState();
+        if (done && startedFor === formRevision) toast("Uploaded " + done + " photo" + (done > 1 ? "s" : "") + ".");
+        renderPhotos();
+      }
+      document.getElementById("f-primary").addEventListener("change", (e) => { addFiles(e.target.files, true); e.target.value = ""; });
+      document.getElementById("f-gallery").addEventListener("change", (e) => { addFiles(e.target.files, false); e.target.value = ""; });
+      function movePhoto(from, to) {
+        if (publishing || pendingUploads || from < 0 || from >= formImages.length || to < 0 || to >= formImages.length || from === to) return;
+        const [image] = formImages.splice(from, 1); formImages.splice(to, 0, image); markLocalChange(); renderPhotos();
+      }
+      const photoGrid = document.getElementById('f-photos');
+      let photoDrag = null;
+      photoGrid.addEventListener('dragstart', event => {
+        if (publishing || pendingUploads || event.target.closest('button')) { event.preventDefault(); return; }
+        const item = event.target.closest('[data-photo-index]'); if (!item) return;
+        photoDrag = { index:Number(item.dataset.photoIndex), revision:formRevision };
+        event.dataTransfer.setData('text/plain', String(photoDrag.index)); event.dataTransfer.effectAllowed = 'move'; item.classList.add('is-dragging');
+      });
+      photoGrid.addEventListener('dragover', event => { if (photoDrag) { event.preventDefault(); event.dataTransfer.dropEffect = 'move'; } });
+      photoGrid.addEventListener('drop', event => {
+        event.preventDefault(); const item = event.target.closest('[data-photo-index]');
+        if (item && photoDrag && photoDrag.revision === formRevision) movePhoto(photoDrag.index, Number(item.dataset.photoIndex));
+        photoDrag = null;
+      });
+      photoGrid.addEventListener('dragend', () => { photoDrag = null; photoGrid.querySelectorAll('.is-dragging').forEach(item => item.classList.remove('is-dragging')); });
+      document.getElementById("f-photos").addEventListener("click", (e) => {
+        if (publishing || pendingUploads) return;
+        const move = e.target.closest('[data-photo-move]');
+        if (move) {
+          const index = Number(move.dataset.photoMove) + Number(move.dataset.direction);
+          movePhoto(Number(move.dataset.photoMove), index);
+          photoGrid.querySelector(`[data-photo-move="${index}"][data-direction="${move.dataset.direction}"]`)?.focus();
+          return;
+        }
+        markLocalChange();
+        const del = e.target.closest("[data-del]");
+        const star = e.target.closest("[data-star]");
+        if (del) { formImages.splice(Number(del.dataset.del), 1); renderPhotos(); }
+        else if (star) { const i = Number(star.dataset.star); const [img] = formImages.splice(i, 1); formImages.unshift(img); renderPhotos(); }
+      });
+
+      document.getElementById("btn-new-car").addEventListener("click", () => openForm(null));
+      document.getElementById("btn-cancel-form").addEventListener("click", () => {
+        formRevision += 1;
+        document.getElementById("car-form").hidden = true;
+      });
+      document.getElementById("car-form").addEventListener("submit", async (e) => {
+        e.preventDefault();
+        if (publishing) return;
+        if (pendingUploads) { toast("Wait for photo uploads to finish before saving."); return; }
+        if (!formImages.length) { toast("Add at least one photo (the primary)."); return; }
+        const id = document.getElementById("car-id").value || ("c" + Date.now());
+        const idx = (orderDraft || cars).findIndex((c) => c.id === id);
+        const base = idx >= 0 ? (orderDraft || cars)[idx] : {};
+        const row = Object.assign({}, base, {
+          id,
+          slug: base.slug || id,
+          title: document.getElementById("f-title").value.trim(),
+          make: document.getElementById("f-make").value.trim(),
+          price: Number(document.getElementById("f-price").value) || 0,
+          engine: document.getElementById("f-engine").value.trim() || "-",
+          year: document.getElementById("f-year").value.trim() || "",
+          miles: document.getElementById("f-miles").value.trim() || "0",
+          fuel: document.getElementById("f-fuel").value,
+          gear: document.getElementById("f-gear").value,
+          body: document.getElementById("f-body").value.trim() || "car",
+          images: formImages.slice(),
+          image: formImages[0],
+          badge: document.getElementById("f-badge").value.trim() || "JERSEY",
+          features: document.getElementById("f-features").value.split("\n").map(function (s) { return s.trim(); }).filter(Boolean)
+        });
+        if (document.getElementById('f-deal').checked) {
+          row.weeklyDeal = display.cleanDeal({price:Number(document.getElementById('f-deal-price').value)}, row.price);
+          if (!row.weeklyDeal) { toast('Set a deal price below the asking price.'); return; }
+        } else { delete row.weeklyDeal; }
+        const nextCars = (orderDraft || cars).slice();
+        if (idx >= 0) nextCars[idx] = row; else nextCars.unshift(row);
+        if (!await saveCars(nextCars)) return;
+        orderDraft = null;
+        document.getElementById("car-form").hidden = true;
+        renderStock();
+        renderAdminList();
+
+      });
+
+
+      /* Photo carousel — prev/next + swipe on stock card images */
+      function stepMedia(box, dir) {
+        let imgs;
+        try { imgs = JSON.parse(box.dataset.images); } catch (_) { return; }
+        if (!imgs.length) return;
+        let idx = (parseInt(box.dataset.idx, 10) || 0) + dir;
+        idx = (idx % imgs.length + imgs.length) % imgs.length;
+        box.dataset.idx = idx;
+        const im = box.querySelector(".card__photo");
+        if (im) {
+          const next = imgs[idx];
+          const ss = srcsetFor(next, [400, 800]);
+          if (ss) { im.srcset = ss; } else { im.removeAttribute("srcset"); }
+          im.dataset.original = next;
+          im.src = bestSrc(next, 800);
+        }
+        const cnt = box.querySelector(".media-count");
+        if (cnt) cnt.textContent = (idx + 1) + "/" + imgs.length;
+      }
+      document.addEventListener("click", function (e) {
+        const btn = e.target.closest(".media-nav");
+        if (btn) {
+          e.preventDefault();
+          e.stopPropagation();
+          const box = btn.closest("[data-images]");
+          if (box) stepMedia(box, parseInt(btn.dataset.dir, 10));
+          return;
+        }
+        // Tap on the photo (not an arrow, not an existing link) → open detail
+        if (e.target.closest("a")) return;
+        const media = e.target.closest("[data-images][data-href]");
+        if (media) window.location.href = media.dataset.href;
+      });
+      // Touch swipe (mobile): left = next, right = prev
+      let swipeBox = null, swipeX = 0, swipeY = 0;
+      document.addEventListener("touchstart", function (e) {
+        const box = e.target.closest("[data-images]");
+        if (!box || !box.dataset.images || box.dataset.images === "[]") { swipeBox = null; return; }
+        swipeBox = box;
+        swipeX = e.touches[0].clientX;
+        swipeY = e.touches[0].clientY;
+      }, { passive: true });
+      document.addEventListener("touchend", function (e) {
+        if (!swipeBox) return;
+        const dx = e.changedTouches[0].clientX - swipeX;
+        const dy = e.changedTouches[0].clientY - swipeY;
+        if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy)) {
+          stepMedia(swipeBox, dx < 0 ? 1 : -1);
+        }
+        swipeBox = null;
+      }, { passive: true });
+
+      /* Card photos are built as HTML strings, so a per-element listener is not
+         practical. Error events do not bubble, hence the capture phase. */
+      document.addEventListener("error", function (ev) {
+        const img = ev.target;
+        if (!img || img.tagName !== "IMG") return;
+        const original = img.dataset && img.dataset.original;
+        if (!original || img.src.endsWith(original)) return;
+        img.removeAttribute("srcset");
+        img.src = original;
+      }, true);
+
+      syncAdminChrome();
+      renderStock();
+      refreshAuth();
+      hydrateStock();
+    })();
+  </script>
+  <script src="/assets/gears.js" defer></script>
+</body>
+</html>
