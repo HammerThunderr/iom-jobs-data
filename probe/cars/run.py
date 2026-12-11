@@ -25,10 +25,15 @@ from urllib.parse import urljoin, urlparse
 
 import requests
 
-UA = {"User-Agent": "Mozilla/5.0 (compatible; IslandCarsBot/1.0; +https://manxone.hammerlabs.app/about/)",
-      "Accept-Language": "en-GB,en;q=0.9"}
+# We say who we are. A dealer whose site turns this away is left out rather
+# than visited in disguise.
+UA_BY_ISLAND = {
+    "im": "ManxOneBot/1.0 (+https://manxone.hammerlabs.app; hammerpunch786@gmail.com)",
+    "je": "JerseyNowBot/1.0 (+https://jersey.hammerlabs.app; hammerpunch786@gmail.com)",
+}
+UA = {"User-Agent": UA_BY_ISLAND["im"], "Accept-Language": "en-GB,en;q=0.9"}
 MAX_PER_DEALER = 250
-DOCS = os.environ.get('DOCS_DIR') or os.path.join(os.path.dirname(__file__), '..', '..', 'docs')
+DOCS = os.environ.get("DOCS_DIR") or os.path.join(os.path.dirname(__file__), "..", "..", "docs")
 
 # index: list pages; "{n}" is the page number (1, 2, ...) until a page adds nothing new.
 # link: which links on those pages are cars.
@@ -40,57 +45,76 @@ DEALERS = {
         {"name": "Van Mossel Motor Mall", "code": "vmm", "url": "https://www.vanmossel.im/motormall",
          "index": ["https://www.vanmossel.im/motormall/stock?type=used&page={n}"],
          "link": r"^https://www\.vanmossel\.im/motormall/stock/\d+-[\w-]+$"},
-        {"name": "Franklins", "code": "frk", "url": "https://www.franklins.co.im",
-         "index": ["https://www.franklins.co.im/used/cars/port-erin/?page={n}"],
-         "link": r"^https://www\.franklins\.co\.im/cars/[^?#]+/\d+/?$"},
         {"name": "BCC Cars", "code": "bcc", "url": "https://www.bcccars.im",
          "index": ["https://www.bcccars.im/usedcars?page={n}"],
          "link": r"^https://www\.bcccars\.im/used/[^?#]+/\d+$"},
-        {"name": "Mikes Motors", "code": "mik", "url": "https://www.mikesmotors.im",
-         "index": ["https://www.mikesmotors.im/used-cars?page={n}"],
-         "link": r"^https://www\.mikesmotors\.im/used-[\w-]+-\d{5,}$"},
+        {"name": "Bespoke Vehicle Sales", "code": "bes", "url": "http://www.bespokegroup.im",
+         "index": ["http://www.bespokegroup.im/cars-for-sale?page_cars-for-sale={n}"],
+         "link": r"^https?://www\.bespokegroup\.im/car-for-sale-peel-isle-of-man/(?!reynolds)[\w-]+$"},
+        {"name": "Franklins", "code": "frk", "url": "https://www.franklins.co.im",
+         "index": ["https://www.franklins.co.im/used/cars/port-erin/"],
+         "link": r"^https://www\.franklins\.co\.im/cars/[^?#]+/\d+/$"},
         {"name": "IM1 Car Centre", "code": "im1", "url": "https://www.im1.co.im",
          "index": ["https://www.im1.co.im/stock/"],
-         "link": r"^https://www\.im1\.co\.im/our-cars/[\w-]+/?$"},
+         "link": r"^https://www\.im1\.co\.im/our-cars/[\w-]+/$"},
         {"name": "Kingswood Honda", "code": "kwh", "url": "https://www.kingswood-honda.com",
-         "index": ["https://www.kingswood-honda.com/pre-owned/"],
-         "link": r"^https://www\.kingswood-honda\.com/(?:pre-owned|vehicle|car|stock|listings?)/[\w-]+/?$"},
-        {"name": "BVS Vehicles", "code": "bvs", "url": "https://bvsvehicles.com",
-         "index": ["https://bvsvehicles.com/our-vehicles/"],
-         "link": r"^https://bvsvehicles\.com/(?:our-vehicles|vehicle|vehicles|listing)/[\w-]+/?$"},
-        {"name": "Ocean Ford", "code": "ocf", "url": "https://www.oceanford.com",
-         "index": ["https://www.oceanford.com/used-cars/search/"],
-         "link": r"^https://www\.oceanford\.com/used-cars/[\w-]+/[\w-]+/?$"},
+         "index": ["https://www.kingswood-honda.com/pre-owned/page/{n}/"],
+         "link": r"^https://www\.kingswood-honda\.com/preowned-cars/[\w-]+/$"},
+        # Not included: Mylchreests and Mikes Motors turn automated visitors away;
+        # Ocean Ford and BVS load their stock with scripts we can't read.
     ],
     "je": [
-        {"name": "Van Mossel Motor Mall", "code": "vmm", "url": "https://www.vanmossel.je/motormall",
-         "index": ["https://www.vanmossel.je/motormall/stock?type=used&page={n}"],
-         "link": r"^https://www\.vanmossel\.je/motormall/stock/\d+-[\w-]+$"},
         {"name": "Van Mossel Jacksons", "code": "vmj", "url": "https://www.vanmossel.je/jacksons",
          "index": ["https://www.vanmossel.je/jacksons/stock?type=used&page={n}"],
          "link": r"^https://www\.vanmossel\.je/jacksons/stock/\d+-[\w-]+$"},
-        {"name": "Rightcar Jersey", "code": "rcj", "url": "https://www.rightcarjersey.com",
-         "index": ["https://www.rightcarjersey.com/used/cars/st.-helier/?page={n}"],
-         "link": r"^https://www\.rightcarjersey\.com/cars/[^?#]+/\d+/?$"},
-        {"name": "Castle Cars", "code": "cas", "url": "https://www.castlecarsjersey.com",
-         "index": ["https://www.castlecarsjersey.com/results.php?stock=reset"],
-         "link": r"^https://www\.castlecarsjersey\.com/cars/[^?#]+/\d+/?$"},
+        {"name": "Van Mossel Motor Mall", "code": "vmm", "url": "https://www.vanmossel.je/motormall",
+         "index": ["https://www.vanmossel.je/motormall/stock?type=used&page={n}"],
+         "link": r"^https://www\.vanmossel\.je/motormall/stock/\d+-[\w-]+$"},
+        {"name": "TrustFord Jersey", "code": "tfj", "url": "https://www.trustfordjersey.co.uk",
+         "index": ["https://www.trustfordjersey.co.uk/used-ford/Page-{n}/default/-1/-1.aspx"],
+         "link": r"^https://www\.trustfordjersey\.co\.uk/used-car-details/[\w-]+/id-\d+/$"},
         {"name": "Bel Royal Motors", "code": "brm", "url": "https://belroyalmotors.com",
-         "index": ["https://belroyalmotors.com/condition/used-car/page/{n}/", "https://belroyalmotors.com/cars/?car_condition=used-car&cars_pp=100"],
+         "index": ["https://belroyalmotors.com/condition/used-car/page/{n}/"],
          "link": r"^https://belroyalmotors\.com/cars/[\w-]+/$"},
-        {"name": "Robert Linton Cars", "code": "rlc", "url": "https://robertlintoncars.co.uk",
-         "index": ["https://robertlintoncars.co.uk/cars/listing"],
-         "link": r"^https://(?:www\.)?robertlintoncars\.co\.uk/cars/\d{4}/[\w.-]+$"},
+        {"name": "Carz", "code": "crz", "url": "https://carz.je",
+         "shopify": "https://carz.je/collections/vehicles-1/products.json?limit=250"},
         {"name": "JJ Cars", "code": "jjc", "url": "https://jjcars.je",
          "index": ["https://jjcars.je/categories/signature-used-cars-for-sale-jersey-jjcars/", "https://jjcars.je/"],
          "link": r"^https://jjcars\.je/car/[\w-]+/$"},
-        {"name": "Apex Motor Group", "code": "apx", "url": "https://apexmotorgroupltd.co.uk",
-         "index": ["https://apexmotorgroupltd.co.uk/search/", "https://apexmotorgroupltd.co.uk/"],
-         "link": r"^https://apexmotorgroupltd\.co\.uk/listing/[\w-]+/$"},
+        {"name": "Rightcar Jersey", "code": "rcj", "url": "https://www.rightcarjersey.com",
+         "index": ["https://www.rightcarjersey.com/used/cars/st.-helier/"],
+         "link": r"^https://www\.rightcarjersey\.com/cars/[^?#]+/\d+/$"},
+        {"name": "Castle Cars", "code": "cas", "url": "https://www.castlecarsjersey.com",
+         "index": ["https://www.castlecarsjersey.com/results.php?stock=reset"],
+         "link": r"^https://www\.castlecarsjersey\.com/cars/[^?#]+/\d+/$"},
         {"name": "Autocare", "code": "acj", "url": "https://www.autocarejersey.com",
          "index": ["https://www.autocarejersey.com/"],
          "link": r"^https://www\.autocarejersey\.com/vehicle/(?!we-buy)[\w-]+/$"},
+        {"name": "Robert Linton Cars", "code": "rlc", "url": "https://robertlintoncars.co.uk",
+         "index": ["https://robertlintoncars.co.uk/cars/listing"],
+         "link": r"^https://(?:www\.)?robertlintoncars\.co\.uk/cars/\d{4}/[\w.-]+$"},
+        # Not included: Apex Motor Group turns automated visitors away.
     ],
+}
+
+# Model names that come without the make on some dealer sites.
+MODEL_MAKE = {
+    "up": "Volkswagen", "golf": "Volkswagen", "polo": "Volkswagen", "transporter": "Volkswagen", "caddy": "Volkswagen", "tiguan": "Volkswagen",
+    "t-roc": "Volkswagen", "t-cross": "Volkswagen", "passat": "Volkswagen", "id.3": "Volkswagen", "id.4": "Volkswagen",
+    "cx-3": "Mazda", "cx-30": "Mazda", "cx-5": "Mazda", "mx-5": "Mazda", "mazda2": "Mazda", "mazda3": "Mazda",
+    "fiesta": "Ford", "focus": "Ford", "kuga": "Ford", "puma": "Ford", "transit": "Ford", "ranger": "Ford", "ecosport": "Ford",
+    "corsa": "Vauxhall", "astra": "Vauxhall", "mokka": "Vauxhall", "crossland": "Vauxhall", "grandland": "Vauxhall",
+    "yaris": "Toyota", "aygo": "Toyota", "rav4": "Toyota", "corolla": "Toyota", "c-hr": "Toyota", "hilux": "Toyota",
+    "qashqai": "Nissan", "juke": "Nissan", "micra": "Nissan", "leaf": "Nissan", "x-trail": "Nissan", "note": "Nissan",
+    "picanto": "Kia", "sportage": "Kia", "ceed": "Kia", "niro": "Kia", "rio": "Kia", "sorento": "Kia", "stonic": "Kia",
+    "i10": "Hyundai", "i20": "Hyundai", "i30": "Hyundai", "tucson": "Hyundai", "kona": "Hyundai", "ioniq": "Hyundai",
+    "clio": "Renault", "captur": "Renault", "megane": "Renault", "zoe": "Renault", "kangoo": "Renault",
+    "208": "Peugeot", "2008": "Peugeot", "308": "Peugeot", "3008": "Peugeot", "5008": "Peugeot", "partner": "Peugeot",
+    "c1": "Citroen", "c3": "Citroen", "c4": "Citroen", "berlingo": "Citroen",
+    "jazz": "Honda", "civic": "Honda", "cr-v": "Honda", "hr-v": "Honda", "zr-v": "Honda",
+    "swift": "Suzuki", "vitara": "Suzuki", "ignis": "Suzuki", "s-cross": "Suzuki",
+    "fabia": "Skoda", "octavia": "Skoda", "kodiaq": "Skoda", "karoq": "Skoda", "superb": "Skoda",
+    "500": "Fiat", "panda": "Fiat", "tipo": "Fiat", "countryman": "MINI", "clubman": "MINI",
 }
 
 MAKES = ["Abarth", "Alfa Romeo", "Alpine", "Aston Martin", "Audi", "Bentley", "BMW", "BYD", "Citroen", "Citroën", "Cupra",
@@ -160,13 +184,14 @@ def meta(html, prop):
 
 LABELS = {
     "mileage": r"mileage|odometer|miles",
-    "year": r"year|reg(?:istration)?\.?\s*(?:date|year)?|first registered|model year|manufactured",
+    "year": r"year|reg(?:istration)?\.?\s*(?:date|year)?|first regist(?:ered|ration)|model year|manufactured",
     "fuel": r"fuel(?:\s*type)?",
     "transmission": r"transmission|gearbox",
     "body": r"body(?:\s*(?:type|style))?",
     "colour": r"colou?r|exterior(?:\s*colou?r)?",
     "engine": r"engine(?:\s*size)?",
     "condition": r"sales condition|sale type|condition",
+    "make": r"make|manufacturer",
 }
 GENERIC_TITLE = re.compile(r"^(car details|car picker|vehicle details|used cars?|stock|our (?:cars|stock|vehicles)|details)$", re.I)
 
@@ -238,6 +263,8 @@ def pick_title(cands, dealer_name):
             seg = re.sub(r"^(?:19|20)\d\d\s+(?=[A-Z])", "", seg)            # 2020 BMW 118i
             seg = re.sub(r"\s+-\s+\d{4}\s*\(\d{2}\)\s*$", "", seg)
             seg = re.sub(r"\s+(New|Used)$", "", seg)
+            seg = re.sub(rf"\s+-\s+[^-]*\b(?:{re.escape(first)}|used cars?)\b[^-]*$", "", seg, flags=re.I)  # "... - iM1 Car Centre"
+            seg = tidy_shouty(seg)
             seg = re.sub(r"\s+", " ", seg).strip(" -*")
             if seg and not GENERIC_TITLE.match(seg) and not seg.lower().startswith(first) and len(seg) > 3:
                 parts.append(seg)
@@ -245,6 +272,28 @@ def pick_title(cands, dealer_name):
         if make_from_title(seg):
             return seg
     return parts[0] if parts else ""
+
+
+SALES_WORDS = re.compile(r"\s*\b(?:our price|now only|now on|now\b|was originally|was\b|only \d[\d,]* miles|cost £|just (?:fully )?serviced|"
+                         r"recently serviced|fully serviced|full (?:\w+ )?history|zero emission|£\s?\d).*$", re.I)
+SMALL_UPPER = {"TDI", "TSI", "TFSI", "AWD", "4WD", "FWD", "GT", "GTI", "AMG", "SE", "ST", "RS", "SUV", "DSG", "CVT", "HEV", "PHEV", "EV", "BMW",
+               "VW", "MG", "DS", "BYD", "LE", "SR", "SRI", "TDCI", "HDI", "DCI", "CRDI", "GDI", "T-GDI", "M", "S", "R", "X", "XDRIVE", "QUATTRO"}
+
+
+def tidy_shouty(seg):
+    """Dealer headlines like "LATE DEAL 2021 PORSCHE MACAN ... NOW ONLY £38,950"
+    become "Porsche Macan ..."."""
+    seg = SALES_WORDS.sub("", seg)
+    seg = re.sub(r"^(?:late deal|part-?ex(?:change)? clearance|ex-?hire|special offer|reduced|just arrived|new in)\s+", "", seg, flags=re.I)
+    seg = re.sub(r"^(?:(?:jan|feb|mar|apr|may|jun|jul|aug|sep|sept|oct|nov|dec)\s+)?(?:19|20)\d\d\s+", "", seg, flags=re.I)
+    letters = [c for c in seg if c.isalpha()]
+    if letters and sum(c.isupper() for c in letters) / len(letters) > 0.7:
+        plain = {"NEW", "AND", "THE", "VAN", "CAR", "FOR", "WITH", "ONE", "TWO"}
+        seg = " ".join(w if (w.upper() in SMALL_UPPER or any(ch.isdigit() for ch in w) or (len(w) <= 3 and w.upper() not in plain))
+                       else "-".join(p.capitalize() if p.upper() not in SMALL_UPPER else p for p in w.split("-")) for w in seg.split())
+        seg = re.sub(r"\bMerc(?:-Benz)?\b", "Mercedes-Benz", seg, flags=re.I)
+        seg = re.sub(r"\bVw\b", "VW", seg)
+    return seg.strip(" -,")
 
 
 def find_price(text):
@@ -269,12 +318,15 @@ def parse_car(html, url, dealer):
     spec = spec_table(text)
     h1 = clean((re.search(r"<h1[^>]*>(.*?)</h1>", html, re.S | re.I) or [None, ""])[1]).replace("\n", " ")
     tag = clean((re.search(r"<title[^>]*>(.*?)</title>", html, re.S | re.I) or [None, ""])[1]).replace("\n", " ")
-    title = pick_title([n.get("name") or "", meta(html, "og:title"), tag, h1], dealer["name"])
+    title = pick_title([n.get("name") or "", h1, meta(html, "og:title"), tag], dealer["name"])
 
     brand = n.get("brand") or n.get("manufacturer")
     if isinstance(brand, dict):
         brand = brand.get("name")
-    make = norm_make(brand) or make_from_title(title) or make_from_title(url.replace("-", " ").replace("/", " "))
+    make = norm_make(brand) or norm_make(spec.get("make")) or make_from_title(title) or make_from_title(url.replace("-", " ").replace("/", " ")) \
+        or next((m for w, m in MODEL_MAKE.items() if re.match(rf"{re.escape(w)}\b", title.lower())), None)
+    if make and not make_from_title(title):
+        title = f"{make} {title}"                                           # "Transporter 2.0 TDi" -> "Volkswagen Transporter ..."
 
     offers = n.get("offers") or {}
     if isinstance(offers, list):
@@ -293,8 +345,8 @@ def parse_car(html, url, dealer):
             mileage *= 0.621371
 
     year = None
-    for v in (n.get("vehicleModelDate"), n.get("modelDate"), n.get("productionDate"), n.get("dateVehicleFirstRegistered"),
-              spec.get("year"), title):
+    for v in (spec.get("year"), n.get("dateVehicleFirstRegistered"), n.get("productionDate"), n.get("vehicleModelDate"),
+              n.get("modelDate"), title):
         m = re.search(r"\b(19[5-9]\d|20[0-3]\d)\b", str(v or ""))
         if m:
             year = int(m.group(1))
@@ -339,7 +391,29 @@ def parse_car(html, url, dealer):
     }
 
 
+def scrape_shopify(session, dealer):
+    """Dealers on Shopify publish their stock as products.json."""
+    products = get(session, dealer["shopify"]).json().get("products", [])
+    base = dealer["url"].rstrip("/")
+    cars = []
+    for p in products:
+        if p.get("product_type") and p["product_type"].lower() not in ("car", "cars", "vehicle", "vehicles"):
+            continue
+        v = (p.get("variants") or [{}])[0]
+        url = f"{base}/products/{p['handle']}"
+        html = f"<h1>{p.get('title', '')}</h1>{p.get('body_html') or ''}"
+        car = parse_car(html, url, dealer)
+        car["id"] = f"{dealer['code']}-{p['id']}"
+        car["price"] = int(float(v["price"])) if v.get("price") and float(v["price"]) >= 300 else car["price"]
+        car["image"] = ((p.get("images") or [{}])[0]).get("src") or car["image"]
+        cars.append(car)
+    return [c["url"] for c in cars], cars
+
+
 def scrape_dealer(session, dealer):
+    if dealer.get("shopify"):
+        links, cars = scrape_shopify(session, dealer)
+        return links, [c for c in cars if not c["sold"] and c["title"]]
     pattern = re.compile(dealer["link"])
     links = []
     for tmpl in dealer["index"]:
@@ -366,7 +440,7 @@ def scrape_dealer(session, dealer):
         except requests.RequestException as e:
             print(f"    {url}: {e}")
             continue
-        if car["sold"] or car["new"] or not car["title"]:
+        if car["sold"] or car["new"] or not car["title"] or not (car["price"] or car["year"] or car["mileage"]):
             continue
         cars.append(car)
         time.sleep(0.4)
@@ -375,6 +449,7 @@ def scrape_dealer(session, dealer):
 
 def main():
     island = sys.argv[1] if len(sys.argv) > 1 else "im"
+    UA["User-Agent"] = UA_BY_ISLAND[island]
     only = [c for c in os.environ.get("DEALER_ONLY", "").split(",") if c]
     path = os.path.join(DOCS, "cars.json")
     try:
