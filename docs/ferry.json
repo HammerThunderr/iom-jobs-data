@@ -1,38 +1,38 @@
 {
   "success": true,
-  "fetchedAt": "2026-12-11T01:19:08.022876+00:00",
-  "lastUpdated": "05:00 18/11/26",
+  "fetchedAt": "2026-12-11T16:45:58.537082+00:00",
+  "lastUpdated": "16:35 11/12/26",
   "totalCount": 23,
   "days": [
     {
       "date": "Friday, 11 December 2026",
       "sailings": [
         {
-          "departTime": "08:00",
+          "departTime": "07:53",
           "departPort": "Douglas",
-          "arriveTime": "11:45",
+          "arriveTime": "11:53",
           "arrivePort": "Heysham",
           "ferry": "Manxman",
-          "status": "Scheduled",
-          "statusType": "scheduled"
+          "status": "Arrived",
+          "statusType": "arrived"
         },
         {
-          "departTime": "09:30",
+          "departTime": "09:25",
           "departPort": "Douglas",
           "arriveTime": "14:15",
           "arrivePort": "Larne",
           "ferry": "Ben-My-Chree",
-          "status": "Scheduled",
-          "statusType": "scheduled"
+          "status": "Departed",
+          "statusType": "departed"
         },
         {
-          "departTime": "13:45",
+          "departTime": "14:05",
           "departPort": "Heysham",
-          "arriveTime": "17:30",
+          "arriveTime": "17:50",
           "arrivePort": "Douglas",
           "ferry": "Manxman",
-          "status": "Scheduled",
-          "statusType": "scheduled"
+          "status": "Departed",
+          "statusType": "departed"
         },
         {
           "departTime": "15:45",
@@ -40,8 +40,8 @@
           "arriveTime": "20:30",
           "arrivePort": "Douglas",
           "ferry": "Ben-My-Chree",
-          "status": "Scheduled",
-          "statusType": "scheduled"
+          "status": "Departed",
+          "statusType": "departed"
         },
         {
           "departTime": "19:15",
@@ -237,6 +237,6 @@
       ]
     }
   ],
-  "notice": "Manxman Dry dock Extension update. If your travel plans have been affected by the extension of Manxman’s dry dock programme, If you have already contacted our Reservations Team, please be assured that we are reviewing and responding to all enquiries. All passengers booked during the affected period have been notified of any sailing amendments. We appreciate your patience while we contact all affected passengers.",
+  "notice": "",
   "source": "steam-packet.com"
 }
