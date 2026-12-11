@@ -1,7 +1,7 @@
 {
   "success": true,
-  "fetchedAt": "2026-12-11T17:31:26.470418+00:00",
-  "lastUpdated": "17:31 UTC",
+  "fetchedAt": "2026-12-11T17:35:28.640099+00:00",
+  "lastUpdated": "17:35 UTC",
   "departures": [
     {
       "flightNo": "LM637",
@@ -102,14 +102,6 @@
       "statusType": "arrived"
     },
     {
-      "flightNo": "LM694",
-      "airline": "Loganair",
-      "scheduled": "11:50",
-      "status": "Arrived 11:31",
-      "origin": "Manchester",
-      "statusType": "arrived"
-    },
-    {
       "flightNo": "LM638",
       "airline": "Loganair",
       "scheduled": "14:20",
@@ -161,7 +153,7 @@
       "flightNo": "LM698",
       "airline": "Loganair",
       "scheduled": "17:30",
-      "status": "Expected 17:47",
+      "status": "Expected 17:44",
       "origin": "Manchester",
       "statusType": "expected"
     },
@@ -190,6 +182,6 @@
       "statusType": "ontime"
     }
   ],
-  "totalCount": 23,
+  "totalCount": 22,
   "source": "airport.im"
 }
