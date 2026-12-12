@@ -1,0 +1,52 @@
+name: Scrape Cars
+
+# Used cars for sale from the island's car dealers' own websites
+# (scripts/cars/run.py -> docs/cars.json). Runs once a day, early morning.
+
+on:
+  schedule:
+    - cron: '33 4 * * *'   # daily (UTC)
+  workflow_dispatch:
+    inputs:
+      dealers:
+        description: 'Only these dealer codes, comma separated (blank = all)'
+        required: false
+        default: ''
+  push:
+    branches: [main]
+    paths: ['scripts/cars/**', '.github/workflows/cars.yml']
+
+concurrency:
+  group: data-commit-cars
+  cancel-in-progress: false
+
+jobs:
+  scrape:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install requests==2.32.3
+      - run: python scripts/cars/run.py im
+        env:
+          DEALER_ONLY: ${{ inputs.dealers }}
+      - name: Commit (with retry)
+        run: |
+          git config user.name  "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          mkdir -p /tmp/out && cp docs/cars.json /tmp/out/
+          for i in 1 2 3 4 5; do
+            git fetch -q origin main && git reset -q --hard origin/main
+            cp /tmp/out/cars.json docs/cars.json
+            git add docs/cars.json
+            git diff --cached --quiet && { echo "No changes"; exit 0; }
+            git commit -q -m "cars: update $(date -u +%Y-%m-%d)"
+            git push -q origin HEAD:main && exit 0
+            sleep $((i * 7))
+          done
+          exit 1
