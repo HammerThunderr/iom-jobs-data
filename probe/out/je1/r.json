@@ -1,0 +1,92 @@
+{
+ "be_feed": {
+  "status": 200,
+  "final": "https://www.bailiwickexpress.com/feed/",
+  "len": 141912,
+  "ct": "application/rss+xml; charset=UTF-8"
+ },
+ "be_home": {
+  "status": 200,
+  "final": "https://www.bailiwickexpress.com/",
+  "len": 376461,
+  "ct": "text/html; charset=UTF-8"
+ },
+ "be_jsy": {
+  "status": 404,
+  "final": "https://www.bailiwickexpress.com/jsy/",
+  "len": 237364,
+  "ct": "text/html; charset=UTF-8"
+ },
+ "be_news_jsy": {
+  "status": 200,
+  "final": "https://www.bailiwickexpress.com/news/jsy-2018-bree-aims-be-big-cheese/",
+  "len": 296494,
+  "ct": "text/html; charset=UTF-8"
+ },
+ "jep_feed": {
+  "status": 200,
+  "final": "https://jerseyeveningpost.com/news/feed/",
+  "len": 43930,
+  "ct": "application/rss+xml; charset=UTF-8"
+ },
+ "jep_feed2": {
+  "status": 200,
+  "final": "https://jerseyeveningpost.com/feed/",
+  "len": 43978,
+  "ct": "application/rss+xml; charset=UTF-8"
+ },
+ "jep_home": {
+  "status": 200,
+  "final": "https://jerseyeveningpost.com/category/news/",
+  "len": 255774,
+  "ct": "text/html; charset=UTF-8"
+ },
+ "met_warn": {
+  "status": 404,
+  "final": "https://www.gov.je/weather/pages/weatherwarnings.aspx",
+  "len": 37019,
+  "ct": "text/html; charset=utf-8"
+ },
+ "met_warn2": {
+  "status": 200,
+  "final": "https://www.gov.je/weather/ciweatherwarnings/",
+  "len": 91201,
+  "ct": "text/html"
+ },
+ "met_home": {
+  "status": 200,
+  "final": "https://www.gov.je/weather/",
+  "len": 76466,
+  "ct": "text/html"
+ },
+ "met_xml": {
+  "status": 404,
+  "final": "https://prodgojweatherstorage.blob.core.windows.net/data/JerseyForecast.xml",
+  "len": 212,
+  "ct": "application/xml"
+ },
+ "met_warn_json": {
+  "status": 404,
+  "final": "https://prodgojweatherstorage.blob.core.windows.net/data/jerseyWarnings.xml",
+  "len": 212,
+  "ct": "application/xml"
+ },
+ "gov_xmas_bins": {
+  "status": 404,
+  "final": "https://www.gov.je/Environment/Waste/Pages/ChristmasCollections.aspx",
+  "len": 37041,
+  "ct": "text/html; charset=utf-8"
+ },
+ "libertybus": {
+  "status": 200,
+  "final": "https://libertybus.je/",
+  "len": 1127,
+  "ct": "text/html"
+ },
+ "libertybus_news": {
+  "status": 200,
+  "final": "https://libertybus.je/news",
+  "len": 1127,
+  "ct": "text/html"
+ }
+}
