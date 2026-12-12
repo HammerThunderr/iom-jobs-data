@@ -1,0 +1,82 @@
+{
+ "be_cat_feed": {
+  "status": 200,
+  "final": "https://www.bailiwickexpress.com/category/news/feed/",
+  "len": 101218,
+  "ct": "application/rss+xml; charset=UTF-8",
+  "age": null,
+  "cache": null
+ },
+ "be_wp_cats": {
+  "status": 200,
+  "final": "https://www.bailiwickexpress.com/wp-json/wp/v2/categories?per_page=100",
+  "len": 360672,
+  "ct": "application/json; charset=UTF-8",
+  "age": null,
+  "cache": null
+ },
+ "be_wp_posts": {
+  "status": 200,
+  "final": "https://www.bailiwickexpress.com/wp-json/wp/v2/posts?per_page=30&_fields=id,date_gmt,link,title,excerpt,categories,featured_media",
+  "len": 21564,
+  "ct": "application/json; charset=UTF-8",
+  "age": null,
+  "cache": null
+ },
+ "jep_feed_nocache": {
+  "status": 200,
+  "final": "https://jerseyeveningpost.com/news/feed/?nocache=1",
+  "len": 43940,
+  "ct": "application/rss+xml; charset=UTF-8",
+  "age": null,
+  "cache": null
+ },
+ "lb_api1": {
+  "status": 200,
+  "final": "https://libertybus.je/api/news",
+  "len": 1127,
+  "ct": "text/html",
+  "age": null,
+  "cache": null
+ },
+ "lb_html": {
+  "status": 200,
+  "final": "https://libertybus.je/",
+  "len": 1127,
+  "ct": "text/html",
+  "age": null,
+  "cache": null
+ },
+ "gov_xmas": {
+  "status": 404,
+  "final": "https://www.gov.je/news/2026/pages/christmasopeninghours.aspx",
+  "len": 37035,
+  "ct": "text/html; charset=utf-8",
+  "age": "0",
+  "cache": null
+ },
+ "blob_cors": {
+  "status": 200,
+  "acao": null,
+  "len": 1335
+ },
+ "jep_plain_headers": {
+  "Server": "nginx",
+  "Date": "Sat, 12 Dec 2026 20:59:40 GMT",
+  "Content-Type": "application/rss+xml; charset=UTF-8",
+  "Transfer-Encoding": "chunked",
+  "Connection": "keep-alive",
+  "Strict-Transport-Security": "max-age=31536000",
+  "Vary": "Accept-Encoding, Cookie",
+  "X-nananana": "Batcache-Hit",
+  "Host-Header": "Newspack",
+  "Last-Modified": "Sat, 12 Dec 2026 15:26:00 GMT",
+  "ETag": "W/\"4a0b2ef3a311e46d0f629057b1b49379\"",
+  "X-Distributor": "yes",
+  "Link": "<https://jerseyeveningpost.com/wp-json/>; rel=\"https://api.w.org/\", <https://jerseyeveningpost.com/wp-json/wp/v2/categories/6>; rel=\"alternate\"; title=\"JSON\"; type=\"application/json\", <https://jerseyeveningpost.com/category/news/>; rel=\"canonical\"",
+  "Content-Encoding": "gzip",
+  "X-ac": "21.mdw _atomic_dca STALE",
+  "Alt-Svc": "clear",
+  "Server-Timing": "a8c-cdn, dc;desc=mdw, cache;desc=STALE;dur=2.0"
+ }
+}
