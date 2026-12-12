@@ -195,7 +195,7 @@ LABELS = {
     "condition": r"sales condition|sale type|condition",
     "make": r"make|manufacturer",
 }
-GENERIC_TITLE = re.compile(r"^(car details|car picker|vehicle details|used cars?|stock|our (?:cars|stock|vehicles)|details)$", re.I)
+GENERIC_TITLE = re.compile(r"^(car details|car picker|vehicle details|used cars?|car sales|stock|our (?:cars|stock|vehicles)|details|isle of man|jersey)$", re.I)
 
 
 LABEL_WORD = re.compile(r"(?:trim|price|colou?r|mileage|fuel(?: type)?|year|registration(?: year)?|vehicle|image|doors|seats|engine|"
@@ -269,6 +269,25 @@ def make_from_title(title):
     return None
 
 
+def first_photo(html):
+    """A gallery photo when the page has no og:image: the first linked or
+    shown picture that isn't a logo or icon."""
+    for m in re.finditer(r'(?:href|data-src|data-lazy-src|src)=["\']([^"\']+\.(?:jpe?g|png|webp)(?:\?[^"\']*)?)["\']', html, re.I):
+        u = m.group(1)
+        if not re.search(r"logo|icon|sprite|flag|placeholder|badge|award|banner|favicon|payment|social", u, re.I):
+            return u
+    return ""
+
+
+def tidy_caps(title):
+    """"Ford FIESTA 1.0 ..." -> "Ford Fiesta 1.0 ..." when only some words shout."""
+    words = title.split()
+    lower = sum(1 for w in words if any(c.islower() for c in w))
+    if lower < 2:
+        return title
+    return " ".join(w.capitalize() if (len(w) >= 4 and w.isalpha() and w.isupper() and w not in SMALL_UPPER) else w for w in words)
+
+
 def pick_title(cands, dealer_name):
     """The car's name from the candidates: split off site names ("X | Dealer"),
     skip generic headings, prefer a part that names a make."""
@@ -278,6 +297,8 @@ def pick_title(cands, dealer_name):
         for seg in re.split(r"\s+\|\s+|\s+[–—]\s+", c or ""):
             seg = re.sub(r"\*[^*]{0,40}\*", " ", seg).strip()             # *Christmas Cracker*
             seg = re.sub(r"\s+for sale\b.*$", "", seg, flags=re.I)
+            seg = re.split(r"\s£\s?\d", seg)[0]                               # "... (2015) £8,995 Print ..."
+            seg = re.sub(r"\s*\((?:19|20)\d\d\)\s*$", "", seg)
             seg = re.sub(r"^used\s+", "", seg, flags=re.I)
             seg = re.sub(r"^\d{4}\s*\(\d{2}\)\s*", "", seg)                # 2022 (22) Audi ...
             seg = re.sub(r"^(?:19|20)\d\d\s+(?=[A-Z])", "", seg)            # 2020 BMW 118i
@@ -375,8 +396,10 @@ def parse_car(html, url, dealer):
         mileage = miles_in(meta(html, "og:title"), meta(html, "og:description"), text[:8000])
 
     year = None
-    for v in (spec.get("year"), n.get("dateVehicleFirstRegistered"), n.get("productionDate"), n.get("vehicleModelDate"),
-              n.get("modelDate"), title, n.get("name"), h1, meta(html, "og:title"), tag):
+    # The dealer's own data first: an imported car's "first registration" on the
+    # island can be years after it was built.
+    for v in (n.get("dateVehicleFirstRegistered"), n.get("productionDate"), n.get("vehicleModelDate"), n.get("modelDate"),
+              spec.get("year"), title, n.get("name"), h1, meta(html, "og:title"), tag):
         m = re.search(r"\b(19[5-9]\d|20[0-3]\d)\b", str(v or ""))
         if m:
             year = int(m.group(1))
@@ -391,9 +414,9 @@ def parse_car(html, url, dealer):
         img = img[0] if img else ""
     if isinstance(img, dict):
         img = img.get("url") or img.get("contentUrl") or ""
-    img = img or meta(html, "og:image")
+    img = img or meta(html, "og:image") or first_photo(html)
 
-    sold = bool(re.search(r"\b(sold|reserved|sale agreed)\b", f"{h1} {title}", re.I)) or \
+    sold = bool(re.search(r"\b(sold|reserved|sale agreed)\b", f"{h1[:80]} {title}", re.I)) or \
         (isinstance(offers, dict) and "SoldOut" in str(offers.get("availability", "")))
     model = n.get("model") if isinstance(n.get("model"), str) else None
     config = n.get("vehicleConfiguration") if isinstance(n.get("vehicleConfiguration"), str) else ""
@@ -407,7 +430,7 @@ def parse_car(html, url, dealer):
     return {
         "id": f"{dealer['code']}-{(re.search(r'(\d{5,})', url) or [None, hashlib.md5(url.encode()).hexdigest()[:10]])[1]}",
         "dealer": dealer["name"], "url": url,
-        "title": re.sub(r"\s+", " ", title)[:120],
+        "title": tidy_caps(tidy_shouty(re.sub(r"\s+", " ", title)))[:120],
         "make": make, "model": model,
         "year": year,
         "price": int(price) if price else None,

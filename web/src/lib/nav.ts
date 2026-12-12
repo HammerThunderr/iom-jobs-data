@@ -35,6 +35,7 @@ const ALL: Section[] = [
   { key: 'jobs', title: 'Jobs', subtitle: 'Vacancies', icon: 'work', color: '#1E88E5', href: '/jobs/', group: 'work' },
   { key: 'govJobs', title: 'Gov Jobs', subtitle: 'JobTrain', icon: 'account_balance', color: '#3949AB', href: '/gov-jobs/', group: 'work' },
   { key: 'property', title: 'Property', subtitle: 'Buy & rent', icon: 'home_work', color: '#6D4C41', href: '/property/', group: 'work' },
+  { key: 'cars', title: 'Cars', subtitle: 'Used cars for sale', icon: 'directions_car', color: '#455A64', href: '/cars/', group: 'work' },
   { key: 'bins', title: 'Bin Day', subtitle: 'Collections & recycling', icon: 'delete', color: '#827717', href: '/bins/', group: 'work' },
   { key: 'volunteer', title: 'Volunteer', subtitle: 'Give back', icon: 'volunteer_activism', color: '#43A047', href: '/volunteer/', group: 'work' },
   { key: 'farming', title: 'Farming', subtitle: 'Exports, grants & more', icon: 'agriculture', color: '#558B2F', href: '/farming/', group: 'work' },

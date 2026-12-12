@@ -21,7 +21,7 @@ on:
   # Rebuild when fresh data lands. GitHub often skips or delays scheduled
   # runs in this busy repo, so the schedule alone left pages a day stale.
   workflow_run:
-    workflows: [Scrape Events, Scrape Jobs, Scrape Gov Jobs, Scrape Property Listings]
+    workflows: [Scrape Events, Scrape Jobs, Scrape Gov Jobs, Scrape Property Listings, Scrape Cars]
     types: [completed]
   schedule:
     # Every 4 hours as a backstop, including just after midnight for the new day.
