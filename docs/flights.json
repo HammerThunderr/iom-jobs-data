@@ -1,7 +1,7 @@
 {
   "success": true,
-  "fetchedAt": "2026-12-12T09:05:01.210095+00:00",
-  "lastUpdated": "09:04 UTC",
+  "fetchedAt": "2026-12-12T09:09:03.083890+00:00",
+  "lastUpdated": "09:08 UTC",
   "departures": [
     {
       "flightNo": "LM693",
@@ -23,9 +23,9 @@
       "flightNo": "EZY516",
       "airline": "easyJet",
       "scheduled": "09:15",
-      "status": "Last call",
+      "status": "Gate closed",
       "destination": "Liverpool",
-      "statusType": "scheduled"
+      "statusType": "boarding"
     },
     {
       "flightNo": "EZY840",
@@ -113,9 +113,9 @@
       "flightNo": "LM694",
       "airline": "Loganair",
       "scheduled": "09:20",
-      "status": "On-time",
+      "status": "Expected 09:53",
       "origin": "Manchester",
-      "statusType": "ontime"
+      "statusType": "expected"
     },
     {
       "flightNo": "LM682",
