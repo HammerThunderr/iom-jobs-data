@@ -1,13 +1,13 @@
 {
  "success": true,
  "schemaVersion": 2,
- "fetchedAt": "2026-12-12T08:45:27+00:00",
- "lastUpdated": "08:45 UTC",
- "totalCount": 160,
+ "fetchedAt": "2026-12-13T02:51:33+00:00",
+ "lastUpdated": "02:51 UTC",
+ "totalCount": 156,
  "categories": {
-  "Festive": 14,
+  "Festive": 12,
   "Family & Kids": 10,
-  "Music": 40,
+  "Music": 39,
   "Theatre & Comedy": 25,
   "Film": 14,
   "Arts & Workshops": 9,
@@ -16,32 +16,33 @@
   "Sport": 9,
   "Markets & Fairs": 1,
   "Community": 3,
-  "Other": 14
+  "Other": 13
  },
  "sources": [
   {
    "key": "villagaiety",
    "name": "Villa Marina & Gaiety",
-   "count": 88,
+   "count": 87,
    "status": "ok"
   },
   {
    "key": "mnh",
    "name": "Manx National Heritage",
-   "count": 16,
+   "count": 15,
    "status": "ok"
   },
   {
    "key": "visitiom",
    "name": "Visit Isle of Man",
-   "count": 55,
+   "count": 54,
    "status": "ok"
   },
   {
    "key": "erin",
    "name": "Erin Arts Centre",
-   "count": 16,
-   "status": "ok"
+   "count": 14,
+   "status": "failed",
+   "error": "403 Client Error: Forbidden for url: https://www.erinartscentre.com/wp-json/tribe/events/v1/events?per_page=50&start_date=now"
   }
  ],
  "source": "Villa Marina & Gaiety, Manx National Heritage, Visit Isle of Man, Erin Arts Centre",
@@ -245,200 +246,6 @@
    ]
   },
   {
-   "title": "Piano Series: Aidan Modica Masterclass (new date)",
-   "venue": "Erin Arts Centre",
-   "startDate": "2026-12-12",
-   "endDate": "2026-12-12",
-   "isTbc": false,
-   "duration": 0.0,
-   "tags": [
-    "Other"
-   ],
-   "source": "Erin Arts Centre",
-   "recurring": false,
-   "description": "NEW DATE – RESCHEDULED FROM OCTOBER 24th. PLEASE REBOOK TICKETS Free Admission 11am start Please book your place to give us an idea of numbers The Piano Series opens the new season with a masterclass and recital by Aidan Modica. In this free masterclass, Aidan will be playing excerpts from and discussing his programme for the evening recital. These informal sessions allow a fascinating look inside the mind and technique of a professional musician and provide an ideal opportunity for aspiring pianists to meet and observe someone at the top of their craft. Tell all your keyboard playing friends! Aidan comes to us courtesy of The Keyboard Trust and his recital programme will be: Bach/Howells – O Mensch Bewein’ Dein’ Sünde Gross, BWV 622 Mozart – Rondo in A minor, KV511 Chopin – Etude, Op 25 No 7 Chopin – Nocturne in B major, Op 62 No 1 Beethoven – Sonata in C-sharp minor, Op 27 No 2…",
-   "imageUrl": "https://www.erinartscentre.com/content/uploads/2026/11/piano-series-Aidan-Modica-oct-2026.jpg",
-   "time": "11:00 – 12:00",
-   "price": "free",
-   "url": "https://www.erinartscentre.com/event/piano-series-aidan-modica-new-date/",
-   "id": "erin-11762",
-   "sourceKey": "erin",
-   "category": "Other",
-   "area": "Port Erin",
-   "address": "Port Erin",
-   "bookingUrl": "https://www.ticketsource.com/whats-on/isle-of-man/erin-arts-centre",
-   "soldOut": false,
-   "occurrences": [
-    {
-     "date": "2026-12-12",
-     "time": "11:00 – 12:00"
-    }
-   ]
-  },
-  {
-   "title": "Cancelled – Little Makers: Rudolph Stitch & Make",
-   "venue": "House of Manannan, Peel",
-   "startDate": "2026-12-12",
-   "endDate": "2026-12-12",
-   "isTbc": false,
-   "duration": 0.0,
-   "tags": [
-    "Festive",
-    "Family & Kids",
-    "Arts & Workshops"
-   ],
-   "source": "Manx National Heritage",
-   "recurring": false,
-   "description": "Get crafty this Christmas and make your very own Rudolph decoration! You’ll sew colourful threads through a pre-punched wooden Rudolph shape to create your own festive design. Once you’ve finished stitching, add a ribbon loop so your decoration is ready to hang on the Christmas tree. Choose your colours, create your own pattern and give Rudolph your own personal touch. Your finished decoration can be taken home to enjoy, given as a Christmas gift or added to a stocking. A simple and fun festive craft for little makers who enjoy getting creative and making something they can be proud of. Useful information Suitable for primary school children and their grown-ups Plastic needles are used Ticket includes 1 adult. Additional adults welcome. Standard site admission applies Children must be accompanied and supervised by an adult throughout the workshop All materials are provided Each child…",
-   "imageUrl": "https://manxnationalheritage.im/wp-content/uploads/2026/09/IMG_7320-896x575.jpg",
-   "time": "11am or 1pm",
-   "price": "£10 per child (1 accompanying adult free) plus optional donation to our Charity",
-   "url": "https://manxnationalheritage.im/whats-on/detail/little-makers-rudolph-stitch-make/",
-   "id": "mnh-little-makers-rudolph-stitch-make",
-   "sourceKey": "mnh",
-   "category": "Festive",
-   "area": "Peel",
-   "address": "House of Manannan, Peel",
-   "bookingUrl": "",
-   "soldOut": false,
-   "occurrences": [
-    {
-     "date": "2026-12-12",
-     "time": "11:00"
-    }
-   ],
-   "alsoListedOn": [
-    "Visit Isle of Man"
-   ]
-  },
-  {
-   "title": "Manx Youth Orchestra Christmas Festival Concert",
-   "venue": "Villa Marina Royal Hall",
-   "startDate": "2026-12-12",
-   "endDate": "2026-12-12",
-   "isTbc": false,
-   "duration": 0.0,
-   "tags": [
-    "Festive",
-    "Music",
-    "Family & Kids"
-   ],
-   "source": "Villa Marina & Gaiety",
-   "recurring": false,
-   "description": "An evening of festive music and popular classics performed by the Manx Youth Orchestras/Guitar Ensemble USEFUL INFORMATION Age guidance Suitable for all. Under 16s must be accompanied by an adult Presale / Priority booking Presale / Priority bookings will be open 24th Oct until 4th Nov 2025 with promo code: MYOXPRI26 (Friends of the Manx Youth Orchestra have been supplied the code, code not to be made public) General Sale Open for general sale Wednesday 6th November 2024 @ 10am. Seating Downstairs/Allocated Seating (Ground floor level) - Orchestra Style Dance Floor Stalls - Seats are allocated/reserved so please ensure you check your section/ row and seat numbers before taking your seats. Tiered Seating - Seats are allocated/reserved so please ensure you check your section/ row and seat numbers before taking your seats. Upstairs/Allocated Seating (Dress circle level) Seats are…",
-   "imageUrl": "https://d235gwso45fsgz.cloudfront.net/as-assets/variants/o9qbt7whzdbwc59puhxv61xea0v7/5c5d339ca2f97b088aa6699bd98c15e7b498d37e0dac3d578fdcbe81f8c9d62b",
-   "time": "19:00",
-   "price": "",
-   "url": "https://villagaiety.ticketsolve.com/shows/873583112/events",
-   "id": "villagaiety-873583112",
-   "sourceKey": "villagaiety",
-   "category": "Festive",
-   "area": "Douglas",
-   "address": "Douglas",
-   "bookingUrl": "https://villagaiety.ticketsolve.com/shows/873583112/events",
-   "soldOut": false,
-   "occurrences": [
-    {
-     "date": "2026-12-12",
-     "time": "19:00"
-    }
-   ]
-  },
-  {
-   "title": "Piano Series: Aidan Modica Recital (new date)",
-   "venue": "Erin Arts Centre",
-   "startDate": "2026-12-12",
-   "endDate": "2026-12-12",
-   "isTbc": false,
-   "duration": 0.0,
-   "tags": [
-    "Music"
-   ],
-   "source": "Erin Arts Centre",
-   "recurring": false,
-   "description": "NEW DATE-RESCHEDULED FROM OCTOBER 24th. ALL ORIGINAL TICKETS HAVE BEEN REFUNDED, PLEASE REBOOK ​HERE Tickets £15 / Under 18s £2 For the opening Piano Series of the season, we are delighted to welcome rising star, Aidan Modica. Aidan Módica was born in Dartford, Kent, in 2005. Three years after starting piano lessons at the age of thirteen, he was awarded a scholarship to study both piano and composition at Junior Trinity Laban Conservatoire of Music and Dance. In the Summer of 2023, he performed with the London Schools Symphony Orchestra on their UK tour, as well as giving a series of solo recitals. He is a graduate of Christ’s College, University of Cambridge, where he read Music, was Chair of the Music Society and sang in the chapel choir. Due to the high standard of performance in his first year, he was selected to continue his piano instruction at the Royal Academy of Music under…",
-   "imageUrl": "https://www.erinartscentre.com/content/uploads/2026/11/piano-series-Aidan-Modica-oct-2026.jpg",
-   "time": "19:30",
-   "price": "£15",
-   "url": "https://www.erinartscentre.com/event/piano-series-aidan-modica-recital-new-date/",
-   "id": "erin-11766",
-   "sourceKey": "erin",
-   "category": "Music",
-   "area": "Port Erin",
-   "address": "Port Erin",
-   "bookingUrl": "https://www.ticketsource.com/whats-on/isle-of-man/erin-arts-centre",
-   "soldOut": false,
-   "occurrences": [
-    {
-     "date": "2026-12-12",
-     "time": "19:30"
-    }
-   ]
-  },
-  {
-   "title": "Hexed",
-   "venue": "Broadway Cinema",
-   "startDate": "2026-12-12",
-   "endDate": "2026-12-17",
-   "isTbc": false,
-   "duration": 5.0,
-   "tags": [
-    "Film"
-   ],
-   "source": "Villa Marina & Gaiety",
-   "recurring": true,
-   "description": "Certificate: PG PG film is suitable for general viewing, but some scenes may be unsuitable for young children. Running time: 1hr 49min BBFC Criteria: Synopsis: In DISNEY’S HEXED, an impulsive and unconventional teenage girl named Billie Doe (voiced by Hailee Steinfeld) discovers secret magical abilities which, once unleashed, hurtle her out of suburbia and into a spectacle-filled journey through a vast witch realm called Hexe. Forced to team up with her cautious mother, Alice (voiced by Rashida Jones), they uncover family mysteries that could change the world of witches forever. Relaxed screening - Sunday 13th December 2:30pm",
-   "imageUrl": "https://d235gwso45fsgz.cloudfront.net/as-assets/variants/pch397wahb8iu35aj4umbjib87v5/5c5d339ca2f97b088aa6699bd98c15e7b498d37e0dac3d578fdcbe81f8c9d62b",
-   "time": "",
-   "price": "",
-   "url": "https://villagaiety.ticketsolve.com/shows/873691958/events",
-   "id": "villagaiety-873691958",
-   "sourceKey": "villagaiety",
-   "category": "Film",
-   "area": "Douglas",
-   "address": "Douglas",
-   "bookingUrl": "https://villagaiety.ticketsolve.com/shows/873691958/events",
-   "soldOut": false,
-   "occurrences": [
-    {
-     "date": "2026-12-12",
-     "time": "14:30"
-    },
-    {
-     "date": "2026-12-12",
-     "time": "19:00"
-    },
-    {
-     "date": "2026-12-13",
-     "time": "14:30"
-    },
-    {
-     "date": "2026-12-14",
-     "time": "16:15"
-    },
-    {
-     "date": "2026-12-15",
-     "time": "16:15"
-    },
-    {
-     "date": "2026-12-16",
-     "time": "14:30"
-    },
-    {
-     "date": "2026-12-16",
-     "time": "19:00"
-    },
-    {
-     "date": "2026-12-17",
-     "time": "14:30"
-    },
-    {
-     "date": "2026-12-17",
-     "time": "19:00"
-    }
-   ]
-  },
-  {
    "title": "Santa Trains",
    "venue": "Groudle Glen Railway",
    "startDate": "2026-12-12",
@@ -554,6 +361,61 @@
    "occurrences": [
     {
      "date": "2026-12-13",
+     "time": "19:00"
+    }
+   ]
+  },
+  {
+   "title": "Hexed",
+   "venue": "Broadway Cinema",
+   "startDate": "2026-12-13",
+   "endDate": "2026-12-17",
+   "isTbc": false,
+   "duration": 4.0,
+   "tags": [
+    "Film"
+   ],
+   "source": "Villa Marina & Gaiety",
+   "recurring": true,
+   "description": "Certificate: PG PG film is suitable for general viewing, but some scenes may be unsuitable for young children. Running time: 1hr 49min BBFC Criteria: Synopsis: In DISNEY’S HEXED, an impulsive and unconventional teenage girl named Billie Doe (voiced by Hailee Steinfeld) discovers secret magical abilities which, once unleashed, hurtle her out of suburbia and into a spectacle-filled journey through a vast witch realm called Hexe. Forced to team up with her cautious mother, Alice (voiced by Rashida Jones), they uncover family mysteries that could change the world of witches forever. Relaxed screening - Sunday 13th December 2:30pm",
+   "imageUrl": "https://d235gwso45fsgz.cloudfront.net/as-assets/variants/pch397wahb8iu35aj4umbjib87v5/5c5d339ca2f97b088aa6699bd98c15e7b498d37e0dac3d578fdcbe81f8c9d62b",
+   "time": "",
+   "price": "",
+   "url": "https://villagaiety.ticketsolve.com/shows/873691958/events",
+   "id": "villagaiety-873691958",
+   "sourceKey": "villagaiety",
+   "category": "Film",
+   "area": "Douglas",
+   "address": "Douglas",
+   "bookingUrl": "https://villagaiety.ticketsolve.com/shows/873691958/events",
+   "soldOut": false,
+   "occurrences": [
+    {
+     "date": "2026-12-13",
+     "time": "14:30"
+    },
+    {
+     "date": "2026-12-14",
+     "time": "16:15"
+    },
+    {
+     "date": "2026-12-15",
+     "time": "16:15"
+    },
+    {
+     "date": "2026-12-16",
+     "time": "14:30"
+    },
+    {
+     "date": "2026-12-16",
+     "time": "19:00"
+    },
+    {
+     "date": "2026-12-17",
+     "time": "14:30"
+    },
+    {
+     "date": "2026-12-17",
      "time": "19:00"
     }
    ]
