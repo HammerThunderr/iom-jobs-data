@@ -1,17 +1,15 @@
 import json, os, re, requests
-out = 'probe/out/je6'; os.makedirs(out, exist_ok=True)
-BOT = {"User-Agent": "JerseyNowBot/1.0 (+https://jersey.hammerlabs.app; hammerpunch786@gmail.com)"}
+out = 'probe/out/je7'; os.makedirs(out, exist_ok=True)
+BOT = {"User-Agent": "JerseyNowBot/1.0 (+https://jersey.hammerlabs.app; hammerpunch786@gmail.com)", "Origin": "https://jersey.hammerlabs.app"}
 res = {}
-h = open('probe/out/je5/ports_weather.html').read()
-chunks = sorted(set(re.findall(r'(/_next/static/chunks/[^"]+\.js)', h)))
-for c in chunks:
+for k, u in {
+    'poj_weather': 'https://pojcdn.blob.core.windows.net/data/weather.json',
+    'buoy_latest': 'https://pojsftp.blob.core.windows.net/bouydata/DataBuoy1/latest.json',
+}.items():
     try:
-        js = requests.get('https://www.ports.je' + c, headers=BOT, timeout=30).text
-    except Exception:
-        continue
-    if re.search(r'Corbiere|ElizabethCastle|TideGate|Aubins', js):
-        open(f'{out}/' + c.split('/')[-1], 'w').write(js); res.setdefault('hits', []).append(c)
-for k, u in {'parking': 'https://m.gov.je/parking/', 'weather': 'https://m.gov.je/weather/'}.items():
-    r = requests.get(u, headers=BOT, timeout=30); open(f'{out}/m_{k}.html', 'w').write(r.text); res[k] = [r.status_code, len(r.text)]
-    res[k + '_links'] = sorted(set(re.findall(r'(?:href|src|data-[a-z-]+)="([^"]+)"', r.text)))[:80]
+        r = requests.get(u, headers=BOT, timeout=30)
+        res[k] = {'status': r.status_code, 'len': len(r.text), 'acao': r.headers.get('access-control-allow-origin'), 'ct': r.headers.get('content-type'), 'lm': r.headers.get('last-modified')}
+        open(f'{out}/{k}.json', 'w').write(r.text)
+    except Exception as e:
+        res[k] = {'err': repr(e)[:150]}
 json.dump(res, open(out + '/r.json', 'w'), indent=1)
