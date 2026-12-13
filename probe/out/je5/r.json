@@ -1,0 +1,181 @@
+{
+ "m_home": {
+  "status": 200,
+  "final": "https://m.gov.je/",
+  "len": 45711,
+  "ct": "text/html",
+  "links": [
+   "/parking/"
+  ]
+ },
+ "m_carparks": {
+  "status": 404,
+  "final": "https://m.gov.je/carparks",
+  "len": 42284,
+  "ct": "text/html",
+  "links": [
+   "/parking/",
+   "https://m.gov.je/carparks"
+  ]
+ },
+ "m_carparks2": {
+  "status": 404,
+  "final": "https://m.gov.je/carparking",
+  "len": 42288,
+  "ct": "text/html",
+  "links": [
+   "/parking/",
+   "https://m.gov.je/carparking"
+  ]
+ },
+ "opendata": {
+  "err": "ConnectionError(MaxRetryError('HTTPSConnectionPool(host=\\'opendata.je\\', port=443): Max retries exceeded with url: / (Caused by NameResolutionError(\"H"
+ },
+ "opendata_search": {
+  "err": "ConnectionError(MaxRetryError('HTTPSConnectionPool(host=\\'opendata.je\\', port=443): Max retries exceeded with url: /dataset/?q=car+park (Caused by Nam"
+ },
+ "ports_tides": {
+  "status": 200,
+  "final": "https://www.ports.je/tides",
+  "len": 100609,
+  "ct": "text/html",
+  "links": [
+   "/_next/static/chunks/0e762574-76d345a966a08569.js",
+   "/_next/static/chunks/117-6254ec50da402308.js",
+   "/_next/static/chunks/152-08733e9525c09d1e.js",
+   "/_next/static/chunks/449-38f0c8d15c6faf96.js",
+   "/_next/static/chunks/475-6cea1f269a5dd028.js",
+   "/_next/static/chunks/565-9ad0c7b07af9ab75.js",
+   "/_next/static/chunks/63a56fe9-0ca68653999f479e.js",
+   "/_next/static/chunks/66ec4792-f45920db896ffd29.js",
+   "/_next/static/chunks/840-674b942c06a3bb85.js",
+   "/_next/static/chunks/917-a6d44b72dd88f0f4.js",
+   "/_next/static/chunks/97bfd92e-85fc8cc591a4b524.js",
+   "/_next/static/chunks/app/%5B...slug%5D/page-b5a5193702bf4c05.js",
+   "/_next/static/chunks/app/layout-2d5bb994c1d75bbe.js",
+   "/_next/static/chunks/bff72ad5-c82dc75596aa4207.js",
+   "/_next/static/chunks/ca377847-2f25a17d73fff61f.js",
+   "/_next/static/chunks/eef55f7d-a914ce2d9ad3e70c.js",
+   "/_next/static/chunks/fd9d1056-3f088eb1b691aff4.js",
+   "/_next/static/chunks/main-app-84f6e30a0f1cd570.js",
+   "/_next/static/chunks/polyfills-42372ed130431b0a.js",
+   "/_next/static/chunks/webpack-4f1ec3b749106e8c.js",
+   "/jersey-marinas_white.svg",
+   "/jerseymarinas",
+   "/sustainability/carbonpass-app/",
+   "https://www.googletagmanager.com/gtm.js?id=GTM-N47DSFZ",
+   "https://www.ports.je/jerseymarinas/",
+   "https://www.ports.je/tides/"
+  ]
+ },
+ "ports_home": {
+  "status": 200,
+  "final": "https://www.ports.je/",
+  "len": 142434,
+  "ct": "text/html",
+  "links": [
+   "/_next/static/chunks/0e762574-76d345a966a08569.js",
+   "/_next/static/chunks/117-6254ec50da402308.js",
+   "/_next/static/chunks/152-08733e9525c09d1e.js",
+   "/_next/static/chunks/449-38f0c8d15c6faf96.js",
+   "/_next/static/chunks/475-6cea1f269a5dd028.js",
+   "/_next/static/chunks/496-0f25366f4c8d5645.js",
+   "/_next/static/chunks/565-9ad0c7b07af9ab75.js",
+   "/_next/static/chunks/63a56fe9-0ca68653999f479e.js",
+   "/_next/static/chunks/66ec4792-f45920db896ffd29.js",
+   "/_next/static/chunks/840-674b942c06a3bb85.js",
+   "/_next/static/chunks/917-a6d44b72dd88f0f4.js",
+   "/_next/static/chunks/97bfd92e-85fc8cc591a4b524.js",
+   "/_next/static/chunks/app/%5B...slug%5D/page-b5a5193702bf4c05.js",
+   "/_next/static/chunks/app/layout-2d5bb994c1d75bbe.js",
+   "/_next/static/chunks/app/page-c3cc0b47789b3ff2.js",
+   "/_next/static/chunks/bff72ad5-c82dc75596aa4207.js",
+   "/_next/static/chunks/ca377847-2f25a17d73fff61f.js",
+   "/_next/static/chunks/eef55f7d-a914ce2d9ad3e70c.js",
+   "/_next/static/chunks/fd9d1056-3f088eb1b691aff4.js",
+   "/_next/static/chunks/main-app-84f6e30a0f1cd570.js",
+   "/_next/static/chunks/polyfills-42372ed130431b0a.js",
+   "/_next/static/chunks/webpack-4f1ec3b749106e8c.js",
+   "/jersey-marinas_white.svg",
+   "/jerseymarinas",
+   "/jerseymarinas/marinas/waitingliststariffscharges/",
+   "/jerseymarinas/opening-times/",
+   "/logo_marinas.svg",
+   "/sustainability/carbonpass-app/",
+   "https://cdn.ports.je/web/600-Boats-in-Marina.jpg",
+   "https://cdn.ports.je/web/600-Colleagues-in-Marina.jpg",
+   "https://ports-je.powerappsportals.com/JerseyMarinas/",
+   "https://www.googletagmanager.com/gtm.js?id=GTM-N47DSFZ",
+   "https://www.jerseyairport.com/parking/",
+   "https://www.ports.je/jerseymarinas/"
+  ]
+ },
+ "ports_marinas": {
+  "status": 404,
+  "final": "https://www.ports.je/marinas",
+  "len": 95136,
+  "ct": "text/html",
+  "links": [
+   "/_next/static/chunks/0e762574-76d345a966a08569.js",
+   "/_next/static/chunks/117-6254ec50da402308.js",
+   "/_next/static/chunks/152-08733e9525c09d1e.js",
+   "/_next/static/chunks/449-38f0c8d15c6faf96.js",
+   "/_next/static/chunks/475-6cea1f269a5dd028.js",
+   "/_next/static/chunks/565-9ad0c7b07af9ab75.js",
+   "/_next/static/chunks/63a56fe9-0ca68653999f479e.js",
+   "/_next/static/chunks/66ec4792-f45920db896ffd29.js",
+   "/_next/static/chunks/840-674b942c06a3bb85.js",
+   "/_next/static/chunks/917-a6d44b72dd88f0f4.js",
+   "/_next/static/chunks/97bfd92e-85fc8cc591a4b524.js",
+   "/_next/static/chunks/app/%5B...slug%5D/page-b5a5193702bf4c05.js",
+   "/_next/static/chunks/app/layout-2d5bb994c1d75bbe.js",
+   "/_next/static/chunks/bff72ad5-c82dc75596aa4207.js",
+   "/_next/static/chunks/ca377847-2f25a17d73fff61f.js",
+   "/_next/static/chunks/eef55f7d-a914ce2d9ad3e70c.js",
+   "/_next/static/chunks/fd9d1056-3f088eb1b691aff4.js",
+   "/_next/static/chunks/main-app-84f6e30a0f1cd570.js",
+   "/_next/static/chunks/polyfills-42372ed130431b0a.js",
+   "/_next/static/chunks/webpack-4f1ec3b749106e8c.js",
+   "/jersey-marinas_white.svg",
+   "/jerseymarinas",
+   "/sustainability/carbonpass-app/",
+   "https://www.googletagmanager.com/gtm.js?id=GTM-N47DSFZ",
+   "https://www.ports.je/jerseymarinas/"
+  ]
+ },
+ "ports_weather": {
+  "status": 200,
+  "final": "https://www.ports.je/weather",
+  "len": 113342,
+  "ct": "text/html",
+  "links": [
+   "#tidedata",
+   "/_next/static/chunks/0e762574-76d345a966a08569.js",
+   "/_next/static/chunks/117-6254ec50da402308.js",
+   "/_next/static/chunks/152-08733e9525c09d1e.js",
+   "/_next/static/chunks/449-38f0c8d15c6faf96.js",
+   "/_next/static/chunks/475-6cea1f269a5dd028.js",
+   "/_next/static/chunks/565-9ad0c7b07af9ab75.js",
+   "/_next/static/chunks/63a56fe9-0ca68653999f479e.js",
+   "/_next/static/chunks/66ec4792-f45920db896ffd29.js",
+   "/_next/static/chunks/840-674b942c06a3bb85.js",
+   "/_next/static/chunks/917-a6d44b72dd88f0f4.js",
+   "/_next/static/chunks/97bfd92e-85fc8cc591a4b524.js",
+   "/_next/static/chunks/app/%5B...slug%5D/page-b5a5193702bf4c05.js",
+   "/_next/static/chunks/app/layout-2d5bb994c1d75bbe.js",
+   "/_next/static/chunks/bff72ad5-c82dc75596aa4207.js",
+   "/_next/static/chunks/ca377847-2f25a17d73fff61f.js",
+   "/_next/static/chunks/eef55f7d-a914ce2d9ad3e70c.js",
+   "/_next/static/chunks/fd9d1056-3f088eb1b691aff4.js",
+   "/_next/static/chunks/main-app-84f6e30a0f1cd570.js",
+   "/_next/static/chunks/polyfills-42372ed130431b0a.js",
+   "/_next/static/chunks/webpack-4f1ec3b749106e8c.js",
+   "/jersey-marinas_white.svg",
+   "/jerseymarinas",
+   "/jerseymarinas/opening-times/",
+   "/sustainability/carbonpass-app/",
+   "https://www.googletagmanager.com/gtm.js?id=GTM-N47DSFZ",
+   "https://www.ports.je/jerseymarinas/"
+  ]
+ }
+}
