@@ -1,29 +1,29 @@
 {
   "success": true,
-  "fetchedAt": "2026-12-13T00:32:16.540938+00:00",
-  "lastUpdated": "16:12 21/11/25",
+  "fetchedAt": "2026-12-13T13:52:50.129998+00:00",
+  "lastUpdated": "13:52 13/12/26",
   "totalCount": 21,
   "days": [
     {
       "date": "Sunday, 13 December 2026",
       "sailings": [
         {
-          "departTime": "07:30",
+          "departTime": "07:18",
           "departPort": "Douglas",
-          "arriveTime": "11:30",
+          "arriveTime": "11:16",
           "arrivePort": "Liverpool",
           "ferry": "Manxman",
-          "status": "Scheduled",
-          "statusType": "scheduled"
+          "status": "Arrived",
+          "statusType": "arrived"
         },
         {
-          "departTime": "14:00",
+          "departTime": "13:52",
           "departPort": "Liverpool",
-          "arriveTime": "18:00",
+          "arriveTime": "17:55",
           "arrivePort": "Douglas",
           "ferry": "Manxman",
-          "status": "Scheduled",
-          "statusType": "scheduled"
+          "status": "Departed",
+          "statusType": "departed"
         },
         {
           "departTime": "20:00",
