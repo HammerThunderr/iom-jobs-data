@@ -4,13 +4,11 @@ name: Court Judgments
 # courts/pending/). A daily Claude scheduled task writes the Court News
 # stories from them into docs/courts.json.
 
+# PAUSED: judgments.im's firewall turns GitHub's servers away ("Request
+# Rejected", 14 Dec 2026). Manual runs only until the Courts allow
+# ManxOneBot. Then put back:  schedule: - cron: '17 15 * * *'
 on:
-  schedule:
-    - cron: '17 15 * * *'   # daily, a few hours before the 6pm story writer
   workflow_dispatch:
-  push:
-    branches: [main]
-    paths: ['scripts/courts/**', '.github/workflows/courts.yml']
 
 concurrency:
   group: data-commit-courts
@@ -37,7 +35,7 @@ jobs:
           for i in 1 2 3 4 5; do
             git fetch -q origin main && git reset -q --hard origin/main
             mkdir -p courts/pending
-            cp /tmp/out/courts/seen.json /tmp/out/courts/status.json courts/
+            for f in seen.json status.json; do [ -e "/tmp/out/courts/$f" ] && cp "/tmp/out/courts/$f" courts/; done
             # add newly found judgments; never bring back ones the writer already finished
             for f in /tmp/out/courts/pending/*.json; do
               [ -e "$f" ] || continue
