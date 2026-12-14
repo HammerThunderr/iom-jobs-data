@@ -1,7 +1,7 @@
 {
   "success": true,
-  "fetchedAt": "2026-12-14T21:46:47.207576+00:00",
-  "lastUpdated": "21:46 UTC",
+  "fetchedAt": "2026-12-14T21:50:49.490222+00:00",
+  "lastUpdated": "21:50 UTC",
   "departures": [
     {
       "flightNo": "EZY518",
@@ -89,6 +89,14 @@
       "scheduled": "11:25",
       "status": "On-time",
       "destination": "Liverpool",
+      "statusType": "ontime"
+    },
+    {
+      "flightNo": "LM637",
+      "airline": "Loganair",
+      "scheduled": "11:50",
+      "status": "On-time",
+      "destination": "Birmingham",
       "statusType": "ontime"
     }
   ],
@@ -182,6 +190,6 @@
       "statusType": "ontime"
     }
   ],
-  "totalCount": 22,
+  "totalCount": 23,
   "source": "airport.im"
 }
