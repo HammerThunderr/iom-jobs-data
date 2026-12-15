@@ -1,8 +1,8 @@
 {
  "success": true,
  "schemaVersion": 2,
- "fetchedAt": "2026-12-14T10:44:02+00:00",
- "lastUpdated": "10:44 UTC",
+ "fetchedAt": "2026-12-15T08:38:52+00:00",
+ "lastUpdated": "08:38 UTC",
  "totalCount": 154,
  "categories": {
   "Festive": 11,
@@ -42,7 +42,7 @@
    "name": "Erin Arts Centre",
    "count": 14,
    "status": "failed",
-   "error": "403 Client Error: Forbidden for url: https://www.erinartscentre.com/wp-json/tribe/events/v1/events?per_page=50&start_date=now"
+   "error": "401 Client Error: Unauthorized for url: https://www.erinartscentre.com/wp-json/tribe/events/v1/events?per_page=50&start_date=now"
   }
  ],
  "source": "Villa Marina & Gaiety, Manx National Heritage, Visit Isle of Man, Erin Arts Centre",
@@ -300,15 +300,15 @@
   {
    "title": "The Hunger Games: Sunrise on the Reaping",
    "venue": "Broadway Cinema",
-   "startDate": "2026-12-14",
+   "startDate": "2026-12-15",
    "endDate": "2026-12-15",
    "isTbc": false,
-   "duration": 1.0,
+   "duration": 0.0,
    "tags": [
     "Film"
    ],
    "source": "Villa Marina & Gaiety",
-   "recurring": true,
+   "recurring": false,
    "description": "Certificate: 12A No one younger than 12 may see a 12A film in a cinema unless accompanied by an adult. Running time: 2hr 38min BBFC Criteria: moderate violence, injury detail, threat and upsetting scenes Synopsis: Follows young Haymitch Abernathy as he participates in the 50th Hunger Games.",
    "imageUrl": "https://d235gwso45fsgz.cloudfront.net/as-assets/variants/ghu2a1i0708gp0q1y56ax9bxylx3/5c5d339ca2f97b088aa6699bd98c15e7b498d37e0dac3d578fdcbe81f8c9d62b",
    "time": "19:00",
@@ -323,10 +323,6 @@
    "soldOut": false,
    "occurrences": [
     {
-     "date": "2026-12-14",
-     "time": "19:00"
-    },
-    {
      "date": "2026-12-15",
      "time": "19:00"
     }
@@ -335,10 +331,10 @@
   {
    "title": "Hexed",
    "venue": "Broadway Cinema",
-   "startDate": "2026-12-14",
+   "startDate": "2026-12-15",
    "endDate": "2026-12-17",
    "isTbc": false,
-   "duration": 3.0,
+   "duration": 2.0,
    "tags": [
     "Film"
    ],
@@ -358,10 +354,6 @@
    "soldOut": false,
    "occurrences": [
     {
-     "date": "2026-12-14",
-     "time": "16:15"
-    },
-    {
      "date": "2026-12-15",
      "time": "16:15"
     },
@@ -380,211 +372,6 @@
     {
      "date": "2026-12-17",
      "time": "19:00"
-    }
-   ]
-  },
-  {
-   "title": "Pop-In and Play at Dragon's Castle",
-   "venue": "Dragon's Castle",
-   "startDate": "2026-12-14",
-   "endDate": "2027-02-26",
-   "isTbc": false,
-   "duration": 74.0,
-   "tags": [
-    "Family & Kids",
-    "Theatre & Comedy",
-    "Heritage"
-   ],
-   "source": "Villa Marina & Gaiety",
-   "recurring": true,
-   "description": "Pop-in & Play Session Times 10am - 12pm 1pm - 3pm Each child’s admission ticket can be redeemed for TWO free hot drinks (tea, coffee or hot chocolate). All you need to do is show your ticket to redeem the complimentary drinks. About Duffy Waldo and Nel invite your little explorers to jump, climb, side and swing at Dragon's Castle! The play area includes a sensory area, especially for babies, younger children and children with additional needs. As part of this area, we’ve got some fantastic equipment including chrome tubes, fibre optic lighting and chandeliers and some bubble stubs and beads, plus there are some comfy bean bags inside too. We hope that by introducing sensory play, this provides a fun and engaging way for both young children and children with additional needs to be positively challenged with visual, sound and tactile opportunities to help them develop certain skills and…",
-   "imageUrl": "https://d235gwso45fsgz.cloudfront.net/as-assets/variants/RTqhq6NFAhoSRgYAuNMeYHkG/5c5d339ca2f97b088aa6699bd98c15e7b498d37e0dac3d578fdcbe81f8c9d62b",
-   "time": "",
-   "price": "",
-   "url": "https://villagaiety.ticketsolve.com/shows/873538362/events",
-   "id": "villagaiety-873538362",
-   "sourceKey": "villagaiety",
-   "category": "Family & Kids",
-   "area": "Douglas",
-   "address": "Douglas",
-   "bookingUrl": "https://villagaiety.ticketsolve.com/shows/873538362/events",
-   "soldOut": false,
-   "occurrences": [
-    {
-     "date": "2026-12-14",
-     "time": "10:00"
-    },
-    {
-     "date": "2026-12-14",
-     "time": "13:00"
-    },
-    {
-     "date": "2026-12-18",
-     "time": "10:00"
-    },
-    {
-     "date": "2026-12-18",
-     "time": "13:00"
-    },
-    {
-     "date": "2026-12-21",
-     "time": "10:00"
-    },
-    {
-     "date": "2026-12-21",
-     "time": "13:00"
-    },
-    {
-     "date": "2026-12-22",
-     "time": "10:00"
-    },
-    {
-     "date": "2026-12-22",
-     "time": "13:00"
-    },
-    {
-     "date": "2026-12-23",
-     "time": "10:00"
-    },
-    {
-     "date": "2026-12-23",
-     "time": "13:00"
-    },
-    {
-     "date": "2026-12-28",
-     "time": "10:00"
-    },
-    {
-     "date": "2026-12-28",
-     "time": "13:00"
-    },
-    {
-     "date": "2027-01-04",
-     "time": "10:00"
-    },
-    {
-     "date": "2027-01-04",
-     "time": "13:00"
-    },
-    {
-     "date": "2027-01-08",
-     "time": "10:00"
-    },
-    {
-     "date": "2027-01-08",
-     "time": "13:00"
-    },
-    {
-     "date": "2027-01-11",
-     "time": "10:00"
-    },
-    {
-     "date": "2027-01-11",
-     "time": "13:00"
-    },
-    {
-     "date": "2027-01-15",
-     "time": "10:00"
-    },
-    {
-     "date": "2027-01-15",
-     "time": "13:00"
-    },
-    {
-     "date": "2027-01-18",
-     "time": "10:00"
-    },
-    {
-     "date": "2027-01-18",
-     "time": "13:00"
-    },
-    {
-     "date": "2027-01-22",
-     "time": "10:00"
-    },
-    {
-     "date": "2027-01-22",
-     "time": "13:00"
-    },
-    {
-     "date": "2027-01-25",
-     "time": "10:00"
-    },
-    {
-     "date": "2027-01-25",
-     "time": "13:00"
-    },
-    {
-     "date": "2027-01-29",
-     "time": "10:00"
-    },
-    {
-     "date": "2027-01-29",
-     "time": "13:00"
-    },
-    {
-     "date": "2027-02-01",
-     "time": "10:00"
-    },
-    {
-     "date": "2027-02-01",
-     "time": "13:00"
-    },
-    {
-     "date": "2027-02-05",
-     "time": "10:00"
-    },
-    {
-     "date": "2027-02-05",
-     "time": "13:00"
-    },
-    {
-     "date": "2027-02-08",
-     "time": "10:00"
-    },
-    {
-     "date": "2027-02-08",
-     "time": "13:00"
-    },
-    {
-     "date": "2027-02-12",
-     "time": "10:00"
-    },
-    {
-     "date": "2027-02-12",
-     "time": "13:00"
-    },
-    {
-     "date": "2027-02-15",
-     "time": "10:00"
-    },
-    {
-     "date": "2027-02-15",
-     "time": "13:00"
-    },
-    {
-     "date": "2027-02-19",
-     "time": "10:00"
-    },
-    {
-     "date": "2027-02-19",
-     "time": "13:00"
-    },
-    {
-     "date": "2027-02-22",
-     "time": "10:00"
-    },
-    {
-     "date": "2027-02-22",
-     "time": "13:00"
-    },
-    {
-     "date": "2027-02-26",
-     "time": "10:00"
-    },
-    {
-     "date": "2027-02-26",
-     "time": "13:00"
     }
    ]
   },
@@ -952,6 +739,203 @@
     {
      "date": "2026-12-18",
      "time": ""
+    }
+   ]
+  },
+  {
+   "title": "Pop-In and Play at Dragon's Castle",
+   "venue": "Dragon's Castle",
+   "startDate": "2026-12-18",
+   "endDate": "2027-02-26",
+   "isTbc": false,
+   "duration": 70.0,
+   "tags": [
+    "Family & Kids",
+    "Theatre & Comedy",
+    "Heritage"
+   ],
+   "source": "Villa Marina & Gaiety",
+   "recurring": true,
+   "description": "Pop-in & Play Session Times 10am - 12pm 1pm - 3pm Each child’s admission ticket can be redeemed for TWO free hot drinks (tea, coffee or hot chocolate). All you need to do is show your ticket to redeem the complimentary drinks. About Duffy Waldo and Nel invite your little explorers to jump, climb, side and swing at Dragon's Castle! The play area includes a sensory area, especially for babies, younger children and children with additional needs. As part of this area, we’ve got some fantastic equipment including chrome tubes, fibre optic lighting and chandeliers and some bubble stubs and beads, plus there are some comfy bean bags inside too. We hope that by introducing sensory play, this provides a fun and engaging way for both young children and children with additional needs to be positively challenged with visual, sound and tactile opportunities to help them develop certain skills and…",
+   "imageUrl": "https://d235gwso45fsgz.cloudfront.net/as-assets/variants/RTqhq6NFAhoSRgYAuNMeYHkG/5c5d339ca2f97b088aa6699bd98c15e7b498d37e0dac3d578fdcbe81f8c9d62b",
+   "time": "",
+   "price": "",
+   "url": "https://villagaiety.ticketsolve.com/shows/873538362/events",
+   "id": "villagaiety-873538362",
+   "sourceKey": "villagaiety",
+   "category": "Family & Kids",
+   "area": "Douglas",
+   "address": "Douglas",
+   "bookingUrl": "https://villagaiety.ticketsolve.com/shows/873538362/events",
+   "soldOut": false,
+   "occurrences": [
+    {
+     "date": "2026-12-18",
+     "time": "10:00"
+    },
+    {
+     "date": "2026-12-18",
+     "time": "13:00"
+    },
+    {
+     "date": "2026-12-21",
+     "time": "10:00"
+    },
+    {
+     "date": "2026-12-21",
+     "time": "13:00"
+    },
+    {
+     "date": "2026-12-22",
+     "time": "10:00"
+    },
+    {
+     "date": "2026-12-22",
+     "time": "13:00"
+    },
+    {
+     "date": "2026-12-23",
+     "time": "10:00"
+    },
+    {
+     "date": "2026-12-23",
+     "time": "13:00"
+    },
+    {
+     "date": "2026-12-28",
+     "time": "10:00"
+    },
+    {
+     "date": "2026-12-28",
+     "time": "13:00"
+    },
+    {
+     "date": "2027-01-04",
+     "time": "10:00"
+    },
+    {
+     "date": "2027-01-04",
+     "time": "13:00"
+    },
+    {
+     "date": "2027-01-08",
+     "time": "10:00"
+    },
+    {
+     "date": "2027-01-08",
+     "time": "13:00"
+    },
+    {
+     "date": "2027-01-11",
+     "time": "10:00"
+    },
+    {
+     "date": "2027-01-11",
+     "time": "13:00"
+    },
+    {
+     "date": "2027-01-15",
+     "time": "10:00"
+    },
+    {
+     "date": "2027-01-15",
+     "time": "13:00"
+    },
+    {
+     "date": "2027-01-18",
+     "time": "10:00"
+    },
+    {
+     "date": "2027-01-18",
+     "time": "13:00"
+    },
+    {
+     "date": "2027-01-22",
+     "time": "10:00"
+    },
+    {
+     "date": "2027-01-22",
+     "time": "13:00"
+    },
+    {
+     "date": "2027-01-25",
+     "time": "10:00"
+    },
+    {
+     "date": "2027-01-25",
+     "time": "13:00"
+    },
+    {
+     "date": "2027-01-29",
+     "time": "10:00"
+    },
+    {
+     "date": "2027-01-29",
+     "time": "13:00"
+    },
+    {
+     "date": "2027-02-01",
+     "time": "10:00"
+    },
+    {
+     "date": "2027-02-01",
+     "time": "13:00"
+    },
+    {
+     "date": "2027-02-05",
+     "time": "10:00"
+    },
+    {
+     "date": "2027-02-05",
+     "time": "13:00"
+    },
+    {
+     "date": "2027-02-08",
+     "time": "10:00"
+    },
+    {
+     "date": "2027-02-08",
+     "time": "13:00"
+    },
+    {
+     "date": "2027-02-12",
+     "time": "10:00"
+    },
+    {
+     "date": "2027-02-12",
+     "time": "13:00"
+    },
+    {
+     "date": "2027-02-15",
+     "time": "10:00"
+    },
+    {
+     "date": "2027-02-15",
+     "time": "13:00"
+    },
+    {
+     "date": "2027-02-19",
+     "time": "10:00"
+    },
+    {
+     "date": "2027-02-19",
+     "time": "13:00"
+    },
+    {
+     "date": "2027-02-22",
+     "time": "10:00"
+    },
+    {
+     "date": "2027-02-22",
+     "time": "13:00"
+    },
+    {
+     "date": "2027-02-26",
+     "time": "10:00"
+    },
+    {
+     "date": "2027-02-26",
+     "time": "13:00"
     }
    ]
   },
@@ -1352,7 +1336,7 @@
    "source": "Manx National Heritage",
    "recurring": true,
    "description": "Step back into the Viking Age and discover the fascinating story of the Varafeldur, a remarkable woollen cloak that offered warmth and protection against the elements while also serving as a valuable trade commodity and symbol of status. Varafeldur: Weaving New Life into Archaeology explores the history, craftsmanship and cultural significance of these distinctive garments, bringing an ancient textile tradition vividly back to life. Curated by textile artist and historical weaver Sarah Rosenthal Almirall of Ardbeag Crafts and Manx National Heritage, the exhibition combines archaeological discoveries with traditional weaving techniques. Drawing on rare textile fragments excavated from Viking graves in Iceland, Scotland and the Isle of Man, Sarah has painstakingly recreated cloaks that reveal the skill and ingenuity of their original makers. Visitors can explore the journey from raw…",
-   "imageUrl": "https://manxnationalheritage.im/wp-content/uploads/2026/11/V-1000x575.png",
+   "imageUrl": "https://manxnationalheritage.im/wp-content/uploads/2026/11/613028558_4082886258689089_492891760910143065_n-1000x575.jpg",
    "time": "09:30 – 16:30",
    "price": "Free entry, donations welcome.",
    "url": "https://manxnationalheritage.im/whats-on/detail/varafeldur-weaving-new-life-into-archaeology/",
@@ -1431,7 +1415,7 @@
    ]
   },
   {
-   "title": "Ships, Mounds, and Holes in the Ground",
+   "title": "Ships, Mounds, and Holes in the Ground: How to bury a Viking with Allison Fox",
    "venue": "Manx Museum, Douglas",
    "startDate": "2027-01-16",
    "endDate": "2027-01-16",
