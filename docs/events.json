@@ -1,15 +1,15 @@
 {
  "success": true,
  "schemaVersion": 2,
- "fetchedAt": "2026-12-16T05:02:00+00:00",
- "lastUpdated": "05:02 UTC",
- "totalCount": 157,
+ "fetchedAt": "2026-12-16T15:57:44+00:00",
+ "lastUpdated": "15:57 UTC",
+ "totalCount": 158,
  "categories": {
   "Festive": 11,
   "Family & Kids": 12,
   "Music": 39,
   "Theatre & Comedy": 25,
-  "Film": 12,
+  "Film": 13,
   "Arts & Workshops": 9,
   "Heritage": 8,
   "Talks & Learning": 15,
@@ -22,7 +22,7 @@
   {
    "key": "villagaiety",
    "name": "Villa Marina & Gaiety",
-   "count": 85,
+   "count": 86,
    "status": "ok"
   },
   {
@@ -1438,6 +1438,37 @@
     {
      "date": "2027-01-16",
      "time": "19:30"
+    }
+   ]
+  },
+  {
+   "title": "The Greatest Showman - Loyalty Screening",
+   "venue": "Broadway Cinema",
+   "startDate": "2027-01-17",
+   "endDate": "2027-01-17",
+   "isTbc": false,
+   "duration": 0.0,
+   "tags": [
+    "Film"
+   ],
+   "source": "Villa Marina & Gaiety",
+   "recurring": false,
+   "description": "Certificate: PG PG film is suitable for general viewing, but some scenes may be unsuitable for young children. Running time: 1hr 45min BBFC Criteria: brief mild threat, violence Synopsis: The Greatest Showman follows visionary dreamer P. T. Barnum (Hugh Jackman) as he rises from humble beginnings to create a dazzling, one-of-a-kind circus filled with unforgettable performers and showstopping music. As his spectacle takes off alongside playwright Phillip Carlyle (Zac Efron) and opera star Jenny Lind (Rebecca Ferguson), Barnum's chase for fame and high-society approval puts his family and troupe to the test.",
+   "imageUrl": "https://d235gwso45fsgz.cloudfront.net/as-assets/variants/0hwql1kv0nojaij17k4a4xuosvb5/5c5d339ca2f97b088aa6699bd98c15e7b498d37e0dac3d578fdcbe81f8c9d62b",
+   "time": "12:00",
+   "price": "",
+   "url": "https://villagaiety.ticketsolve.com/shows/873694042/events",
+   "id": "villagaiety-873694042",
+   "sourceKey": "villagaiety",
+   "category": "Film",
+   "area": "Douglas",
+   "address": "Douglas",
+   "bookingUrl": "https://villagaiety.ticketsolve.com/shows/873694042/events",
+   "soldOut": false,
+   "occurrences": [
+    {
+     "date": "2027-01-17",
+     "time": "12:00"
     }
    ]
   },
