@@ -4,17 +4,30 @@ import PageHead from '../components/PageHead.astro';
 import Icon from '../components/Icon.astro';
 import Off from '../components/Off.astro';
 import { featureOff, load } from '../lib/data';
-import { telHref } from '../lib/format';
+import { fmtDate, isoDay, telHref } from '../lib/format';
 
 const off = featureOff('bins');
 const b = load<any>('bins.json');
 const rec = b?.recycling;
+// Holiday changes the councils have published (Christmas, New Year, bank holidays)
+const authName = Object.fromEntries((b?.authorities ?? []).map((a: any) => [a.key, a.name]));
+const changes = (b?.exceptions ?? []).filter((e: any) => !e.example && e.movedTo >= isoDay()).sort((x: any, y: any) => x.movedFrom.localeCompare(y.movedFrom));
+const day = (s: string) => fmtDate(s + 'T12:00:00Z', { weekday: 'short', day: 'numeric', month: 'short' });
 ---
 <Layout title="Isle of Man Bin Collection Days" description="Find your bin collection day in Douglas, Onchan, Braddan, Ramsey, Peel and Castletown, add reminders to your calendar, and check what can be recycled." section="bins">
   <PageHead title="Bin day" sub="Your next collections, calendar reminders and what goes where" icon="delete" />
   <div class="wrap narrow">
     {off ? <Off message={off} /> : (
       <>
+        {changes.length > 0 && (
+          <div class="notice warn" id="holiday-changes"><Icon name="event_busy" /><div>
+            <p class="strong mb0">Holiday collection changes</p>
+            <ul class="small" style="margin:6px 0 0;padding-left:18px">
+              {changes.map((e: any) => <li><strong>{authName[e.authority] || e.authority}:</strong> {day(e.movedFrom)} collections move to {day(e.movedTo)}.{e.note && ` ${e.note.replace(/^[^.]*refuse collected on [^.]*\.\s*/i, '')}`} {e.source && <a href={e.source} target="_blank" rel="noopener">Source</a>}</li>)}
+            </ul>
+            <p class="tiny muted mb0">Councils not listed haven't announced changes yet, or have said collections are as normal. Your next collections below already include these changes.</p>
+          </div></div>
+        )}
         <section class="card pad-lg" id="mine" hidden>
           <div class="flex between"><h2 class="mb0" id="mine-title"></h2><button class="linkish small" type="button" id="change">Change street</button></div>
           <p class="small muted" id="mine-sub"></p>

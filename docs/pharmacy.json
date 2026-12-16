@@ -1,7 +1,7 @@
 {
  "meta": {
   "schemaVersion": 1,
-  "generated": "2026-10-06",
+  "generated": "2026-12-16",
   "period": "October to December 2026",
   "validFrom": "2026-10-01",
   "validTo": "2027-01-03",
@@ -9,7 +9,8 @@
   "sourceUrl": "https://www.gov.im/categories/health-and-wellbeing/pharmacy-services/pharmacy-rota/",
   "licence": "Contains public sector information licensed under the Isle of Man Open Government Licence.",
   "disclaimer": "Pharmacy rota published by Manx Care. Always telephone the pharmacy before travelling — hours can change at short notice. In a medical emergency call 999.",
-  "updateNote": "The rota is published quarterly. When validTo passes, the app tells people to check gov.im rather than showing out-of-date information."
+  "updateNote": "The rota is published quarterly. When validTo passes, the app tells people to check gov.im rather than showing out-of-date information.",
+  "christmasSource": "https://www.gov.im/media/documents/health-and-wellbeing/pharmacy-services/pharmacy-rota/Pharmacy-christmas-weekend-cover-2026.pdf"
  },
  "standingHours": {
   "normal": "Dispensing chemists are generally open 9:00am to 5:30pm, Monday to Saturday.",
@@ -169,6 +170,36 @@
      "note": "Christmas Day — no pharmacy on duty"
     },
     {
+     "date": "2026-12-26",
+     "pharmacy": {
+      "name": "Boots the Chemists",
+      "address": "14/22 Strand Street, Douglas",
+      "phone": "+441624616120",
+      "hours": "10am to 4:30pm"
+     },
+     "note": "Boxing Day"
+    },
+    {
+     "date": "2026-12-26",
+     "pharmacy": {
+      "name": "Hemensley's Pharmacy",
+      "address": "1 Windsor Road, Douglas IM1 3JX",
+      "phone": "+441624675162",
+      "hours": "12 noon to 3:30pm"
+     },
+     "note": "Boxing Day"
+    },
+    {
+     "date": "2026-12-26",
+     "pharmacy": {
+      "name": "Kinrade's Pharmacy",
+      "address": "Ballaquayle Road, Douglas IM2 5DF",
+      "phone": "+441624673912",
+      "hours": "9am to 1pm"
+     },
+     "note": "Boxing Day"
+    },
+    {
      "date": "2026-12-27",
      "pharmacy": {
       "name": "Boots the Chemists",
@@ -185,6 +216,46 @@
       "address": "14/22 Strand Street, Douglas",
       "phone": "+441624616120",
       "hours": "10am to 4:30pm"
+     },
+     "note": "Bank Holiday Monday"
+    },
+    {
+     "date": "2026-12-28",
+     "pharmacy": {
+      "name": "Clear Pharmacy",
+      "address": "Cushag Road, Anagh Coar, Douglas IM2 2BZ",
+      "phone": "+441624616399",
+      "hours": "8:30am to 6pm"
+     },
+     "note": "Bank Holiday Monday"
+    },
+    {
+     "date": "2026-12-28",
+     "pharmacy": {
+      "name": "Clear Pharmacy",
+      "address": "22 Woodbourne Road, Douglas IM1 3AL",
+      "phone": "+441624675900",
+      "hours": "9am to 5:30pm"
+     },
+     "note": "Bank Holiday Monday"
+    },
+    {
+     "date": "2026-12-28",
+     "pharmacy": {
+      "name": "Clear Pharmacy",
+      "address": "Governor's Hill, Hailwood Court, Douglas IM2 7EA",
+      "phone": "+441624671042",
+      "hours": "8:30am to 6pm"
+     },
+     "note": "Bank Holiday Monday"
+    },
+    {
+     "date": "2026-12-28",
+     "pharmacy": {
+      "name": "Clear Pharmacy",
+      "address": "15 Castle Street, Douglas IM1 2EX",
+      "phone": "+441624673402",
+      "hours": "9am to 5:30pm"
      },
      "note": "Bank Holiday Monday"
     },
@@ -207,7 +278,7 @@
   },
   {
    "key": "south",
-   "name": "South (Port Erin & Port St Mary)",
+   "name": "South (Port Erin, Port St Mary, Castletown & Ballasalla)",
    "entries": [
     {
      "date": "2026-10-04",
@@ -315,6 +386,16 @@
      "note": "Christmas Day — no pharmacy on duty"
     },
     {
+     "date": "2026-12-26",
+     "pharmacy": {
+      "name": "Kingsley Muti Pharmacy",
+      "address": "495 Portway, BMS House, Ballasalla IM9 2AJ",
+      "phone": "+441624625040",
+      "hours": "9am to 1pm"
+     },
+     "note": "Boxing Day"
+    },
+    {
      "date": "2026-12-27",
      "pharmacy": {
       "name": "Clear Pharmacy",
@@ -331,6 +412,26 @@
       "address": "Helmshore House, Bay View Road, Port St Mary",
       "phone": "+441624832128",
       "hours": "12 noon to 1pm"
+     },
+     "note": "Bank Holiday Monday"
+    },
+    {
+     "date": "2026-12-28",
+     "pharmacy": {
+      "name": "Clear Pharmacy",
+      "address": "Parade Stores, Castletown IM9 1LG",
+      "phone": "+441624823272",
+      "hours": "9am to 5:30pm"
+     },
+     "note": "Bank Holiday Monday"
+    },
+    {
+     "date": "2026-12-28",
+     "pharmacy": {
+      "name": "Clear Pharmacy",
+      "address": "Darnill's Complex, Station Road, Port Erin IM9 5AG",
+      "phone": "+441624832139",
+      "hours": "9am to 6pm"
      },
      "note": "Bank Holiday Monday"
     },
@@ -484,6 +585,11 @@
       "hours": "12 noon to 1pm"
      },
      "note": "Christmas Day"
+    },
+    {
+     "date": "2026-12-26",
+     "pharmacy": null,
+     "note": "Boxing Day — no Peel pharmacy listed on the rota"
     },
     {
      "date": "2026-12-27",
@@ -645,7 +751,7 @@
      "date": "2026-12-20",
      "pharmacy": {
       "name": "Clear Pharmacy",
-      "address": "Tesco, Ramsey",
+      "address": "Tesco, Bowring Road, Ramsey",
       "phone": "+441624812246",
       "hours": "10am to 2pm"
      },
@@ -655,19 +761,29 @@
      "date": "2026-12-25",
      "pharmacy": {
       "name": "Clear Pharmacy",
-      "address": "17 Parliament Street, Ramsey",
+      "address": "17 Parliament Street, Ramsey IM8 1AS",
       "phone": "+441624812167",
       "hours": "12 noon to 1pm"
      },
      "note": "Christmas Day"
     },
     {
+     "date": "2026-12-26",
+     "pharmacy": {
+      "name": "Bakers Pharmacy",
+      "address": "67 Parliament Street, Ramsey",
+      "phone": "+441624803491",
+      "hours": "9:30am to 12:30pm"
+     },
+     "note": "Boxing Day"
+    },
+    {
      "date": "2026-12-27",
      "pharmacy": {
       "name": "Clear Pharmacy",
-      "address": "Tesco, Ramsey",
+      "address": "Tesco, Bowring Road, Ramsey",
       "phone": "+441624812246",
-      "hours": "10am to 2pm"
+      "hours": "12 noon to 1pm (the rota also shows 10am to 2pm, so ring first)"
      },
      "note": ""
     },
@@ -675,9 +791,29 @@
      "date": "2026-12-28",
      "pharmacy": {
       "name": "Clear Pharmacy",
-      "address": "Tesco, Ramsey",
+      "address": "Tesco, Bowring Road, Ramsey",
       "phone": "+441624812246",
       "hours": "12 noon to 1pm"
+     },
+     "note": "Bank Holiday Monday"
+    },
+    {
+     "date": "2026-12-28",
+     "pharmacy": {
+      "name": "Clear Pharmacy",
+      "address": "17 Parliament Street, Ramsey IM8 1AS",
+      "phone": "+441624812167",
+      "hours": "8:30am to 5:30pm"
+     },
+     "note": "Bank Holiday Monday"
+    },
+    {
+     "date": "2026-12-28",
+     "pharmacy": {
+      "name": "Clear Pharmacy",
+      "address": "6 St Paul's Square, Ramsey IM8 1LE",
+      "phone": "+441624814388",
+      "hours": "9am to 5:30pm"
      },
      "note": "Bank Holiday Monday"
     },
@@ -695,7 +831,7 @@
      "date": "2027-01-03",
      "pharmacy": {
       "name": "Clear Pharmacy",
-      "address": "Tesco, Ramsey",
+      "address": "Tesco, Bowring Road, Ramsey",
       "phone": "+441624812246",
       "hours": "10am to 2pm"
      },
@@ -706,8 +842,54 @@
   {
    "key": "laxey-onchan",
    "name": "Laxey & Onchan",
-   "entries": [],
-   "noRotaNote": "No rota arrangements for Laxey and Onchan."
+   "entries": [
+    {
+     "date": "2026-12-25",
+     "pharmacy": {
+      "name": "Karson's Pharmacy",
+      "address": "1 Main Road, Onchan IM3 1AS",
+      "phone": "+441624615150",
+      "hours": "12 noon to 1pm"
+     },
+     "note": "Christmas Day"
+    },
+    {
+     "date": "2026-12-26",
+     "pharmacy": {
+      "name": "Laxey Chemist",
+      "address": "15 New Road, Laxey IM4 7BD",
+      "phone": "+441624861221",
+      "hours": "9am to 1pm"
+     },
+     "note": "Boxing Day"
+    },
+    {
+     "date": "2026-12-26",
+     "pharmacy": {
+      "name": "Karson's Pharmacy",
+      "address": "1 Main Road, Onchan IM3 1AS",
+      "phone": "+441624615150",
+      "hours": "9am to 1pm"
+     },
+     "note": "Boxing Day"
+    },
+    {
+     "date": "2026-12-27",
+     "pharmacy": null,
+     "note": "No pharmacy on duty"
+    },
+    {
+     "date": "2026-12-28",
+     "pharmacy": {
+      "name": "Clear Pharmacy",
+      "address": "18B-21B The Village Walk, Onchan IM3 4EB",
+      "phone": "+441624676410",
+      "hours": "8:30am to 6pm"
+     },
+     "note": "Bank Holiday Monday"
+    }
+   ],
+   "noRotaNote": "No regular Sunday rota for Laxey and Onchan. Christmas and bank holiday cover is listed when Manx Care publishes it."
   }
  ]
 }

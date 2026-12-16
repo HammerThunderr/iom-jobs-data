@@ -16,11 +16,15 @@ export function rotaHtml(areas: Area[], from: string, to: string): string {
       const rows = areas
         .filter((a) => a.entries.length)
         .map((a) => {
-          const e = a.entries.find((x) => x.date === d);
-          if (!e) return '';
-          return e.pharmacy
-            ? `<a href="${tel(e.pharmacy.phone)}"><span class="grow"><span class="tiny muted">${esc(a.name)}</span><br><strong>${esc(e.pharmacy.name)}</strong><br><span class="small muted">${esc(e.pharmacy.address)}</span></span><span class="small" style="text-align:right"><strong>${esc(e.pharmacy.hours)}</strong><br>${esc(phoneDisplay(e.pharmacy.phone))}</span></a>`
-            : `<div><span class="grow"><span class="tiny muted">${esc(a.name)}</span><br><span class="muted">${esc(e.note || 'No pharmacy on duty')}</span></span></div>`;
+          // Bank holidays can have several pharmacies open in one area.
+          return a.entries
+            .filter((x) => x.date === d)
+            .map((e) =>
+              e.pharmacy
+                ? `<a href="${tel(e.pharmacy.phone)}"><span class="grow"><span class="tiny muted">${esc(a.name)}</span><br><strong>${esc(e.pharmacy.name)}</strong><br><span class="small muted">${esc(e.pharmacy.address)}</span></span><span class="small" style="text-align:right"><strong>${esc(e.pharmacy.hours)}</strong><br>${esc(phoneDisplay(e.pharmacy.phone))}</span></a>`
+                : `<div><span class="grow"><span class="tiny muted">${esc(a.name)}</span><br><span class="muted">${esc(e.note || 'No pharmacy on duty')}</span></span></div>`,
+            )
+            .join('');
         })
         .join('');
       return `<section class="section" data-date="${d}"><h3>${label}${note ? ` <span class="tag warn">${esc(note.replace(/\s*—.*$/, ''))}</span>` : ''}</h3><div class="rows">${rows}</div></section>`;

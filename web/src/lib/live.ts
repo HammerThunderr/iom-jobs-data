@@ -84,6 +84,21 @@ function normSailing(r: any): Sailing {
   };
 }
 
+/** The Steam Packet page can keep saying "Departed" long after a ferry is in.
+ *  Once it's 20 minutes past the arrival time, show it as arrived. */
+function landed(s: Sailing, iso: string): Sailing {
+  if (s.statusType !== 'departed' || !iso || !/^\d{1,2}:\d{2}$/.test(s.arriveTime) || !/^\d{1,2}:\d{2}$/.test(s.departTime)) return s;
+  const at = (t: string, plusDay = 0) => {
+    const [h, m] = t.split(':').map(Number);
+    // Island time: build the moment from the date in Europe/London (UTC in winter, UTC+1 in summer).
+    const utc = Date.UTC(+iso.slice(0, 4), +iso.slice(5, 7) - 1, +iso.slice(8, 10) + plusDay, h, m);
+    const offset = new Date(utc).toLocaleString('en-GB', { timeZone: 'Europe/London', timeZoneName: 'short' }).includes('BST') ? 3600000 : 0;
+    return utc - offset;
+  };
+  const arrive = at(s.arriveTime, s.arriveTime < s.departTime ? 1 : 0); // overnight sailings land the next day
+  return Date.now() > arrive + 20 * 60000 ? { ...s, status: 'Arrived', statusType: 'arrived' } : s;
+}
+
 export type FerryDay = { date: string; iso: string; sailings: Sailing[] };
 
 function isoFromLabel(label: string): string {
@@ -100,7 +115,7 @@ export async function fetchFerry(): Promise<{ days: FerryDay[]; updated: string;
       for (const s of j.sailings) {
         const iso = String(s.date || '').slice(0, 10);
         if (!map.has(iso)) map.set(iso, []);
-        map.get(iso)!.push(normSailing(s));
+        map.get(iso)!.push(landed(normSailing(s), iso));
       }
       let notice = String(j.notice || '').trim();
       if (notice && (notice.endsWith(':') || notice.length < 30)) notice = '';
