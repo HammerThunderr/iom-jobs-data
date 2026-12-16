@@ -4,6 +4,7 @@
 // (remembered in the browser) decides which one shows, so switching is instant.
 import Layout from '../layouts/Layout.astro';
 import Icon from '../components/Icon.astro';
+import ManxWord from '../components/ManxWord.astro';
 import Triskelion from '../components/Triskelion.astro';
 import { sections } from '../lib/nav';
 import { features, load } from '../lib/data';
@@ -148,6 +149,7 @@ const jsonld = {
       <div class="hm-head"><h2>For you</h2><a href="/my/">Change what you see</a></div>
       <div class="hm-fy" id="for-you-grid"></div>
     </section>
+    <ManxWord />
   </div>
 
   <!-- ═════════ Newspaper look: the three columns ═════════ -->

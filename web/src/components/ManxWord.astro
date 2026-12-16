@@ -1,0 +1,129 @@
+---
+// "Manx word of the day" on the home page. Everyone gets the same word each
+// day; pick one of four meanings. Answers and the streak are kept in this
+// browser only (localStorage), so there's nothing to sign up for.
+import { WORDS, SPECIAL } from '../data/manx-words';
+---
+<section class="mw" id="manx-word" aria-labelledby="mw-title">
+  <div class="mw-head">
+    <h2 id="mw-title">Manx word of the day</h2>
+    <span class="mw-streak" id="mw-streak" hidden></span>
+  </div>
+  <p class="mw-word" lang="gv" id="mw-word">&nbsp;</p>
+  <p class="mw-ask">What does it mean?</p>
+  <div class="mw-opts" id="mw-opts" role="group" aria-label="Choose the meaning"></div>
+  <div class="mw-result" id="mw-result" aria-live="polite" hidden></div>
+  <noscript><p class="small muted">Turn on JavaScript to play.</p></noscript>
+</section>
+
+<script define:vars={{ WORDS, SPECIAL }}>
+  const KEY = 'mx:word';
+  const today = new Date().toLocaleDateString('en-CA', { timeZone: 'Europe/Isle_of_Man' });
+
+  // Small seeded random number generator so everyone sees the same thing.
+  const rng = (seed) => () => {
+    seed |= 0; seed = (seed + 0x6d2b79f5) | 0;
+    let t = Math.imul(seed ^ (seed >>> 15), 1 | seed);
+    t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  };
+  const hash = (s) => [...s].reduce((h, c) => (Math.imul(h, 31) + c.charCodeAt(0)) | 0, 7);
+  const shuffle = (arr, r) => { const a = [...arr]; for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(r() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+
+  // A fixed mixed-up order of all words, then one per day through it.
+  const order = shuffle(WORDS, rng(2026));
+  const dayNo = Math.round((Date.parse(today + 'T12:00:00Z') - Date.parse('2026-01-01T12:00:00Z')) / 864e5);
+  const special = SPECIAL[today.slice(5)];
+  const word = (special && WORDS.find((w) => w.manx === special)) || order[((dayNo % order.length) + order.length) % order.length];
+  const r = rng(hash(today));
+  const wrong = shuffle(WORDS.filter((w) => w.group === word.group && w.english !== word.english), r).slice(0, 3);
+  const options = shuffle([word, ...wrong], r).map((w) => w.english);
+
+  let st = {};
+  try { st = JSON.parse(localStorage.getItem(KEY) || '{}'); } catch {}
+  st.answers ||= {};
+
+  const $ = (id) => document.getElementById(id);
+  $('mw-word').textContent = word.manx;
+  const opts = $('mw-opts');
+  opts.innerHTML = options.map((o, i) => `<button type="button" class="mw-opt" data-i="${i}">${o}</button>`).join('');
+
+  const yesterday = new Date(Date.parse(today + 'T12:00:00Z') - 864e5).toISOString().slice(0, 10);
+
+  const showStreak = () => {
+    const s = $('mw-streak');
+    if (st.streak > 1 && st.lastRight >= yesterday) { s.hidden = false; s.textContent = `🔥 ${st.streak} days in a row`; }
+    else s.hidden = true;
+  };
+
+  const reveal = (picked) => {
+    const right = options[picked] === word.english;
+    opts.querySelectorAll('.mw-opt').forEach((b, i) => {
+      b.disabled = true;
+      if (options[i] === word.english) b.classList.add('ok');
+      else if (i === picked) b.classList.add('bad');
+    });
+    const res = $('mw-result');
+    res.hidden = false;
+    res.className = `mw-result ${right ? 'ok' : 'bad'}`;
+    const score = st.played ? `You've got ${st.right} of ${st.played} right.` : '';
+    res.innerHTML =
+      `<p class="mw-verdict">${right ? 'Right!' : 'Not this time.'} <b lang="gv">${word.manx}</b> means <b>${word.english}</b>.</p>` +
+      (word.note ? `<p class="mw-note">${word.note}</p>` : '') +
+      `<p class="mw-foot">${score} New word tomorrow.` +
+      (navigator.share ? ` <button type="button" class="mw-share" id="mw-share">Share</button>` : '') + `</p>`;
+    const sh = $('mw-share');
+    if (sh) sh.onclick = () => navigator.share({ title: 'Manx word of the day', text: `Today's Manx word of the day is "${word.manx}". Do you know what it means?`, url: location.origin + '/' }).catch(() => {});
+  };
+
+  const save = () => { try { localStorage.setItem(KEY, JSON.stringify(st)); } catch {} };
+
+  if (st.answers[today] !== undefined && options[st.answers[today]]) reveal(st.answers[today]);
+  showStreak();
+
+  opts.addEventListener('click', (e) => {
+    const b = e.target.closest('.mw-opt');
+    if (!b || st.answers[today] !== undefined) return;
+    const i = +b.dataset.i;
+    const right = options[i] === word.english;
+    st.answers[today] = i;
+    st.played = (st.played || 0) + 1;
+    st.right = (st.right || 0) + (right ? 1 : 0);
+    st.streak = right ? (st.lastRight === yesterday ? (st.streak || 0) + 1 : 1) : 0;
+    if (right) st.lastRight = today;
+    st.best = Math.max(st.best || 0, st.streak);
+    // keep the last 60 days of answers only
+    st.answers = Object.fromEntries(Object.entries(st.answers).sort().slice(-60));
+    save();
+    reveal(i);
+    showStreak();
+  });
+</script>
+
+<style is:global>
+  .mw { --mw: var(--link); background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 18px 20px; margin: 18px 0; }
+  .mw-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+  .mw-head h2 { margin: 0; font-size: 1rem; }
+  .mw-streak { font-size: 0.85rem; font-weight: 700; color: var(--text-2); }
+  .mw-word { font-size: clamp(1.8rem, 6vw, 2.4rem); font-weight: 800; margin: 10px 0 2px; line-height: 1.15; color: var(--mw); font-style: italic; }
+  .mw-ask { margin: 0 0 12px; color: var(--text-2); }
+  .mw-opts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; max-width: 640px; }
+  .mw-opt { font: inherit; font-weight: 600; text-align: left; padding: 12px 14px; border-radius: 12px; border: 1.5px solid var(--border); background: var(--bg); color: var(--text); cursor: pointer; min-height: 48px; }
+  .mw-opt:hover:not(:disabled) { border-color: var(--mw); }
+  .mw-opt:focus-visible { outline: 3px solid var(--mw); outline-offset: 2px; }
+  .mw-opt:disabled { cursor: default; opacity: 0.6; }
+  .mw-opt.ok { opacity: 1; border-color: var(--ok); background: color-mix(in srgb, var(--ok) 14%, var(--bg)); }
+  .mw-opt.ok::after { content: ' ✓'; color: var(--ok); }
+  .mw-opt.bad { opacity: 1; border-color: var(--bad); background: color-mix(in srgb, var(--bad) 12%, var(--bg)); }
+  .mw-opt.bad::after { content: ' ✗'; color: var(--bad); }
+  .mw-result { margin-top: 14px; }
+  .mw-result p { margin: 0 0 6px; }
+  .mw-verdict { font-size: 1.05rem; }
+  .mw-note { color: var(--text-2); }
+  .mw-foot { font-size: 0.85rem; color: var(--text-2); }
+  .mw-share { font: inherit; font-weight: 700; background: none; border: 0; color: var(--mw); text-decoration: underline; cursor: pointer; padding: 0; }
+  @media (max-width: 360px) { .mw-opts { grid-template-columns: 1fr; } }
+  /* Newspaper look: a boxed puzzle corner with a rule on top */
+  html:not([data-look='app']) .mw { border-radius: 0; border: 0; border-top: 6px solid var(--pp-sea, var(--mw)); background: none; padding: 12px 0 4px; }
+  html:not([data-look='app']) .mw-head h2 { font-family: var(--pp-serif, inherit); font-size: 1.25rem; }
+</style>
