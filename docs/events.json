@@ -1,9 +1,9 @@
 {
  "success": true,
  "schemaVersion": 2,
- "fetchedAt": "2026-12-16T23:26:17+00:00",
- "lastUpdated": "23:26 UTC",
- "totalCount": 158,
+ "fetchedAt": "2026-12-17T11:39:57+00:00",
+ "lastUpdated": "11:39 UTC",
+ "totalCount": 157,
  "categories": {
   "Festive": 11,
   "Family & Kids": 12,
@@ -16,7 +16,7 @@
   "Sport": 9,
   "Markets & Fairs": 1,
   "Community": 3,
-  "Other": 13
+  "Other": 12
  },
  "sources": [
   {
@@ -40,7 +40,7 @@
   {
    "key": "erin",
    "name": "Erin Arts Centre",
-   "count": 14,
+   "count": 13,
    "status": "failed",
    "error": "401 Client Error: Unauthorized for url: https://www.erinartscentre.com/wp-json/tribe/events/v1/events?per_page=50&start_date=now"
   }
@@ -298,80 +298,6 @@
    "occurrences": []
   },
   {
-   "title": "Miracle on 34th Street (1947) sponsored by Bushys",
-   "venue": "Erin Arts Centre",
-   "startDate": "2026-12-16",
-   "endDate": "2026-12-16",
-   "isTbc": false,
-   "duration": 0.0,
-   "tags": [
-    "Other"
-   ],
-   "source": "Erin Arts Centre",
-   "recurring": false,
-   "description": "Adults £8 Under 18’s £2 Come and share the festive spirit at EAC and Bushy’s Yuletide institution. Happy Christmas to all our friends and supporters! With ‘It’s A Wonderful Life’ temporarily unavailable for screening, we’re bringing you the next best thing! In this Christmas classic, an old man going by the name of Kris Kringle (Edmund Gwenn) fills in for an intoxicated Santa in Macy’s annual Thanksgiving Day parade. Kringle proves to be such a hit that he is soon appearing regularly at the chain’s main store in midtown Manhattan. When Kringle surprises customers and employees alike by claiming that he really is Santa Claus, it leads to a court case to determine his mental health and more importantly, his authenticity. Tender, touching, melancholy, and unpretentious, ‘Miracle on 34th Street’ burns with Capraesque compassion and humanity, whilst displaying a prescient understanding of…",
-   "imageUrl": "https://www.erinartscentre.com/content/uploads/2026/11/miracle-on-34th-street-dec-2026.jpg",
-   "time": "19:30",
-   "price": "£8",
-   "url": "https://www.erinartscentre.com/event/miracle-on-34th-street-1947-sponsored-by-bushys/",
-   "id": "erin-11825",
-   "sourceKey": "erin",
-   "category": "Other",
-   "area": "Port Erin",
-   "address": "Port Erin",
-   "bookingUrl": "https://www.ticketsource.com/whats-on/isle-of-man/erin-arts-centre",
-   "soldOut": false,
-   "occurrences": [
-    {
-     "date": "2026-12-16",
-     "time": "19:30"
-    }
-   ]
-  },
-  {
-   "title": "Hexed",
-   "venue": "Broadway Cinema",
-   "startDate": "2026-12-16",
-   "endDate": "2026-12-17",
-   "isTbc": false,
-   "duration": 1.0,
-   "tags": [
-    "Film"
-   ],
-   "source": "Villa Marina & Gaiety",
-   "recurring": true,
-   "description": "Certificate: PG PG film is suitable for general viewing, but some scenes may be unsuitable for young children. Running time: 1hr 49min BBFC Criteria: Synopsis: In DISNEY’S HEXED, an impulsive and unconventional teenage girl named Billie Doe (voiced by Hailee Steinfeld) discovers secret magical abilities which, once unleashed, hurtle her out of suburbia and into a spectacle-filled journey through a vast witch realm called Hexe. Forced to team up with her cautious mother, Alice (voiced by Rashida Jones), they uncover family mysteries that could change the world of witches forever. Relaxed screening - Sunday 13th December 2:30pm",
-   "imageUrl": "https://d235gwso45fsgz.cloudfront.net/as-assets/variants/pch397wahb8iu35aj4umbjib87v5/5c5d339ca2f97b088aa6699bd98c15e7b498d37e0dac3d578fdcbe81f8c9d62b",
-   "time": "",
-   "price": "",
-   "url": "https://villagaiety.ticketsolve.com/shows/873691958/events",
-   "id": "villagaiety-873691958",
-   "sourceKey": "villagaiety",
-   "category": "Film",
-   "area": "Douglas",
-   "address": "Douglas",
-   "bookingUrl": "https://villagaiety.ticketsolve.com/shows/873691958/events",
-   "soldOut": false,
-   "occurrences": [
-    {
-     "date": "2026-12-16",
-     "time": "14:30"
-    },
-    {
-     "date": "2026-12-16",
-     "time": "19:00"
-    },
-    {
-     "date": "2026-12-17",
-     "time": "14:30"
-    },
-    {
-     "date": "2026-12-17",
-     "time": "19:00"
-    }
-   ]
-  },
-  {
    "title": "Isle of Man Arts Council Creative Sessions - Taking the Leap from Part Time to Full Time",
    "venue": "Villa Marina Colonnade Suite",
    "startDate": "2026-12-17",
@@ -400,6 +326,41 @@
     {
      "date": "2026-12-17",
      "time": "18:00"
+    }
+   ]
+  },
+  {
+   "title": "Hexed",
+   "venue": "Broadway Cinema",
+   "startDate": "2026-12-17",
+   "endDate": "2026-12-17",
+   "isTbc": false,
+   "duration": 0.0,
+   "tags": [
+    "Film"
+   ],
+   "source": "Villa Marina & Gaiety",
+   "recurring": false,
+   "description": "Certificate: PG PG film is suitable for general viewing, but some scenes may be unsuitable for young children. Running time: 1hr 49min BBFC Criteria: Synopsis: In DISNEY’S HEXED, an impulsive and unconventional teenage girl named Billie Doe (voiced by Hailee Steinfeld) discovers secret magical abilities which, once unleashed, hurtle her out of suburbia and into a spectacle-filled journey through a vast witch realm called Hexe. Forced to team up with her cautious mother, Alice (voiced by Rashida Jones), they uncover family mysteries that could change the world of witches forever. Relaxed screening - Sunday 13th December 2:30pm",
+   "imageUrl": "https://d235gwso45fsgz.cloudfront.net/as-assets/variants/pch397wahb8iu35aj4umbjib87v5/5c5d339ca2f97b088aa6699bd98c15e7b498d37e0dac3d578fdcbe81f8c9d62b",
+   "time": "",
+   "price": "",
+   "url": "https://villagaiety.ticketsolve.com/shows/873691958/events",
+   "id": "villagaiety-873691958",
+   "sourceKey": "villagaiety",
+   "category": "Film",
+   "area": "Douglas",
+   "address": "Douglas",
+   "bookingUrl": "https://villagaiety.ticketsolve.com/shows/873691958/events",
+   "soldOut": false,
+   "occurrences": [
+    {
+     "date": "2026-12-17",
+     "time": "14:30"
+    },
+    {
+     "date": "2026-12-17",
+     "time": "19:00"
     }
    ]
   },
