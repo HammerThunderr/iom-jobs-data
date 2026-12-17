@@ -1,7 +1,7 @@
 {
   "success": true,
-  "fetchedAt": "2026-12-17T19:00:08.531117+00:00",
-  "lastUpdated": "18:59 UTC",
+  "fetchedAt": "2026-12-17T19:04:10.717346+00:00",
+  "lastUpdated": "19:03 UTC",
   "departures": [
     {
       "flightNo": "EZY518",
@@ -132,8 +132,16 @@
       "status": "On-time",
       "origin": "Dublin",
       "statusType": "ontime"
+    },
+    {
+      "flightNo": "LM682",
+      "airline": "Loganair",
+      "scheduled": "09:00",
+      "status": "On-time",
+      "origin": "Liverpool",
+      "statusType": "ontime"
     }
   ],
-  "totalCount": 16,
+  "totalCount": 17,
   "source": "airport.im"
 }
