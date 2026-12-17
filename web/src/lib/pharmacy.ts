@@ -12,7 +12,13 @@ export function rotaHtml(areas: Area[], from: string, to: string): string {
   return dates
     .map((d) => {
       const label = new Date(d + 'T12:00:00Z').toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long' });
-      const note = areas.flatMap((a) => a.entries.filter((e) => e.date === d && e.note)).map((e) => e.note)[0] || '';
+      // Heading tag names the day (Boxing Day, Bank Holiday Monday…). An area's
+      // "No pharmacy on duty" note is about that area only, so it never goes here.
+      const note =
+        areas
+          .flatMap((a) => a.entries.filter((e) => e.date === d && e.note))
+          .map((e) => e.note.replace(/\s*—.*$/, '').trim())
+          .find((n) => n && !/^no\b/i.test(n)) || '';
       const rows = areas
         .filter((a) => a.entries.length)
         .map((a) => {
@@ -27,7 +33,7 @@ export function rotaHtml(areas: Area[], from: string, to: string): string {
             .join('');
         })
         .join('');
-      return `<section class="section" data-date="${d}"><h3>${label}${note ? ` <span class="tag warn">${esc(note.replace(/\s*—.*$/, ''))}</span>` : ''}</h3><div class="rows">${rows}</div></section>`;
+      return `<section class="section" data-date="${d}"><h3>${label}${note ? ` <span class="tag warn">${esc(note)}</span>` : ''}</h3><div class="rows">${rows}</div></section>`;
     })
     .join('');
 }
