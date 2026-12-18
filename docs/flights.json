@@ -1,7 +1,7 @@
 {
   "success": true,
-  "fetchedAt": "2026-12-18T19:09:25.926396+00:00",
-  "lastUpdated": "19:09 UTC",
+  "fetchedAt": "2026-12-18T19:13:28.441587+00:00",
+  "lastUpdated": "19:13 UTC",
   "departures": [
     {
       "flightNo": "LM314",
@@ -94,14 +94,6 @@
   ],
   "arrivals": [
     {
-      "flightNo": "LM694",
-      "airline": "Loganair",
-      "scheduled": "11:50",
-      "status": "Arrived 13:12",
-      "origin": "Manchester",
-      "statusType": "arrived"
-    },
-    {
       "flightNo": "EZY517",
       "airline": "easyJet",
       "scheduled": "15:10",
@@ -153,7 +145,7 @@
       "flightNo": "EZY841",
       "airline": "easyJet",
       "scheduled": "18:50",
-      "status": "Landed 19:03",
+      "status": "Arrived 19:10",
       "origin": "London Gatwick",
       "statusType": "arrived"
     },
@@ -198,6 +190,6 @@
       "statusType": "ontime"
     }
   ],
-  "totalCount": 24,
+  "totalCount": 23,
   "source": "airport.im"
 }
