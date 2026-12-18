@@ -1,7 +1,7 @@
 {
   "success": true,
-  "fetchedAt": "2026-12-18T07:41:59.707763+00:00",
-  "lastUpdated": "07:41 UTC",
+  "fetchedAt": "2026-12-18T07:46:02.328209+00:00",
+  "lastUpdated": "07:45 UTC",
   "departures": [
     {
       "flightNo": "LM681",
@@ -15,9 +15,9 @@
       "flightNo": "LM673",
       "airline": "Loganair",
       "scheduled": "07:25",
-      "status": "Departed 07:25",
+      "status": "Airborne 07:42",
       "destination": "London Heathrow",
-      "statusType": "departed"
+      "statusType": "scheduled"
     },
     {
       "flightNo": "EI3017",
@@ -125,6 +125,14 @@
     }
   ],
   "arrivals": [
+    {
+      "flightNo": "EI6D",
+      "airline": "Aer Lingus",
+      "scheduled": "08:17",
+      "status": "On-time",
+      "origin": "Dublin",
+      "statusType": "ontime"
+    },
     {
       "flightNo": "EI3016",
       "airline": "Aer Lingus",
@@ -246,6 +254,6 @@
       "statusType": "ontime"
     }
   ],
-  "totalCount": 30,
+  "totalCount": 31,
   "source": "airport.im"
 }
