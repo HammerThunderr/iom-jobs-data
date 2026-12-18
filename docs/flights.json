@@ -1,7 +1,7 @@
 {
   "success": true,
-  "fetchedAt": "2026-12-18T19:17:30.844076+00:00",
-  "lastUpdated": "19:16 UTC",
+  "fetchedAt": "2026-12-18T19:21:33.306001+00:00",
+  "lastUpdated": "19:21 UTC",
   "departures": [
     {
       "flightNo": "LM314",
@@ -188,8 +188,16 @@
       "status": "On-time",
       "origin": "London Gatwick",
       "statusType": "ontime"
+    },
+    {
+      "flightNo": "LM694",
+      "airline": "Loganair",
+      "scheduled": "09:20",
+      "status": "On-time",
+      "origin": "Manchester",
+      "statusType": "ontime"
     }
   ],
-  "totalCount": 23,
+  "totalCount": 24,
   "source": "airport.im"
 }
