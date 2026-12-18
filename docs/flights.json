@@ -1,7 +1,7 @@
 {
   "success": true,
-  "fetchedAt": "2026-12-18T01:54:20.754654+00:00",
-  "lastUpdated": "01:53 UTC",
+  "fetchedAt": "2026-12-18T01:58:22.928777+00:00",
+  "lastUpdated": "01:57 UTC",
   "departures": [
     {
       "flightNo": "LM681",
@@ -74,17 +74,17 @@
       "status": "On-time",
       "destination": "Liverpool",
       "statusType": "ontime"
+    },
+    {
+      "flightNo": "EZY836",
+      "airline": "easyJet",
+      "scheduled": "15:55",
+      "status": "On-time",
+      "destination": "London Gatwick",
+      "statusType": "ontime"
     }
   ],
   "arrivals": [
-    {
-      "flightNo": "LM688",
-      "airline": "Loganair",
-      "scheduled": "19:55",
-      "status": "Cancelled",
-      "origin": "Liverpool",
-      "statusType": "cancelled"
-    },
     {
       "flightNo": "EI3016",
       "airline": "Aer Lingus",
