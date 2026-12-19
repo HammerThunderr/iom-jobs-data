@@ -1,7 +1,7 @@
 {
   "success": true,
-  "fetchedAt": "2026-12-19T17:52:31.928873+00:00",
-  "lastUpdated": "17:51 UTC",
+  "fetchedAt": "2026-12-19T17:56:33.790779+00:00",
+  "lastUpdated": "17:56 UTC",
   "departures": [
     {
       "flightNo": "LM637",
@@ -84,8 +84,16 @@
       "status": "Expected 20:10",
       "origin": "Manchester",
       "statusType": "expected"
+    },
+    {
+      "flightNo": "EZY515",
+      "airline": "easyJet",
+      "scheduled": "07:55",
+      "status": "On-time",
+      "origin": "Liverpool",
+      "statusType": "ontime"
     }
   ],
-  "totalCount": 10,
+  "totalCount": 11,
   "source": "airport.im"
 }
