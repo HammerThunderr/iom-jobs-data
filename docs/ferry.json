@@ -1,7 +1,7 @@
 {
   "success": true,
-  "fetchedAt": "2026-12-19T05:57:26.237602+00:00",
-  "lastUpdated": "05:00 19/12/26",
+  "fetchedAt": "2026-12-19T11:29:57.754171+00:00",
+  "lastUpdated": "10:11 19/12/26",
   "totalCount": 24,
   "days": [
     {
@@ -13,26 +13,26 @@
           "arriveTime": "05:47",
           "arrivePort": "Douglas",
           "ferry": "Manxman",
+          "status": "Arrived",
+          "statusType": "arrived"
+        },
+        {
+          "departTime": "07:25",
+          "departPort": "Douglas",
+          "arriveTime": "11:55",
+          "arrivePort": "Liverpool",
+          "ferry": "Manxman",
           "status": "Departed",
           "statusType": "departed"
         },
         {
-          "departTime": "07:30",
+          "departTime": "09:51",
           "departPort": "Douglas",
-          "arriveTime": "12:00",
-          "arrivePort": "Liverpool",
-          "ferry": "Manxman",
-          "status": "Scheduled",
-          "statusType": "scheduled"
-        },
-        {
-          "departTime": "10:00",
-          "departPort": "Douglas",
-          "arriveTime": "13:45",
+          "arriveTime": "13:40",
           "arrivePort": "Heysham",
           "ferry": "Ben-My-Chree",
-          "status": "Scheduled",
-          "statusType": "scheduled"
+          "status": "Departed",
+          "statusType": "departed"
         },
         {
           "departTime": "15:45",
