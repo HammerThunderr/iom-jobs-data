@@ -1,7 +1,7 @@
 {
   "success": true,
-  "fetchedAt": "2026-12-19T13:37:32.768759+00:00",
-  "lastUpdated": "13:37 UTC",
+  "fetchedAt": "2026-12-19T13:41:35.015651+00:00",
+  "lastUpdated": "13:41 UTC",
   "departures": [
     {
       "flightNo": "EZY716",
@@ -86,14 +86,6 @@
   ],
   "arrivals": [
     {
-      "flightNo": "EZY715",
-      "airline": "easyJet",
-      "scheduled": "07:55",
-      "status": "Arrived 07:38",
-      "origin": "Manchester",
-      "statusType": "arrived"
-    },
-    {
       "flightNo": "EZY515",
       "airline": "easyJet",
       "scheduled": "08:35",
@@ -137,9 +129,9 @@
       "flightNo": "EZY835",
       "airline": "easyJet",
       "scheduled": "13:55",
-      "status": "Final approach",
+      "status": "Arrived 13:40",
       "origin": "London Gatwick",
-      "statusType": "scheduled"
+      "statusType": "arrived"
     },
     {
       "flightNo": "EZY517",
@@ -174,6 +166,6 @@
       "statusType": "ontime"
     }
   ],
-  "totalCount": 21,
+  "totalCount": 20,
   "source": "airport.im"
 }
