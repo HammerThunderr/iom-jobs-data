@@ -1,7 +1,7 @@
 {
   "success": true,
-  "fetchedAt": "2026-12-19T17:48:30.126122+00:00",
-  "lastUpdated": "17:47 UTC",
+  "fetchedAt": "2026-12-19T17:52:31.928873+00:00",
+  "lastUpdated": "17:51 UTC",
   "departures": [
     {
       "flightNo": "LM637",
@@ -46,14 +46,6 @@
   ],
   "arrivals": [
     {
-      "flightNo": "LM682",
-      "airline": "Loganair",
-      "scheduled": "11:50",
-      "status": "Arrived 11:47",
-      "origin": "Liverpool",
-      "statusType": "arrived"
-    },
-    {
       "flightNo": "EZY835",
       "airline": "easyJet",
       "scheduled": "13:55",
@@ -94,6 +86,6 @@
       "statusType": "expected"
     }
   ],
-  "totalCount": 11,
+  "totalCount": 10,
   "source": "airport.im"
 }
