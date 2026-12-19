@@ -1,7 +1,7 @@
 {
   "success": true,
-  "fetchedAt": "2026-12-19T18:04:37.245196+00:00",
-  "lastUpdated": "18:04 UTC",
+  "fetchedAt": "2026-12-19T20:38:45.480766+00:00",
+  "lastUpdated": "20:37 UTC",
   "departures": [
     {
       "flightNo": "LM637",
@@ -42,17 +42,33 @@
       "status": "Airborne 17:58",
       "destination": "Manchester",
       "statusType": "scheduled"
+    },
+    {
+      "flightNo": "LM693",
+      "airline": "Loganair",
+      "scheduled": "08:05",
+      "status": "On-time",
+      "destination": "Manchester",
+      "statusType": "ontime"
+    },
+    {
+      "flightNo": "EZY516",
+      "airline": "easyJet",
+      "scheduled": "08:25",
+      "status": "On-time",
+      "destination": "Liverpool",
+      "statusType": "ontime"
+    },
+    {
+      "flightNo": "EZY836",
+      "airline": "easyJet",
+      "scheduled": "10:15",
+      "status": "On-time",
+      "destination": "London Gatwick",
+      "statusType": "ontime"
     }
   ],
   "arrivals": [
-    {
-      "flightNo": "EZY835",
-      "airline": "easyJet",
-      "scheduled": "13:55",
-      "status": "Arrived 13:40",
-      "origin": "London Gatwick",
-      "statusType": "arrived"
-    },
     {
       "flightNo": "EZY517",
       "airline": "easyJet",
@@ -81,9 +97,9 @@
       "flightNo": "LM698",
       "airline": "Loganair",
       "scheduled": "19:50",
-      "status": "Expected 20:10",
+      "status": "Arrived 19:50",
       "origin": "Manchester",
-      "statusType": "expected"
+      "statusType": "arrived"
     },
     {
       "flightNo": "EZY515",
@@ -92,8 +108,32 @@
       "status": "On-time",
       "origin": "Liverpool",
       "statusType": "ontime"
+    },
+    {
+      "flightNo": "LM940",
+      "airline": "Loganair",
+      "scheduled": "09:00",
+      "status": "On-time",
+      "origin": "Glasgow",
+      "statusType": "ontime"
+    },
+    {
+      "flightNo": "EZY835",
+      "airline": "easyJet",
+      "scheduled": "09:45",
+      "status": "On-time",
+      "origin": "London Gatwick",
+      "statusType": "ontime"
+    },
+    {
+      "flightNo": "LM694",
+      "airline": "Loganair",
+      "scheduled": "10:25",
+      "status": "On-time",
+      "origin": "Manchester",
+      "statusType": "ontime"
     }
   ],
-  "totalCount": 11,
+  "totalCount": 16,
   "source": "airport.im"
 }
