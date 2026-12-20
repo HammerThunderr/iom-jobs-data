@@ -1,7 +1,7 @@
 {
   "success": true,
-  "fetchedAt": "2026-12-20T22:15:04.700256+00:00",
-  "lastUpdated": "22:14 UTC",
+  "fetchedAt": "2026-12-20T22:19:06.706067+00:00",
+  "lastUpdated": "22:18 UTC",
   "departures": [
     {
       "flightNo": "EZY840",
@@ -12,27 +12,11 @@
       "statusType": "scheduled"
     },
     {
-      "flightNo": "BT7814",
-      "airline": "Air Baltic",
-      "scheduled": "15:40",
-      "status": "Airborne 16:23",
-      "destination": "Tenerife South",
-      "statusType": "scheduled"
-    },
-    {
       "flightNo": "LM675",
       "airline": "Loganair",
       "scheduled": "16:10",
       "status": "Airborne 17:13",
       "destination": "London Heathrow",
-      "statusType": "scheduled"
-    },
-    {
-      "flightNo": "EZY518",
-      "airline": "easyJet",
-      "scheduled": "16:20",
-      "status": "Airborne 16:29",
-      "destination": "Liverpool",
       "statusType": "scheduled"
     },
     {
@@ -230,6 +214,6 @@
       "statusType": "ontime"
     }
   ],
-  "totalCount": 28,
+  "totalCount": 26,
   "source": "airport.im"
 }
