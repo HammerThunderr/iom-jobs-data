@@ -1,7 +1,7 @@
 {
   "success": true,
-  "fetchedAt": "2026-12-20T02:47:33.037217+00:00",
-  "lastUpdated": "02:47 UTC",
+  "fetchedAt": "2026-12-20T02:51:34.907481+00:00",
+  "lastUpdated": "02:51 UTC",
   "departures": [
     {
       "flightNo": "LM693",
@@ -156,8 +156,16 @@
       "status": "On-time",
       "origin": "Manchester",
       "statusType": "ontime"
+    },
+    {
+      "flightNo": "EI3216",
+      "airline": "Aer Lingus",
+      "scheduled": "16:50",
+      "status": "On-time",
+      "origin": "Dublin",
+      "statusType": "ontime"
     }
   ],
-  "totalCount": 19,
+  "totalCount": 20,
   "source": "airport.im"
 }
