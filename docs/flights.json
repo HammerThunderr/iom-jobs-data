@@ -1,7 +1,7 @@
 {
   "success": true,
-  "fetchedAt": "2026-12-20T18:57:29.336489+00:00",
-  "lastUpdated": "18:57 UTC",
+  "fetchedAt": "2026-12-20T19:01:31.638977+00:00",
+  "lastUpdated": "19:01 UTC",
   "departures": [
     {
       "flightNo": "LM314",
@@ -204,8 +204,16 @@
       "status": "On-time",
       "origin": "Manchester",
       "statusType": "ontime"
+    },
+    {
+      "flightNo": "LM682",
+      "airline": "Loganair",
+      "scheduled": "09:00",
+      "status": "On-time",
+      "origin": "Liverpool",
+      "statusType": "ontime"
     }
   ],
-  "totalCount": 25,
+  "totalCount": 26,
   "source": "airport.im"
 }
