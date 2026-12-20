@@ -1,7 +1,7 @@
 {
   "success": true,
-  "fetchedAt": "2026-12-20T15:08:26.434955+00:00",
-  "lastUpdated": "15:07 UTC",
+  "fetchedAt": "2026-12-20T15:12:28.561107+00:00",
+  "lastUpdated": "15:11 UTC",
   "departures": [
     {
       "flightNo": "EZY836",
@@ -47,9 +47,9 @@
       "flightNo": "BT7814",
       "airline": "Air Baltic",
       "scheduled": "15:40",
-      "status": "Expected 16:05",
+      "status": "Boarding shortly",
       "destination": "Tenerife South",
-      "statusType": "expected"
+      "statusType": "boarding"
     },
     {
       "flightNo": "LM675",
@@ -137,15 +137,15 @@
       "flightNo": "BT7813",
       "airline": "Air Baltic",
       "scheduled": "14:40",
-      "status": "Final approach",
+      "status": "Arrived 15:11",
       "origin": "Tenerife South",
-      "statusType": "scheduled"
+      "statusType": "arrived"
     },
     {
       "flightNo": "EZY839",
       "airline": "easyJet",
       "scheduled": "15:05",
-      "status": "Expected 15:47",
+      "status": "Expected 15:44",
       "origin": "London Gatwick",
       "statusType": "expected"
     },
