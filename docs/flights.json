@@ -1,7 +1,7 @@
 {
   "success": true,
-  "fetchedAt": "2026-12-21T07:42:57.083554+00:00",
-  "lastUpdated": "07:42 UTC",
+  "fetchedAt": "2026-12-21T07:46:58.927947+00:00",
+  "lastUpdated": "07:46 UTC",
   "departures": [
     {
       "flightNo": "LM681",
@@ -15,17 +15,17 @@
       "flightNo": "LM673",
       "airline": "Loganair",
       "scheduled": "07:25",
-      "status": "Departed 07:34",
+      "status": "Airborne 07:45",
       "destination": "London Heathrow",
-      "statusType": "departed"
+      "statusType": "scheduled"
     },
     {
       "flightNo": "EZY716",
       "airline": "easyJet",
       "scheduled": "08:40",
-      "status": "On-time",
+      "status": "Boarding shortly",
       "destination": "Manchester",
-      "statusType": "ontime"
+      "statusType": "boarding"
     },
     {
       "flightNo": "LM693",
@@ -121,7 +121,7 @@
       "flightNo": "EZY715",
       "airline": "easyJet",
       "scheduled": "08:10",
-      "status": "Landed 07:40",
+      "status": "Arrived 07:43",
       "origin": "Manchester",
       "statusType": "arrived"
     },
