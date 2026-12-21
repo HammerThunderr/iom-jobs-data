@@ -1,7 +1,7 @@
 {
   "success": true,
-  "fetchedAt": "2026-12-21T17:16:39.071935+00:00",
-  "lastUpdated": "17:16 UTC",
+  "fetchedAt": "2026-12-21T17:20:41.183089+00:00",
+  "lastUpdated": "17:20 UTC",
   "departures": [
     {
       "flightNo": "LM637",
@@ -47,9 +47,9 @@
       "flightNo": "EZY836",
       "airline": "easyJet",
       "scheduled": "16:40",
-      "status": "Departed 17:07",
+      "status": "Airborne 17:17",
       "destination": "London Gatwick",
-      "statusType": "departed"
+      "statusType": "scheduled"
     },
     {
       "flightNo": "EI3217",
@@ -137,9 +137,9 @@
       "flightNo": "LM698",
       "airline": "Loganair",
       "scheduled": "17:35",
-      "status": "Expected 17:24",
+      "status": "Final approach",
       "origin": "Manchester",
-      "statusType": "expected"
+      "statusType": "scheduled"
     },
     {
       "flightNo": "LM676",
