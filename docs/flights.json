@@ -1,7 +1,7 @@
 {
   "success": true,
-  "fetchedAt": "2026-12-21T17:00:28.125001+00:00",
-  "lastUpdated": "16:59 UTC",
+  "fetchedAt": "2026-12-21T17:04:31.227990+00:00",
+  "lastUpdated": "17:04 UTC",
   "departures": [
     {
       "flightNo": "EZY840",
@@ -71,6 +71,14 @@
       "flightNo": "LM687",
       "airline": "Loganair",
       "scheduled": "18:05",
+      "status": "On-time",
+      "destination": "Liverpool",
+      "statusType": "ontime"
+    },
+    {
+      "flightNo": "LM681",
+      "airline": "Loganair",
+      "scheduled": "07:00",
       "status": "On-time",
       "destination": "Liverpool",
       "statusType": "ontime"
@@ -158,6 +166,6 @@
       "statusType": "ontime"
     }
   ],
-  "totalCount": 19,
+  "totalCount": 20,
   "source": "airport.im"
 }
