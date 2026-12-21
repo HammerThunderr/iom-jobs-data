@@ -1,16 +1,8 @@
 {
   "success": true,
-  "fetchedAt": "2026-12-21T17:04:31.227990+00:00",
-  "lastUpdated": "17:04 UTC",
+  "fetchedAt": "2026-12-21T17:08:33.661558+00:00",
+  "lastUpdated": "17:08 UTC",
   "departures": [
-    {
-      "flightNo": "EZY840",
-      "airline": "easyJet",
-      "scheduled": "11:05",
-      "status": "Airborne 11:16",
-      "destination": "London Gatwick",
-      "statusType": "scheduled"
-    },
     {
       "flightNo": "LM637",
       "airline": "Loganair",
@@ -55,17 +47,17 @@
       "flightNo": "EZY836",
       "airline": "easyJet",
       "scheduled": "16:40",
-      "status": "Gate closed",
+      "status": "Departed 17:07",
       "destination": "London Gatwick",
-      "statusType": "boarding"
+      "statusType": "departed"
     },
     {
       "flightNo": "EI3217",
       "airline": "Aer Lingus",
       "scheduled": "17:20",
-      "status": "Boarding now",
+      "status": "Last call",
       "destination": "Dublin",
-      "statusType": "boarding"
+      "statusType": "scheduled"
     },
     {
       "flightNo": "LM687",
@@ -166,6 +158,6 @@
       "statusType": "ontime"
     }
   ],
-  "totalCount": 20,
+  "totalCount": 19,
   "source": "airport.im"
 }
