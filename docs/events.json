@@ -1,15 +1,15 @@
 {
  "success": true,
  "schemaVersion": 2,
- "fetchedAt": "2026-12-21T02:01:06+00:00",
- "lastUpdated": "02:01 UTC",
- "totalCount": 157,
+ "fetchedAt": "2026-12-21T12:56:51+00:00",
+ "lastUpdated": "12:56 UTC",
+ "totalCount": 158,
  "categories": {
   "Festive": 6,
   "Family & Kids": 15,
   "Music": 37,
   "Theatre & Comedy": 26,
-  "Film": 13,
+  "Film": 14,
   "Arts & Workshops": 9,
   "Heritage": 10,
   "Talks & Learning": 16,
@@ -22,7 +22,7 @@
   {
    "key": "villagaiety",
    "name": "Villa Marina & Gaiety",
-   "count": 87,
+   "count": 88,
    "status": "ok"
   },
   {
@@ -79,18 +79,19 @@
    ]
   },
   {
-   "title": "The Nature Exploratorium",
+   "title": "The Nature Explorer Play Gallery",
    "venue": "Manx Museum, Douglas, Isle of Man",
    "startDate": "2026-10-03",
    "endDate": "2028-04-30",
    "isTbc": false,
    "duration": 575.0,
    "tags": [
-    "Arts & Workshops"
+    "Arts & Workshops",
+    "Theatre & Comedy"
    ],
    "source": "Manx National Heritage",
    "recurring": true,
-   "description": "The Nature Exploratorium A fresh new adventure has arrived at the Manx Museum’s popular play gallery. The Nature Exploratorium is a space where young children and their families can explore the Isle of Man’s natural heritage through play. Inspired by the Island’s wildlife, landscapes and habitats, it will encourage curiosity about the natural world and help children begin to understand how they can care for it. Alongside it, A History of the Future invites visitors to imagine a thriving, sustainable Isle of Man in 2050. Developed in partnership with Net Zero Isle of Man and Nionn Horizons and kindly funded by the Isle of Man Arts Council, this interactive exhibit uses art and storytelling to encourage hopeful conversations about the positive actions we can all take for our future biosphere.",
+   "description": "The Nature Explorer Play Gallery A fresh new adventure has arrived at the Manx Museum’s popular play gallery. The Nature Explorer Play Gallery is a space where young children and their families can explore the Isle of Man’s natural heritage through play. Inspired by the Island’s wildlife, landscapes and habitats, it will encourage curiosity about the natural world and help children begin to understand how they can care for it. Alongside it, A History of the Future invites visitors to imagine a thriving, sustainable Isle of Man in 2050. Developed in partnership with Net Zero Isle of Man and Nionn Horizons and kindly funded by the Isle of Man Arts Council, this interactive exhibit uses art and storytelling to encourage hopeful conversations about the positive actions we can all take for our future biosphere.",
    "imageUrl": "https://manxnationalheritage.im/wp-content/uploads/2026/07/Close-Sartfield-Isle-of-Man-website-1000x575.jpg",
    "time": "09:30 – 16:30",
    "price": "",
@@ -342,6 +343,43 @@
     {
      "date": "2026-12-31",
      "time": "15:00"
+    }
+   ]
+  },
+  {
+   "title": "Home Alone 2 - Lost in New York",
+   "venue": "Broadway Cinema",
+   "startDate": "2026-12-21",
+   "endDate": "2026-12-22",
+   "isTbc": false,
+   "duration": 1.0,
+   "tags": [
+    "Film"
+   ],
+   "source": "Villa Marina & Gaiety",
+   "recurring": true,
+   "description": "Certificate: PG PG film is suitable for general viewing, but some scenes may be unsuitable for young children. Running time: 2hrs BBFC Criteria: mild comic violence, language Synopsis: Kevin thought all his worries were over for good and his parents won't leave home without him. But this time he is all alone in the big city of New York and the Wet Bandits are back in his life. ALL TICKETS £6 (includes hot chocolate)",
+   "imageUrl": "https://d235gwso45fsgz.cloudfront.net/as-assets/variants/snfht449b528hnrxh2annhdhzf5p/5c5d339ca2f97b088aa6699bd98c15e7b498d37e0dac3d578fdcbe81f8c9d62b",
+   "time": "",
+   "price": "",
+   "url": "https://villagaiety.ticketsolve.com/shows/873692155/events",
+   "id": "villagaiety-873692155",
+   "sourceKey": "villagaiety",
+   "category": "Film",
+   "area": "Douglas",
+   "address": "Douglas",
+   "bookingUrl": "https://villagaiety.ticketsolve.com/shows/873692155/events",
+   "soldOut": true,
+   "occurrences": [
+    {
+     "date": "2026-12-21",
+     "time": "09:30",
+     "soldOut": true
+    },
+    {
+     "date": "2026-12-22",
+     "time": "13:00",
+     "soldOut": true
     }
    ]
   },
@@ -747,11 +785,12 @@
    "area": "Douglas",
    "address": "Douglas",
    "bookingUrl": "https://villagaiety.ticketsolve.com/shows/873685170/events",
-   "soldOut": false,
+   "soldOut": true,
    "occurrences": [
     {
      "date": "2026-12-29",
-     "time": "13:00"
+     "time": "13:00",
+     "soldOut": true
     }
    ]
   },
