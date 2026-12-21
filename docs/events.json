@@ -1,13 +1,13 @@
 {
  "success": true,
  "schemaVersion": 2,
- "fetchedAt": "2026-12-20T20:34:53+00:00",
- "lastUpdated": "20:34 UTC",
- "totalCount": 161,
+ "fetchedAt": "2026-12-21T02:01:06+00:00",
+ "lastUpdated": "02:01 UTC",
+ "totalCount": 157,
  "categories": {
-  "Festive": 9,
+  "Festive": 6,
   "Family & Kids": 15,
-  "Music": 38,
+  "Music": 37,
   "Theatre & Comedy": 26,
   "Film": 13,
   "Arts & Workshops": 9,
@@ -28,19 +28,19 @@
   {
    "key": "mnh",
    "name": "Manx National Heritage",
-   "count": 20,
+   "count": 19,
    "status": "ok"
   },
   {
    "key": "visitiom",
    "name": "Visit Isle of Man",
-   "count": 52,
+   "count": 49,
    "status": "ok"
   },
   {
    "key": "erin",
    "name": "Erin Arts Centre",
-   "count": 13,
+   "count": 12,
    "status": "failed",
    "error": "401 Client Error: Unauthorized for url: https://www.erinartscentre.com/wp-json/tribe/events/v1/events?per_page=50&start_date=now"
   }
@@ -246,169 +246,12 @@
    ]
   },
   {
-   "title": "Santa Trains",
-   "venue": "Groudle Glen Railway",
-   "startDate": "2026-12-12",
-   "endDate": "2026-12-20",
-   "isTbc": false,
-   "duration": 8.0,
-   "tags": [
-    "Festive"
-   ],
-   "source": "Visit Isle of Man",
-   "recurring": true,
-   "description": "Climb aboard our ever-popular Santa Trains and set off on a heart-warming festive adventure the whole family will treasure!",
-   "imageUrl": "https://eu-assets.simpleview-europe.com/isleofman2019/imageresizer/?image=%2Fdmsimgs%2F20241221_135132452_iOS_505633508.jpg&action=ProductListGallery",
-   "time": "",
-   "price": "",
-   "url": "https://www.visitisleofman.com/whats-on/santa-trains-p1809611",
-   "id": "visitiom-1809611",
-   "sourceKey": "visitiom",
-   "category": "Festive",
-   "area": "Douglas",
-   "address": "Groudle Glen Railway, Onchan, Isle of Man, IM32HA",
-   "bookingUrl": "",
-   "soldOut": false,
-   "occurrences": []
-  },
-  {
-   "title": "Tinsel Trams to Groudle Santa Trains",
-   "venue": "Groudle Glen Railway",
-   "startDate": "2026-12-12",
-   "endDate": "2026-12-20",
-   "isTbc": false,
-   "duration": 8.0,
-   "tags": [
-    "Festive"
-   ],
-   "source": "Visit Isle of Man",
-   "recurring": true,
-   "description": "Add to the festive magic and make it a full family day out by catching the tram from Derby Castle, Douglas, straight to Christmas fun.",
-   "imageUrl": "https://eu-assets.simpleview-europe.com/isleofman2019/imageresizer/?image=%2Fdmsimgs%2F20241204_093732008_iOS_299654903.jpg&action=ProductListGallery",
-   "time": "",
-   "price": "",
-   "url": "https://www.visitisleofman.com/whats-on/tinsel-trams-to-groudle-santa-trains-p1809621",
-   "id": "visitiom-1809621",
-   "sourceKey": "visitiom",
-   "category": "Festive",
-   "area": "Douglas",
-   "address": "Groudle Glen Railway, Onchan, Isle of Man, IM32HA",
-   "bookingUrl": "",
-   "soldOut": false,
-   "occurrences": []
-  },
-  {
-   "title": "Fully Booked: Little Festive Cinema – Home Alone",
-   "venue": "Manx Museum, Douglas",
-   "startDate": "2026-12-20",
-   "endDate": "2026-12-20",
-   "isTbc": false,
-   "duration": 0.0,
-   "tags": [
-    "Festive",
-    "Film"
-   ],
-   "source": "Manx National Heritage",
-   "recurring": false,
-   "description": "FULLY BOOKED Join us for a festive screening of the Christmas classic Home Alone (1990). When eight-year-old Kevin McCallister is accidentally left behind while his family fly to Paris for Christmas, he quickly discovers that having the house to himself is both exciting and challenging. But when two bungling burglars target his home, Kevin must use his imagination, quick thinking, and a series of ingenious traps to defend it. Packed with unforgettable moments, festive fun, and plenty of laughs, Home Alone has become one of the most loved Christmas films of all time. Gather the family, settle into your seat, and enjoy this timeless holiday favourite on the big screen. Useful information Classification: PG Run time: Approx. 103 minutes Doors open: 1:30 pm Tickets: Everyone attending needs a ticket Supervision: Adults must stay for the full session Refreshments: Available to purchase at…",
-   "imageUrl": "https://manxnationalheritage.im/wp-content/uploads/2026/10/IMG_0745-960x575.jpeg",
-   "time": "14:00",
-   "price": "£5 per person (children and adults), plus optional donation",
-   "url": "https://manxnationalheritage.im/whats-on/detail/little-festive-cinema-home-alone/",
-   "id": "mnh-little-festive-cinema-home-alone",
-   "sourceKey": "mnh",
-   "category": "Festive",
-   "area": "Douglas",
-   "address": "Manx Museum, Douglas",
-   "bookingUrl": "https://manxnationalheritage.im/shop/product/little-festive-cinema-home-alone-20th-december-2pm/",
-   "soldOut": false,
-   "occurrences": [
-    {
-     "date": "2026-12-20",
-     "time": "14:00"
-    }
-   ],
-   "alsoListedOn": [
-    "Visit Isle of Man"
-   ]
-  },
-  {
-   "title": "Mood Indigo presents: Indigo Jazz Cafe",
-   "venue": "Erin Arts Centre",
-   "startDate": "2026-12-20",
-   "endDate": "2026-12-20",
-   "isTbc": false,
-   "duration": 0.0,
-   "tags": [
-    "Music"
-   ],
-   "source": "Erin Arts Centre",
-   "recurring": false,
-   "description": "An intimate evening of laid back jazz, smooth vocals and guitar, with a touch of Christmas magic in a relaxed, ambient atmosphere. Take a little time away from the hustle and bustle of the festive season and join Mood Indigo for an intimate evening of soothing jazz, haunting vocals and beautiful guitar. Set against a backdrop of soft candlelight and festive warmth, enjoy a relaxed blend of standards and Christmas favourites, delivered with our signature laid-back style. A cosy, welcoming space to unwind, catch up with friends and soak up the gentle magic of Christmas. No rush, no noise, just beautiful live music, good company and a little festive sparkle. Good music. Good company. Good vibes – A little Christmas magic. plus booking fee Google Calendar iCalendar",
-   "imageUrl": "https://www.erinartscentre.com/content/uploads/2026/12/indigo-jazz-cafe-dec-2026-2.jpg",
-   "time": "19:30",
-   "price": "£10",
-   "url": "https://www.erinartscentre.com/event/mood-indigo-presents-indigo-jazz-cafe/",
-   "id": "erin-11850",
-   "sourceKey": "erin",
-   "category": "Music",
-   "area": "Port Erin",
-   "address": "Port Erin",
-   "bookingUrl": "https://www.eventbrite.co.uk/o/mood-indigo-120905110606",
-   "soldOut": false,
-   "occurrences": [
-    {
-     "date": "2026-12-20",
-     "time": "19:30"
-    }
-   ]
-  },
-  {
-   "title": "A Talent for Murder",
-   "venue": "Broadway Cinema",
-   "startDate": "2026-12-20",
-   "endDate": "2026-12-23",
-   "isTbc": false,
-   "duration": 3.0,
-   "tags": [
-    "Film"
-   ],
-   "source": "Villa Marina & Gaiety",
-   "recurring": true,
-   "description": "Certificate: 15 No-one under 15 is allowed to see a 15 film at the cinema Running time: 1hr 46min BBFC Criteria: strong sex, violence, language Synopsis : A publisher's representative makes his way to famed author Patricia Highsmith's home in order to convince her to write a new novel in this crime thriller. Captioned screening - Sunday 20th December 4:30pm",
-   "imageUrl": "https://d235gwso45fsgz.cloudfront.net/as-assets/variants/1o0ndsl7qtkc5gb0p6nn1c6cow5o/5c5d339ca2f97b088aa6699bd98c15e7b498d37e0dac3d578fdcbe81f8c9d62b",
-   "time": "",
-   "price": "",
-   "url": "https://villagaiety.ticketsolve.com/shows/873693090/events",
-   "id": "villagaiety-873693090",
-   "sourceKey": "villagaiety",
-   "category": "Film",
-   "area": "Douglas",
-   "address": "Douglas",
-   "bookingUrl": "https://villagaiety.ticketsolve.com/shows/873693090/events",
-   "soldOut": false,
-   "occurrences": [
-    {
-     "date": "2026-12-20",
-     "time": "16:30"
-    },
-    {
-     "date": "2026-12-20",
-     "time": "19:30"
-    },
-    {
-     "date": "2026-12-23",
-     "time": "19:30"
-    }
-   ]
-  },
-  {
    "title": "Beauty and the Beast - A Spellbinding Pantomime",
    "venue": "Gaiety Theatre",
-   "startDate": "2026-12-20",
+   "startDate": "2026-12-21",
    "endDate": "2026-12-31",
    "isTbc": false,
-   "duration": 11.0,
+   "duration": 10.0,
    "tags": [
     "Festive",
     "Theatre & Comedy"
@@ -428,14 +271,6 @@
    "bookingUrl": "https://villagaiety.ticketsolve.com/shows/873685909/events",
    "soldOut": false,
    "occurrences": [
-    {
-     "date": "2026-12-20",
-     "time": "12:00"
-    },
-    {
-     "date": "2026-12-20",
-     "time": "17:00"
-    },
     {
      "date": "2026-12-21",
      "time": "18:00"
@@ -507,73 +342,6 @@
     {
      "date": "2026-12-31",
      "time": "15:00"
-    }
-   ]
-  },
-  {
-   "title": "The Cat in the Hat",
-   "venue": "Broadway Cinema",
-   "startDate": "2026-12-20",
-   "endDate": "2026-12-31",
-   "isTbc": false,
-   "duration": 11.0,
-   "tags": [
-    "Film"
-   ],
-   "source": "Villa Marina & Gaiety",
-   "recurring": true,
-   "description": "Certificate: PG PG film is suitable for general viewing, but some scenes may be unsuitable for young children. Running time: 1hr 53min BBFC Criteria: mild scary scenes, language Synopsis: To help save his job, The Cat in the Hat takes on the challenging assignment of cheering up a brother and sister as they struggle to settle into their life in a new town. Relaxed screening - Sunday 20th December 1pm",
-   "imageUrl": "https://d235gwso45fsgz.cloudfront.net/as-assets/variants/j1wepibni98txgn61d7tr40zq1fo/5c5d339ca2f97b088aa6699bd98c15e7b498d37e0dac3d578fdcbe81f8c9d62b",
-   "time": "",
-   "price": "",
-   "url": "https://villagaiety.ticketsolve.com/shows/873693092/events",
-   "id": "villagaiety-873693092",
-   "sourceKey": "villagaiety",
-   "category": "Film",
-   "area": "Douglas",
-   "address": "Douglas",
-   "bookingUrl": "https://villagaiety.ticketsolve.com/shows/873693092/events",
-   "soldOut": false,
-   "occurrences": [
-    {
-     "date": "2026-12-20",
-     "time": "13:00"
-    },
-    {
-     "date": "2026-12-21",
-     "time": "16:00"
-    },
-    {
-     "date": "2026-12-22",
-     "time": "16:00"
-    },
-    {
-     "date": "2026-12-23",
-     "time": "14:30"
-    },
-    {
-     "date": "2026-12-27",
-     "time": "14:30"
-    },
-    {
-     "date": "2026-12-28",
-     "time": "14:30"
-    },
-    {
-     "date": "2026-12-29",
-     "time": "14:30"
-    },
-    {
-     "date": "2026-12-30",
-     "time": "14:30"
-    },
-    {
-     "date": "2026-12-30",
-     "time": "19:00"
-    },
-    {
-     "date": "2026-12-31",
-     "time": "12:00"
     }
    ]
   },
@@ -767,6 +535,69 @@
    ]
   },
   {
+   "title": "The Cat in the Hat",
+   "venue": "Broadway Cinema",
+   "startDate": "2026-12-21",
+   "endDate": "2026-12-31",
+   "isTbc": false,
+   "duration": 10.0,
+   "tags": [
+    "Film"
+   ],
+   "source": "Villa Marina & Gaiety",
+   "recurring": true,
+   "description": "Certificate: PG PG film is suitable for general viewing, but some scenes may be unsuitable for young children. Running time: 1hr 53min BBFC Criteria: mild scary scenes, language Synopsis: To help save his job, The Cat in the Hat takes on the challenging assignment of cheering up a brother and sister as they struggle to settle into their life in a new town. Relaxed screening - Sunday 20th December 1pm",
+   "imageUrl": "https://d235gwso45fsgz.cloudfront.net/as-assets/variants/j1wepibni98txgn61d7tr40zq1fo/5c5d339ca2f97b088aa6699bd98c15e7b498d37e0dac3d578fdcbe81f8c9d62b",
+   "time": "",
+   "price": "",
+   "url": "https://villagaiety.ticketsolve.com/shows/873693092/events",
+   "id": "villagaiety-873693092",
+   "sourceKey": "villagaiety",
+   "category": "Film",
+   "area": "Douglas",
+   "address": "Douglas",
+   "bookingUrl": "https://villagaiety.ticketsolve.com/shows/873693092/events",
+   "soldOut": false,
+   "occurrences": [
+    {
+     "date": "2026-12-21",
+     "time": "16:00"
+    },
+    {
+     "date": "2026-12-22",
+     "time": "16:00"
+    },
+    {
+     "date": "2026-12-23",
+     "time": "14:30"
+    },
+    {
+     "date": "2026-12-27",
+     "time": "14:30"
+    },
+    {
+     "date": "2026-12-28",
+     "time": "14:30"
+    },
+    {
+     "date": "2026-12-29",
+     "time": "14:30"
+    },
+    {
+     "date": "2026-12-30",
+     "time": "14:30"
+    },
+    {
+     "date": "2026-12-30",
+     "time": "19:00"
+    },
+    {
+     "date": "2026-12-31",
+     "time": "12:00"
+    }
+   ]
+  },
+  {
    "title": "Christmas Cake Decorating",
    "venue": "Juliette's",
    "startDate": "2026-12-22",
@@ -794,6 +625,37 @@
     {
      "date": "2026-12-22",
      "time": ""
+    }
+   ]
+  },
+  {
+   "title": "A Talent for Murder",
+   "venue": "Broadway Cinema",
+   "startDate": "2026-12-23",
+   "endDate": "2026-12-23",
+   "isTbc": false,
+   "duration": 0.0,
+   "tags": [
+    "Film"
+   ],
+   "source": "Villa Marina & Gaiety",
+   "recurring": false,
+   "description": "Certificate: 15 No-one under 15 is allowed to see a 15 film at the cinema Running time: 1hr 46min BBFC Criteria: strong sex, violence, language Synopsis : A publisher's representative makes his way to famed author Patricia Highsmith's home in order to convince her to write a new novel in this crime thriller. Captioned screening - Sunday 20th December 4:30pm",
+   "imageUrl": "https://d235gwso45fsgz.cloudfront.net/as-assets/variants/1o0ndsl7qtkc5gb0p6nn1c6cow5o/5c5d339ca2f97b088aa6699bd98c15e7b498d37e0dac3d578fdcbe81f8c9d62b",
+   "time": "19:30",
+   "price": "",
+   "url": "https://villagaiety.ticketsolve.com/shows/873693090/events",
+   "id": "villagaiety-873693090",
+   "sourceKey": "villagaiety",
+   "category": "Film",
+   "area": "Douglas",
+   "address": "Douglas",
+   "bookingUrl": "https://villagaiety.ticketsolve.com/shows/873693090/events",
+   "soldOut": false,
+   "occurrences": [
+    {
+     "date": "2026-12-23",
+     "time": "19:30"
     }
    ]
   },
