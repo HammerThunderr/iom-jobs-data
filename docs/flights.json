@@ -1,7 +1,7 @@
 {
   "success": true,
-  "fetchedAt": "2026-12-22T23:23:24.554140+00:00",
-  "lastUpdated": "23:22 UTC",
+  "fetchedAt": "2026-12-22T23:27:27.198711+00:00",
+  "lastUpdated": "23:26 UTC",
   "departures": [
     {
       "flightNo": "EZY518",
@@ -78,14 +78,6 @@
   ],
   "arrivals": [
     {
-      "flightNo": "LM698",
-      "airline": "Loganair",
-      "scheduled": "17:30",
-      "status": "Arrived 17:22",
-      "origin": "Manchester",
-      "statusType": "arrived"
-    },
-    {
       "flightNo": "EZY841",
       "airline": "easyJet",
       "scheduled": "18:50",
@@ -150,6 +142,6 @@
       "statusType": "ontime"
     }
   ],
-  "totalCount": 18,
+  "totalCount": 17,
   "source": "airport.im"
 }
