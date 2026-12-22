@@ -1,6 +1,6 @@
 {
   "meta": {
-    "generated": "2026-12-22T02:06:34+00:00",
+    "generated": "2026-12-22T15:37:35+00:00",
     "sources": [
       {
         "agent": "Black Grace Cowley",
@@ -10,14 +10,14 @@
       },
       {
         "agent": "Cowley Groves",
-        "count": 133,
-        "withPrice": 125,
+        "count": 130,
+        "withPrice": 122,
         "status": "ok"
       },
       {
         "agent": "Garforth Gray",
-        "count": 212,
-        "withPrice": 211,
+        "count": 211,
+        "withPrice": 210,
         "status": "ok"
       },
       {
@@ -279,6 +279,7 @@
       "locality": "Douglas",
       "parish": "Douglas",
       "postcode": null,
+      "status": "Sold STC",
       "firstSeen": "2026-11-20",
       "lastSeen": "2026-12-22"
     },
@@ -2487,25 +2488,6 @@
       "lastSeen": "2026-12-22"
     },
     {
-      "id": "bgc-house-14-the-courtyard-malew-street-castletown-isle-of-man",
-      "agent": "Black Grace Cowley",
-      "url": "https://bgc.im/property/house-14-the-courtyard-malew-street-castletown-isle-of-man/",
-      "category": "residential",
-      "listingType": "rent",
-      "price": 1320,
-      "priceQualifier": "pcm",
-      "bedrooms": 2,
-      "bathrooms": 1,
-      "propertyType": "commercial",
-      "address": "House 14, The Courtyard, Malew Street Castletown",
-      "locality": "Castletown",
-      "parish": "Castletown",
-      "postcode": null,
-      "status": "Let Agreed",
-      "firstSeen": "2026-11-20",
-      "lastSeen": "2026-12-22"
-    },
-    {
       "id": "bgc-house-60-the-courtyard-off-malew-street-castletown-isle-of-man-im9-1ad",
       "agent": "Black Grace Cowley",
       "url": "https://bgc.im/property/house-60-the-courtyard-off-malew-street-castletown-isle-of-man-im9-1ad/",
@@ -4300,6 +4282,24 @@
       "lastSeen": "2026-12-22"
     },
     {
+      "id": "bgc-st-pauls-square-ramsey-7",
+      "agent": "Black Grace Cowley",
+      "url": "https://bgc.im/property/st-pauls-square-ramsey-7/",
+      "category": "commercial",
+      "listingType": "sale",
+      "price": 60000,
+      "priceQualifier": "asking",
+      "bedrooms": null,
+      "bathrooms": null,
+      "propertyType": "retail",
+      "address": "Unit 4, St Paul's Square Ramsey",
+      "locality": "Ramsey",
+      "parish": "Ramsey",
+      "postcode": null,
+      "firstSeen": "2026-12-22",
+      "lastSeen": "2026-12-22"
+    },
+    {
       "id": "bgc-st-pauls-square-ramsey",
       "agent": "Black Grace Cowley",
       "url": "https://bgc.im/property/st-pauls-square-ramsey/",
@@ -5201,7 +5201,6 @@
       "locality": "Douglas",
       "parish": "Douglas",
       "postcode": "IM1 2QE",
-      "status": "Under Offer",
       "firstSeen": "2026-11-23",
       "lastSeen": "2026-12-22"
     },
@@ -5587,25 +5586,6 @@
       "lastSeen": "2026-12-22"
     },
     {
-      "id": "cg-apt-1-hillary-wharf-apartments-south-quay-douglas-im1-5bl",
-      "agent": "Cowley Groves",
-      "url": "https://www.cowleygroves.com/property/apt-1-hillary-wharf-apartments-south-quay-douglas-im1-5bl/",
-      "category": "residential",
-      "listingType": "rent",
-      "price": 1625,
-      "priceQualifier": "pcm",
-      "bedrooms": 3,
-      "bathrooms": 1,
-      "propertyType": "apartment",
-      "address": "Apt. 1 Hillary Wharf Apartments, South Quay, Douglas",
-      "locality": "Douglas",
-      "parish": "Douglas",
-      "postcode": "IM1 5BL",
-      "status": "Let Agreed",
-      "firstSeen": "2026-11-23",
-      "lastSeen": "2026-12-22"
-    },
-    {
       "id": "cg-apt-100-spectrum-apartments-central-promenade-douglas-im2-4ll",
       "agent": "Cowley Groves",
       "url": "https://www.cowleygroves.com/property/apt-100-spectrum-apartments-central-promenade-douglas-im2-4ll/",
@@ -5946,25 +5926,6 @@
       "locality": "Onchan",
       "parish": "Onchan",
       "postcode": "IM3 2BE",
-      "firstSeen": "2026-11-23",
-      "lastSeen": "2026-12-22"
-    },
-    {
-      "id": "cg-apt-7-granville-court-windsor-mount-ramsey-im8-3ea",
-      "agent": "Cowley Groves",
-      "url": "https://www.cowleygroves.com/property/apt-7-granville-court-windsor-mount-ramsey-im8-3ea/",
-      "category": "residential",
-      "listingType": "rent",
-      "price": 900,
-      "priceQualifier": "pcm",
-      "bedrooms": 2,
-      "bathrooms": 1,
-      "propertyType": "apartment",
-      "address": "Apt. 7 Granville Court, Windsor Mount, Ramsey",
-      "locality": "Ramsey",
-      "parish": "Ramsey",
-      "postcode": "IM8 3EA",
-      "status": "Let Agreed",
       "firstSeen": "2026-11-23",
       "lastSeen": "2026-12-22"
     },
@@ -7264,25 +7225,6 @@
       "lastSeen": "2026-12-22"
     },
     {
-      "id": "cg-thie-ain-5a-the-fairway-onchan-im3-2el",
-      "agent": "Cowley Groves",
-      "url": "https://www.cowleygroves.com/property/thie-ain-5a-the-fairway-onchan-im3-2el/",
-      "category": "residential",
-      "listingType": "rent",
-      "price": 1900,
-      "priceQualifier": "pcm",
-      "bedrooms": 2,
-      "bathrooms": 1,
-      "propertyType": "bungalow",
-      "address": "Thie Ain, 5A The Fairway, Onchan",
-      "locality": "Onchan",
-      "parish": "Onchan",
-      "postcode": "IM3 2EL",
-      "status": "Let Agreed",
-      "firstSeen": "2026-11-23",
-      "lastSeen": "2026-12-22"
-    },
-    {
       "id": "cg-thie-my-chree-10-manor-park-onchan-im3-2ep",
       "agent": "Cowley Groves",
       "url": "https://www.cowleygroves.com/property/thie-my-chree-10-manor-park-onchan-im3-2ep/",
@@ -8193,24 +8135,6 @@
       "parish": "Douglas",
       "postcode": "IM1",
       "status": "Sold STC",
-      "firstSeen": "2026-11-23",
-      "lastSeen": "2026-12-22"
-    },
-    {
-      "id": "gg-douglas-23-vicarage-park-1",
-      "agent": "Garforth Gray",
-      "url": "https://www.garforthgray.im/douglas-23-vicarage-park-1/",
-      "category": "residential",
-      "listingType": "sale",
-      "price": 749950,
-      "priceQualifier": "asking",
-      "bedrooms": 5,
-      "bathrooms": 2,
-      "propertyType": "detached",
-      "address": "The Maples, 23 Vicarage Park, Douglas",
-      "locality": "Douglas",
-      "parish": "Douglas",
-      "postcode": "IM2",
       "firstSeen": "2026-11-23",
       "lastSeen": "2026-12-22"
     },
@@ -12899,6 +12823,24 @@
       "lastSeen": "2026-12-22"
     },
     {
+      "id": "chr-12937693-13-peel-road-douglas",
+      "agent": "Chrystals",
+      "url": "https://www.chrystals.co.im/commercial/commercial-sales/property/12937693-13-peel-road-douglas/",
+      "category": "commercial",
+      "listingType": "sale",
+      "price": 599000,
+      "priceQualifier": "asking",
+      "bedrooms": 0,
+      "bathrooms": 0,
+      "propertyType": "land",
+      "address": "13 Peel Road, Douglas",
+      "locality": "Douglas",
+      "parish": "Douglas",
+      "postcode": "IM1 4LR",
+      "firstSeen": "2026-12-22",
+      "lastSeen": "2026-12-22"
+    },
+    {
       "id": "chr-6643099-balthane-park-development-ballasalla",
       "agent": "Chrystals",
       "url": "https://www.chrystals.co.im/commercial/commercial-sales/property/6643099-balthane-park-development-ballasalla/",
@@ -14578,24 +14520,6 @@
       "locality": "Port Erin",
       "parish": "Port Erin",
       "postcode": "IM9 6PP",
-      "firstSeen": "2026-09-20",
-      "lastSeen": "2026-12-22"
-    },
-    {
-      "id": "chr-12863390-36-cronk-view-crescent-ballakilley-port-erin",
-      "agent": "Chrystals",
-      "url": "https://www.chrystals.co.im/properties-for-sale/property/12863390-36-cronk-view-crescent-ballakilley-port-erin/",
-      "category": "residential",
-      "listingType": "sale",
-      "price": 345000,
-      "priceQualifier": "asking",
-      "bedrooms": 3,
-      "bathrooms": 2,
-      "propertyType": "land",
-      "address": "36 Cronk View Crescent, Ballakilley, Port Erin",
-      "locality": "Port Erin",
-      "parish": "Port Erin",
-      "postcode": "IM9 6DU",
       "firstSeen": "2026-09-20",
       "lastSeen": "2026-12-22"
     },
@@ -16372,6 +16296,7 @@
       "locality": "Douglas",
       "parish": "Douglas",
       "postcode": "IM2 4NY",
+      "status": "under_offer",
       "firstSeen": "2026-11-26",
       "previousPrice": 1200,
       "lastSeen": "2026-12-22"
@@ -22535,8 +22460,8 @@
       "bathrooms": 2,
       "propertyType": "apartment",
       "address": "FOR SALE BY PUBLIC AUCTION, Flat 3 The Cornerhouse, Michael Street/Douglas Street, Peel, Isle Of Man",
-      "locality": "Douglas",
-      "parish": "Douglas",
+      "locality": "Michael",
+      "parish": "Michael",
       "postcode": "IM1 1LD",
       "status": "for_sale",
       "firstSeen": "2026-10-21",
@@ -26553,7 +26478,7 @@
       "locality": null,
       "parish": null,
       "postcode": "IM9 6QS",
-      "status": "Under Offer",
+      "status": "Sold STC",
       "firstSeen": "2026-11-20",
       "lastSeen": "2026-12-22"
     },
