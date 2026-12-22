@@ -1,15 +1,15 @@
 {
  "success": true,
  "schemaVersion": 2,
- "fetchedAt": "2026-12-21T23:34:36+00:00",
- "lastUpdated": "23:34 UTC",
- "totalCount": 158,
+ "fetchedAt": "2026-12-22T12:40:28+00:00",
+ "lastUpdated": "12:40 UTC",
+ "totalCount": 159,
  "categories": {
-  "Festive": 6,
+  "Festive": 5,
   "Family & Kids": 15,
   "Music": 37,
   "Theatre & Comedy": 26,
-  "Film": 14,
+  "Film": 16,
   "Arts & Workshops": 9,
   "Heritage": 10,
   "Talks & Learning": 16,
@@ -22,7 +22,7 @@
   {
    "key": "villagaiety",
    "name": "Villa Marina & Gaiety",
-   "count": 88,
+   "count": 90,
    "status": "ok"
   },
   {
@@ -34,7 +34,7 @@
   {
    "key": "visitiom",
    "name": "Visit Isle of Man",
-   "count": 49,
+   "count": 48,
    "status": "ok"
   },
   {
@@ -190,32 +190,6 @@
    ]
   },
   {
-   "title": "Santa's Grotto at The Roundhouse",
-   "venue": "The Roundhouse",
-   "startDate": "2026-11-29",
-   "endDate": "2026-12-21",
-   "isTbc": false,
-   "duration": 22.0,
-   "tags": [
-    "Festive"
-   ],
-   "source": "Visit Isle of Man",
-   "recurring": true,
-   "description": "Our hardworking elves have been busy creating a festive wonderland filled with Christmas magic. Step into Santa's pine-scented workshop, meet the man himself, and make unforgettable memories with your little ones this festive season.",
-   "imageUrl": "https://eu-assets.simpleview-europe.com/isleofman2019/imageresizer/?image=%2Fdmsimgs%2Fgrotto2025_1842332493.jpg&action=ProductListGallery",
-   "time": "",
-   "price": "",
-   "url": "https://www.visitisleofman.com/whats-on/santas-grotto-at-the-roundhouse-p1891141",
-   "id": "visitiom-1891141",
-   "sourceKey": "visitiom",
-   "category": "Festive",
-   "area": "",
-   "address": "The Roundhouse, Strang Corner Field, Ballaoates Road, Braddan, IOM, IM2 4AY",
-   "bookingUrl": "",
-   "soldOut": false,
-   "occurrences": []
-  },
-  {
    "title": "Wildlife Photographer of the Year",
    "venue": "House of Manannan, Peel",
    "startDate": "2026-12-05",
@@ -247,12 +221,44 @@
    ]
   },
   {
+   "title": "Home Alone 2 - Lost in New York",
+   "venue": "Broadway Cinema",
+   "startDate": "2026-12-22",
+   "endDate": "2026-12-22",
+   "isTbc": false,
+   "duration": 0.0,
+   "tags": [
+    "Film"
+   ],
+   "source": "Villa Marina & Gaiety",
+   "recurring": false,
+   "description": "Certificate: PG PG film is suitable for general viewing, but some scenes may be unsuitable for young children. Running time: 2hrs BBFC Criteria: mild comic violence, language Synopsis: Kevin thought all his worries were over for good and his parents won't leave home without him. But this time he is all alone in the big city of New York and the Wet Bandits are back in his life. ALL TICKETS £6 (includes hot chocolate)",
+   "imageUrl": "https://d235gwso45fsgz.cloudfront.net/as-assets/variants/snfht449b528hnrxh2annhdhzf5p/5c5d339ca2f97b088aa6699bd98c15e7b498d37e0dac3d578fdcbe81f8c9d62b",
+   "time": "13:00",
+   "price": "",
+   "url": "https://villagaiety.ticketsolve.com/shows/873692155/events",
+   "id": "villagaiety-873692155",
+   "sourceKey": "villagaiety",
+   "category": "Film",
+   "area": "Douglas",
+   "address": "Douglas",
+   "bookingUrl": "https://villagaiety.ticketsolve.com/shows/873692155/events",
+   "soldOut": true,
+   "occurrences": [
+    {
+     "date": "2026-12-22",
+     "time": "13:00",
+     "soldOut": true
+    }
+   ]
+  },
+  {
    "title": "Beauty and the Beast - A Spellbinding Pantomime",
    "venue": "Gaiety Theatre",
-   "startDate": "2026-12-21",
+   "startDate": "2026-12-22",
    "endDate": "2026-12-31",
    "isTbc": false,
-   "duration": 10.0,
+   "duration": 9.0,
    "tags": [
     "Festive",
     "Theatre & Comedy"
@@ -272,10 +278,6 @@
    "bookingUrl": "https://villagaiety.ticketsolve.com/shows/873685909/events",
    "soldOut": false,
    "occurrences": [
-    {
-     "date": "2026-12-21",
-     "time": "18:00"
-    },
     {
      "date": "2026-12-22",
      "time": "18:00"
@@ -347,49 +349,43 @@
    ]
   },
   {
-   "title": "Home Alone 2 - Lost in New York",
-   "venue": "Broadway Cinema",
-   "startDate": "2026-12-21",
+   "title": "Christmas Cake Decorating",
+   "venue": "Juliette's",
+   "startDate": "2026-12-22",
    "endDate": "2026-12-22",
    "isTbc": false,
-   "duration": 1.0,
+   "duration": 0.0,
    "tags": [
-    "Film"
+    "Festive"
    ],
-   "source": "Villa Marina & Gaiety",
-   "recurring": true,
-   "description": "Certificate: PG PG film is suitable for general viewing, but some scenes may be unsuitable for young children. Running time: 2hrs BBFC Criteria: mild comic violence, language Synopsis: Kevin thought all his worries were over for good and his parents won't leave home without him. But this time he is all alone in the big city of New York and the Wet Bandits are back in his life. ALL TICKETS £6 (includes hot chocolate)",
-   "imageUrl": "https://d235gwso45fsgz.cloudfront.net/as-assets/variants/snfht449b528hnrxh2annhdhzf5p/5c5d339ca2f97b088aa6699bd98c15e7b498d37e0dac3d578fdcbe81f8c9d62b",
+   "source": "Visit Isle of Man",
+   "recurring": false,
+   "description": "You will be guided through the decoration of a really special cake that will make a superb centrepiece to any Christmas table. Absolutely no experience necessary, but what you create will not give that secret away!",
+   "imageUrl": "https://eu-assets.simpleview-europe.com/isleofman2019/imageresizer/?image=%2Fdmsimgs%2FChristmas_Cake_Workshop_800_x_600_px_2__537258625.jpg&action=ProductListGallery",
    "time": "",
    "price": "",
-   "url": "https://villagaiety.ticketsolve.com/shows/873692155/events",
-   "id": "villagaiety-873692155",
-   "sourceKey": "villagaiety",
-   "category": "Film",
-   "area": "Douglas",
-   "address": "Douglas",
-   "bookingUrl": "https://villagaiety.ticketsolve.com/shows/873692155/events",
-   "soldOut": true,
+   "url": "https://www.visitisleofman.com/whats-on/christmas-cake-decorating-p1895951",
+   "id": "visitiom-1895951",
+   "sourceKey": "visitiom",
+   "category": "Festive",
+   "area": "Peel",
+   "address": "Juliette's, 7 a Michael Street, Peel, Isle of Man, IM5 1HA",
+   "bookingUrl": "",
+   "soldOut": false,
    "occurrences": [
     {
-     "date": "2026-12-21",
-     "time": "09:30",
-     "soldOut": true
-    },
-    {
      "date": "2026-12-22",
-     "time": "13:00",
-     "soldOut": true
+     "time": ""
     }
    ]
   },
   {
    "title": "Pop-In and Play at Dragon's Castle",
    "venue": "Dragon's Castle",
-   "startDate": "2026-12-21",
+   "startDate": "2026-12-22",
    "endDate": "2027-02-26",
    "isTbc": false,
-   "duration": 67.0,
+   "duration": 66.0,
    "tags": [
     "Family & Kids",
     "Theatre & Comedy",
@@ -410,14 +406,6 @@
    "bookingUrl": "https://villagaiety.ticketsolve.com/shows/873538362/events",
    "soldOut": false,
    "occurrences": [
-    {
-     "date": "2026-12-21",
-     "time": "10:00"
-    },
-    {
-     "date": "2026-12-21",
-     "time": "13:00"
-    },
     {
      "date": "2026-12-22",
      "time": "10:00"
@@ -575,10 +563,10 @@
   {
    "title": "The Cat in the Hat",
    "venue": "Broadway Cinema",
-   "startDate": "2026-12-21",
+   "startDate": "2026-12-22",
    "endDate": "2026-12-31",
    "isTbc": false,
-   "duration": 10.0,
+   "duration": 9.0,
    "tags": [
     "Film"
    ],
@@ -597,10 +585,6 @@
    "bookingUrl": "https://villagaiety.ticketsolve.com/shows/873693092/events",
    "soldOut": false,
    "occurrences": [
-    {
-     "date": "2026-12-21",
-     "time": "16:00"
-    },
     {
      "date": "2026-12-22",
      "time": "16:00"
@@ -632,37 +616,6 @@
     {
      "date": "2026-12-31",
      "time": "12:00"
-    }
-   ]
-  },
-  {
-   "title": "Christmas Cake Decorating",
-   "venue": "Juliette's",
-   "startDate": "2026-12-22",
-   "endDate": "2026-12-22",
-   "isTbc": false,
-   "duration": 0.0,
-   "tags": [
-    "Festive"
-   ],
-   "source": "Visit Isle of Man",
-   "recurring": false,
-   "description": "You will be guided through the decoration of a really special cake that will make a superb centrepiece to any Christmas table. Absolutely no experience necessary, but what you create will not give that secret away!",
-   "imageUrl": "https://eu-assets.simpleview-europe.com/isleofman2019/imageresizer/?image=%2Fdmsimgs%2FChristmas_Cake_Workshop_800_x_600_px_2__537258625.jpg&action=ProductListGallery",
-   "time": "",
-   "price": "",
-   "url": "https://www.visitisleofman.com/whats-on/christmas-cake-decorating-p1895951",
-   "id": "visitiom-1895951",
-   "sourceKey": "visitiom",
-   "category": "Festive",
-   "area": "Peel",
-   "address": "Juliette's, 7 a Michael Street, Peel, Isle of Man, IM5 1HA",
-   "bookingUrl": "",
-   "soldOut": false,
-   "occurrences": [
-    {
-     "date": "2026-12-22",
-     "time": ""
     }
    ]
   },
@@ -795,6 +748,105 @@
    ]
   },
   {
+   "title": "Avengers Doomsday",
+   "venue": "Broadway Cinema",
+   "startDate": "2027-01-02",
+   "endDate": "2027-01-14",
+   "isTbc": false,
+   "duration": 12.0,
+   "tags": [
+    "Film"
+   ],
+   "source": "Villa Marina & Gaiety",
+   "recurring": true,
+   "description": "Certificate: 12A No one younger than 12 may see a 12A film in a cinema unless accompanied by an adult. Running time: 2hr 30min BBFC Criteria: moderate violence, threat, injury detail, language Synopsis: Heroes from three different worlds must unite when they're thrust together to confront a catastrophic danger that could destroy everything they know in this fantasy action adventure.",
+   "imageUrl": "https://d235gwso45fsgz.cloudfront.net/as-assets/variants/csfk8peot12l3tx62in3yg1hrc1q/5c5d339ca2f97b088aa6699bd98c15e7b498d37e0dac3d578fdcbe81f8c9d62b",
+   "time": "",
+   "price": "",
+   "url": "https://villagaiety.ticketsolve.com/shows/873693908/events",
+   "id": "villagaiety-873693908",
+   "sourceKey": "villagaiety",
+   "category": "Film",
+   "area": "Douglas",
+   "address": "Douglas",
+   "bookingUrl": "https://villagaiety.ticketsolve.com/shows/873693908/events",
+   "soldOut": false,
+   "occurrences": [
+    {
+     "date": "2027-01-02",
+     "time": "14:30"
+    },
+    {
+     "date": "2027-01-02",
+     "time": "19:00"
+    },
+    {
+     "date": "2027-01-03",
+     "time": "14:30"
+    },
+    {
+     "date": "2027-01-03",
+     "time": "19:00"
+    },
+    {
+     "date": "2027-01-04",
+     "time": "14:30"
+    },
+    {
+     "date": "2027-01-05",
+     "time": "14:30"
+    },
+    {
+     "date": "2027-01-06",
+     "time": "14:30"
+    },
+    {
+     "date": "2027-01-06",
+     "time": "19:00"
+    },
+    {
+     "date": "2027-01-07",
+     "time": "14:30"
+    },
+    {
+     "date": "2027-01-07",
+     "time": "19:00"
+    },
+    {
+     "date": "2027-01-08",
+     "time": "19:00"
+    },
+    {
+     "date": "2027-01-09",
+     "time": "14:30"
+    },
+    {
+     "date": "2027-01-09",
+     "time": "19:00"
+    },
+    {
+     "date": "2027-01-10",
+     "time": "14:30"
+    },
+    {
+     "date": "2027-01-10",
+     "time": "19:00"
+    },
+    {
+     "date": "2027-01-13",
+     "time": "14:30"
+    },
+    {
+     "date": "2027-01-13",
+     "time": "19:00"
+    },
+    {
+     "date": "2027-01-14",
+     "time": "14:30"
+    }
+   ]
+  },
+  {
    "title": "EAC Book Circle: Adam Bede by George Eliot",
    "venue": "Erin Arts Centre",
    "startDate": "2027-01-06",
@@ -889,7 +941,7 @@
    ]
   },
   {
-   "title": "Varafeldur: Weaving New Life into Archaeology",
+   "title": "Vararfeldr: Weaving New Life into Archaeology",
    "venue": "Manx Museum",
    "startDate": "2027-01-16",
    "endDate": "2027-04-04",
@@ -901,7 +953,7 @@
    ],
    "source": "Manx National Heritage",
    "recurring": true,
-   "description": "Step back into the Viking Age and discover the fascinating story of the Varafeldur, a remarkable woollen cloak that offered warmth and protection against the elements while also serving as a valuable trade commodity and symbol of status. Varafeldur: Weaving New Life into Archaeology explores the history, craftsmanship and cultural significance of these distinctive garments, bringing an ancient textile tradition vividly back to life. Curated by textile artist and historical weaver Sarah Rosenthal Almirall of Ardbeag Crafts and Manx National Heritage, the exhibition combines archaeological discoveries with traditional weaving techniques. Drawing on rare textile fragments excavated from Viking graves in Iceland, Scotland and the Isle of Man, Sarah has painstakingly recreated cloaks that reveal the skill and ingenuity of their original makers. Visitors can explore the journey from raw…",
+   "description": "Step back into the Viking Age and discover the fascinating story of the Vararfeldr, a remarkable woollen cloak that offered warmth and protection against the elements while also serving as a valuable trade commodity and symbol of status. Vararfeldr : Weaving New Life into Archaeology explores the history, craftsmanship and cultural significance of these distinctive garments, bringing an ancient textile tradition vividly back to life. Curated by textile artist and historical weaver Sarah Rosenthal Almirall of Ardbeag Crafts and Manx National Heritage, the exhibition combines archaeological discoveries with traditional weaving techniques. Drawing on rare textile fragments excavated from Viking graves in Iceland, Scotland and the Isle of Man, Sarah has painstakingly recreated cloaks that reveal the skill and ingenuity of their original makers. Visitors can explore the journey from raw…",
    "imageUrl": "https://manxnationalheritage.im/wp-content/uploads/2026/11/613028558_4082886258689089_492891760910143065_n-1000x575.jpg",
    "time": "09:30 – 16:30",
    "price": "Free entry, donations welcome.",
@@ -2468,6 +2520,38 @@
     {
      "date": "2027-03-18",
      "time": "18:00"
+    }
+   ]
+  },
+  {
+   "title": "National Theatre Live: Who's Afraid of Virginia Woolf?",
+   "venue": "Broadway Cinema",
+   "startDate": "2027-03-18",
+   "endDate": "2027-03-18",
+   "isTbc": false,
+   "duration": 0.0,
+   "tags": [
+    "Film",
+    "Theatre & Comedy"
+   ],
+   "source": "Villa Marina & Gaiety",
+   "recurring": false,
+   "description": "National Theatre Live: Who's Afraid of Virginia Woolf? Date: Thursday 18th March 2027 Time: 7pm Running time: 220mins (inc interval) Certificate: 15 Emmy and Golden Globe winner Gillian Anderson stars alongside Emmy and Tony winner Billy Crudup in this five-star, powerhouse production of Edward Albee’s Who’s Afraid of Virginia Woolf? . In the early hours on an American college campus, Martha, much to her husband George’s displeasure, invites new professor Nick and his wife Honey home for after-party drinks. As the alcohol flows and dawn approaches, the young couple are drawn into George and Martha’s toxic games, resulting in devastating truth-telling. Filmed live at London’s @sohoplace by Sonia Friedman Productions , Tony and Olivier Award-winning director Marianne Elliott draws every spectator into the eye of the storm in this explosive theatrical experience.",
+   "imageUrl": "https://d235gwso45fsgz.cloudfront.net/as-assets/variants/rq4jvg51y5ge3uojd3ei13vw65ni/5c5d339ca2f97b088aa6699bd98c15e7b498d37e0dac3d578fdcbe81f8c9d62b",
+   "time": "19:00",
+   "price": "",
+   "url": "https://villagaiety.ticketsolve.com/shows/873694316/events",
+   "id": "villagaiety-873694316",
+   "sourceKey": "villagaiety",
+   "category": "Film",
+   "area": "Douglas",
+   "address": "Douglas",
+   "bookingUrl": "https://villagaiety.ticketsolve.com/shows/873694316/events",
+   "soldOut": false,
+   "occurrences": [
+    {
+     "date": "2027-03-18",
+     "time": "19:00"
     }
    ]
   },
