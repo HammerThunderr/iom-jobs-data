@@ -1,8 +1,8 @@
 {
  "success": true,
  "schemaVersion": 2,
- "fetchedAt": "2026-12-23T12:17:44+00:00",
- "lastUpdated": "12:17 UTC",
+ "fetchedAt": "2026-12-23T21:56:43+00:00",
+ "lastUpdated": "21:56 UTC",
  "totalCount": 157,
  "categories": {
   "Festive": 4,
@@ -42,7 +42,7 @@
    "name": "Erin Arts Centre",
    "count": 12,
    "status": "failed",
-   "error": "401 Client Error: Unauthorized for url: https://www.erinartscentre.com/wp-json/tribe/events/v1/events?per_page=50&start_date=now"
+   "error": "HTTPSConnectionPool(host='www.erinartscentre.com', port=443): Read timed out. (read timeout=30)"
   }
  ],
  "source": "Villa Marina & Gaiety, Manx National Heritage, Visit Isle of Man, Erin Arts Centre",
