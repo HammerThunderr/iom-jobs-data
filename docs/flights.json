@@ -1,7 +1,7 @@
 {
   "success": true,
-  "fetchedAt": "2026-12-23T17:39:25.026583+00:00",
-  "lastUpdated": "17:38 UTC",
+  "fetchedAt": "2026-12-23T17:43:28.345196+00:00",
+  "lastUpdated": "17:42 UTC",
   "departures": [
     {
       "flightNo": "LM314",
@@ -31,9 +31,9 @@
       "flightNo": "EZY716",
       "airline": "easyJet",
       "scheduled": "16:25",
-      "status": "Departed 17:36",
+      "status": "Airborne 17:41",
       "destination": "Manchester",
-      "statusType": "departed"
+      "statusType": "scheduled"
     },
     {
       "flightNo": "EI3217",
@@ -137,9 +137,9 @@
       "flightNo": "EZY517",
       "airline": "easyJet",
       "scheduled": "18:00",
-      "status": "Final approach",
+      "status": "Landed 17:40",
       "origin": "Liverpool",
-      "statusType": "scheduled"
+      "statusType": "arrived"
     },
     {
       "flightNo": "EZY841",
