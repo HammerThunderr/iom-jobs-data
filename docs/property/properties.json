@@ -1,6 +1,6 @@
 {
   "meta": {
-    "generated": "2026-12-23T00:44:38+00:00",
+    "generated": "2026-12-23T15:16:42+00:00",
     "sources": [
       {
         "agent": "Black Grace Cowley",
@@ -10,8 +10,8 @@
       },
       {
         "agent": "Cowley Groves",
-        "count": 128,
-        "withPrice": 120,
+        "count": 126,
+        "withPrice": 118,
         "status": "ok"
       },
       {
@@ -28,8 +28,8 @@
       },
       {
         "agent": "DeanWood",
-        "count": 454,
-        "withPrice": 446,
+        "count": 455,
+        "withPrice": 447,
         "status": "ok"
       },
       {
@@ -52,8 +52,8 @@
       },
       {
         "agent": "Chapman",
-        "count": 57,
-        "withPrice": 28,
+        "count": 52,
+        "withPrice": 25,
         "status": "ok"
       }
     ],
@@ -3617,6 +3617,7 @@
       "locality": "Douglas",
       "parish": "Douglas",
       "postcode": null,
+      "status": "Let Agreed",
       "priceNote": "£40,800 per year",
       "firstSeen": "2026-11-20",
       "lastSeen": "2026-12-23"
@@ -5513,24 +5514,6 @@
       "lastSeen": "2026-12-23"
     },
     {
-      "id": "cg-91-hawthorne-grove-ballasalla-im9-2eb",
-      "agent": "Cowley Groves",
-      "url": "https://www.cowleygroves.com/property/91-hawthorne-grove-ballasalla-im9-2eb/",
-      "category": "residential",
-      "listingType": "sale",
-      "price": 355000,
-      "priceQualifier": "asking",
-      "bedrooms": 2,
-      "bathrooms": 1,
-      "propertyType": "bungalow",
-      "address": "91 Hawthorne Grove, Ballasalla",
-      "locality": "Ballasalla",
-      "parish": "Ballasalla",
-      "postcode": "IM9 2EB",
-      "firstSeen": "2026-11-23",
-      "lastSeen": "2026-12-23"
-    },
-    {
       "id": "cg-apt-1-32-derby-square-douglas-im1-3lw",
       "agent": "Cowley Groves",
       "url": "https://www.cowleygroves.com/property/apt-1-32-derby-square-douglas-im1-3lw/",
@@ -5836,24 +5819,6 @@
       "locality": "Ramsey",
       "parish": "Ramsey",
       "postcode": "IM8 1LN",
-      "firstSeen": "2026-11-23",
-      "lastSeen": "2026-12-23"
-    },
-    {
-      "id": "cg-apt-5-cringle-close-reayrt-mie-ballasalla-im9-2bz",
-      "agent": "Cowley Groves",
-      "url": "https://www.cowleygroves.com/property/apt-5-cringle-close-reayrt-mie-ballasalla-im9-2bz/",
-      "category": "residential",
-      "listingType": "sale",
-      "price": 239950,
-      "priceQualifier": "asking",
-      "bedrooms": 2,
-      "bathrooms": 1,
-      "propertyType": "apartment",
-      "address": "Apt. 5 Cringle Close, Reayrt Mie, Ballasalla",
-      "locality": "Ballasalla",
-      "parish": "Ballasalla",
-      "postcode": "IM9 2BZ",
       "firstSeen": "2026-11-23",
       "lastSeen": "2026-12-23"
     },
@@ -9495,8 +9460,8 @@
       "bathrooms": 2,
       "propertyType": "detached",
       "address": "West Aust Farm, Aust Lane, Andreas Road, Lezayre",
-      "locality": "Lezayre",
-      "parish": "Lezayre",
+      "locality": "Andreas",
+      "parish": "Andreas",
       "postcode": "IM7",
       "firstSeen": "2026-11-23",
       "lastSeen": "2026-12-23"
@@ -21949,8 +21914,8 @@
       "bathrooms": 5,
       "propertyType": "detached",
       "address": "Dhoor School House, Andreas Road, The Dhoor, Lezayre",
-      "locality": "Lezayre",
-      "parish": "Lezayre",
+      "locality": "Andreas",
+      "parish": "Andreas",
       "postcode": "IM8 1AJ",
       "status": "for_sale",
       "firstSeen": "2026-10-27",
@@ -22424,8 +22389,8 @@
       "bathrooms": 2,
       "propertyType": "apartment",
       "address": "FOR SALE BY PUBLIC AUCTION, Flat 3 The Cornerhouse, Michael Street/Douglas Street, Peel, Isle Of Man",
-      "locality": "Michael",
-      "parish": "Michael",
+      "locality": "Douglas",
+      "parish": "Douglas",
       "postcode": "IM1 1LD",
       "status": "for_sale",
       "firstSeen": "2026-10-21",
@@ -24255,6 +24220,25 @@
       "postcode": "IM1 2LF",
       "status": "let",
       "firstSeen": "2026-11-06",
+      "lastSeen": "2026-12-23"
+    },
+    {
+      "id": "dw-summerhill-quarry-site-2",
+      "agent": "DeanWood",
+      "url": "https://deanwood.im/property/summerhill-quarry-site-2/",
+      "category": "commercial",
+      "listingType": "rent",
+      "price": 65189,
+      "priceQualifier": "pa",
+      "bedrooms": null,
+      "bathrooms": null,
+      "propertyType": "industrial",
+      "address": "Summerhill Quarry Site",
+      "locality": null,
+      "parish": null,
+      "postcode": "IM1 2LF",
+      "status": "let",
+      "firstSeen": "2026-12-23",
       "lastSeen": "2026-12-23"
     },
     {
@@ -27738,24 +27722,6 @@
       "lastSeen": "2026-12-23"
     },
     {
-      "id": "chp-1-mount-pleasant-douglas",
-      "agent": "Chapman",
-      "url": "https://www.chapman.im/office/1-mount-pleasant-douglas/",
-      "category": "commercial",
-      "listingType": "sale",
-      "price": 298000,
-      "priceQualifier": "asking",
-      "bedrooms": null,
-      "bathrooms": null,
-      "propertyType": null,
-      "address": "1 Mount Pleasant, Douglas",
-      "locality": "Douglas",
-      "parish": "Douglas",
-      "postcode": null,
-      "firstSeen": "2026-11-23",
-      "lastSeen": "2026-12-23"
-    },
-    {
       "id": "chp-10-strand-street-douglas",
       "agent": "Chapman",
       "url": "https://www.chapman.im/office/10-strand-street-douglas/",
@@ -27830,9 +27796,9 @@
       "lastSeen": "2026-12-23"
     },
     {
-      "id": "chp-14-athol-street-prime-office-and-car-park-investment-opportun-douglas",
+      "id": "chp-14-athol-street-prime-office-and-car-park-investment-douglas",
       "agent": "Chapman",
-      "url": "https://www.chapman.im/office/14-athol-street-prime-office-and-car-park-investment-opportun-douglas/",
+      "url": "https://www.chapman.im/office/14-athol-street-prime-office-and-car-park-investment-douglas/",
       "category": "commercial",
       "listingType": "sale",
       "price": 3900000,
@@ -27840,7 +27806,7 @@
       "bedrooms": null,
       "bathrooms": null,
       "propertyType": null,
-      "address": "14 Athol Street – Prime office and car park investment opportun, Douglas",
+      "address": "14 Athol Street – Prime office and car park investment, Douglas",
       "locality": "Douglas",
       "parish": "Douglas",
       "postcode": null,
@@ -27885,25 +27851,6 @@
       "lastSeen": "2026-12-23"
     },
     {
-      "id": "chp-19-duke-street-rear-shop",
-      "agent": "Chapman",
-      "url": "https://www.chapman.im/office/19-duke-street-rear-shop/",
-      "category": "commercial",
-      "listingType": "rent",
-      "price": 896,
-      "priceQualifier": "pcm",
-      "bedrooms": null,
-      "bathrooms": null,
-      "propertyType": null,
-      "address": "19 Duke Street (rear shop)",
-      "locality": null,
-      "parish": null,
-      "postcode": null,
-      "priceNote": "£10,750 per year",
-      "firstSeen": "2026-11-23",
-      "lastSeen": "2026-12-23"
-    },
-    {
       "id": "chp-19-strand-street-douglas",
       "agent": "Chapman",
       "url": "https://www.chapman.im/office/19-strand-street-douglas/",
@@ -27933,24 +27880,6 @@
       "bathrooms": null,
       "propertyType": null,
       "address": "1a Village Walk, Douglas",
-      "locality": "Douglas",
-      "parish": "Douglas",
-      "postcode": null,
-      "firstSeen": "2026-11-23",
-      "lastSeen": "2026-12-23"
-    },
-    {
-      "id": "chp-2-mount-pleasant-douglas",
-      "agent": "Chapman",
-      "url": "https://www.chapman.im/office/2-mount-pleasant-douglas/",
-      "category": "commercial",
-      "listingType": "sale",
-      "price": null,
-      "priceQualifier": "poa",
-      "bedrooms": null,
-      "bathrooms": null,
-      "propertyType": null,
-      "address": "2 Mount Pleasant, Douglas",
       "locality": "Douglas",
       "parish": "Douglas",
       "postcode": null,
@@ -28124,25 +28053,6 @@
       "lastSeen": "2026-12-23"
     },
     {
-      "id": "chp-66-66a-parliament-street-ramsey-ramsey",
-      "agent": "Chapman",
-      "url": "https://www.chapman.im/office/66-66a-parliament-street-ramsey-ramsey/",
-      "category": "commercial",
-      "listingType": "rent",
-      "price": 1312,
-      "priceQualifier": "pcm",
-      "bedrooms": null,
-      "bathrooms": null,
-      "propertyType": null,
-      "address": "66-66a Parliament Street, Ramsey",
-      "locality": "Ramsey",
-      "parish": "Ramsey",
-      "postcode": null,
-      "priceNote": "£15,750 per year",
-      "firstSeen": "2026-11-23",
-      "lastSeen": "2026-12-23"
-    },
-    {
       "id": "chp-68a-parliament-street-ramsey-ramsey",
       "agent": "Chapman",
       "url": "https://www.chapman.im/office/68a-parliament-street-ramsey-ramsey/",
@@ -28159,24 +28069,6 @@
       "postcode": null,
       "firstSeen": "2026-11-23",
       "previousPrice": 265000,
-      "lastSeen": "2026-12-23"
-    },
-    {
-      "id": "chp-78-to-82-strand-street-next-douglas",
-      "agent": "Chapman",
-      "url": "https://www.chapman.im/office/78-to-82-strand-street-next-douglas/",
-      "category": "commercial",
-      "listingType": "sale",
-      "price": null,
-      "priceQualifier": "poa",
-      "bedrooms": null,
-      "bathrooms": null,
-      "propertyType": null,
-      "address": "78 to 82 Strand Street (Next), Douglas",
-      "locality": "Douglas",
-      "parish": "Douglas",
-      "postcode": null,
-      "firstSeen": "2026-11-23",
       "lastSeen": "2026-12-23"
     },
     {
