@@ -1,16 +1,8 @@
 {
   "success": true,
-  "fetchedAt": "2026-12-23T17:51:34.861197+00:00",
-  "lastUpdated": "17:50 UTC",
+  "fetchedAt": "2026-12-23T17:55:37.299636+00:00",
+  "lastUpdated": "17:55 UTC",
   "departures": [
-    {
-      "flightNo": "LM314",
-      "airline": "Loganair",
-      "scheduled": "11:50",
-      "status": "Airborne 12:06",
-      "destination": "Edinburgh",
-      "statusType": "scheduled"
-    },
     {
       "flightNo": "LM697",
       "airline": "Loganair",
@@ -47,15 +39,15 @@
       "flightNo": "LM687",
       "airline": "Loganair",
       "scheduled": "18:00",
-      "status": "Last call",
+      "status": "Gate closed",
       "destination": "Liverpool",
-      "statusType": "scheduled"
+      "statusType": "boarding"
     },
     {
       "flightNo": "EZY518",
       "airline": "easyJet",
       "scheduled": "18:30",
-      "status": "Boarding shortly",
+      "status": "Boarding now",
       "destination": "Liverpool",
       "statusType": "boarding"
     },
@@ -174,6 +166,6 @@
       "statusType": "ontime"
     }
   ],
-  "totalCount": 21,
+  "totalCount": 20,
   "source": "airport.im"
 }
