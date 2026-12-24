@@ -1,16 +1,8 @@
 {
   "success": true,
-  "fetchedAt": "2026-12-24T21:59:05.539577+00:00",
-  "lastUpdated": "21:58 UTC",
+  "fetchedAt": "2026-12-24T22:03:07.471584+00:00",
+  "lastUpdated": "22:02 UTC",
   "departures": [
-    {
-      "flightNo": "LM675",
-      "airline": "Loganair",
-      "scheduled": "16:10",
-      "status": "Airborne 16:08",
-      "destination": "London Heathrow",
-      "statusType": "scheduled"
-    },
     {
       "flightNo": "EI3217",
       "airline": "Aer Lingus",
@@ -54,6 +46,6 @@
       "statusType": "arrived"
     }
   ],
-  "totalCount": 6,
+  "totalCount": 5,
   "source": "airport.im"
 }
