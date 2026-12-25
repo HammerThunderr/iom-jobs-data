@@ -1,51 +1,67 @@
 {
   "success": true,
-  "fetchedAt": "2026-12-24T22:03:07.471584+00:00",
-  "lastUpdated": "22:02 UTC",
+  "fetchedAt": "2026-12-25T20:58:00.543623+00:00",
+  "lastUpdated": "20:57 UTC",
   "departures": [
     {
-      "flightNo": "EI3217",
-      "airline": "Aer Lingus",
-      "scheduled": "17:20",
-      "status": "Airborne 17:01",
-      "destination": "Dublin",
-      "statusType": "scheduled"
+      "flightNo": "EZY716",
+      "airline": "easyJet",
+      "scheduled": "08:25",
+      "status": "On-time",
+      "destination": "Manchester",
+      "statusType": "ontime"
     },
     {
-      "flightNo": "EZY842",
+      "flightNo": "EZY840",
       "airline": "easyJet",
-      "scheduled": "19:25",
-      "status": "Airborne 19:20",
+      "scheduled": "09:25",
+      "status": "On-time",
       "destination": "London Gatwick",
-      "statusType": "scheduled"
+      "statusType": "ontime"
+    },
+    {
+      "flightNo": "EZY3387",
+      "airline": "easyJet",
+      "scheduled": "09:40",
+      "status": "On-time",
+      "destination": "Geneva",
+      "statusType": "ontime"
     }
   ],
   "arrivals": [
     {
-      "flightNo": "EI3216",
-      "airline": "Aer Lingus",
-      "scheduled": "16:50",
-      "status": "Arrived 16:22",
-      "origin": "Dublin",
-      "statusType": "arrived"
-    },
-    {
-      "flightNo": "EZY841",
+      "flightNo": "EZY715",
       "airline": "easyJet",
-      "scheduled": "18:50",
-      "status": "Arrived 18:32",
-      "origin": "London Gatwick",
-      "statusType": "arrived"
+      "scheduled": "07:55",
+      "status": "On-time",
+      "origin": "Manchester",
+      "statusType": "ontime"
     },
     {
-      "flightNo": "LM676",
-      "airline": "Loganair",
-      "scheduled": "19:50",
-      "status": "Arrived 19:17",
-      "origin": "London Heathrow",
-      "statusType": "arrived"
+      "flightNo": "EZY839",
+      "airline": "easyJet",
+      "scheduled": "08:55",
+      "status": "On-time",
+      "origin": "London Gatwick",
+      "statusType": "ontime"
+    },
+    {
+      "flightNo": "EZY515",
+      "airline": "easyJet",
+      "scheduled": "08:55",
+      "status": "On-time",
+      "origin": "Liverpool",
+      "statusType": "ontime"
+    },
+    {
+      "flightNo": "EZY3388",
+      "airline": "easyJet",
+      "scheduled": "10:55",
+      "status": "On-time",
+      "origin": "Geneva",
+      "statusType": "ontime"
     }
   ],
-  "totalCount": 5,
+  "totalCount": 7,
   "source": "airport.im"
 }
