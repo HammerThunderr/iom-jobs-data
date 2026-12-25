@@ -1,41 +1,9 @@
 {
   "success": true,
-  "fetchedAt": "2026-12-24T20:29:38.575172+00:00",
-  "lastUpdated": "15:54 24/12/26",
-  "totalCount": 16,
+  "fetchedAt": "2026-12-25T00:34:50.750826+00:00",
+  "lastUpdated": "05:00 19/12/26",
+  "totalCount": 17,
   "days": [
-    {
-      "date": "Thursday, 24 December 2026",
-      "sailings": [
-        {
-          "departTime": "02:15",
-          "departPort": "Heysham",
-          "arriveTime": "05:43",
-          "arrivePort": "Douglas",
-          "ferry": "Manxman",
-          "status": "Arrived",
-          "statusType": "arrived"
-        },
-        {
-          "departTime": "08:00",
-          "departPort": "Douglas",
-          "arriveTime": "11:34",
-          "arrivePort": "Heysham",
-          "ferry": "Manxman",
-          "status": "Arrived",
-          "statusType": "arrived"
-        },
-        {
-          "departTime": "13:30",
-          "departPort": "Heysham",
-          "arriveTime": "17:30",
-          "arrivePort": "Douglas",
-          "ferry": "Manxman",
-          "status": "Departed",
-          "statusType": "departed"
-        }
-      ]
-    },
     {
       "date": "Saturday, 26 December 2026",
       "sailings": [
@@ -154,6 +122,47 @@
           "arriveTime": "20:30",
           "arrivePort": "Douglas",
           "ferry": "Ben-My-Chree",
+          "status": "Scheduled",
+          "statusType": "scheduled"
+        },
+        {
+          "departTime": "19:15",
+          "departPort": "Douglas",
+          "arriveTime": "23:00",
+          "arrivePort": "Heysham",
+          "ferry": "Manxman",
+          "status": "Scheduled",
+          "statusType": "scheduled"
+        }
+      ]
+    },
+    {
+      "date": "Tuesday, 29 December 2026",
+      "sailings": [
+        {
+          "departTime": "02:15",
+          "departPort": "Heysham",
+          "arriveTime": "06:00",
+          "arrivePort": "Douglas",
+          "ferry": "Manxman",
+          "status": "Scheduled",
+          "statusType": "scheduled"
+        },
+        {
+          "departTime": "08:00",
+          "departPort": "Douglas",
+          "arriveTime": "11:45",
+          "arrivePort": "Heysham",
+          "ferry": "Manxman",
+          "status": "Scheduled",
+          "statusType": "scheduled"
+        },
+        {
+          "departTime": "13:45",
+          "departPort": "Heysham",
+          "arriveTime": "17:30",
+          "arrivePort": "Douglas",
+          "ferry": "Manxman",
           "status": "Scheduled",
           "statusType": "scheduled"
         },
