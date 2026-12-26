@@ -1,7 +1,7 @@
 {
   "success": true,
-  "fetchedAt": "2026-12-25T21:18:11.832431+00:00",
-  "lastUpdated": "21:17 UTC",
+  "fetchedAt": "2026-12-26T00:49:30.261442+00:00",
+  "lastUpdated": "00:49 UTC",
   "departures": [
     {
       "flightNo": "EZY716",
@@ -25,6 +25,22 @@
       "scheduled": "09:40",
       "status": "On-time",
       "destination": "Geneva",
+      "statusType": "ontime"
+    },
+    {
+      "flightNo": "EZY516",
+      "airline": "easyJet",
+      "scheduled": "11:25",
+      "status": "On-time",
+      "destination": "Liverpool",
+      "statusType": "ontime"
+    },
+    {
+      "flightNo": "EZY836",
+      "airline": "easyJet",
+      "scheduled": "14:40",
+      "status": "On-time",
+      "destination": "London Gatwick",
       "statusType": "ontime"
     }
   ],
@@ -60,8 +76,16 @@
       "status": "On-time",
       "origin": "Geneva",
       "statusType": "ontime"
+    },
+    {
+      "flightNo": "EZY835",
+      "airline": "easyJet",
+      "scheduled": "13:55",
+      "status": "On-time",
+      "origin": "London Gatwick",
+      "statusType": "ontime"
     }
   ],
-  "totalCount": 7,
+  "totalCount": 10,
   "source": "airport.im"
 }
