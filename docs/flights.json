@@ -1,39 +1,39 @@
 {
   "success": true,
-  "fetchedAt": "2026-12-26T07:10:22.961195+00:00",
-  "lastUpdated": "07:10 UTC",
+  "fetchedAt": "2026-12-26T13:50:57.375680+00:00",
+  "lastUpdated": "13:49 UTC",
   "departures": [
     {
       "flightNo": "EZY716",
       "airline": "easyJet",
       "scheduled": "08:25",
-      "status": "Expected 09:15",
+      "status": "Airborne 09:53",
       "destination": "Manchester",
-      "statusType": "expected"
+      "statusType": "scheduled"
     },
     {
       "flightNo": "EZY840",
       "airline": "easyJet",
       "scheduled": "09:25",
-      "status": "On-time",
+      "status": "Airborne 09:45",
       "destination": "London Gatwick",
-      "statusType": "ontime"
+      "statusType": "scheduled"
     },
     {
       "flightNo": "EZY3387",
       "airline": "easyJet",
       "scheduled": "09:40",
-      "status": "On-time",
+      "status": "Airborne 10:23",
       "destination": "Geneva",
-      "statusType": "ontime"
+      "statusType": "scheduled"
     },
     {
       "flightNo": "EZY516",
       "airline": "easyJet",
       "scheduled": "11:25",
-      "status": "On-time",
+      "status": "Airborne 11:33",
       "destination": "Liverpool",
-      "statusType": "ontime"
+      "statusType": "scheduled"
     },
     {
       "flightNo": "EZY836",
@@ -89,41 +89,41 @@
       "flightNo": "EZY715",
       "airline": "easyJet",
       "scheduled": "07:55",
-      "status": "Expected 08:45",
+      "status": "Arrived 08:58",
       "origin": "Manchester",
-      "statusType": "expected"
+      "statusType": "arrived"
     },
     {
       "flightNo": "EZY839",
       "airline": "easyJet",
       "scheduled": "08:55",
-      "status": "On-time",
+      "status": "Arrived 08:50",
       "origin": "London Gatwick",
-      "statusType": "ontime"
+      "statusType": "arrived"
     },
     {
       "flightNo": "EZY515",
       "airline": "easyJet",
       "scheduled": "08:55",
-      "status": "On-time",
+      "status": "Arrived 09:06",
       "origin": "Liverpool",
-      "statusType": "ontime"
+      "statusType": "arrived"
     },
     {
       "flightNo": "EZY3388",
       "airline": "easyJet",
       "scheduled": "10:55",
-      "status": "On-time",
+      "status": "Arrived 10:48",
       "origin": "Geneva",
-      "statusType": "ontime"
+      "statusType": "arrived"
     },
     {
       "flightNo": "EZY835",
       "airline": "easyJet",
       "scheduled": "13:55",
-      "status": "On-time",
+      "status": "Final approach",
       "origin": "London Gatwick",
-      "statusType": "ontime"
+      "statusType": "scheduled"
     },
     {
       "flightNo": "EZY517",
