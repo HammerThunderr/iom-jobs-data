@@ -1,8 +1,8 @@
 {
   "success": true,
-  "fetchedAt": "2026-12-25T23:56:39.703543+00:00",
+  "fetchedAt": "2026-12-26T04:30:41.334982+00:00",
   "lastUpdated": "05:00 19/12/26",
-  "totalCount": 17,
+  "totalCount": 23,
   "days": [
     {
       "date": "Saturday, 26 December 2026",
@@ -163,6 +163,65 @@
           "arriveTime": "17:30",
           "arrivePort": "Douglas",
           "ferry": "Manxman",
+          "status": "Scheduled",
+          "statusType": "scheduled"
+        },
+        {
+          "departTime": "19:15",
+          "departPort": "Douglas",
+          "arriveTime": "23:00",
+          "arrivePort": "Heysham",
+          "ferry": "Manxman",
+          "status": "Scheduled",
+          "statusType": "scheduled"
+        }
+      ]
+    },
+    {
+      "date": "Wednesday, 30 December 2026",
+      "sailings": [
+        {
+          "departTime": "02:15",
+          "departPort": "Heysham",
+          "arriveTime": "06:00",
+          "arrivePort": "Douglas",
+          "ferry": "Manxman",
+          "status": "Scheduled",
+          "statusType": "scheduled"
+        },
+        {
+          "departTime": "08:00",
+          "departPort": "Douglas",
+          "arriveTime": "11:45",
+          "arrivePort": "Heysham",
+          "ferry": "Manxman",
+          "status": "Scheduled",
+          "statusType": "scheduled"
+        },
+        {
+          "departTime": "09:30",
+          "departPort": "Douglas",
+          "arriveTime": "14:15",
+          "arrivePort": "Larne",
+          "ferry": "Ben-My-Chree",
+          "status": "Scheduled",
+          "statusType": "scheduled"
+        },
+        {
+          "departTime": "13:45",
+          "departPort": "Heysham",
+          "arriveTime": "17:30",
+          "arrivePort": "Douglas",
+          "ferry": "Manxman",
+          "status": "Scheduled",
+          "statusType": "scheduled"
+        },
+        {
+          "departTime": "15:45",
+          "departPort": "Larne",
+          "arriveTime": "20:30",
+          "arrivePort": "Douglas",
+          "ferry": "Ben-My-Chree",
           "status": "Scheduled",
           "statusType": "scheduled"
         },
