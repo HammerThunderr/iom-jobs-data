@@ -1,7 +1,7 @@
 {
   "success": true,
-  "fetchedAt": "2026-12-26T13:54:59.112398+00:00",
-  "lastUpdated": "13:53 UTC",
+  "fetchedAt": "2026-12-26T13:59:01.138851+00:00",
+  "lastUpdated": "13:58 UTC",
   "departures": [
     {
       "flightNo": "EZY716",
@@ -39,9 +39,9 @@
       "flightNo": "EZY836",
       "airline": "easyJet",
       "scheduled": "14:40",
-      "status": "On-time",
+      "status": "Boarding now",
       "destination": "London Gatwick",
-      "statusType": "ontime"
+      "statusType": "boarding"
     },
     {
       "flightNo": "LM697",
@@ -121,7 +121,7 @@
       "flightNo": "EZY835",
       "airline": "easyJet",
       "scheduled": "13:55",
-      "status": "Landed 13:51",
+      "status": "Arrived 13:57",
       "origin": "London Gatwick",
       "statusType": "arrived"
     },
