@@ -1,7 +1,7 @@
 {
   "success": true,
-  "fetchedAt": "2026-12-27T01:47:59.362540+00:00",
-  "lastUpdated": "01:47 UTC",
+  "fetchedAt": "2026-12-27T01:52:01.241210+00:00",
+  "lastUpdated": "01:51 UTC",
   "departures": [
     {
       "flightNo": "LM693",
@@ -116,8 +116,16 @@
       "status": "On-time",
       "origin": "Edinburgh",
       "statusType": "ontime"
+    },
+    {
+      "flightNo": "EZY517",
+      "airline": "easyJet",
+      "scheduled": "15:50",
+      "status": "On-time",
+      "origin": "Liverpool",
+      "statusType": "ontime"
     }
   ],
-  "totalCount": 14,
+  "totalCount": 15,
   "source": "airport.im"
 }
