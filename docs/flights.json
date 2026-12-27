@@ -1,7 +1,7 @@
 {
   "success": true,
-  "fetchedAt": "2026-12-27T19:27:48.799102+00:00",
-  "lastUpdated": "19:27 UTC",
+  "fetchedAt": "2026-12-27T19:31:50.809609+00:00",
+  "lastUpdated": "19:31 UTC",
   "departures": [
     {
       "flightNo": "LM697",
@@ -98,6 +98,14 @@
       "status": "On-time",
       "destination": "Manchester",
       "statusType": "ontime"
+    },
+    {
+      "flightNo": "LM693",
+      "airline": "Loganair",
+      "scheduled": "09:30",
+      "status": "On-time",
+      "destination": "Manchester",
+      "statusType": "ontime"
     }
   ],
   "arrivals": [
@@ -169,7 +177,7 @@
       "flightNo": "EZY841",
       "airline": "easyJet",
       "scheduled": "19:35",
-      "status": "Expected 20:04",
+      "status": "Expected 20:00",
       "origin": "London Gatwick",
       "statusType": "expected"
     },
@@ -206,6 +214,6 @@
       "statusType": "ontime"
     }
   ],
-  "totalCount": 25,
+  "totalCount": 26,
   "source": "airport.im"
 }
