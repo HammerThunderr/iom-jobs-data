@@ -1,19 +1,19 @@
 {
  "success": true,
  "schemaVersion": 2,
- "fetchedAt": "2026-12-26T20:51:59+00:00",
- "lastUpdated": "20:51 UTC",
- "totalCount": 156,
+ "fetchedAt": "2026-12-27T02:33:22+00:00",
+ "lastUpdated": "02:33 UTC",
+ "totalCount": 154,
  "categories": {
   "Festive": 4,
-  "Family & Kids": 15,
+  "Family & Kids": 14,
   "Music": 37,
   "Theatre & Comedy": 26,
   "Film": 14,
   "Arts & Workshops": 9,
   "Heritage": 10,
   "Talks & Learning": 16,
-  "Sport": 9,
+  "Sport": 8,
   "Markets & Fairs": 1,
   "Community": 3,
   "Other": 12
@@ -34,7 +34,7 @@
   {
    "key": "visitiom",
    "name": "Visit Isle of Man",
-   "count": 47,
+   "count": 45,
    "status": "ok"
   },
   {
@@ -223,10 +223,10 @@
   {
    "title": "Beauty and the Beast - A Spellbinding Pantomime",
    "venue": "Gaiety Theatre",
-   "startDate": "2026-12-26",
+   "startDate": "2026-12-27",
    "endDate": "2026-12-31",
    "isTbc": false,
-   "duration": 5.0,
+   "duration": 4.0,
    "tags": [
     "Festive",
     "Theatre & Comedy"
@@ -246,14 +246,6 @@
    "bookingUrl": "https://villagaiety.ticketsolve.com/shows/873685909/events",
    "soldOut": false,
    "occurrences": [
-    {
-     "date": "2026-12-26",
-     "time": "13:00"
-    },
-    {
-     "date": "2026-12-26",
-     "time": "18:00"
-    },
     {
      "date": "2026-12-27",
      "time": "13:00"
@@ -293,69 +285,6 @@
     {
      "date": "2026-12-31",
      "time": "15:00"
-    }
-   ]
-  },
-  {
-   "title": "Isle of Man Orienteering Klubb - Boxing Day Orienteering Event - Archallagan Forest.",
-   "venue": "Archallagan Forest",
-   "startDate": "2026-12-26",
-   "endDate": "2026-12-26",
-   "isTbc": false,
-   "duration": 0.0,
-   "tags": [
-    "Sport"
-   ],
-   "source": "Visit Isle of Man",
-   "recurring": false,
-   "description": "Family friendly orienteering activity suitable for all ages. Find as many controls as you can in 1 hour!",
-   "imageUrl": "https://eu-assets.simpleview-europe.com/isleofman2019/imageresizer/?image=%2Fdmsimgs%2FMass_start_St_John_s_1_139538735.jpg&action=ProductListGallery",
-   "time": "",
-   "price": "",
-   "url": "https://www.visitisleofman.com/whats-on/isle-of-man-orienteering-klubb-boxing-day-orienteering-event-archallagan-forest-p1813321",
-   "id": "visitiom-1813321",
-   "sourceKey": "visitiom",
-   "category": "Sport",
-   "area": "Peel",
-   "address": "Archallagan Forest, Southern Car Park, Eairy Kelly Road, Foxdale, Isle of Man, IM4 2HH",
-   "bookingUrl": "",
-   "soldOut": false,
-   "occurrences": [
-    {
-     "date": "2026-12-26",
-     "time": ""
-    }
-   ]
-  },
-  {
-   "title": "Mince Pie Trains",
-   "venue": "Groudle Glen Railway",
-   "startDate": "2026-12-26",
-   "endDate": "2026-12-26",
-   "isTbc": false,
-   "duration": 0.0,
-   "tags": [
-    "Family & Kids",
-    "Sport"
-   ],
-   "source": "Visit Isle of Man",
-   "recurring": false,
-   "description": "After the sparkle and bustle of Christmas Day, slow things down and treat the whole family to a wonderfully relaxing tradition aboard our Boxing Day Mince Pie Trains.",
-   "imageUrl": "https://eu-assets.simpleview-europe.com/isleofman2019/imageresizer/?image=%2Fdmsimgs%2F20241031_124654726_iOS_750928701.jpg&action=ProductListGallery",
-   "time": "",
-   "price": "",
-   "url": "https://www.visitisleofman.com/whats-on/mince-pie-trains-p1809601",
-   "id": "visitiom-1809601",
-   "sourceKey": "visitiom",
-   "category": "Family & Kids",
-   "area": "Douglas",
-   "address": "Groudle Glen Railway, Onchan, Isle of Man, IM32HA",
-   "bookingUrl": "",
-   "soldOut": false,
-   "occurrences": [
-    {
-     "date": "2026-12-26",
-     "time": ""
     }
    ]
   },
