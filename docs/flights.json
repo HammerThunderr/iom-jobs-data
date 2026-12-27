@@ -1,16 +1,8 @@
 {
   "success": true,
-  "fetchedAt": "2026-12-27T23:01:10.938254+00:00",
-  "lastUpdated": "23:00 UTC",
+  "fetchedAt": "2026-12-27T23:05:12.895495+00:00",
+  "lastUpdated": "23:04 UTC",
   "departures": [
-    {
-      "flightNo": "EZY840",
-      "airline": "easyJet",
-      "scheduled": "15:35",
-      "status": "Airborne 17:14",
-      "destination": "London Gatwick",
-      "statusType": "scheduled"
-    },
     {
       "flightNo": "EZY518",
       "airline": "easyJet",
@@ -110,14 +102,6 @@
   ],
   "arrivals": [
     {
-      "flightNo": "EZY517",
-      "airline": "easyJet",
-      "scheduled": "15:50",
-      "status": "Arrived 17:03",
-      "origin": "Liverpool",
-      "statusType": "arrived"
-    },
-    {
       "flightNo": "EZY715",
       "airline": "easyJet",
       "scheduled": "16:40",
@@ -206,6 +190,6 @@
       "statusType": "ontime"
     }
   ],
-  "totalCount": 25,
+  "totalCount": 23,
   "source": "airport.im"
 }
