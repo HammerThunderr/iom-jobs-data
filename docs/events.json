@@ -1,8 +1,8 @@
 {
  "success": true,
  "schemaVersion": 2,
- "fetchedAt": "2026-12-27T21:27:22+00:00",
- "lastUpdated": "21:27 UTC",
+ "fetchedAt": "2026-12-28T02:51:44+00:00",
+ "lastUpdated": "02:51 UTC",
  "totalCount": 154,
  "categories": {
   "Festive": 4,
@@ -223,10 +223,10 @@
   {
    "title": "Beauty and the Beast - A Spellbinding Pantomime",
    "venue": "Gaiety Theatre",
-   "startDate": "2026-12-27",
+   "startDate": "2026-12-28",
    "endDate": "2026-12-31",
    "isTbc": false,
-   "duration": 4.0,
+   "duration": 3.0,
    "tags": [
     "Festive",
     "Theatre & Comedy"
@@ -246,14 +246,6 @@
    "bookingUrl": "https://villagaiety.ticketsolve.com/shows/873685909/events",
    "soldOut": false,
    "occurrences": [
-    {
-     "date": "2026-12-27",
-     "time": "13:00"
-    },
-    {
-     "date": "2026-12-27",
-     "time": "18:00"
-    },
     {
      "date": "2026-12-28",
      "time": "14:00"
@@ -285,57 +277,6 @@
     {
      "date": "2026-12-31",
      "time": "15:00"
-    }
-   ]
-  },
-  {
-   "title": "The Cat in the Hat",
-   "venue": "Broadway Cinema",
-   "startDate": "2026-12-27",
-   "endDate": "2026-12-31",
-   "isTbc": false,
-   "duration": 4.0,
-   "tags": [
-    "Film"
-   ],
-   "source": "Villa Marina & Gaiety",
-   "recurring": true,
-   "description": "Certificate: PG PG film is suitable for general viewing, but some scenes may be unsuitable for young children. Running time: 1hr 53min BBFC Criteria: mild scary scenes, language Synopsis: To help save his job, The Cat in the Hat takes on the challenging assignment of cheering up a brother and sister as they struggle to settle into their life in a new town. Relaxed screening - Sunday 20th December 1pm",
-   "imageUrl": "https://d235gwso45fsgz.cloudfront.net/as-assets/variants/j1wepibni98txgn61d7tr40zq1fo/5c5d339ca2f97b088aa6699bd98c15e7b498d37e0dac3d578fdcbe81f8c9d62b",
-   "time": "",
-   "price": "",
-   "url": "https://villagaiety.ticketsolve.com/shows/873693092/events",
-   "id": "villagaiety-873693092",
-   "sourceKey": "villagaiety",
-   "category": "Film",
-   "area": "Douglas",
-   "address": "Douglas",
-   "bookingUrl": "https://villagaiety.ticketsolve.com/shows/873693092/events",
-   "soldOut": false,
-   "occurrences": [
-    {
-     "date": "2026-12-27",
-     "time": "14:30"
-    },
-    {
-     "date": "2026-12-28",
-     "time": "14:30"
-    },
-    {
-     "date": "2026-12-29",
-     "time": "14:30"
-    },
-    {
-     "date": "2026-12-30",
-     "time": "14:30"
-    },
-    {
-     "date": "2026-12-30",
-     "time": "19:00"
-    },
-    {
-     "date": "2026-12-31",
-     "time": "12:00"
     }
    ]
   },
@@ -501,6 +442,53 @@
     {
      "date": "2027-02-26",
      "time": "13:00"
+    }
+   ]
+  },
+  {
+   "title": "The Cat in the Hat",
+   "venue": "Broadway Cinema",
+   "startDate": "2026-12-28",
+   "endDate": "2026-12-31",
+   "isTbc": false,
+   "duration": 3.0,
+   "tags": [
+    "Film"
+   ],
+   "source": "Villa Marina & Gaiety",
+   "recurring": true,
+   "description": "Certificate: PG PG film is suitable for general viewing, but some scenes may be unsuitable for young children. Running time: 1hr 53min BBFC Criteria: mild scary scenes, language Synopsis: To help save his job, The Cat in the Hat takes on the challenging assignment of cheering up a brother and sister as they struggle to settle into their life in a new town. Relaxed screening - Sunday 20th December 1pm",
+   "imageUrl": "https://d235gwso45fsgz.cloudfront.net/as-assets/variants/j1wepibni98txgn61d7tr40zq1fo/5c5d339ca2f97b088aa6699bd98c15e7b498d37e0dac3d578fdcbe81f8c9d62b",
+   "time": "",
+   "price": "",
+   "url": "https://villagaiety.ticketsolve.com/shows/873693092/events",
+   "id": "villagaiety-873693092",
+   "sourceKey": "villagaiety",
+   "category": "Film",
+   "area": "Douglas",
+   "address": "Douglas",
+   "bookingUrl": "https://villagaiety.ticketsolve.com/shows/873693092/events",
+   "soldOut": false,
+   "occurrences": [
+    {
+     "date": "2026-12-28",
+     "time": "14:30"
+    },
+    {
+     "date": "2026-12-29",
+     "time": "14:30"
+    },
+    {
+     "date": "2026-12-30",
+     "time": "14:30"
+    },
+    {
+     "date": "2026-12-30",
+     "time": "19:00"
+    },
+    {
+     "date": "2026-12-31",
+     "time": "12:00"
     }
    ]
   },
@@ -1615,7 +1603,7 @@
   },
   {
    "title": "Anileis: The Ann Thompson Story",
-   "venue": "House Of Manannan",
+   "venue": "House of Manannan",
    "startDate": "2027-02-13",
    "endDate": "2027-06-20",
    "isTbc": false,
@@ -1626,16 +1614,16 @@
    ],
    "source": "Visit Isle of Man",
    "recurring": true,
-   "description": "In 1833, Ann Thompson stood before the court at Castle Rushen and was sentenced to seven years' transportation for stealing 37 yards of lace edging. Taken from the Isle of Man, she was destined for Australia, but never arrived.",
-   "imageUrl": "https://eu-assets.simpleview-europe.com/isleofman2019/imageresizer/?image=%2Fdmsimgs%2FCastle-Rushen_817046201.jpg&action=ProductListGallery",
+   "description": "Travel back in time to 1833 and discover the story of Ann Thompson, who stood before the court at Castle Rushen and was sentenced to seven years' transportation for stealing 37 yards of lace edging. Bound for Australia, she never arrived. Her ship,…",
+   "imageUrl": "https://eu-assets.simpleview-europe.com/isleofman2019/imageresizer/?image=%2Fdmsimgs%2FCastle-Rushen_1__230370341.jpg&action=ProductListGallery",
    "time": "",
    "price": "",
-   "url": "https://www.visitisleofman.com/whats-on/anileis-the-ann-thompson-story-p1905291",
-   "id": "visitiom-1905291",
+   "url": "https://www.visitisleofman.com/whats-on/anileis-the-ann-thompson-story-p1908841",
+   "id": "visitiom-1908841",
    "sourceKey": "visitiom",
    "category": "Heritage",
    "area": "Peel",
-   "address": "House Of Manannan, Peel, Isle of Man, IM5 1TA",
+   "address": "House of Manannan, Mill Road, Peel, Isle of Man, IM5 1TA",
    "bookingUrl": "",
    "soldOut": false,
    "occurrences": []
