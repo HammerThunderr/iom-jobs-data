@@ -1,7 +1,7 @@
 {
   "success": true,
-  "fetchedAt": "2026-12-28T21:30:37.930992+00:00",
-  "lastUpdated": "21:30 UTC",
+  "fetchedAt": "2026-12-28T21:34:39.930391+00:00",
+  "lastUpdated": "21:34 UTC",
   "departures": [
     {
       "flightNo": "EZY842",
@@ -102,14 +102,6 @@
   ],
   "arrivals": [
     {
-      "flightNo": "EZY841",
-      "airline": "easyJet",
-      "scheduled": "15:05",
-      "status": "Arrived 15:30",
-      "origin": "London Gatwick",
-      "statusType": "arrived"
-    },
-    {
       "flightNo": "EZY835",
       "airline": "easyJet",
       "scheduled": "16:05",
@@ -190,6 +182,6 @@
       "statusType": "ontime"
     }
   ],
-  "totalCount": 23,
+  "totalCount": 22,
   "source": "airport.im"
 }
