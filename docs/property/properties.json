@@ -1,6 +1,6 @@
 {
   "meta": {
-    "generated": "2026-12-29T03:35:15+00:00",
+    "generated": "2026-12-29T16:38:06+00:00",
     "sources": [
       {
         "agent": "Black Grace Cowley",
@@ -22,8 +22,8 @@
       },
       {
         "agent": "Chrystals",
-        "count": 287,
-        "withPrice": 260,
+        "count": 286,
+        "withPrice": 259,
         "status": "ok"
       },
       {
@@ -8472,6 +8472,7 @@
       "locality": "Douglas",
       "parish": "Douglas",
       "postcode": "IM2",
+      "status": "Offer Accepted",
       "firstSeen": "2026-11-23",
       "previousPrice": 275000,
       "lastSeen": "2026-12-29"
@@ -9611,7 +9612,6 @@
       "locality": "Douglas",
       "parish": "Douglas",
       "postcode": "IM3",
-      "status": "Sold STC",
       "firstSeen": "2026-11-23",
       "lastSeen": "2026-12-29"
     },
@@ -9687,7 +9687,7 @@
       "locality": "Onchan",
       "parish": "Onchan",
       "postcode": "IM3",
-      "status": "Offer Accepted",
+      "status": "Sold STC",
       "firstSeen": "2026-12-09",
       "lastSeen": "2026-12-29"
     },
@@ -14755,24 +14755,6 @@
       "locality": "Douglas",
       "parish": "Douglas",
       "postcode": "IM1 2SE",
-      "firstSeen": "2026-09-20",
-      "lastSeen": "2026-12-29"
-    },
-    {
-      "id": "chr-12887697-ballacomish-beg-ronague-road-ballabeg",
-      "agent": "Chrystals",
-      "url": "https://www.chrystals.co.im/properties-for-sale/property/12887697-ballacomish-beg-ronague-road-ballabeg/",
-      "category": "residential",
-      "listingType": "sale",
-      "price": 995000,
-      "priceQualifier": "asking",
-      "bedrooms": 5,
-      "bathrooms": 3,
-      "propertyType": "land",
-      "address": "Ballacomish Beg, Ronague Road, Ballabeg",
-      "locality": "Ballabeg",
-      "parish": "Ballabeg",
-      "postcode": "IM9 4HF",
       "firstSeen": "2026-09-20",
       "lastSeen": "2026-12-29"
     },
@@ -21806,6 +21788,25 @@
       "lastSeen": "2026-12-29"
     },
     {
+      "id": "dw-clay-head-road-baldrine-isle-of-man",
+      "agent": "DeanWood",
+      "url": "https://deanwood.im/property/clay-head-road-baldrine-isle-of-man/",
+      "category": "residential",
+      "listingType": "sale",
+      "price": 499950,
+      "priceQualifier": "asking",
+      "bedrooms": 3,
+      "bathrooms": 2,
+      "propertyType": "detached",
+      "address": "Adwalton, Clay Head Road, Baldrine, Isle Of Man",
+      "locality": "Baldrine",
+      "parish": "Baldrine",
+      "postcode": "IM1 2LF",
+      "status": "for_sale",
+      "firstSeen": "2026-12-29",
+      "lastSeen": "2026-12-29"
+    },
+    {
       "id": "dw-clifton-drive-ramsey-isle-of-man",
       "agent": "DeanWood",
       "url": "https://deanwood.im/property/clifton-drive-ramsey-isle-of-man/",
@@ -24504,26 +24505,6 @@
       "postcode": "IM2 6PQ",
       "status": "let",
       "firstSeen": "2026-11-06",
-      "lastSeen": "2026-12-29"
-    },
-    {
-      "id": "dw-the-old-methodist-chapel-minorca-hill-laxey",
-      "agent": "DeanWood",
-      "url": "https://deanwood.im/property/the-old-methodist-chapel-minorca-hill-laxey/",
-      "category": "residential",
-      "listingType": "sale",
-      "price": 1245000,
-      "priceQualifier": "asking",
-      "bedrooms": 4,
-      "bathrooms": 4,
-      "propertyType": "detached",
-      "address": "The Old Methodist Chapel, Minorca Hill, Laxey",
-      "locality": "Laxey",
-      "parish": "Laxey",
-      "postcode": "IM1 2LF",
-      "status": "for_sale",
-      "firstSeen": "2026-09-27",
-      "previousPrice": 1295000,
       "lastSeen": "2026-12-29"
     },
     {
