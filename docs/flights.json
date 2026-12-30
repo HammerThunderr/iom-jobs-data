@@ -1,7 +1,7 @@
 {
   "success": true,
-  "fetchedAt": "2026-12-30T21:34:01.823670+00:00",
-  "lastUpdated": "21:33 UTC",
+  "fetchedAt": "2026-12-30T21:38:03.939234+00:00",
+  "lastUpdated": "21:37 UTC",
   "departures": [
     {
       "flightNo": "LM675",
@@ -172,8 +172,24 @@
       "status": "On-time",
       "origin": "London Heathrow",
       "statusType": "ontime"
+    },
+    {
+      "flightNo": "EZY715",
+      "airline": "easyJet",
+      "scheduled": "11:35",
+      "status": "On-time",
+      "origin": "Manchester",
+      "statusType": "ontime"
+    },
+    {
+      "flightNo": "EZY835",
+      "airline": "easyJet",
+      "scheduled": "11:35",
+      "status": "On-time",
+      "origin": "London Gatwick",
+      "statusType": "ontime"
     }
   ],
-  "totalCount": 21,
+  "totalCount": 23,
   "source": "airport.im"
 }
