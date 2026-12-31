@@ -1,8 +1,8 @@
 {
  "success": true,
  "schemaVersion": 2,
- "fetchedAt": "2026-12-30T22:46:57+00:00",
- "lastUpdated": "22:46 UTC",
+ "fetchedAt": "2026-12-31T03:42:00+00:00",
+ "lastUpdated": "03:42 UTC",
  "totalCount": 153,
  "categories": {
   "Festive": 4,
@@ -221,18 +221,49 @@
    ]
   },
   {
-   "title": "Beauty and the Beast - A Spellbinding Pantomime",
-   "venue": "Gaiety Theatre",
-   "startDate": "2026-12-30",
+   "title": "The Cat in the Hat",
+   "venue": "Broadway Cinema",
+   "startDate": "2026-12-31",
    "endDate": "2026-12-31",
    "isTbc": false,
-   "duration": 1.0,
+   "duration": 0.0,
+   "tags": [
+    "Film"
+   ],
+   "source": "Villa Marina & Gaiety",
+   "recurring": false,
+   "description": "Certificate: PG PG film is suitable for general viewing, but some scenes may be unsuitable for young children. Running time: 1hr 53min BBFC Criteria: mild scary scenes, language Synopsis: To help save his job, The Cat in the Hat takes on the challenging assignment of cheering up a brother and sister as they struggle to settle into their life in a new town. Relaxed screening - Sunday 20th December 1pm",
+   "imageUrl": "https://d235gwso45fsgz.cloudfront.net/as-assets/variants/j1wepibni98txgn61d7tr40zq1fo/5c5d339ca2f97b088aa6699bd98c15e7b498d37e0dac3d578fdcbe81f8c9d62b",
+   "time": "12:00",
+   "price": "",
+   "url": "https://villagaiety.ticketsolve.com/shows/873693092/events",
+   "id": "villagaiety-873693092",
+   "sourceKey": "villagaiety",
+   "category": "Film",
+   "area": "Douglas",
+   "address": "Douglas",
+   "bookingUrl": "https://villagaiety.ticketsolve.com/shows/873693092/events",
+   "soldOut": false,
+   "occurrences": [
+    {
+     "date": "2026-12-31",
+     "time": "12:00"
+    }
+   ]
+  },
+  {
+   "title": "Beauty and the Beast - A Spellbinding Pantomime",
+   "venue": "Gaiety Theatre",
+   "startDate": "2026-12-31",
+   "endDate": "2026-12-31",
+   "isTbc": false,
+   "duration": 0.0,
    "tags": [
     "Festive",
     "Theatre & Comedy"
    ],
    "source": "Villa Marina & Gaiety",
-   "recurring": true,
+   "recurring": false,
    "description": "A Spellbinding Tale As Old As Time… You’ve seen the film… You’ve seen the musical… But you’ve never seen it like this… This Christmas, Beauty and the Beast arrives at the Gaiety Theatre… bringing with it a dazzling mix of magic, mischief and magnificent mayhem. Brought to you by Stage-ed - the team behind recent smash-hit pantomimes Cinderella , Aladdin and Dick Whittington , comes a brand-new festive spectacular packed with big laughs, big spectacle and even bigger panto chaos. Join Belle as she sets out to rescue her sister from the mysterious Beast of Peel Castle, where secrets hide behind every enchanted door… But this is panto so…naturally… everything goes slightly off track. Will the wicked Duke of Douglas ruin Belle’s dreams of becoming a true Princess? Will Marigold and her long-suffering son Silly Billy ever perfect their Super Sloppy Soapy Cleaner … or just redecorate the…",
    "imageUrl": "https://d235gwso45fsgz.cloudfront.net/as-assets/variants/p7abvkwrjki2ssh7b0sntkg5swb3/5c5d339ca2f97b088aa6699bd98c15e7b498d37e0dac3d578fdcbe81f8c9d62b",
    "time": "",
@@ -247,59 +278,12 @@
    "soldOut": false,
    "occurrences": [
     {
-     "date": "2026-12-30",
-     "time": "14:00"
-    },
-    {
-     "date": "2026-12-30",
-     "time": "19:00"
-    },
-    {
      "date": "2026-12-31",
      "time": "11:00"
     },
     {
      "date": "2026-12-31",
      "time": "15:00"
-    }
-   ]
-  },
-  {
-   "title": "The Cat in the Hat",
-   "venue": "Broadway Cinema",
-   "startDate": "2026-12-30",
-   "endDate": "2026-12-31",
-   "isTbc": false,
-   "duration": 1.0,
-   "tags": [
-    "Film"
-   ],
-   "source": "Villa Marina & Gaiety",
-   "recurring": true,
-   "description": "Certificate: PG PG film is suitable for general viewing, but some scenes may be unsuitable for young children. Running time: 1hr 53min BBFC Criteria: mild scary scenes, language Synopsis: To help save his job, The Cat in the Hat takes on the challenging assignment of cheering up a brother and sister as they struggle to settle into their life in a new town. Relaxed screening - Sunday 20th December 1pm",
-   "imageUrl": "https://d235gwso45fsgz.cloudfront.net/as-assets/variants/j1wepibni98txgn61d7tr40zq1fo/5c5d339ca2f97b088aa6699bd98c15e7b498d37e0dac3d578fdcbe81f8c9d62b",
-   "time": "",
-   "price": "",
-   "url": "https://villagaiety.ticketsolve.com/shows/873693092/events",
-   "id": "villagaiety-873693092",
-   "sourceKey": "villagaiety",
-   "category": "Film",
-   "area": "Douglas",
-   "address": "Douglas",
-   "bookingUrl": "https://villagaiety.ticketsolve.com/shows/873693092/events",
-   "soldOut": false,
-   "occurrences": [
-    {
-     "date": "2026-12-30",
-     "time": "14:30"
-    },
-    {
-     "date": "2026-12-30",
-     "time": "19:00"
-    },
-    {
-     "date": "2026-12-31",
-     "time": "12:00"
     }
    ]
   },
