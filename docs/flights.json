@@ -1,7 +1,7 @@
 {
   "success": true,
-  "fetchedAt": "2026-12-31T08:50:28.038469+00:00",
-  "lastUpdated": "08:49 UTC",
+  "fetchedAt": "2026-12-31T08:54:30.454256+00:00",
+  "lastUpdated": "08:54 UTC",
   "departures": [
     {
       "flightNo": "LM681",
@@ -31,9 +31,9 @@
       "flightNo": "LM693",
       "airline": "Loganair",
       "scheduled": "09:30",
-      "status": "On-time",
+      "status": "Boarding now",
       "destination": "Manchester",
-      "statusType": "ontime"
+      "statusType": "boarding"
     },
     {
       "flightNo": "EZY840",
@@ -113,9 +113,9 @@
       "flightNo": "LM682",
       "airline": "Loganair",
       "scheduled": "09:00",
-      "status": "Final approach",
+      "status": "Arrived 08:53",
       "origin": "Liverpool",
-      "statusType": "scheduled"
+      "statusType": "arrived"
     },
     {
       "flightNo": "EZY839",
