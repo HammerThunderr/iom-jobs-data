@@ -1,7 +1,7 @@
 {
   "success": true,
-  "fetchedAt": "2026-12-31T01:54:20.632441+00:00",
-  "lastUpdated": "01:53 UTC",
+  "fetchedAt": "2026-12-31T01:58:22.964918+00:00",
+  "lastUpdated": "01:57 UTC",
   "departures": [
     {
       "flightNo": "EZY842",
@@ -94,14 +94,6 @@
       "statusType": "arrived"
     },
     {
-      "flightNo": "LM688",
-      "airline": "Loganair",
-      "scheduled": "19:55",
-      "status": "Arrived 19:55",
-      "origin": "Liverpool",
-      "statusType": "arrived"
-    },
-    {
       "flightNo": "EZY515",
       "airline": "easyJet",
       "scheduled": "06:55",
@@ -174,6 +166,6 @@
       "statusType": "ontime"
     }
   ],
-  "totalCount": 21,
+  "totalCount": 20,
   "source": "airport.im"
 }
