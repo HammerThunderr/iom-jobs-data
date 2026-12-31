@@ -1,7 +1,7 @@
 {
   "success": true,
-  "fetchedAt": "2026-12-31T16:59:21.944928+00:00",
-  "lastUpdated": "16:59 UTC",
+  "fetchedAt": "2026-12-31T17:03:24.335351+00:00",
+  "lastUpdated": "17:03 UTC",
   "departures": [
     {
       "flightNo": "EZY840",
@@ -55,7 +55,7 @@
       "flightNo": "EI3217",
       "airline": "Aer Lingus",
       "scheduled": "17:20",
-      "status": "Boarding now",
+      "status": "Gate closed",
       "destination": "Dublin",
       "statusType": "boarding"
     },
@@ -69,14 +69,6 @@
     }
   ],
   "arrivals": [
-    {
-      "flightNo": "LM674",
-      "airline": "Loganair",
-      "scheduled": "11:15",
-      "status": "Arrived 11:02",
-      "origin": "London Heathrow",
-      "statusType": "arrived"
-    },
     {
       "flightNo": "EZY715",
       "airline": "easyJet",
@@ -142,6 +134,6 @@
       "statusType": "ontime"
     }
   ],
-  "totalCount": 17,
+  "totalCount": 16,
   "source": "airport.im"
 }
