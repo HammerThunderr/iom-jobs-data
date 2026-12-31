@@ -1,8 +1,8 @@
 {
   "success": true,
-  "fetchedAt": "2026-12-31T00:34:13.880426+00:00",
-  "lastUpdated": "10:35 30/12/26",
-  "totalCount": 20,
+  "fetchedAt": "2026-12-31T07:21:23.631611+00:00",
+  "lastUpdated": "06:35 31/12/26",
+  "totalCount": 22,
   "days": [
     {
       "date": "Thursday, 31 December 2026",
@@ -10,11 +10,29 @@
         {
           "departTime": "02:15",
           "departPort": "Heysham",
-          "arriveTime": "06:00",
+          "arriveTime": "05:42",
           "arrivePort": "Douglas",
           "ferry": "Manxman",
-          "status": "Scheduled",
-          "statusType": "scheduled"
+          "status": "Arrived",
+          "statusType": "arrived"
+        },
+        {
+          "departTime": "08:00",
+          "departPort": "Douglas",
+          "arriveTime": "11:45",
+          "arrivePort": "Heysham",
+          "ferry": "Manxman",
+          "status": "Cancelled",
+          "statusType": "cancelled"
+        },
+        {
+          "departTime": "13:45",
+          "departPort": "Heysham",
+          "arriveTime": "17:30",
+          "arrivePort": "Douglas",
+          "ferry": "Manxman",
+          "status": "Cancelled",
+          "statusType": "cancelled"
         }
       ]
     },
