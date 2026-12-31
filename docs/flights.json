@@ -1,7 +1,7 @@
 {
   "success": true,
-  "fetchedAt": "2026-12-31T02:06:26.999199+00:00",
-  "lastUpdated": "02:05 UTC",
+  "fetchedAt": "2026-12-31T02:10:28.952199+00:00",
+  "lastUpdated": "02:10 UTC",
   "departures": [
     {
       "flightNo": "EZY842",
@@ -82,6 +82,14 @@
       "status": "On-time",
       "destination": "Liverpool",
       "statusType": "ontime"
+    },
+    {
+      "flightNo": "LM675",
+      "airline": "Loganair",
+      "scheduled": "16:10",
+      "status": "On-time",
+      "destination": "London Heathrow",
+      "statusType": "ontime"
     }
   ],
   "arrivals": [
@@ -158,6 +166,6 @@
       "statusType": "ontime"
     }
   ],
-  "totalCount": 19,
+  "totalCount": 20,
   "source": "airport.im"
 }
