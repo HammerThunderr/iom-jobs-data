@@ -1,7 +1,7 @@
 {
   "success": true,
-  "fetchedAt": "2026-12-31T22:38:04.449146+00:00",
-  "lastUpdated": "22:37 UTC",
+  "fetchedAt": "2026-12-31T22:42:06.258842+00:00",
+  "lastUpdated": "22:41 UTC",
   "departures": [
     {
       "flightNo": "EI3217",
@@ -46,14 +46,6 @@
   ],
   "arrivals": [
     {
-      "flightNo": "EI3216",
-      "airline": "Aer Lingus",
-      "scheduled": "16:50",
-      "status": "Arrived 16:39",
-      "origin": "Dublin",
-      "statusType": "arrived"
-    },
-    {
       "flightNo": "EZY841",
       "airline": "easyJet",
       "scheduled": "18:30",
@@ -94,6 +86,6 @@
       "statusType": "ontime"
     }
   ],
-  "totalCount": 11,
+  "totalCount": 10,
   "source": "airport.im"
 }
