@@ -1,7 +1,7 @@
 {
   "success": true,
-  "fetchedAt": "2027-01-01T18:53:11.441577+00:00",
-  "lastUpdated": "18:52 UTC",
+  "fetchedAt": "2027-01-01T18:57:13.562184+00:00",
+  "lastUpdated": "18:56 UTC",
   "departures": [
     {
       "flightNo": "EZY518",
@@ -124,8 +124,16 @@
       "status": "On-time",
       "origin": "Liverpool",
       "statusType": "ontime"
+    },
+    {
+      "flightNo": "EZY839",
+      "airline": "easyJet",
+      "scheduled": "08:55",
+      "status": "On-time",
+      "origin": "London Gatwick",
+      "statusType": "ontime"
     }
   ],
-  "totalCount": 15,
+  "totalCount": 16,
   "source": "airport.im"
 }
