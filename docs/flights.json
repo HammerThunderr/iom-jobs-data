@@ -1,7 +1,7 @@
 {
   "success": true,
-  "fetchedAt": "2027-01-01T03:09:03.909473+00:00",
-  "lastUpdated": "03:08 UTC",
+  "fetchedAt": "2027-01-01T03:13:05.861570+00:00",
+  "lastUpdated": "03:12 UTC",
   "departures": [
     {
       "flightNo": "LM673",
@@ -49,6 +49,14 @@
       "scheduled": "16:10",
       "status": "On-time",
       "destination": "London Heathrow",
+      "statusType": "ontime"
+    },
+    {
+      "flightNo": "EZY716",
+      "airline": "easyJet",
+      "scheduled": "17:10",
+      "status": "On-time",
+      "destination": "Manchester",
       "statusType": "ontime"
     }
   ],
@@ -110,6 +118,6 @@
       "statusType": "ontime"
     }
   ],
-  "totalCount": 13,
+  "totalCount": 14,
   "source": "airport.im"
 }
