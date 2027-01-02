@@ -1,7 +1,7 @@
 {
   "success": true,
-  "fetchedAt": "2027-01-02T14:20:19.948239+00:00",
-  "lastUpdated": "14:19 UTC",
+  "fetchedAt": "2027-01-02T14:24:22.139603+00:00",
+  "lastUpdated": "14:23 UTC",
   "departures": [
     {
       "flightNo": "EZY716",
@@ -39,9 +39,9 @@
       "flightNo": "EZY836",
       "airline": "easyJet",
       "scheduled": "14:40",
-      "status": "Boarding now",
+      "status": "Last call",
       "destination": "London Gatwick",
-      "statusType": "boarding"
+      "statusType": "scheduled"
     },
     {
       "flightNo": "LM697",
@@ -94,14 +94,6 @@
       "statusType": "arrived"
     },
     {
-      "flightNo": "EZY515",
-      "airline": "easyJet",
-      "scheduled": "08:35",
-      "status": "Arrived 08:20",
-      "origin": "Liverpool",
-      "statusType": "arrived"
-    },
-    {
       "flightNo": "EZY839",
       "airline": "easyJet",
       "scheduled": "08:55",
@@ -121,7 +113,7 @@
       "flightNo": "EZY835",
       "airline": "easyJet",
       "scheduled": "13:55",
-      "status": "Landed 14:16",
+      "status": "Arrived 14:21",
       "origin": "London Gatwick",
       "statusType": "arrived"
     },
@@ -166,6 +158,6 @@
       "statusType": "ontime"
     }
   ],
-  "totalCount": 20,
+  "totalCount": 19,
   "source": "airport.im"
 }
