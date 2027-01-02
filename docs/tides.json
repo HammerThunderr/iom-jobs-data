@@ -1,31 +1,11 @@
 {
   "success": true,
-  "lastUpdated": "2027-01-01",
+  "lastUpdated": "2027-01-02",
   "source": "Isle of Man Government (gov.im) - Crown Copyright, OGL",
   "ports": [
     {
       "name": "Douglas",
       "days": [
-        {
-          "date": "2027-01-01",
-          "tides": [
-            {
-              "type": "high",
-              "time": "05:58",
-              "height_m": 5.38
-            },
-            {
-              "type": "low",
-              "time": "12:00",
-              "height_m": 2.34
-            },
-            {
-              "type": "high",
-              "time": "18:14",
-              "height_m": 6.04
-            }
-          ]
-        },
         {
           "date": "2027-01-02",
           "tides": [
@@ -175,32 +155,32 @@
               "height_m": 5.94
             }
           ]
+        },
+        {
+          "date": "2027-01-08",
+          "tides": [
+            {
+              "type": "low",
+              "time": "05:37",
+              "height_m": 1.65
+            },
+            {
+              "type": "high",
+              "time": "11:41",
+              "height_m": 6.81
+            },
+            {
+              "type": "low",
+              "time": "18:20",
+              "height_m": 1.25
+            }
+          ]
         }
       ]
     },
     {
       "name": "Peel",
       "days": [
-        {
-          "date": "2027-01-01",
-          "tides": [
-            {
-              "type": "high",
-              "time": "05:34",
-              "height_m": 4.49
-            },
-            {
-              "type": "low",
-              "time": "11:39",
-              "height_m": 1.57
-            },
-            {
-              "type": "high",
-              "time": "18:03",
-              "height_m": 4.58
-            }
-          ]
-        },
         {
           "date": "2027-01-02",
           "tides": [
@@ -350,32 +330,37 @@
               "height_m": 4.84
             }
           ]
+        },
+        {
+          "date": "2027-01-08",
+          "tides": [
+            {
+              "type": "low",
+              "time": "05:16",
+              "height_m": 1.08
+            },
+            {
+              "type": "high",
+              "time": "11:36",
+              "height_m": 5.04
+            },
+            {
+              "type": "low",
+              "time": "17:43",
+              "height_m": 0.98
+            },
+            {
+              "type": "high",
+              "time": "23:59",
+              "height_m": 4.89
+            }
+          ]
         }
       ]
     },
     {
       "name": "Port Erin",
       "days": [
-        {
-          "date": "2027-01-01",
-          "tides": [
-            {
-              "type": "high",
-              "time": "05:51",
-              "height_m": 4.29
-            },
-            {
-              "type": "low",
-              "time": "11:54",
-              "height_m": 1.55
-            },
-            {
-              "type": "high",
-              "time": "18:13",
-              "height_m": 4.52
-            }
-          ]
-        },
         {
           "date": "2027-01-02",
           "tides": [
@@ -525,32 +510,32 @@
               "height_m": 4.74
             }
           ]
+        },
+        {
+          "date": "2027-01-08",
+          "tides": [
+            {
+              "type": "low",
+              "time": "05:26",
+              "height_m": 1.06
+            },
+            {
+              "type": "high",
+              "time": "11:38",
+              "height_m": 5.08
+            },
+            {
+              "type": "low",
+              "time": "17:52",
+              "height_m": 0.89
+            }
+          ]
         }
       ]
     },
     {
       "name": "Port St Mary Harbour",
       "days": [
-        {
-          "date": "2027-01-01",
-          "tides": [
-            {
-              "type": "high",
-              "time": "05:43",
-              "height_m": 5.01
-            },
-            {
-              "type": "low",
-              "time": "11:41",
-              "height_m": 1.67
-            },
-            {
-              "type": "high",
-              "time": "18:12",
-              "height_m": 5.12
-            }
-          ]
-        },
         {
           "date": "2027-01-02",
           "tides": [
@@ -700,32 +685,37 @@
               "height_m": 5.44
             }
           ]
+        },
+        {
+          "date": "2027-01-08",
+          "tides": [
+            {
+              "type": "low",
+              "time": "05:14",
+              "height_m": 1.18
+            },
+            {
+              "type": "high",
+              "time": "11:36",
+              "height_m": 5.69
+            },
+            {
+              "type": "low",
+              "time": "17:40",
+              "height_m": 1.08
+            },
+            {
+              "type": "high",
+              "time": "23:59",
+              "height_m": 5.5
+            }
+          ]
         }
       ]
     },
     {
       "name": "Ramsey",
       "days": [
-        {
-          "date": "2027-01-01",
-          "tides": [
-            {
-              "type": "high",
-              "time": "05:43",
-              "height_m": 6.15
-            },
-            {
-              "type": "low",
-              "time": "11:49",
-              "height_m": 2.36
-            },
-            {
-              "type": "high",
-              "time": "18:12",
-              "height_m": 6.3
-            }
-          ]
-        },
         {
           "date": "2027-01-02",
           "tides": [
@@ -873,6 +863,31 @@
               "type": "high",
               "time": "23:27",
               "height_m": 6.75
+            }
+          ]
+        },
+        {
+          "date": "2027-01-08",
+          "tides": [
+            {
+              "type": "low",
+              "time": "05:26",
+              "height_m": 1.74
+            },
+            {
+              "type": "high",
+              "time": "11:36",
+              "height_m": 7.09
+            },
+            {
+              "type": "low",
+              "time": "17:53",
+              "height_m": 1.61
+            },
+            {
+              "type": "high",
+              "time": "23:59",
+              "height_m": 6.83
             }
           ]
         }
