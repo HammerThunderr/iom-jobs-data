@@ -1,7 +1,7 @@
 {
   "success": true,
-  "fetchedAt": "2027-01-02T00:36:11.676858+00:00",
-  "lastUpdated": "00:35 UTC",
+  "fetchedAt": "2027-01-02T00:40:13.533062+00:00",
+  "lastUpdated": "00:39 UTC",
   "departures": [
     {
       "flightNo": "EZY716",
@@ -49,6 +49,14 @@
       "scheduled": "11:25",
       "status": "On-time",
       "destination": "Liverpool",
+      "statusType": "ontime"
+    },
+    {
+      "flightNo": "EZY836",
+      "airline": "easyJet",
+      "scheduled": "14:40",
+      "status": "On-time",
+      "destination": "London Gatwick",
       "statusType": "ontime"
     }
   ],
@@ -110,6 +118,6 @@
       "statusType": "ontime"
     }
   ],
-  "totalCount": 13,
+  "totalCount": 14,
   "source": "airport.im"
 }
